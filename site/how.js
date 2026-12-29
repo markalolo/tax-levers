@@ -4,13 +4,15 @@ import { bracketRows, bracketsFor } from "../engine/bracket-rows.js";
 import { estimateWithRange } from "../engine/engine.js";
 import { interestSaved } from "../engine/interest.js";
 import { olderLaw } from "../engine/older-law.js";
+import { estimatePayroll, estimatePayrollWithRange } from "../engine/payroll.js";
 import { exact, percent, wholeBillions } from "./format.js";
 
 const $ = (id) => document.getElementById(id);
 const load = async (name) => (await fetch(new URL(`../data/${name}`, import.meta.url))).json();
-const [inputs, cbo, law, older, baseline, budget, interest, brackets, yearly] = await Promise.all(
+const [inputs, cbo, law, older, baseline, budget, interest, brackets, yearly, payroll, payrollTests, assumptions, benefits, corporate, cap] = await Promise.all(
   ["inputs.json", "cbo-tests.json", "households-2027.json", "cbo-tests-older.json", "older-baseline-2024.json",
-    "budget.json", "interest-inputs.json", "bracket-tests.json", "bracket-starts.json"].map(load));
+    "budget.json", "interest-inputs.json", "bracket-tests.json", "bracket-starts.json",
+    "payroll-baselines.json", "cbo-tests-payroll.json", "payroll-assumptions.json", "payroll-benefit-shift.json", "cbo-tests-corporate.json", "cbo-tests-cap.json"].map(load));
 
 $("moved").textContent = wholeBillions(budget.years[2028].paymentsMovedByCalendar);
 
@@ -42,6 +44,17 @@ $("bracket-tests").innerHTML = `<table>
         <td>${exact(ours.tenYear.total)}</td><td>${exact(theirs.tenYear)}</td><td>${percent(ours.tenYear.total / theirs.tenYear - 1)}</td></tr>`;
     }).join("")}</tbody>`).join("")}</table>`;
 
+// The Social Security rate, against CBO. The first try had neither the self-employment nor the benefit step.
+const firstTry = { selfEmployment: false, healthResponse: 0 };
+$("payroll-tests").innerHTML = `<table>
+  <caption>Added revenue over 10 years, billions of dollars</caption>
+  <thead><tr><th scope="col">Change</th><th scope="col">CBO</th><th scope="col">First try</th><th scope="col">Second try, used here</th></tr></thead>
+  ${payrollTests.editions.filter((e) => e.role === "test").map((e) => `<tbody><tr><th scope="rowgroup" colspan="4"><b><a href="${e.url}">CBO, ${e.edition}</a></b></th></tr>${e.rows.map((row) => {
+    const base = payroll.editions[e.edition], first = estimatePayroll(base, row.points, firstTry).tenYear, ours = estimatePayrollWithRange(base, row.points);
+    const cell = (v) => `<td>${exact(v)} (${percent(v / row.tenYear - 1)})</td>`;
+    return `<tr><th scope="row">${row.name}<small>Our range: ${exact(ours.range.from)} to ${exact(ours.range.to)}</small></th><td>${exact(row.tenYear)}</td>${cell(first)}${cell(ours.tenYear)}</tr>`;
+  }).join("")}</tbody>`).join("")}</table>`;
+
 // Interest, against CBO's spending scenarios. The totals cover 2027 to 2036.
 const total = (by) => Object.entries(by).reduce((t, [year, v]) => t + (year >= 2027 ? v : 0), 0);
 $("interest-tests").innerHTML = `<table>
@@ -53,7 +66,8 @@ $("interest-tests").innerHTML = `<table>
     return `<tr><th scope="row">${s.name}<small>${id === "freeze" ? "Seen before, not blind" : "Blind test"}</small></th><td>${exact(ours)}</td><td>${exact(theirs)}</td><td>${percent(ours / theirs - 1)}</td></tr>`;
   }).join("")}</tbody></table>`;
 
-const s = inputs.sources, h = law.sources;
+const s = inputs.sources, h = law.sources, current = payroll.editions.Current.sources;
+const newest = (file) => file.editions.find((e) => e.edition === "December 2026");
 const list = [
   [budget.source.url, "CBO 10-year budget projections", "money in, money out, deficits, debt, and average interest rates, February 2026"],
   [s.irsTable36.url, "IRS Table 3.6", "income taxed at each rate, 2023, used to describe each bracket group"],
@@ -68,6 +82,16 @@ const list = [
   ["https://eml.berkeley.edu/~saez/saez-slemrod-giertzJEL12.pdf", "Saez, Slemrod, and Giertz, Journal of Economic Literature, 2012", "how people respond to tax rates, pages 39 and 42"],
   ["https://researchonline.lse.ac.uk/id/eprint/66122/1/Kleven_Estimating%20taxable%20income_2016.pdf", "Kleven and Schultz, 2014", "large changes in Denmark, page 294"],
   ["https://eml.berkeley.edu/~saez/w7512.pdf", "Gruber and Saez, 2000", "lower and middle incomes in the United States, Table 8"],
+  [current.socialSecurityTax.url, "CBO payroll tax projections", "Social Security tax, February 2026"],
+  ...payrollTests.editions.filter((e) => e.role === "test").map((e) => [e.url, "CBO, Increase the Payroll Tax Rate for Social Security", e.edition]),
+  [assumptions.sources.jct.url, "Joint Committee on Taxation, JCX-89-16", "how a higher payroll tax lowers wages, 2016"],
+  [benefits.response.url, "Gruber and Lettau, NBER Working Paper 8021", "how health benefits respond to taxes, page 23, 2000"],
+  ...benefits.healthAndWages.urls.map((url, i) => [url, `Bureau of Economic Analysis, on FRED: ${["private health insurance", "wages and salaries"][i]}`, "2025"]),
+  [newest(corporate).url, "CBO, the corporate rate", "December 2026"],
+  [corporate.largerChange.url, "CBO, a 28% corporate rate", "2024, estimated by the staff of the Joint Committee on Taxation"],
+  [corporate.editions.find((e) => e.edition === "December 2024").url, "CBO, the corporate rate", "December 2024"],
+  [newest(cap).url, "CBO, the Social Security cap", "December 2026"],
+  [h.socialSecurityCap.url, h.socialSecurityCap.title, "the 2027 cap"],
   [h.irs.url, h.irs.title, "2027 brackets, deductions, and credits"],
   [h.irsChildCredit.url, h.irsChildCredit.title, h.irsChildCredit.covers],
   [h.irsForm.url, h.irsForm.title, h.irsForm.covers],

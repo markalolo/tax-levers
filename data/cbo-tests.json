@@ -6,7 +6,7 @@
     "report": "https://www.cbo.gov/system/files/2026-12/62259-budget-options.pdf",
     "year": "December 2026",
     "retrieved": "2026-12-29",
-    "howRead": "Mark copied the table from CBO's page. All values match PLAN.md. CBO shows them as negatives because they reduce the deficit.",
+    "howRead": "Copied by hand from CBO's page. CBO shows them as negatives because they reduce the deficit.",
     "estimatedBy": "Staff of the Joint Committee on Taxation"
   },
   "rows": [

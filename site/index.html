@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tax levers: see how federal money works, then change the taxes</title>
-<meta name="description" content="See where federal money comes from and where it goes. Then change the income tax brackets and see what it takes to stop borrowing.">
+<meta name="description" content="See where federal money comes from and where it goes. Then change the taxes and see what it takes to stop borrowing.">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<a class="skip" href="#levers">Skip to the bracket editor</a>
+<a class="skip" href="#levers">Skip to changing the taxes</a>
 <header class="band">
   <p class="brand">Tax levers</p>
   <nav aria-label="On this site">
@@ -73,7 +73,7 @@
 
 <section class="band" id="levers" aria-labelledby="levers-title" tabindex="-1">
   <h2 id="levers-title">What would it take to stop borrowing?</h2>
-  <p>Change the income tax brackets until money in matches money out in 2028. We use 2028 because it is the first full year after a change that starts in January 2027.</p>
+  <p>Change the income tax brackets, the Social Security tax rate, or the corporate tax rate until money in matches money out in 2028. We use 2028 because it is the first full year after a change that starts in January 2027.</p>
   <p>This version changes taxes only. Spending stays as CBO projects it. Spending levers are planned.</p>
 
   <div class="result" role="group" aria-label="Result for 2028">
@@ -91,11 +91,17 @@
   </div>
 
   <h3 id="examples-title">Try an example</h3>
+  <p class="note">Each one starts over from today’s law.</p>
   <div id="examples" class="buttons" role="group" aria-labelledby="examples-title"></div>
 
+  <nav aria-label="Taxes you can change" class="jump">
+    <span>Go to:</span> <a href="#editor-title">Income tax brackets</a> <a href="#payroll-title">Social Security rate</a> <a href="#corporate-title">Corporate rate</a> <a href="#cap-title">Social Security cap</a>
+  </nav>
+
   <div class="two">
+    <div>
     <section aria-labelledby="editor-title">
-      <h3 id="editor-title">Your brackets</h3>
+      <h3 id="editor-title">Your income tax brackets</h3>
       <p>Each rate applies only to the income inside its bracket. The amounts are taxable income in 2027, after deductions, for a single person. Brackets for couples and single parents move in tandem.</p>
       <div id="steps"></div>
       <ol id="rows" class="rows"></ol>
@@ -107,19 +113,59 @@
         <p id="add-error" class="error"></p>
       </form>
       <div class="buttons">
-        <button type="button" id="all-up">Raise every rate 1 point</button>
-        <button type="button" id="all-down">Lower every rate 1 point</button>
-        <button type="button" id="reset">Reset to today’s law</button>
-        <button type="button" id="share">Copy link to these brackets</button>
+        <button type="button" id="all-up">Raise every bracket 1 point</button>
+        <button type="button" id="all-down">Lower every bracket 1 point</button>
       </div>
-      <p id="done" role="status"></p>
+      <p id="brackets-done" class="done" role="status"></p>
     </section>
+
+    <section aria-labelledby="payroll-title" class="lever">
+      <h3 id="payroll-title">Social Security tax rate</h3>
+      <p>Workers and employers each pay half of this tax. In 2027 it applies to each worker’s pay up to <span data-cap>the yearly cap</span>.</p>
+      <div class="rate-top"><label for="payroll">Rate, both halves together</label>
+        <span><input type="text" inputmode="decimal" autocomplete="off" id="payroll-exact" aria-label="Type the Social Security tax rate, both halves together, in percent" aria-describedby="payroll-error"> %</span></div>
+      <input type="range" id="payroll" step="0.1" aria-describedby="payroll-was">
+      <p class="small" id="payroll-was"></p>
+      <p class="error" id="payroll-error" role="alert"></p>
+      <p id="payroll-effect"></p>
+      <details><summary>How far to trust this number</summary>
+        <p>CBO has no current estimate for raising this rate, so the number is ours. We tested our math on CBO’s 2018 and 2020 estimates for 1 and 2 points. Our first try came out 3.6 to 7.1 percent too high. Then we improved the math, knowing CBO’s answers. The second try came within 2.4 percent, which is weaker proof than a first try.</p>
+        <p>The slider stops at 2 points because that is the largest change CBO’s estimates cover. <a href="how-it-works.html#payroll">How we got this: the Social Security rate</a></p>
+      </details>
+    </section>
+
+    <section aria-labelledby="corporate-title" class="lever">
+      <h3 id="corporate-title">Corporate tax rate</h3>
+      <p>Corporations pay this share of their taxable profit.</p>
+      <div class="rate-top"><label for="corporate">Corporate rate</label>
+        <span><input type="text" inputmode="decimal" autocomplete="off" id="corporate-exact" aria-label="Type the corporate tax rate, in percent" aria-describedby="corporate-error"> %</span></div>
+      <input type="range" id="corporate" step="0.1" aria-describedby="corporate-was">
+      <p class="small" id="corporate-was"></p>
+      <p class="error" id="corporate-error" role="alert"></p>
+      <p id="corporate-effect"></p>
+      <details><summary>How far to trust this number</summary>
+        <p>At 23% this is CBO’s own number. Between 21% and 23% we scale it, so 22% gives half. The scaling has not passed a test of our own. CBO gives no range, so we have none to show.</p>
+        <p>It is added to your other changes. It is not calculated together with them. The slider covers only what CBO’s estimate covers. <a href="how-it-works.html#corporate">How we got this: the corporate rate</a></p>
+      </details>
+    </section>
+
+    <section aria-labelledby="cap-title" class="lever">
+      <h3 id="cap-title">Social Security cap: for information</h3>
+      <div id="cap"></div>
+    </section>
+
+    <div class="buttons">
+      <button type="button" id="reset">Reset to today’s law</button>
+      <button type="button" id="share">Copy link to these settings</button>
+    </div>
+    <p id="done" class="done" role="status"></p>
+    </div>
 
     <section aria-labelledby="homes-title" class="beside">
       <h3 id="homes-title">What six sample households pay</h3>
-      <p>Federal income tax for 2027, after the child tax credit and the earned income credit. These are examples, not real people.</p>
+      <p>Federal income tax for 2027, after the child tax credit and the earned income credit. If you raise the Social Security rate, the workers’ half is on its own line. These are examples, not real people.</p>
       <ul id="homes" class="homes"></ul>
-      <p class="note">Below zero means the household gets a payment. We hold income the same before and after, so these amounts have no range. <a href="how-it-works.html#households">How we got this: the households</a></p>
+      <p class="note">Below zero means the household gets a payment. We hold income the same before and after, so these amounts have no range. They leave out employers’ half of a Social Security increase, which our revenue math takes out of pay. They also leave out the corporate rate. <a href="how-it-works.html#households">How we got this: the households</a></p>
     </section>
   </div>
 

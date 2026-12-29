@@ -74,7 +74,8 @@ main > section + section { border-top: 1px solid var(--rule); }
 /* Leave room for the sticky result when the keyboard moves up the page. */
 #levers :is(input, button, a, summary) { scroll-margin-top: 130px; }
 .sure { border: 1px solid var(--soft); border-radius: 6px; padding: 14px 18px 4px; margin: 20px 0; }
-.sure h3 { margin-top: 0; scroll-margin-top: 130px; }
+.sure h3 { margin-top: 0; }
+#levers h3 { scroll-margin-top: 130px; }
 .sure p { max-width: 80ch; }
 .level { font-size: 19px; }
 .warning { border-left: 4px solid var(--gap); padding-left: 14px; margin: 16px 0; }
@@ -110,12 +111,20 @@ input[aria-invalid] { border: 2px solid var(--error); }
 form.add { display: grid; grid-template-columns: auto 170px auto; justify-content: start; gap: 8px 12px; align-items: center; border-top: 1px solid var(--rule); padding: 16px 0 4px; }
 form.add label { font-weight: 600; }
 form.add p { grid-column: 1 / -1; margin: 0; }
+.jump { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: center; margin-top: 16px; }
+.jump a { display: inline-block; padding-block: 10px; }
+.lever { border-top: 1px solid var(--rule); margin-top: 24px; padding-top: 4px; }
+.lever label { font-weight: 600; }
+.lever .small { font-size: 14px; color: var(--soft); margin: 0; }
+.lever .error { margin: 4px 0; }
+.lever [id$=effect] { margin: 10px 0 4px; }
 .homes { list-style: none; margin: 0; padding: 0; }
 .homes li { border-top: 1px solid var(--rule); padding: 10px 0; }
 .homes p { margin: 0 0 4px; }
 .homes dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; font-variant-numeric: tabular-nums; }
 .homes dt { font-size: 14px; color: var(--soft); }
 .homes dd { margin: 0; }
+.homes .extra { margin: 6px 0 0; font-size: 15px; }
 
 .two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; margin-top: 28px; }
 /* Only where all six households fit on the screen. */
@@ -131,7 +140,7 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 3px sol
 button { font: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid var(--soft); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
 button:hover { border-color: var(--in); }
 button[aria-pressed=true] { background: var(--field); border-color: var(--field); color: #fff; }
-#done { min-height: 1.5em; overflow-wrap: anywhere; margin: 0; }
+.done { min-height: 1.5em; overflow-wrap: anywhere; margin: 0; }
 
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 caption { text-align: left; color: var(--soft); font-size: 15px; padding-bottom: 6px; }
