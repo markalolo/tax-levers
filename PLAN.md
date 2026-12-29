@@ -207,7 +207,7 @@ Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a refere
 2. Use the free Cloudflare address first. Buy a domain only if the site earns one.
 3. Each approved change goes live automatically.
 
-**Ready for Mark, not online.** The settings are in `wrangler.jsonc`, `_redirects`, and `.assetsignore`, which lists every file that becomes public. When a page starts loading a new file, add it there. `npm test` fails if the list and the pages don't match. Mark's steps are in docs/going-live.md.
+**Online since December 29, 2026, at https://tax-levers.mark-db1.workers.dev.** Mark deployed it. Not tried on a real phone yet, and the address has not been shared. Every push to `main` now goes public, so show Mark the result and wait for a yes before each push. The settings are in `wrangler.jsonc`, `_redirects`, and `.assetsignore`, which lists every file that becomes public. When a page starts loading a new file, add it there. `npm test` fails if the list and the pages don't match. Mark's steps are in docs/going-live.md.
 
 ## Not in this version
 

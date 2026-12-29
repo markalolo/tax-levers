@@ -2,7 +2,7 @@
 
 On December 29, 2026, Mark asked Claude to keep working for 15 hours without checking in, accepted Claude's recommendations, and said work could be undone with Git. This log lists each piece, what Claude decided alone, and what is waiting for Mark.
 
-**The last commit before this began is `b9233b1`.** The site is not online and the GitHub repo is private, so nothing done so far is public at all.
+**The last commit before this began is `b9233b1`.** The GitHub repo is private. Mark put the site online later that day. See docs/going-live.md.
 
 ## Done
 
@@ -11,7 +11,7 @@ On December 29, 2026, Mark asked Claude to keep working for 15 hours without che
 | Interest savings (Stage 5, Part 3) | `bb80cf5` and the one after it | Pass, within 2 percent of CBO on three blind scenarios |
 | The new home page (Stage 6) | The commits after `000d995`, starting with `eb6b675` | Built and used in the browser at desktop and phone width. Not done until Mark and a friend try it |
 | Social Security rate, corporate rate, and cap on the home page (Stage 4) | From `d0a50a7` | Built, tests pass, and checked in a browser by the coordinating session. See the limits below |
-| Getting ready for Cloudflare (Stage 7) | The commits after that | Settings, publish list, tests, and steps written. **Not deployed** |
+| Getting ready for Cloudflare (Stage 7) | The commits after that | Settings, publish list, tests, and steps written. Mark deployed it on December 29, 2026, and the live site passed its checks |
 
 ## Decided without Mark
 
@@ -80,4 +80,4 @@ The session that built this could not open a browser, because the preview server
 5. **Try it with a screen reader.** We checked the labels, the keyboard, and the spoken result text, but did not run a screen reader.
 6. **Click "Copy link" once.** Our test browser blocked copying, so we saw only the backup, which shows the link to copy by hand.
 7. **Try the new sliders on a phone** (Social Security and corporate), and open a copied link there.
-8. **Put the site online when you are ready.** The steps are in docs/going-live.md. After that, every push to `main` is public.
+8. **Done: the site is online.** Every push to `main` is now public, so Claude waits for your yes before each one.

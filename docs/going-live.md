@@ -1,6 +1,10 @@
 # Putting the site online
 
-**Where this stands:** the settings are ready. Nothing is online. Only Mark presses the button.
+**Where this stands:** online since December 29, 2026, at https://tax-levers.mark-db1.workers.dev. Mark deployed it from commit `b4ea915`.
+
+**What we checked on the live site:** the deploy log listed our 32 files and no others. We asked the site for every file in the repo, plus several private ones such as `.git/config`. Only those 32 came back. The main address opens the home page, both pages load with no errors at phone width, and a shared link opened with the right settings. The tool version was 4.177.0, the one we had read. **Not checked:** a real phone, a screen reader, or "Copy link."
+
+The steps below are kept in case it has to be done again.
 
 **Before you start:** the newest page must be on GitHub, and you should have tried it on your phone. If Claude says commits are "only on this computer," push those first.
 
