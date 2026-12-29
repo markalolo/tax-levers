@@ -10,6 +10,7 @@ const EMPLOYER_RATE = 0.0765; // what employers pay now for both programs
 const UNTAXED_BENEFITS = 0.17; // for each dollar of wages
 export const EMPLOYEE_SHARE_OF_EARNINGS = 1 - 44.2 / 850.6; // the rest is self-employment
 const RANGE_RESPONSE = 0.15;
+export const HEALTH_RESPONSE = 0.825; // middle of 0.66 to 0.99, from Gruber and Lettau
 
 // Employers keep total pay the same, so their extra tax comes out of wages.
 // Returns the share of wages lost. employerIncrease is a decimal, such as 0.005.
@@ -66,8 +67,10 @@ function sumYears(baseline, points, yearTotal) {
   return { byYear, tenYear };
 }
 
-// Every version. selfEmployment: false and no shift gives version C, the first one tested.
-export function estimatePayroll(baseline, points, { selfEmployment = true, flatOffset, response = 0, shift } = {}) {
+// Version E. healthResponse: 0 gives version D. Adding selfEmployment: false gives version C.
+export function estimatePayroll(baseline, points, { selfEmployment = true, flatOffset, response = 0, healthResponse = HEALTH_RESPONSE } = {}) {
+  const { healthPerWageDollar } = baseline;
+  if (healthResponse && !Number.isFinite(healthPerWageDollar)) throw new Error("No health insurance figure for this projection");
   return sumYears(baseline, points, (earnings, incomeTaxRate, combinedRate) => {
     const added = points / 100;
     let total = flatOffset === undefined ? onEarnings(earnings, points, incomeTaxRate).total : earnings * added * (1 - flatOffset);
@@ -75,7 +78,7 @@ export function estimatePayroll(baseline, points, { selfEmployment = true, flatO
       const loss = selfEmploymentLoss(earnings, points, incomeTaxRate);
       total -= loss.payrollTax + loss.incomeTax;
     }
-    if (shift) total -= benefitShiftLoss(earnings, points, incomeTaxRate, shift.response, shift.healthPerWageDollar);
+    if (healthResponse) total -= benefitShiftLoss(earnings, points, incomeTaxRate, healthResponse, healthPerWageDollar);
     // People also report less when they keep less of an extra dollar.
     const keptChange = Math.log((1 - combinedRate - added) / (1 - combinedRate));
     return total + response * keptChange * earnings * (SOCIAL_SECURITY_RATE + added + MEDICARE_RATE + incomeTaxRate);

@@ -1,4 +1,5 @@
 """Turns CBO's payroll tax projections in data/raw into data/payroll-baselines.json.
+Adds health insurance per dollar of wages, from data/payroll-benefit-shift.json.
 
 Run: python -I data/build_payroll.py (nothing to install)
 Nothing is estimated or filled in here. A missing or changed row stops the script.
@@ -92,5 +93,10 @@ out = {
         "Current": github_edition(range(2027, 2037)),
     },
 }
+benefits = json.loads((HERE / "payroll-benefit-shift.json").read_text(encoding="utf-8"))["healthAndWages"]
+for name, e in out["editions"].items():
+    b = benefits[name]
+    e["sources"]["healthPerWageDollar"] = {"file": "data/payroll-benefit-shift.json", "year": b["year"], "retrieved": RETRIEVED}
+    e["healthPerWageDollar"] = round(b["health"] / b["wages"], 6)
 (HERE / "payroll-baselines.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
 print("wrote data/payroll-baselines.json")

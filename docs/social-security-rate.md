@@ -3,7 +3,8 @@
 **Where this stands:** close to CBO, not a pass.
 
 - **First try, version C:** 3.6 to 7.1 percent above CBO on the 10-year totals. Mark reviewed it and kept it.
-- **Second try, version D:** adds two self-employment rules from the tax code. 2.4 to 5.8 percent above CBO. One of four rows still misses the 5 percent mark. Mark has not reviewed it yet.
+- **Second try, version D:** adds two self-employment rules from the tax code. 2.4 to 5.8 percent above CBO. One of four rows still misses the 5 percent mark. Mark reviewed it and chose to add version E's shift.
+- **Now, version E:** D plus a shift toward untaxed health benefits, at the middle of a published range. Chosen after seeing CBO's answers. Not run yet.
 
 ## Written before any comparison with CBO
 
@@ -215,3 +216,45 @@ For D:
 - E fits CBO's own description of its estimates, but we knew the answers when we added it. It also covers health insurance only.
 - The 2020 edition still runs about 2 to 3 points higher than the 2018 edition in every version. Nothing we tried explains that.
 - Our estimates still drift up against CBO after 2025 in both editions.
+
+# Version E becomes the model
+
+## Written before the third run
+
+**This is part of the second try, not a fresh test.** Mark saw the results above, then chose version E at the middle of its range, after a full reading of the study. We already know how it will come out: the second run tested both ends, and the middle must land between them. All four rows will be within 5 percent, and CBO will very likely be inside the range. This run fills in the exact numbers. It does not prove the model.
+
+It also sets aside a rule we wrote for the second try, that a piece goes in only if a source leaves us nothing to pick. Here a source gives the range, and we pick the middle.
+
+### What the study says
+
+[Gruber and Lettau](https://www.nber.org/papers/w8021), November 2000. Payroll records from 48,605 workplaces, 1983 to 1995.
+
+- **The range is the authors' own conclusion** (page 23). It comes from three versions of their math, which give 0.66, 0.84, and 0.99 (page 42).
+- **They do not name a best value.** The middle, 0.825, is our pick.
+- **Each value is less certain than the range suggests.** The standard errors work out to about 0.25 to 0.31, so 95 percent ranges run from about 0.2 to 1.6.
+- **Their after-tax price is built like ours** (page 13): payroll tax for workers and employers, plus income tax. Theirs also has state income tax. Ours does not, because we have no projection for it.
+
+### Where the study does not fit well
+
+- **It leaves out part of the response.** The range covers only firms that already offer insurance. Counting firms that start or stop offering it, their own example has total spending falling 3.3 to 4.7 percent for a 3.4 percent higher price (page 46). Using that would lower our estimate more. We leave it out, because adding it now would be another choice made knowing the answers.
+- **Some of it may be premiums moving between employers and workers.** The authors argue most of it is not, but their data cannot separate the two (pages 23 and 24).
+- **It varies by firm size** (page 43): 1.13 at large firms, 0.72 at medium ones, and 0.15 at small ones, which is too uncertain to tell from zero.
+- **It is old, and covers full-time jobs only.**
+- **It covers health insurance only.** Other untaxed benefits, such as retirement plans, could shift too.
+
+None of this shows what JCT uses. JCT does not publish that.
+
+### Method
+
+1. Start from version D.
+2. Work out how much a higher rate lowers the after-tax price of health benefits.
+3. Health benefits rise 0.825 percent for each 1 percent drop in that price. Wages fall to pay for it.
+4. The lost wages would have been taxed for Social Security, Medicare, and income tax. Take that off.
+
+Health insurance for each dollar of wages comes from the Bureau of Economic Analysis, for the last full year before each projection: 2017, 2019, and 2025 (`data/payroll-benefit-shift.json`). The full response is counted from the first year.
+
+The range works as before: its high end uses the flat 10 percent offset and its low end adds the 0.15 response, both on top of E. It does not include the uncertainty in 0.825.
+
+### Rule
+
+The same three checks as before. If E meets them all, we will say it **meets the marks on a second try, after seeing the answers**. We will not call it a pass. The first try's grade stays **close**.

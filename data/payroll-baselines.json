@@ -12,6 +12,11 @@
      "url": "https://www.cbo.gov/sites/default/files/recurringdata/53724-2018-04-tax.xlsx",
      "year": "April 2018 projections",
      "retrieved": "2026-12-29"
+    },
+    "healthPerWageDollar": {
+     "file": "data/payroll-benefit-shift.json",
+     "year": 2017,
+     "retrieved": "2026-12-29"
     }
    },
    "firstYear": 2019,
@@ -51,7 +56,8 @@
     "2026": 30.55,
     "2027": 30.661,
     "2028": 30.79
-   }
+   },
+   "healthPerWageDollar": 0.085101
   },
   "December 2020": {
    "sources": {
@@ -63,6 +69,11 @@
     "laborRates": {
      "url": "https://www.cbo.gov/system/files/2020-09/53724-2020-09-tax-parameters.xlsx",
      "year": "September 2020 projections",
+     "retrieved": "2026-12-29"
+    },
+    "healthPerWageDollar": {
+     "file": "data/payroll-benefit-shift.json",
+     "year": 2019,
      "retrieved": "2026-12-29"
     }
    },
@@ -103,7 +114,8 @@
     "2028": 30.29,
     "2029": 30.34,
     "2030": 30.43
-   }
+   },
+   "healthPerWageDollar": 0.085866
   },
   "Current": {
    "sources": {
@@ -115,6 +127,11 @@
     "laborRates": {
      "url": "https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/budget/tax_parameters/annual_cy_2026-02.csv",
      "year": "February 2026 projections",
+     "retrieved": "2026-12-29"
+    },
+    "healthPerWageDollar": {
+     "file": "data/payroll-benefit-shift.json",
+     "year": 2025,
      "retrieved": "2026-12-29"
     }
    },
@@ -155,7 +172,8 @@
     "2034": 28.372,
     "2035": 28.474,
     "2036": 28.581
-   }
+   },
+   "healthPerWageDollar": 0.079077
   }
  }
 }

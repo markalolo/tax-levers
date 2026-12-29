@@ -5,21 +5,22 @@ import { estimatePayroll, estimatePayrollWithRange } from "../engine/payroll.js"
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url)));
 const baselines = load("payroll-baselines.json").editions;
-const { response, healthAndWages } = load("payroll-benefit-shift.json");
+const { response } = load("payroll-benefit-shift.json");
 const pct = (ours, theirs) => `${ours >= theirs ? "+" : ""}${((ours / theirs - 1) * 100).toFixed(1)}%`;
-const first = { selfEmployment: false };
+const D = { healthResponse: 0 };
+const first = { ...D, selfEmployment: false };
 
 for (const { edition, role, rows } of load("cbo-tests-payroll.json").editions) {
   if (role !== "test") continue;
   const baseline = baselines[edition];
-  const healthPerWageDollar = healthAndWages[edition].health / healthAndWages[edition].wages;
   const versions = {
     "A. No offset": { ...first, flatOffset: 0 },
     "B. Flat 14.3 percent": { ...first, flatOffset: 0.143 },
     "C. JCT's formula": first,
-    "D. C plus self-employment": {},
-    "E. D plus shift, low": { shift: { response: response.low, healthPerWageDollar } },
-    "E. D plus shift, high": { shift: { response: response.high, healthPerWageDollar } },
+    "D. C plus self-employment": D,
+    "E. D plus shift (model)": {},
+    "E. D plus shift, low": { healthResponse: response.low },
+    "E. D plus shift, high": { healthResponse: response.high },
   };
   for (const row of rows) {
     console.log(`\n${edition}, ${row.name}: CBO ${row.tenYear}`);
