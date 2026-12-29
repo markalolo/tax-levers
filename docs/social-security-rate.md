@@ -281,7 +281,7 @@ We ran this after the results, because the same table was our reason for leaving
 | | Offset | After the offset, billions |
 |---|---|---|
 | JCT | 14.3% | 55.4 |
-| D, no shift | 14.0% | 56.2 (+1.5%) |
+| D, no shift | 14.0% | 56.2 (+1.4%) |
 | E, with the shift | 16.6% | 54.5 (-1.7%) |
 
 D's offset is close to JCT's. E's is larger. JCT's 2016 formula keeps benefits at a fixed share of wages, so it has no shift in it, while CBO says the later estimates do count one. That could explain the gap, but it is not proven. The other possibility is that E's shift makes up for some different error.
