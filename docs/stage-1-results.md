@@ -60,9 +60,8 @@ The response values follow Saez, Slemrod, and Giertz (Journal of Economic Litera
 - Economy-wide growth effects are not included.
 - The alternative minimum tax, credits, and people moving income between years are not modeled.
 - People whose highest rate is a capital gains rate are left out of the behavior step.
-- CBO's website refused automated downloads. CBO's projections come from its official GitHub data. The CBO test numbers were matched to a web search summary of the report, not read from the page. The 0.12 to 0.40 range was also read from search results. Someone should check both by eye:
-  - https://www.cbo.gov/budget-options/62984
-  - https://eml.berkeley.edu/~saez/saez-slemrod-giertzJEL12.pdf
+- CBO's website refused automated downloads. CBO's projections come from its official GitHub data. Mark copied the test numbers from [CBO's page](https://www.cbo.gov/budget-options/62984), and all of them match. The estimates there were made by the staff of the Joint Committee on Taxation.
+- Still to check by eye: the 0.12 to 0.40 range was read from search results, not from [the paper](https://eml.berkeley.edu/~saez/saez-slemrod-giertzJEL12.pdf).
 
 ## Run it again
 
