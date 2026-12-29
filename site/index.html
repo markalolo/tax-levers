@@ -3,67 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tax levers</title>
-<meta name="description" content="Move the seven federal income tax rates and see the estimated change in revenue, the deficit, and what sample households pay.">
+<title>Tax levers: see how federal money works, then change the taxes</title>
+<meta name="description" content="See where federal money comes from and where it goes. Then change the income tax brackets and see what it takes to stop borrowing.">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<a class="skip" href="#levers">Skip to the sliders</a>
+<a class="skip" href="#levers">Skip to the bracket editor</a>
 <header class="band">
-  <h1>Tax levers</h1>
-  <p>Move the federal income tax rates. See what changes for the government and for six sample households.</p>
-  <nav><a href="how-it-works.html">How this works</a></nav>
+  <p class="brand">Tax levers</p>
+  <nav aria-label="On this site">
+    <a href="#in">Money in</a>
+    <a href="#out">Money out</a>
+    <a href="#gap">The gap</a>
+    <a href="#levers">Change the taxes</a>
+    <a href="how-it-works.html">How this works</a>
+  </nav>
 </header>
 
 <main>
-<section class="band result" aria-labelledby="result-title">
-  <div>
-    <h2 id="result-title">Federal revenue over 10 years, 2027 to 2036</h2>
+<p id="problem" class="band caution" role="alert" hidden></p>
+
+<section class="band" id="big" aria-labelledby="big-title">
+  <h1 id="big-title">The federal government spends more than it collects</h1>
+  <p id="big-words" class="lead">Loading</p>
+  <div class="choices">
+    <div role="group" aria-label="Show amounts as" class="buttons" id="units">
+      <button type="button" data-unit="thousand" aria-pressed="true">Per $1,000 spent</button>
+      <button type="button" data-unit="billions" aria-pressed="false">Billions of dollars</button>
+    </div>
+    <div role="group" aria-label="Year" class="buttons" id="years"></div>
+  </div>
+  <div id="big-bars"></div>
+  <p id="year-note" class="note"></p>
+  <p class="note"><a href="how-it-works.html#budget">How we got this: the budget numbers</a></p>
+</section>
+
+<section class="band" id="in" aria-labelledby="in-title" tabindex="-1">
+  <h2 id="in-title">Money in</h2>
+  <p id="in-words"></p>
+  <ul id="in-rows" class="amounts"></ul>
+</section>
+
+<section class="band" id="out" aria-labelledby="out-title" tabindex="-1">
+  <h2 id="out-title">Money out</h2>
+  <p id="out-words"></p>
+  <ul id="out-rows" class="amounts"></ul>
+  <h3>Who decides</h3>
+  <p>Congress votes on some spending every year. Most of the rest follows laws already in place, such as the rules for Social Security. Interest pays for past borrowing.</p>
+  <div id="decided"></div>
+</section>
+
+<section class="band" id="gap" aria-labelledby="gap-title" tabindex="-1">
+  <h2 id="gap-title">The gap</h2>
+  <p>When the government spends more than it collects, it borrows the difference.</p>
+  <dl class="pair">
+    <div><dt>The deficit is one year’s gap</dt><dd id="gap-deficit"></dd></div>
+    <div><dt>The debt is everything still owed</dt><dd id="gap-debt"></dd></div>
+  </dl>
+  <p>Each year’s deficit adds to the debt. Closing the yearly gap would stop new borrowing. It would not pay off what is already owed.</p>
+  <h3>The deficit, year by year</h3>
+  <p class="note">Trillions of dollars. A solid bar is an actual result. A striped bar is a projection made in February 2026.</p>
+  <div id="gap-chart" aria-hidden="true"></div>
+  <details><summary>See the deficit and the debt for each year</summary><div class="scroll" id="gap-table" tabindex="0" role="region" aria-label="The deficit and the debt for each year"></div></details>
+</section>
+
+<section class="band" id="levers" aria-labelledby="levers-title" tabindex="-1">
+  <h2 id="levers-title">What would it take to stop borrowing?</h2>
+  <p>Change the income tax brackets until money in matches money out in 2028. We use 2028 because it is the first full year after a change that starts in January 2027.</p>
+  <p>This version changes taxes only. Spending stays as CBO projects it. Spending levers are planned.</p>
+
+  <div class="result" role="group" aria-label="Result for 2028">
     <p id="headline" class="headline">Loading</p>
     <p id="range" class="range">&nbsp;</p>
   </div>
   <p id="live" class="hidden" role="status"></p>
-</section>
 
-<div class="band two">
-  <section id="levers" aria-labelledby="levers-title" tabindex="-1">
-    <h2 id="levers-title">Income tax rates</h2>
-    <p>Each rate applies only to income inside its bracket. Changes start January 1, 2027.</p>
-    <h3 id="presets-title">Try a change CBO has scored</h3>
-    <div id="presets" class="buttons" role="group" aria-labelledby="presets-title"></div>
-    <h3>Or set your own</h3>
-    <div id="sliders"></div>
-    <p id="caution" class="caution" hidden>A change of more than 2 points is less certain. CBO's scored examples, which we checked against, are all 2-point increases.</p>
-    <div class="buttons">
-      <button id="reset" type="button">Reset</button>
-      <button id="share" type="button">Copy link to these settings</button>
-    </div>
-    <p id="share-status" role="status"></p>
-  </section>
+  <div id="balance"></div>
 
-  <div>
-    <section aria-labelledby="cbo-title">
-      <h2 id="cbo-title">Compared with CBO</h2>
-      <div id="cbo"></div>
+  <div class="sure" role="group" aria-labelledby="sure-title">
+    <h3 id="sure-title">How sure are we?</h3>
+    <div id="sure"></div>
+    <p class="note"><a href="how-it-works.html#tests">How we tested this</a></p>
+  </div>
+
+  <h3 id="examples-title">Try an example</h3>
+  <div id="examples" class="buttons" role="group" aria-labelledby="examples-title"></div>
+
+  <div class="two">
+    <section aria-labelledby="editor-title">
+      <h3 id="editor-title">Your brackets</h3>
+      <p>Each rate applies only to the income inside its bracket. The amounts are taxable income in 2027, after deductions, for a single person. Brackets for couples and single parents move in tandem.</p>
+      <div id="steps"></div>
+      <ol id="rows" class="rows"></ol>
+      <form id="add" class="add" novalidate>
+        <label for="add-start">Add a bracket that starts at</label>
+        <input id="add-start" type="text" inputmode="numeric" autocomplete="off" value="$1,000,000" aria-describedby="add-help add-error">
+        <button type="submit">Add</button>
+        <p id="add-help" class="note">It begins at the rate that income pays now. Then set its rate.</p>
+        <p id="add-error" class="error"></p>
+      </form>
+      <div class="buttons">
+        <button type="button" id="all-up">Raise every rate 1 point</button>
+        <button type="button" id="all-down">Lower every rate 1 point</button>
+        <button type="button" id="reset">Reset to today’s law</button>
+        <button type="button" id="share">Copy link to these brackets</button>
+      </div>
+      <p id="done" role="status"></p>
     </section>
-    <section aria-labelledby="year-title">
-      <h2 id="year-title">Year by year</h2>
-      <div id="chart"></div>
-      <details><summary>See the yearly numbers</summary><div class="scroll" id="year-table"></div></details>
-    </section>
-    <section aria-labelledby="deficit-title">
-      <h2 id="deficit-title">The deficit</h2>
-      <div id="deficit"></div>
+
+    <section aria-labelledby="homes-title" class="beside">
+      <h3 id="homes-title">What six sample households pay</h3>
+      <p>Federal income tax for 2027, after the child tax credit and the earned income credit. These are examples, not real people.</p>
+      <ul id="homes" class="homes"></ul>
+      <p class="note">Below zero means the household gets a payment. We hold income the same before and after, so these amounts have no range. <a href="how-it-works.html#households">How we got this: the households</a></p>
     </section>
   </div>
-</div>
 
-<section class="band" aria-labelledby="homes-title">
-  <h2 id="homes-title">What six sample households pay</h2>
-  <p>Federal income tax for 2027, after the child tax credit and the earned income credit. These are examples, not real people. All income is from wages, everyone is under 65, and children are under 17.</p>
-  <div id="homes"></div>
-  <p class="note">Income is held the same before and after, so these amounts have no range. Social Security, Medicare, and state taxes are not included.</p>
+  <section aria-labelledby="ten-title" class="ten">
+    <h3 id="ten-title">Over 10 years, 2027 to 2036</h3>
+    <div id="ten"></div>
+    <div id="cbo"></div>
+    <details><summary>See the yearly numbers</summary><div class="scroll" id="year-table" tabindex="0" role="region" aria-label="Yearly numbers"></div></details>
+  </section>
 </section>
 </main>
 

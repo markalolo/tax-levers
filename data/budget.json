@@ -1,0 +1,461 @@
+{
+ "units": "billions of dollars, fiscal years. debtShareOfEconomy is a percent of GDP",
+ "source": {
+  "title": "CBO, 10-year budget projections",
+  "url": "https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/budget/ten_year_budget/annual_fy_2026-02.csv",
+  "report": "https://www.cbo.gov/publication/61882",
+  "year": "February 2026 projections",
+  "retrieved": "2026-12-29"
+ },
+ "notes": {
+  "status": "2025 ended before CBO published this file. Every later year is a projection, including 2026, which has since ended.",
+  "actual2026": "CBO's actual results for 2026 are at https://www.cbo.gov/publication/61986. That page blocks automated reading, so they are not here yet.",
+  "debt": "Debt held by the public at the end of the year.",
+  "medicare": "Medicare benefits less premiums and other payments into the program.",
+  "everythingElse": "CBO's total less every other row in moneyOut. It is net of money the government collects through its programs.",
+  "paymentsMovedByCalendar": "Payments that land in this fiscal year instead of a neighboring one because of the calendar. CBO's deficit without them is the deficit less this amount."
+ },
+ "cboVariables": {
+  "moneyIn": {
+   "individual": [
+    "proj_rev_individual_income"
+   ],
+   "payroll": [
+    "proj_rev_payroll"
+   ],
+   "corporate": [
+    "proj_rev_corporate_income"
+   ],
+   "customs": [
+    "proj_rev_customs"
+   ],
+   "other": [
+    "proj_rev_other"
+   ]
+  },
+  "moneyOut": {
+   "socialSecurity": [
+    "proj_mand_social_security"
+   ],
+   "medicare": [
+    "proj_mand_medicare",
+    "proj_offset_medicare"
+   ],
+   "interest": [
+    "proj_outlays_net_interest"
+   ],
+   "nondefense": [
+    "proj_disc_nondefense"
+   ],
+   "defense": [
+    "proj_disc_defense"
+   ],
+   "medicaid": [
+    "proj_mand_medicaid"
+   ],
+   "incomeSupport": [
+    "proj_mand_income_security"
+   ],
+   "veterans": [
+    "proj_mand_veterans"
+   ]
+  },
+  "howDecided": {
+   "standingLaw": [
+    "proj_outlays_mandatory"
+   ],
+   "yearlyVote": [
+    "proj_outlays_discretionary"
+   ],
+   "interest": [
+    "proj_outlays_net_interest"
+   ]
+  }
+ },
+ "years": {
+  "2025": {
+   "status": "actual",
+   "totalIn": 5234.616,
+   "totalOut": 7009.986,
+   "deficit": 1775.37,
+   "debt": 30172.402,
+   "debtShareOfEconomy": 99.375,
+   "paymentsMovedByCalendar": 0.0,
+   "moneyIn": {
+    "individual": 2656.044,
+    "payroll": 1748.294,
+    "corporate": 452.089,
+    "customs": 194.866,
+    "other": 183.323
+   },
+   "moneyOut": {
+    "socialSecurity": 1575.309,
+    "medicare": 987.657,
+    "interest": 969.938,
+    "nondefense": 979.877,
+    "defense": 892.548,
+    "medicaid": 668.134,
+    "incomeSupport": 397.425,
+    "veterans": 251.272,
+    "everythingElse": 287.826
+   },
+   "howDecided": {
+    "standingLaw": 4167.623,
+    "yearlyVote": 1872.425,
+    "interest": 969.938
+   }
+  },
+  "2026": {
+   "status": "projected",
+   "totalIn": 5595.916,
+   "totalOut": 7448.619,
+   "deficit": 1852.703,
+   "debt": 32095.165,
+   "debtShareOfEconomy": 100.605,
+   "paymentsMovedByCalendar": 0.0,
+   "moneyIn": {
+    "individual": 2751.291,
+    "payroll": 1825.573,
+    "corporate": 403.979,
+    "customs": 418.388,
+    "other": 196.685
+   },
+   "moneyOut": {
+    "socialSecurity": 1665.942,
+    "medicare": 1062.951,
+    "interest": 1038.976,
+    "nondefense": 995.791,
+    "defense": 884.513,
+    "medicaid": 707.865,
+    "incomeSupport": 389.09,
+    "veterans": 300.733,
+    "everythingElse": 402.758
+   },
+   "howDecided": {
+    "standingLaw": 4529.339,
+    "yearlyVote": 1880.304,
+    "interest": 1038.976
+   }
+  },
+  "2027": {
+   "status": "projected",
+   "totalIn": 5885.198,
+   "totalOut": 7772.401,
+   "deficit": 1887.203,
+   "debt": 34004.52,
+   "debtShareOfEconomy": 102.069,
+   "paymentsMovedByCalendar": 0.0,
+   "moneyIn": {
+    "individual": 2947.025,
+    "payroll": 1896.664,
+    "corporate": 419.298,
+    "customs": 421.103,
+    "other": 201.108
+   },
+   "moneyOut": {
+    "socialSecurity": 1768.983,
+    "medicare": 1139.919,
+    "interest": 1107.715,
+    "nondefense": 980.538,
+    "defense": 901.101,
+    "medicaid": 726.198,
+    "incomeSupport": 389.067,
+    "veterans": 324.065,
+    "everythingElse": 434.815
+   },
+   "howDecided": {
+    "standingLaw": 4783.047,
+    "yearlyVote": 1881.639,
+    "interest": 1107.715
+   }
+  },
+  "2028": {
+   "status": "projected",
+   "totalIn": 6071.468,
+   "totalOut": 8151.126,
+   "deficit": 2079.658,
+   "debt": 36092.745,
+   "debtShareOfEconomy": 104.116,
+   "paymentsMovedByCalendar": 123.583,
+   "moneyIn": {
+    "individual": 3044.174,
+    "payroll": 1970.161,
+    "corporate": 432.534,
+    "customs": 423.59,
+    "other": 201.009
+   },
+   "moneyOut": {
+    "socialSecurity": 1875.116,
+    "medicare": 1284.49,
+    "interest": 1217.824,
+    "nondefense": 1000.582,
+    "defense": 928.172,
+    "medicaid": 746.038,
+    "incomeSupport": 397.755,
+    "veterans": 367.414,
+    "everythingElse": 333.735
+   },
+   "howDecided": {
+    "standingLaw": 5004.548,
+    "yearlyVote": 1928.754,
+    "interest": 1217.824
+   }
+  },
+  "2029": {
+   "status": "projected",
+   "totalIn": 6319.789,
+   "totalOut": 8339.504,
+   "deficit": 2019.715,
+   "debt": 38102.757,
+   "debtShareOfEconomy": 105.811,
+   "paymentsMovedByCalendar": -123.583,
+   "moneyIn": {
+    "individual": 3193.323,
+    "payroll": 2048.466,
+    "corporate": 451.539,
+    "customs": 417.458,
+    "other": 209.003
+   },
+   "moneyOut": {
+    "socialSecurity": 1978.541,
+    "medicare": 1203.992,
+    "interest": 1324.496,
+    "nondefense": 1009.988,
+    "defense": 938.416,
+    "medicaid": 753.511,
+    "incomeSupport": 393.372,
+    "veterans": 338.315,
+    "everythingElse": 398.873
+   },
+   "howDecided": {
+    "standingLaw": 5066.604,
+    "yearlyVote": 1948.404,
+    "interest": 1324.496
+   }
+  },
+  "2030": {
+   "status": "projected",
+   "totalIn": 6594.999,
+   "totalOut": 8795.641,
+   "deficit": 2200.642,
+   "debt": 40279.639,
+   "debtShareOfEconomy": 107.726,
+   "paymentsMovedByCalendar": 0.0,
+   "moneyIn": {
+    "individual": 3338.979,
+    "payroll": 2131.557,
+    "corporate": 477.34,
+    "customs": 412.427,
+    "other": 234.696
+   },
+   "moneyOut": {
+    "socialSecurity": 2082.769,
+    "medicare": 1356.139,
+    "interest": 1431.836,
+    "nondefense": 1022.825,
+    "defense": 965.808,
+    "medicaid": 776.778,
+    "incomeSupport": 404.541,
+    "veterans": 380.136,
+    "everythingElse": 374.809
+   },
+   "howDecided": {
+    "standingLaw": 5375.172,
+    "yearlyVote": 1988.633,
+    "interest": 1431.836
+   }
+  },
+  "2031": {
+   "status": "projected",
+   "totalIn": 6869.493,
+   "totalOut": 9155.188,
+   "deficit": 2285.695,
+   "debt": 42528.336,
+   "debtShareOfEconomy": 109.573,
+   "paymentsMovedByCalendar": 0.0,
+   "moneyIn": {
+    "individual": 3461.053,
+    "payroll": 2216.305,
+    "corporate": 493.465,
+    "customs": 405.242,
+    "other": 293.428
+   },
+   "moneyOut": {
+    "socialSecurity": 2189.776,
+    "medicare": 1436.782,
+    "interest": 1548.383,
+    "nondefense": 1038.879,
+    "defense": 985.535,
+    "medicaid": 803.767,
+    "incomeSupport": 411.167,
+    "veterans": 393.56,
+    "everythingElse": 347.339
+   },
+   "howDecided": {
+    "standingLaw": 5582.391,
+    "yearlyVote": 2024.414,
+    "interest": 1548.383
+   }
+  },
+  "2032": {
+   "status": "projected",
+   "totalIn": 7129.682,
+   "totalOut": 9569.1,
+   "deficit": 2439.418,
+   "debt": 44922.49,
+   "debtShareOfEconomy": 111.535,
+   "paymentsMovedByCalendar": 0.0,
+   "moneyIn": {
+    "individual": 3594.393,
+    "payroll": 2301.556,
+    "corporate": 509.962,
+    "customs": 389.307,
+    "other": 334.464
+   },
+   "moneyOut": {
+    "socialSecurity": 2298.339,
+    "medicare": 1526.204,
+    "interest": 1670.447,
+    "nondefense": 1056.775,
+    "defense": 1006.461,
+    "medicaid": 833.971,
+    "incomeSupport": 420.87,
+    "veterans": 411.281,
+    "everythingElse": 344.752
+   },
+   "howDecided": {
+    "standingLaw": 5835.417,
+    "yearlyVote": 2063.236,
+    "interest": 1670.447
+   }
+  },
+  "2033": {
+   "status": "projected",
+   "totalIn": 7391.476,
+   "totalOut": 10172.211,
+   "deficit": 2780.735,
+   "debt": 47644.187,
+   "debtShareOfEconomy": 113.992,
+   "paymentsMovedByCalendar": 165.932,
+   "moneyIn": {
+    "individual": 3743.854,
+    "payroll": 2388.562,
+    "corporate": 525.923,
+    "customs": 382.307,
+    "other": 350.83
+   },
+   "moneyOut": {
+    "socialSecurity": 2408.571,
+    "medicare": 1755.16,
+    "interest": 1784.364,
+    "nondefense": 1076.499,
+    "defense": 1034.483,
+    "medicaid": 870.449,
+    "incomeSupport": 434.134,
+    "veterans": 458.452,
+    "everythingElse": 350.099
+   },
+   "howDecided": {
+    "standingLaw": 6276.865,
+    "yearlyVote": 2110.982,
+    "interest": 1784.364
+   }
+  },
+  "2034": {
+   "status": "projected",
+   "totalIn": 7668.923,
+   "totalOut": 10487.423,
+   "deficit": 2818.5,
+   "debt": 50393.853,
+   "debtShareOfEconomy": 116.186,
+   "paymentsMovedByCalendar": 12.156,
+   "moneyIn": {
+    "individual": 3902.609,
+    "payroll": 2477.672,
+    "corporate": 539.067,
+    "customs": 381.592,
+    "other": 367.983
+   },
+   "moneyOut": {
+    "socialSecurity": 2519.408,
+    "medicare": 1759.254,
+    "interest": 1903.751,
+    "nondefense": 1096.334,
+    "defense": 1050.676,
+    "medicaid": 905.377,
+    "incomeSupport": 436.146,
+    "veterans": 451.943,
+    "everythingElse": 364.534
+   },
+   "howDecided": {
+    "standingLaw": 6436.662,
+    "yearlyVote": 2147.01,
+    "interest": 1903.751
+   }
+  },
+  "2035": {
+   "status": "projected",
+   "totalIn": 7971.863,
+   "totalOut": 10750.897,
+   "deficit": 2779.034,
+   "debt": 53103.223,
+   "debtShareOfEconomy": 117.977,
+   "paymentsMovedByCalendar": -178.088,
+   "moneyIn": {
+    "individual": 4071.909,
+    "payroll": 2570.009,
+    "corporate": 551.906,
+    "customs": 390.098,
+    "other": 387.941
+   },
+   "moneyOut": {
+    "socialSecurity": 2631.845,
+    "medicare": 1732.821,
+    "interest": 2019.072,
+    "nondefense": 1119.003,
+    "defense": 1068.288,
+    "medicaid": 941.145,
+    "incomeSupport": 435.381,
+    "veterans": 439.039,
+    "everythingElse": 364.303
+   },
+   "howDecided": {
+    "standingLaw": 6544.534,
+    "yearlyVote": 2187.291,
+    "interest": 2019.072
+   }
+  },
+  "2036": {
+   "status": "projected",
+   "totalIn": 8300.755,
+   "totalOut": 11416.142,
+   "deficit": 3115.387,
+   "debt": 56152.391,
+   "debtShareOfEconomy": 120.209,
+   "paymentsMovedByCalendar": 0.0,
+   "moneyIn": {
+    "individual": 4248.998,
+    "payroll": 2666.066,
+    "corporate": 575.645,
+    "customs": 402.356,
+    "other": 407.69
+   },
+   "moneyOut": {
+    "socialSecurity": 2746.54,
+    "medicare": 1969.605,
+    "interest": 2144.336,
+    "nondefense": 1144.008,
+    "defense": 1100.0,
+    "medicaid": 980.505,
+    "incomeSupport": 450.77,
+    "veterans": 490.699,
+    "everythingElse": 389.679
+   },
+   "howDecided": {
+    "standingLaw": 7027.798,
+    "yearlyVote": 2244.008,
+    "interest": 2144.336
+   }
+  }
+ }
+}

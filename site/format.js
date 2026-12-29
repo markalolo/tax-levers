@@ -12,3 +12,7 @@ export const percent = (n) => `${n < 0 ? "−" : "+"}${number(Math.abs(n) * 100,
 export const dollars = (n) => (Math.round(n) < 0 ? "−" : "") + "$" + number(Math.abs(Math.round(n)));
 export const signedDollars = (n) => (Math.round(n) === 0 ? "No change" : (n < 0 ? "−" : "+") + dollars(Math.abs(n)));
 export const points = (n) => `${n} ${Math.abs(n) === 1 ? "point" : "points"}`;
+// Always in billions, so amounts on a budget bar can be compared at a glance.
+export const wholeBillions = (n) => `$${number(Math.abs(n), Math.abs(n) < 9.95 ? 1 : 0)} billion`;
+export const signedWhole = (n) => (Math.abs(n) < 0.05 ? "$0" : (n < 0 ? "−" : "+") + wholeBillions(n));
+export const share = (part, whole) => `${number((part / whole) * 100)}%`;

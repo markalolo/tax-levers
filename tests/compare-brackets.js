@@ -3,7 +3,7 @@
 // The rule is in docs/bracket-editor.md. Do not adjust the math after running this.
 import { readFileSync } from "node:fs";
 import { estimateByStatus, versionC, withRange } from "../engine/brackets.js";
-import { bracketRows, bracketsFor } from "./bracket-rows.js";
+import { bracketRows, bracketsFor } from "../engine/bracket-rows.js";
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url)));
 const inputs = load("inputs.json");

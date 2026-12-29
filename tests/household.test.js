@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { householdTax, taxFromBrackets } from "../engine/household.js";
-import { findCboMatch, fromHash, noChanges, toHash } from "../site/state.js";
+import { bracketsForStatus, householdTax, householdTaxWithBrackets, taxFromBrackets } from "../engine/household.js";
+import { todayBrackets, withChanges } from "../site/state.js";
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url)));
 const law = load("households-2027.json");
@@ -40,18 +40,17 @@ test("child credit is gone for the million-dollar household", () => {
   near(householdTax(law, law.households[5]), 213290.5 + 0.37 * (966800 - 793650));
 });
 
-test("share links come back unchanged and bad ones are ignored", () => {
-  const c = { ...noChanges(), 10: -1.5, 24: 2, 37: 5 };
-  assert.deepEqual(fromHash(toHash(c)), c);
-  assert.equal(toHash(noChanges()), "");
-  for (const bad of ["", "#x", "#rates-1-2", "#rates-a-0-0-0-0-0-0"]) assert.deepEqual(fromHash(bad), noChanges());
-  assert.equal(fromHash("#rates-999-0-0-0-0-0-0")[10], 5);
+test("any set of brackets gives the same tax as the older rate-only function", () => {
+  const { single } = law.bracketStarts;
+  for (const changes of [{}, { 10: 2, 12: 2, 22: 2, 24: 2, 32: 2, 35: 2, 37: 2 }, { 12: -3, 35: 4.5 }])
+    for (const h of law.households)
+      near(householdTaxWithBrackets(law, h, withChanges(single, changes)), householdTax(law, h, changes), 1e-6);
 });
 
-test("CBO comparison appears only for an exact match", () => {
-  const rows = load("cbo-tests.json").rows;
-  assert.equal(findCboMatch(rows, { ...noChanges(), 35: 2, 37: 2 }).tenYear, 353.3);
-  assert.equal(findCboMatch(rows, { ...noChanges(), 35: 2, 37: 2.5 }), undefined);
-  assert.equal(findCboMatch(rows, { ...noChanges(), 35: -2, 37: -2 }), undefined);
-  assert.equal(findCboMatch(rows, noChanges()), undefined);
+test("hand check: a moved bracket reaches couples in tandem", () => {
+  // Married, $1,000,000: taxable 966,800. A 50% bracket from 1.1 times the single top start
+  // begins at 1.1 times the joint one, 873,015. That adds 13% of the 93,785 above it.
+  const b = [...todayBrackets(law.bracketStarts.single), { rate: 50, start: law.bracketStarts.single[6] * 1.1 }];
+  near(bracketsForStatus(law, b, "joint").at(-1).start, 873015);
+  near(householdTaxWithBrackets(law, law.households[5], b) - householdTax(law, law.households[5]), 0.13 * 93785);
 });

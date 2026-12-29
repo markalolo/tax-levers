@@ -1,7 +1,7 @@
 // Sets up the changes that docs/bracket-editor.md compares with other groups.
-// It holds no estimates of ours and runs nothing.
-import { RATES } from "../engine/engine.js";
-import { STATUSES } from "../engine/brackets.js";
+// It holds no estimates of ours and runs nothing. The tests and the "How this works" page both use it.
+import { RATES } from "./engine.js";
+import { STATUSES } from "./brackets.js";
 
 const TOP = RATES.length - 1;
 const overOneMillion = { single: 1000000, head: 1000000, joint: 1000000, separate: 500000 };

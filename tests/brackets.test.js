@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { RATES, RESPONSE, estimate, estimateWithRange, sameForAll } from "../engine/engine.js";
 import { LOW_END, LOW_END_LARGE, STATUSES, checkBrackets, estimateBrackets, estimateByStatus, fitCurves, largePoints, samePosition, versionC, withLowEnd, withRange } from "../engine/brackets.js";
-import { bracketRows, bracketsFor, startIn } from "./bracket-rows.js";
+import { bracketRows, bracketsFor, startIn } from "../engine/bracket-rows.js";
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url)));
 const inputs = load("inputs.json");

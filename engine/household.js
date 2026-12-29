@@ -1,6 +1,7 @@
 // Federal income tax for one sample household, in dollars.
 // Wages only, standard deduction, children under 17. Income is held fixed.
 import { RATES } from "./engine.js";
+import { samePosition } from "./brackets.js";
 
 export function taxFromBrackets(taxableIncome, starts, changes = {}) {
   let tax = 0;
@@ -20,11 +21,25 @@ function earnedIncomeCredit(law, h) {
   return Math.max(0, full - Math.max(0, h.wages - start) * p.phaseOutRate);
 }
 
-// Tax after credits. Below zero means the household gets a payment.
-export function householdTax(law, h, changes = {}) {
-  const taxable = Math.max(0, h.wages - law.standardDeduction[h.status]);
-  const beforeCredits = taxFromBrackets(taxable, law.bracketStarts[h.status], changes);
+const taxableIncome = (law, h) => Math.max(0, h.wages - law.standardDeduction[h.status]);
 
+// brackets: a list of { rate, start } for single filers. Other filing statuses move to the
+// same position in their own brackets, just as they do in the revenue math.
+export const bracketsForStatus = (law, brackets, status) =>
+  brackets.map((b) => ({ rate: b.rate, start: samePosition(b.start, law.bracketStarts.single, law.bracketStarts[status]) }));
+
+// Tax after credits. Below zero means the household gets a payment.
+export const householdTax = (law, h, changes = {}) =>
+  afterCredits(law, h, taxFromBrackets(taxableIncome(law, h), law.bracketStarts[h.status], changes));
+
+// The same, for any set of brackets.
+export function householdTaxWithBrackets(law, h, brackets) {
+  const own = bracketsForStatus(law, brackets, h.status), income = taxableIncome(law, h);
+  const inside = (b, i) => Math.max(0, Math.min(income, own[i + 1]?.start ?? Infinity) - b.start);
+  return afterCredits(law, h, own.reduce((tax, b, i) => tax + (inside(b, i) * b.rate) / 100, 0));
+}
+
+function afterCredits(law, h, beforeCredits) {
   const c = law.childTaxCredit;
   const over = Math.max(0, h.wages - c.shrinksAbove[h.status]);
   const childCredit = Math.max(0, h.children * c.perChild - Math.ceil(over / 1000) * c.shrinkPer1000);
