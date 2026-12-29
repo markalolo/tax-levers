@@ -1,5 +1,7 @@
 # Social Security payroll rate lever
 
+**Where this stands:** close to CBO, not a pass. Our 10-year totals run 3.6 to 7.1 percent above CBO. Mark reviewed the results and the 2016 check, and chose to keep version C with no changes.
+
 ## Written before any comparison with CBO
 
 CBO's tables were read and copied first. No result of ours has been compared with them, and no ratio between them and any projection has been worked out.
