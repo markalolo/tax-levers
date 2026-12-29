@@ -115,7 +115,7 @@ out = {
             {"name": "Raise the full retirement age to 70", "effect75": 1.5, "retirement": "No change", "combined": "No change", "source": cbo(option(62966))},
             {"name": "Use a slower price index for yearly raises", "effect75": 0.6, "retirement": "No change", "combined": "No change", "source": cbo(option(62969))},
             {"name": "Remove the cap, without added benefits", "effect75": 3.0, "retirement": "6 years later, 2038", "combined": "16 years later, 2049", "source": cbo(option(62996))},
-            {"name": "Remove the cap, with added benefits", "effect75": 2.1, "retirement": "5 years later", "combined": "11 years later", "source": cbo(option(62996))},
+            {"name": "Remove the cap, with added benefits", "effect75": 2.1, "retirement": "5 years later, 2037", "combined": "11 years later, 2044", "source": cbo(option(62996))},
         ],
     },
 }

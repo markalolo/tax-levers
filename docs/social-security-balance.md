@@ -184,7 +184,7 @@ B3.8 also trims the middle part of the formula slightly. The page must give the 
 | [Raise the full retirement age to 70](https://www.cbo.gov/budget-options/62966) | 127.1 | 1.5 | no change | no change |
 | [Slower price index for yearly raises](https://www.cbo.gov/budget-options/62969) | 221.3 | 0.6 | no change | no change |
 | [Remove the cap, no added benefits](https://www.cbo.gov/budget-options/62996) | 1,893.3 | 3.0 | 6 years later, 2038 | 16 years later, 2049 |
-| [Remove the cap, with added benefits](https://www.cbo.gov/budget-options/62996) | 1,827.2 | 2.1 | 5 years later | 11 years later |
+| [Remove the cap, with added benefits](https://www.cbo.gov/budget-options/62996) | 1,827.2 | 2.1 | 5 years later, 2037 | 11 years later, 2044 |
 
 - The first five are lower Social Security spending. The last two are the effect on the whole deficit, after lost income tax. **Do not compare the 10-year column across those two kinds.**
 - The run-out years are fiscal for today's law and calendar for the cap rows. That is how CBO prints them.
@@ -433,7 +433,7 @@ The retirement fund's yearly dollars (table IV.A1) are on a web page and can be 
 
 - **Bot check, stopped there:** the Congressional Research Service report "Social Security: What Would Happen If the Trust Funds Ran Out?" It covers how the spending law would apply. **Mark can open** [congress.gov/crs-product/RL33514](https://www.congress.gov/crs-product/RL33514) in Chrome and look for the part on the Antideficiency Act. CBO already covers the main point, so this does not hold anything up.
 - **Not opened when the fund math was committed:** the CBO workbook, and 13 of the 14 yearly tables. The 13 were left closed on purpose, for test 2.
-- **Partly read:** CBO's options 17, 18, and 49 are long. We read the parts used here, not the last alternatives on each page. For the cap with added benefits, we read "5 years later" and "11 years later" but not the notes that give the exact years.
+- **Partly read:** CBO's options 17, 18, and 49 are long. We read the parts used here, not the last alternatives on each page.
 - **No number in this page comes only from a search summary.**
 
 ## What the page leaves out
@@ -463,7 +463,7 @@ The retirement fund's yearly dollars (table IV.A1) are on a web page and can be 
 
 The page is `site/social-security.html`. `data/build_social_security_page.py` makes its numbers from the saved tables. `tests/social-security-page.test.js` checks the yearly tables, run-out years, and 75-year effects against the raw files.
 
-- **About 30 facts have no raw file:** the Trustees' dates, range, and shares of benefits, and every CBO number. They were read at the original pages and typed into the build script. The tests only check that the page shows what the script holds.
+- **About 30 facts have no raw file:** the Trustees' dates, range, and shares of benefits, and every CBO number. They were read at the original pages and typed into the build script. The tests only check that the page shows what the script holds. On December 29, 2026, a second session compared each one with its original page, and all matched.
 - **The reasons the run-out year stays the same are our words,** from the official descriptions and yearly tables. A test checks that each of those changes has a bigger effect in 2100 than in 2034.
 
 - **The result stays at the top of the screen,** not the bottom, to match the home page.

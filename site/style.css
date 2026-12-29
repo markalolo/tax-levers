@@ -185,6 +185,9 @@ table.words :is(th, td) { text-align: left; }
 .picks input:focus-visible { outline: none; }
 #changes :is(input, button, a, summary, h3) { scroll-margin-top: 190px; }
 .alone { opacity: .85; font-size: 15px; }
+/* On one column, the charts sit below all the choices. */
+.down { display: none; }
+.down a { display: inline-block; padding-block: 6px; }
 .measures { margin: 0 0 12px; }
 .measures div { border-top: 1px solid var(--rule); padding: 8px 0; }
 .measures dt { font-size: 15px; color: var(--soft); }
@@ -200,6 +203,7 @@ article .wide { max-width: 860px; }
 
 @media (max-width: 960px) {
   .two { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .down { display: block; }
 }
 @media (max-width: 560px) {
   h1 { font-size: 32px; }
