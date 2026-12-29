@@ -7,8 +7,8 @@ const inputs = load("inputs.json");
 const cbo = load("cbo-tests.json");
 const pct = (ours, theirs) => `${ours >= theirs ? "+" : ""}${((ours / theirs - 1) * 100).toFixed(1)}%`;
 
-for (const growth of ["uniform", "byBracket"]) {
-  console.log(`\nGrowth: ${growth}${growth === "uniform" ? " (the plan's method, main result)" : " (alternative)"}`);
+for (const growth of ["byBracket", "uniform"]) {
+  console.log(`\nGrowth: ${growth}${growth === "byBracket" ? " (what the site uses)" : " (the plan's first method, for comparison)"}`);
   for (const row of cbo.rows) {
     const e = estimateWithRange(inputs, row.changes, { growth });
     const early = [2027, 2028, 2029, 2030, 2031].reduce((t, y) => t + e.byYear[y].total, 0);

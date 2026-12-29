@@ -32,7 +32,7 @@ test("a group's ordinary income is never more than its total taxable income", ()
 test("no change gives zero", () => assert.equal(estimate(inputs, {}).tenYear.total, 0));
 
 test("hand check: 1 point on the 37 percent rate, no behavior, fiscal 2027 is nine months", () => {
-  const grow = inputs.cboCalendarYear.ordinaryTaxableIncome[2027] / inputs.cboCalendarYear.ordinaryTaxableIncome[2023];
+  const grow = inputs.cboCalendarYear.incomeInBracket[37][2027] / inputs.cboCalendarYear.incomeInBracket[37][2023];
   near(estimate(inputs, { 37: 1 }, { response: 0 }).byYear[2027].total, 0.01 * 1159.70758 * grow * 0.75, 1e-6);
 });
 

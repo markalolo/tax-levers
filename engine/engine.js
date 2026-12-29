@@ -13,9 +13,9 @@ export const SAME_FISCAL_YEAR_SHARE = 9 / 12;
 export const RESPONSE = { low: 0.1, middle: 0.25, high: 0.4 };
 
 // How much bigger income is in `year` than in 2023, from CBO's projections.
-// "uniform": every bracket grows with total ordinary taxable income (the plan).
-// "byBracket": each bracket grows with CBO's projection for that bracket.
-export function growthFactor(inputs, year, rate, growth = "uniform") {
+// "byBracket" (default): each bracket grows with CBO's projection for that bracket.
+// "uniform": every bracket grows with total ordinary taxable income. Kept for comparison.
+export function growthFactor(inputs, year, rate, growth = "byBracket") {
   const cbo = inputs.cboCalendarYear;
   let series;
   if (growth === "uniform") series = cbo.ordinaryTaxableIncome;
@@ -67,7 +67,7 @@ function checkChanges(changes) {
 
 // changes: points added to each rate, for example { 35: 2, 37: 2 }.
 // Returns added revenue for each fiscal year, plus the 10-year total.
-export function estimate(inputs, changes, { response = RESPONSE.middle, growth = "uniform" } = {}) {
+export function estimate(inputs, changes, { response = RESPONSE.middle, growth = "byBracket" } = {}) {
   checkChanges(changes);
   const nothing = { beforeBehavior: 0, behavior: 0, total: 0 };
   const byYear = {};

@@ -1,43 +1,53 @@
-# Stage 1 results: untuned
+# Stage 1 results
 
-Status: waiting for Mark's review. Nothing has been tuned.
+Status: **pass**, with no tuning. Mark chose the growth method on review.
 
-The engine was committed before it was first compared with CBO (commit 16a8003). It has not changed since.
+## Result
 
-## Main result: the plan's method
-
-Added revenue, fiscal years 2027 to 2036, in billions of dollars.
+Added revenue, fiscal years 2027 to 2036, in billions of dollars. Each bracket grows at CBO's own projected rate for that bracket.
 
 | Change | Role | Ours | CBO | Difference | Our range |
 |---|---|---|---|---|---|
-| All seven rates up 2 points | Tune | 2,811.2 | 2,933.1 | -4.2% | 2,638.9 to 2,983.5 |
-| Top four rates up 2 points | Test | 686.2 | 763.5 | **-10.1%** | 571.2 to 801.2 |
-| Top two rates up 2 points | Test | 341.1 | 353.3 | **-3.4%** | 269.5 to 412.8 |
+| All seven rates up 2 points | Tune | 2,788.0 | 2,933.1 | -4.9% | 2,602.4 to 2,973.7 |
+| Top four rates up 2 points | Test | 773.5 | 763.5 | **+1.3%** | 643.3 to 903.8 |
+| Top two rates up 2 points | Test | 388.8 | 353.3 | **+10.0%** | 307.1 to 470.5 |
 
-Both test rows are within 15 percent, so this is a **pass** under the plan's rule.
+Both test rows are within 15 percent. CBO's number is inside our range on all three rows.
 
 | Single years: difference from CBO | 2027 | 2028 | 2036 |
 |---|---|---|---|
-| All seven | +1.0% | -2.6% | -5.1% |
-| Top four | -9.3% | -5.2% | -12.5% |
-| Top two | -12.6% | +1.2% | -3.3% |
+| All seven | +0.4% | -3.2% | -6.1% |
+| Top four | -1.2% | +4.0% | +2.0% |
+| Top two | -2.4% | +13.8% | +13.2% |
 
-## Alternative: each bracket grows at CBO's own rate
+The weakest spot is the top two rates, where we run high after the first year.
 
-CBO also publishes projected income for each bracket. This run was planned before any results were seen. It uses no tuning.
+## How the growth method was chosen
 
-| Change | Ours | CBO | Difference |
-|---|---|---|---|
-| All seven | 2,788.0 | 2,933.1 | -4.9% |
-| Top four | 773.5 | 763.5 | +1.3% |
-| Top two | 388.8 | 353.3 | +10.0% |
+The plan first called for every bracket to grow at the same speed. Both methods were run untuned, and both passed. The engine was committed before either was compared with CBO (commit 16a8003).
 
-This also passes. CBO expects income in the higher brackets to grow faster than the total, so the plan's method starts with too little income there. Part of the plan's close match on the top two rates may be two errors canceling out: too little growth, and too small a behavior response or other effects we leave out.
+| Change | Same growth for all | CBO's growth for each bracket (chosen) |
+|---|---|---|
+| All seven | -4.2% | -4.9% |
+| Top four | -10.1% | +1.3% |
+| Top two | -3.4% | +10.0% |
+
+This choice was made **after** seeing the test results, so the test is a little weaker than a fully blind one. The reason for it does not depend on the results: people will move one rate at a time, so the income in each bracket should follow CBO's projection for that bracket.
+
+## Why it is not tuned
+
+The plan allows tuning to the first row only. Making that row match exactly takes a behavior response of about 0.13 instead of 0.25. That makes the other rows worse:
+
+| Change | Untuned | Tuned to the first row |
+|---|---|---|
+| All seven | -4.9% | 0.0% |
+| Top four | +1.3% | +14.6% |
+| Top two | +10.0% | +28.1% |
 
 ## Method
 
 1. Income taxed at each rate in 2023 comes from IRS Table 3.6. Capital gains rates are left out.
-2. It grows with CBO's February 2026 projection of ordinary taxable income. No receipts approximation was needed.
+2. Each bracket grows with CBO's February 2026 projection of the income in that bracket. No receipts approximation was needed.
 3. Before behavior: rate change times income.
 4. Behavior: percent change in what people keep of an extra dollar, times 0.25, times the ordinary income of people whose top bracket changed (IRS Table 3.4). That income change is taxed at the new rate. The range uses 0.10 and 0.40.
 5. The change starts January 1, 2027. Each fiscal year gets nine months of its own calendar year and three of the one before.
