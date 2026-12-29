@@ -64,3 +64,47 @@ The data and code were committed together with this section, before any comparis
 - For the low end, the share of an extra dollar that workers keep falls by the full points added. The 0.15 response applies to all taxed earnings, and the income lost is taxed as in step 4.
 - The September 2020 projection has Social Security tax falling from 965.4 billion in 2020 to 898.3 in 2021. We use it as published.
 - The unit tests check the wage formula against JCT's own worked example for a $10,000 worker.
+
+## Results: close, not a pass
+
+Run once, after the data and code were committed (`fd83a28`). Nothing was adjusted. To repeat it: `node tests/compare-payroll.js`.
+
+10-year totals in billions, with the miss against CBO:
+
+| Test | CBO | A. No offset | B. Flat 14.3% | **C. Formula (tested)** | Range for C |
+|---|---|---|---|---|---|
+| 2020 edition, 1 point | 711.9 | 877.1 (+23.2%) | 751.7 (+5.6%) | **755.4 (+6.1%)** | 686.9 to 789.4 |
+| 2020 edition, 2 points | 1,406.0 | 1,754.2 (+24.8%) | 1,503.4 (+6.9%) | **1,505.2 (+7.1%)** | 1,363.3 to 1,578.8 |
+| 2018 edition, 1 point | 715.5 | 860.0 (+20.2%) | 737.0 (+3.0%) | **741.0 (+3.6%)** | 674.2 to 774.0 |
+| 2018 edition, 2 points | 1,422.1 | 1,720.0 (+20.9%) | 1,474.0 (+3.6%) | **1,476.4 (+3.8%)** | 1,338.1 to 1,548.0 |
+
+- **Within 5 percent on all four: no.** Both 2018 rows are. Both 2020 rows are not.
+- **Closer than A on all four: yes.**
+- **CBO inside the range on all four: yes.**
+- **Within 10 percent on all four: yes.** By the rule above, the result is **close**.
+
+C by year, against CBO:
+
+| Test | Yr 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2020, 1 point | +5.1% | +2.5% | +5.3% | +5.5% | +5.6% | +6.0% | +7.2% | +7.4% | +7.4% | +7.6% |
+| 2020, 2 points | +5.9% | +3.4% | +6.2% | +6.4% | +6.5% | +6.9% | +8.2% | +8.4% | +8.5% | +8.6% |
+| 2018, 1 point | +5.5% | +3.1% | +3.2% | +3.2% | +3.3% | +3.2% | +3.1% | +10.2% | +4.1% | +4.3% |
+| 2018, 2 points | +5.9% | +3.4% | +3.4% | +3.4% | +3.5% | +3.5% | +3.4% | +3.5% | +4.4% | +4.5% |
+
+The +10.2 percent is the year CBO prints as 74.8, which does not fit its own total.
+
+### What the misses show
+
+- C is high in every row and every year, so this is a steady lean and not noise.
+- C's offset is 13.8 to 14.2 percent. If our starting amounts are right, matching CBO exactly would take 16.8 to 17.3 percent for 2018 and 18.8 to 19.9 percent for 2020. These figures come from CBO's answers, so using them would be tuning.
+- The flat 14.3 percent (B) was slightly closer than C on all four.
+- We expected the 2020 edition to miss more in its early years. It missed more in its later years instead, so the pandemic explanation is not supported.
+
+### Possible reasons, not proven
+
+- Pay may shift toward untaxed benefits. C leaves this out, and including it would lower C.
+- C takes Social Security tax off wage cuts for people above the earnings cap, who would lose none. Fixing this would raise C and widen the miss.
+- JCT's starting earnings may differ from Social Security tax divided by 12.4.
+
+The published pages do not let us tell these apart.
