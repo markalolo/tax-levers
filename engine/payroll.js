@@ -26,6 +26,29 @@ export function onEarnings(earnings, points, incomeTaxRate, { cut = wageCut(poin
   return { beforeOffset, offset, total: beforeOffset + offset };
 }
 
+// Self-employed people pay the whole increase themselves. By law their taxed earnings
+// are cut by half the combined rate, and half their payroll tax comes off taxable income.
+// So a higher rate also trims what it applies to, and lowers their income tax.
+export function selfEmploymentLoss(earnings, points, incomeTaxRate, share = 1 - EMPLOYEE_SHARE_OF_EARNINGS) {
+  const added = points / 100;
+  const oldRate = SOCIAL_SECURITY_RATE + MEDICARE_RATE;
+  const smallerBase = added / 2 / (1 - oldRate / 2); // share of taxed earnings that drops out
+  const payrollTax = earnings * share * smallerBase * (oldRate + added);
+  const addedTax = earnings * share * added - payrollTax;
+  return { payrollTax, incomeTax: (addedTax / 2) * incomeTaxRate };
+}
+
+// Health benefits are not taxed, so a higher rate makes them a better deal than wages.
+// Returns the added revenue lost when employers and workers shift pay toward them.
+// response: percent change in health benefits for each 1 percent change in their after-tax price.
+export function benefitShiftLoss(earnings, points, incomeTaxRate, response, healthPerWageDollar) {
+  const half = points / 200;
+  const price = (added) => (1 - incomeTaxRate - EMPLOYER_RATE - added) / (1 + EMPLOYER_RATE + added);
+  const moreBenefits = healthPerWageDollar * ((price(half) / price(0)) ** -response - 1);
+  const lostWages = (earnings * EMPLOYEE_SHARE_OF_EARNINGS * moreBenefits) / (1 + EMPLOYER_RATE + half);
+  return lostWages * (SOCIAL_SECURITY_RATE + points / 100 + MEDICARE_RATE + incomeTaxRate);
+}
+
 function sumYears(baseline, points, yearTotal) {
   if (!Number.isFinite(points)) throw new Error("Bad change for the Social Security rate");
   const byYear = {};
@@ -43,22 +66,24 @@ function sumYears(baseline, points, yearTotal) {
   return { byYear, tenYear };
 }
 
-export const withFlatOffset = (baseline, points, offset) =>
-  sumYears(baseline, points, (earnings) => earnings * (points / 100) * (1 - offset));
-
-export const estimatePayroll = (baseline, points) =>
-  sumYears(baseline, points, (earnings, incomeTaxRate) => onEarnings(earnings, points, incomeTaxRate).total);
-
-// People also report less when they keep less of an extra dollar.
-const withResponse = (baseline, points) =>
-  sumYears(baseline, points, (earnings, incomeTaxRate, combinedRate) => {
+// Every version. selfEmployment: false and no shift gives version C, the first one tested.
+export function estimatePayroll(baseline, points, { selfEmployment = true, flatOffset, response = 0, shift } = {}) {
+  return sumYears(baseline, points, (earnings, incomeTaxRate, combinedRate) => {
     const added = points / 100;
+    let total = flatOffset === undefined ? onEarnings(earnings, points, incomeTaxRate).total : earnings * added * (1 - flatOffset);
+    if (selfEmployment) {
+      const loss = selfEmploymentLoss(earnings, points, incomeTaxRate);
+      total -= loss.payrollTax + loss.incomeTax;
+    }
+    if (shift) total -= benefitShiftLoss(earnings, points, incomeTaxRate, shift.response, shift.healthPerWageDollar);
+    // People also report less when they keep less of an extra dollar.
     const keptChange = Math.log((1 - combinedRate - added) / (1 - combinedRate));
-    const behavior = RANGE_RESPONSE * keptChange * earnings * (SOCIAL_SECURITY_RATE + added + MEDICARE_RATE + incomeTaxRate);
-    return onEarnings(earnings, points, incomeTaxRate).total + behavior;
+    return total + response * keptChange * earnings * (SOCIAL_SECURITY_RATE + added + MEDICARE_RATE + incomeTaxRate);
   });
+}
 
-export function estimatePayrollWithRange(baseline, points) {
-  const ends = [withFlatOffset(baseline, points, 0.1).tenYear, withResponse(baseline, points).tenYear].sort((a, b) => a - b);
-  return { ...estimatePayroll(baseline, points), range: { from: ends[0], to: ends[1] } };
+export function estimatePayrollWithRange(baseline, points, options = {}) {
+  const run = (extra) => estimatePayroll(baseline, points, { ...options, ...extra });
+  const ends = [run({ flatOffset: 0.1 }).tenYear, run({ response: RANGE_RESPONSE }).tenYear].sort((a, b) => a - b);
+  return { ...run({}), range: { from: ends[0], to: ends[1] } };
 }

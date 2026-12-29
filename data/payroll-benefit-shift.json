@@ -1,0 +1,17 @@
+{
+ "about": "Inputs for the benefit shift in version E. Not used by the model, only by tests/compare-payroll.js.",
+ "retrieved": "2026-12-29",
+ "response": {
+  "low": 0.66, "high": 0.99,
+  "measures": "Percent change in employer health insurance spending for each 1 percent change in its after-tax price, among firms that offer it",
+  "source": "Gruber and Lettau, How Elastic is the Firm's Demand for Health Insurance?, NBER Working Paper 8021, abstract. Only the abstract was read.",
+  "url": "https://www.nber.org/papers/w8021", "year": 2000
+ },
+ "healthAndWages": {
+  "source": "Bureau of Economic Analysis, read on FRED: private group health insurance (B4923C1A027NBEA) and wages and salaries (A4102C1A027NBEA)",
+  "urls": ["https://fred.stlouisfed.org/data/B4923C1A027NBEA", "https://fred.stlouisfed.org/data/A4102C1A027NBEA"],
+  "units": "billions of dollars, last updated 2026-09-30",
+  "December 2018": {"year": 2017, "health": 722.082, "wages": 8485.016},
+  "December 2020": {"year": 2019, "health": 801.727, "wages": 9337.004}
+ }
+}

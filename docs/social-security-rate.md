@@ -130,7 +130,7 @@ The first row is the closest match to our method. CBO counts revenue without the
 
 ### Where the 2.1 percent comes from
 
-- **About 0.5 points: a piece we leave out.** Self-employed people deduct half of their payroll tax, so a higher rate lowers their income tax. JCT counts a loss of 0.3 billion, which is why its 65.0 of added Social Security tax becomes 64.7.
+- **About 0.5 points: a piece we leave out.** Self-employed people deduct half of their payroll tax, so a higher rate lowers their income tax. JCT counts a loss of 0.3 billion, and says the deduction is part of the reason, which is why its 65.0 of added Social Security tax becomes 64.7.
 - **About 1.6 points: more taxed earnings than JCT has.** Tax collected in a year includes corrections for earlier years. Those were 8.8 billion in fiscal 2016, or 1.0 percent of the tax, and may explain some of this. JCT also used a model of 2016, not final figures.
 
 ### What it says about the offset
@@ -142,3 +142,45 @@ The Social Security part of our offset is 5.1 percent, and JCT's is 5.2. That pa
 - If the same 2.1 percent applied in every year, C would still be about 1.5 to 5 percent high. This is arithmetic, not a new grade.
 - One year cannot show that the gap stays at 2.1 percent. The corrections for earlier years change from year to year.
 - It does not explain why the 2020 edition misses by more than the 2018 edition, or why the misses grow after 2025.
+
+# Second try
+
+## Written before the second run
+
+**This is not a fresh test.** Mark asked us to get closer after seeing the first results, so these changes were chosen knowing the four CBO answers and how far off we were. A better match here is weaker proof than a first try. We have not run the new versions against CBO, but we made a rough guess at their size: about 1 point for D and 2 to 3 more for E.
+
+A piece goes in the model only if a source sets its size and leaves us nothing to pick.
+
+### Version D is the model: C plus self-employment
+
+Both parts are in the tax code, and no new numbers were chosen:
+
+1. **Smaller base.** Self-employed people are taxed on their earnings minus half the combined rate ([section 1402(a)(12)](https://www.law.cornell.edu/uscode/text/26/1402)). That is 92.35 percent now, and 91.85 percent with 1 more point. This trims both Social Security and Medicare tax.
+2. **Income tax deduction.** Half of their payroll tax comes off taxable income ([section 164(f)](https://www.law.cornell.edu/uscode/text/26/164)).
+
+We treat all self-employed earnings as below the earnings cap, which overstates the first part a little. JCT's own 2016 figures are used as unit tests.
+
+### Version E is shown, not used: D plus a shift toward benefits
+
+CBO says its estimates count a shift from taxed pay to untaxed benefits when the rate rises. We leave that out. No one publishes the size JCT uses, so any number we picked would be tuning.
+
+E shows what the shift might be worth, using health insurance only. The response comes from [Gruber and Lettau](https://www.nber.org/papers/w8021): 0.66 to 0.99 percent more employer health spending for each 1 percent drop in its after-tax price. We run both ends and pick neither. Limits: we read only the abstract, the paper is from 2000, it covers firms that already offer insurance, and some of the response is premiums moving between employers and workers.
+
+### Checked against JCT's 2016 table and left out: the earnings cap
+
+People above the cap lose no Social Security tax when their wages fall. We said earlier that fixing this would raise our estimate. JCT's 2016 split does not support the fix:
+
+| Part of the offset, percent | JCT | Ours now | With the cap fix |
+|---|---|---|---|
+| Social Security | 5.2 | 5.1 | 4.0 |
+| Income tax and Medicare | 9.0 | 8.9 | 8.9 |
+
+The fix uses JCT's formula for people above the cap and SSA's count of people at it (19.7 percent of taxed earnings in 2016). It would break a match, so it stays out. The second row uses CBO's 2018 income tax rate under the law before the 2017 tax act (20.6 percent), because we have none for 2016. The income tax part of the offset, which we could not check before, holds up too.
+
+Our starting amount is not scaled down to match JCT's 2016 figure. One year is not enough to go on.
+
+### Rule
+
+The same rule as the first try, applied to D: within 5 percent on all four, closer than A, and CBO inside the range. We will report E beside it. If only E gets within 5 percent, D still does not pass.
+
+We expect D to miss the 5 percent mark on at least the 2020 edition's 2 point row.
