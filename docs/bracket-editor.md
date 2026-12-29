@@ -1,6 +1,6 @@
 # Bracket editor: method
 
-**Where this stands:** method only, approved by Mark on December 29, 2026. No engine code exists yet, and nothing has been run or compared.
+**Where this stands:** the engine is built and passes all seven checks below. It has **not** been compared with Penn Wharton. Mark approved the method on December 29, 2026, before any engine code.
 
 This covers Stage 5, Parts 1 and 2. Interest savings (Part 3) will get its own page.
 
@@ -129,6 +129,12 @@ These must pass first. None of them uses Penn Wharton's numbers.
 
 The current site allows 5 point changes. Past 2 points, the new low-end rule will give slightly different answers from today's site. That is intended. It is why the first check passes in version C's responses.
 
+### Result of the checks
+
+All seven pass. They are in [tests/brackets.test.js](../tests/brackets.test.js) and run with `npm test`. The engine is [engine/brackets.js](../engine/brackets.js).
+
+The comparison is ready but has not been run: `node tests/compare-brackets.js`.
+
 ## The test
 
 ### Setup
@@ -146,7 +152,7 @@ The current site allows 5 point changes. Past 2 points, the new low-end rule wil
 - **Row 1:** the starts are CBO's June 2024 projections for 2026, when the old brackets were due to return. Penn Wharton prints $547,000 and $615,000, which match. It gives no figure for the other two statuses. The Tax Foundation uses 546,750 for heads of household. We use CBO's.
 - **Row 3:** Penn Wharton names only married joint filers as different. We read that as 2.5 million for everyone else.
 - **Moving starts from year to year:** every start, for every status, grows with the single filers' top bracket start in CBO's February 2026 tax parameters file (`tp_bracket_7_single`). Rows 2 and 3 grow from 2025, so their 2026 starts are already 2.3 percent higher. Row 1 grows from 2026. Results are rounded to the nearest dollar.
-- **Data still to add:** those yearly starts are in our raw CBO file but not yet in `data/inputs.json`. The engine step will add them.
+- **Where the yearly starts are:** `data/bracket-starts.json`, copied from the raw CBO file by `python -I data/build_brackets.py`.
 
 ### Pass rule
 
