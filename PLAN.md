@@ -96,9 +96,21 @@ Each lever needs its own test against a published estimate before it goes live.
 |---|---|---|---|
 | 1 | Social Security payroll rate | CBO payroll options | Employers' share affects wages, which offsets some income tax |
 | 2 | Social Security earnings cap | CBO option 49: 1,827 to 1,893 billion | **Decided: show CBO's numbers only, no slider.** Our math failed its test twice. 1,893 gives no added benefits; 1,827 is net of added benefits. See docs/social-security-cap.md |
-| 3 | Corporate rate | CBO option 51: 310 billion | Confirm the size of the rate change |
+| 3 | Corporate rate | CBO option 51: 310 billion | Confirmed: 2 points, from 21 to 23 percent. Method written, not yet run. See docs/corporate-rate.md |
 | 4 | Standard deduction | Find a published score | Needs household-level data |
 | 5 | Child tax credit | Find a published score | Needs household-level data |
+
+### Come back to this: a Social Security cap formula that works
+
+For now, the site shows CBO's numbers for the earnings cap. We still want our own formula that passes its test. This is about lever 2 only. The payroll rate lever (lever 1) keeps its formula.
+
+What to work out next time, with details in docs/social-security-cap.md:
+
+- **Why 2026 is different.** The same math missed the 2026 row by 21 percent but the 2018 and 2020 rows by only about 5 percent.
+- **The first year.** Our first year came out far too high.
+- **How much pay gets shifted.** We don't know the size of the response CBO uses. Other groups' estimates vary widely, and CBO's is the lowest we found.
+
+Any new try is a "second try, after seeing the answers" and must say so.
 
 CBO's list of options: https://www.cbo.gov/system/files/2026-12/62259-Summary-Table.pdf
 
