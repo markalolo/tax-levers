@@ -5,7 +5,7 @@
 - **First try, version C:** 3.6 to 7.1 percent above CBO on the 10-year totals. Mark reviewed it and kept it.
 - **Second try, version D:** adds two self-employment rules from the tax code. 2.4 to 5.8 percent above CBO. One of four rows still misses the 5 percent mark. Mark reviewed it and chose to add version E's shift.
 - **Now, version E:** D plus a shift toward untaxed health benefits, at the middle of a published range. 0.7 percent below to 2.4 percent above CBO. Mark reviewed it and kept it.
-- **Starting amount:** checked again and left as is. The 2016 gap was a one-year effect. See the last section.
+- **Starting amount:** checked again and left as is. The 2016 gap was mostly about 2016. The 2020 edition's extra miss traces to CBO's own projections. See the last section.
 
 ## Written before any comparison with CBO
 
@@ -134,6 +134,8 @@ For 1 added point in calendar 2016, before the offset, in billions:
 The first row is the closest match to our method. CBO counts revenue without the federal agencies' share, which was 16.9 billion in fiscal 2016. The first row takes that fiscal year amount off a calendar year total, so it is approximate.
 
 ### Where the 2.1 percent comes from
+
+The split below was replaced later. See the last section.
 
 - **About 0.5 points: a piece we leave out.** Self-employed people deduct half of their payroll tax, so a higher rate lowers their income tax. JCT counts a loss of 0.3 billion, and says the deduction is part of the reason, which is why its 65.0 of added Social Security tax becomes 64.7.
 - **About 1.6 points: more taxed earnings than JCT has.** Tax collected in a year includes corrections for earlier years. Those were 8.8 billion in fiscal 2016, or 1.0 percent of the tax, and may explain some of this. JCT also used a model of 2016, not final figures.
@@ -309,7 +311,7 @@ D would then be within 5 percent on all four with no shift at all. E would be to
 
 # Why the starting amount was high in 2016
 
-Mark asked us to settle this before moving to other levers. **Answer: 2016 was an unusual year. The starting amount is sound for the years we estimate, so the engine does not change.** To repeat it: `node tests/check-start-2016.js`. Yearly figures and sources are in `data/payroll-start-years.json`.
+Mark asked us to settle this before moving to other levers. **Answer: the 2016 gap came from things that apply to 2016, or that versions D and E already count. We found no reason to change the starting amount, so the engine stays as it is.** We also found where the 2020 edition's extra miss comes from. To repeat it: `node tests/check-start-2016.js`. Yearly figures and sources are in `data/payroll-start-years.json`.
 
 We start from Social Security tax divided by 12.4 percent. That works only if the tax collected in a year matches that year's taxed earnings.
 
@@ -318,7 +320,7 @@ We start from Social Security tax divided by 12.4 percent. That works only if th
 The 2.1 percent has two parts:
 
 - **About 1 point was the self-employment rules.** Versions D and E already include them. Taking the full 2.1 percent off D and E, as the "main doubt" table did, counted them twice.
-- **About 1.1 points was timing.** The 2016 tax included 8.8 billion of corrections for earlier years.
+- **About 1.1 points was timing.** The 2016 tax included 8.8 billion of corrections for earlier years. That is a fiscal year figure set against a calendar year total, so it is approximate.
 
 Version D for 1 point in 2016, using three starting amounts, in billions:
 
@@ -333,16 +335,31 @@ The last two use separate sources and agree. Matches this close are partly luck,
 ### Whether it carries into other years
 
 - **In past years, no.** From 2008 to 2019, tax divided by 12.4 percent ran from 2.8 percent below taxed earnings to 2.1 percent above. Over all twelve years it was 0.7 percent below. Only 2009, 2016, and 2017 were above.
-- **In projections, no.** In the 2018 Trustees Report, it is 0.2 to 0.3 percent below taxed earnings in every year from 2019 to 2027. The corrections show up only in the first year, 2018.
+- **In the Trustees' projections, no.** In the 2018 Trustees Report, it is 0.2 to 0.3 percent below taxable payroll in every year from 2019 to 2027. The corrections show up only in the first year, 2018. Taxable payroll is adjusted to fit the tax rate, so this shows no corrections later on, but it does not test the level.
+- **In CBO's projections, there is no sign of it.** Social Security tax for each dollar of wages stays nearly flat within each edition, apart from the pandemic years 2021 and 2022.
+
+### Where the 2020 edition's extra miss comes from
+
+For each $100 of wages CBO projected, leaving out the first, partial year:
+
+| | 2018 edition | 2020 edition |
+|---|---|---|
+| Social Security tax CBO projected | 10.66 | 10.92 |
+| CBO's answer for 1 point | 0.71 | 0.71 |
+| CBO's answer for 2 points | 1.42 | 1.41 |
+
+CBO's answers barely moved for each dollar of wages, but its projected tax was 2.4 percent higher, or 2.8 percent without 2022, a pandemic year. Our math starts from the tax, so it runs higher in the 2020 edition. That is about the size of the gap between the editions. We do not know why the answers did not rise with the tax.
+
+We looked at CBO's answers to find this, so building a fix from it would be tuning. We did not.
 
 ### What this changes
 
-- The doubt that E's shift was covering for a high starting amount is mostly gone. If anything, the starting amount is a little low.
-- D now has better support: with 2016 timing removed, it is within 0.4 percent of JCT's own figure.
-- D's 2.4 to 5.8 percent miss against CBO must come from something else. The shift toward benefits is the one piece CBO says it counts that D leaves out.
+- The doubt that E's shift was covering for a high starting amount is weaker. The 2016 figure no longer supports it.
+- D has better support: with 2016 timing removed, it is within 0.4 percent of JCT's own figure.
 - E's size is still not proven. We chose it after seeing the answers.
 
 ### Limits
 
-- The projections are the Trustees', not CBO's. CBO may build its projections differently.
-- We did not check the September 2020 projections, which include the pandemic and delayed payroll tax payments. The 2020 edition is still the one that runs high, so this remains open.
+- The past years leave out 2020 and 2021, which are preliminary. They had the largest gaps: 4.2 percent above and 5.8 percent below.
+- CBO's wages include pay above the earnings cap, so they show the pattern, not whether the level is right.
+- For today's projections, Social Security tax is 11.33 for each $100 of wages, higher than in either older edition. If CBO's answers follow wages and not the tax, our estimates for today could run high. No current CBO estimate exists to check this.

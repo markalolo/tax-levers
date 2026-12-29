@@ -63,3 +63,16 @@ for (const [name, years] of [["Past", history.past.years], ["Trustees' 2018 proj
   const sum = (f) => Object.values(years).reduce((a, v) => a + f(v), 0);
   console.log(`All years together: ${pct(sum(tax) / 0.124, sum((v) => v.earnings))}`);
 }
+
+// CBO's Social Security tax, and CBO's answers, for each $100 of CBO's projected wages. First year left out: it is a partial year.
+const load = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url)));
+const baselines = load("payroll-baselines.json").editions, answers = load("cbo-tests-payroll.json").editions;
+console.log("\nFor each $100 of CBO's projected wages:");
+for (const [edition, b] of Object.entries(baselines)) {
+  const wages = history.cboWages[edition], years = Object.keys(wages).filter((y) => y > b.firstYear);
+  const total = (row) => years.reduce((a, y) => a + row[y], 0);
+  const per100 = (row) => ((total(row) / total(wages)) * 100).toFixed(2);
+  const rows = answers.find((a) => a.edition === edition && a.role === "test")?.rows ?? [];
+  console.log(`${edition}: Social Security tax ${per100(b.socialSecurityTax)}  ${rows.map((r) => `CBO's answer for ${r.points} point: ${per100(r)}`).join("  ")}`);
+  console.log(`   tax by year ${Object.keys(wages).map((y) => ((b.socialSecurityTax[y] / wages[y]) * 100).toFixed(2)).join(" ")}`);
+}
