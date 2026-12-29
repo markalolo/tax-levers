@@ -1,0 +1,885 @@
+{
+ "units": "billions of dollars; bracket starts in dollars",
+ "sources": {
+  "incomeTax": {
+   "url": "https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/budget/revenue_detail/annual_cy_iit_2024-06.csv",
+   "year": "June 2024 projections",
+   "retrieved": "2026-12-29"
+  },
+  "taxParameters": {
+   "url": "https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/budget/tax_parameters/annual_cy_2024-06.csv",
+   "year": "June 2024 projections",
+   "retrieved": "2026-12-29"
+  }
+ },
+ "returnsMillions": {
+  "2023": 168.4,
+  "2024": 169.7,
+  "2025": 172.1,
+  "2026": 174.1,
+  "2027": 175.5,
+  "2028": 176.7,
+  "2029": 177.8,
+  "2030": 178.8,
+  "2031": 179.9,
+  "2032": 180.8,
+  "2033": 181.7,
+  "2034": 182.6
+ },
+ "brackets": {
+  "10": {
+   "2023": {
+    "income": 1879.3,
+    "rate": 10.0,
+    "starts": {
+     "joint": 0.0,
+     "separate": 0.0,
+     "head": 0.0,
+     "single": 0.0
+    }
+   },
+   "2024": {
+    "income": 1997.8,
+    "rate": 10.0,
+    "starts": {
+     "joint": 0.0,
+     "separate": 0.0,
+     "head": 0.0,
+     "single": 0.0
+    }
+   },
+   "2025": {
+    "income": 2084.9,
+    "rate": 10.0,
+    "starts": {
+     "joint": 0.0,
+     "separate": 0.0,
+     "head": 0.0,
+     "single": 0.0
+    }
+   },
+   "2026": {
+    "income": 2136.0,
+    "rate": 10.0,
+    "starts": {
+     "joint": 0.0,
+     "separate": 0.0,
+     "head": 0.0,
+     "single": 0.0
+    }
+   },
+   "2027": {
+    "income": 2201.1,
+    "rate": 10.0,
+    "starts": {
+     "joint": 0.0,
+     "separate": 0.0,
+     "head": 0.0,
+     "single": 0.0
+    }
+   },
+   "2028": {
+    "income": 2267.0,
+    "rate": 10.0,
+    "starts": {
+     "joint": 0.0,
+     "separate": 0.0,
+     "head": 0.0,
+     "single": 0.0
+    }
+   },
+   "2029": {
+    "income": 2329.2,
+    "rate": 10.0,
+    "starts": {
+     "joint": 0.0,
+     "separate": 0.0,
+     "head": 0.0,
+     "single": 0.0
+    }
+   },
+   "2030": {
+    "income": 2400.4,
+    "rate": 10.0,
+    "starts": {
+     "joint": 0.0,
+     "separate": 0.0,
+     "head": 0.0,
+     "single": 0.0
+    }
+   },
+   "2031": {
+    "income": 2466.7,
+    "rate": 10.0,
+    "starts": {
+     "joint": 0.0,
+     "separate": 0.0,
+     "head": 0.0,
+     "single": 0.0
+    }
+   },
+   "2032": {
+    "income": 2537.8,
+    "rate": 10.0,
+    "starts": {
+     "joint": 0.0,
+     "separate": 0.0,
+     "head": 0.0,
+     "single": 0.0
+    }
+   },
+   "2033": {
+    "income": 2612.3,
+    "rate": 10.0,
+    "starts": {
+     "joint": 0.0,
+     "separate": 0.0,
+     "head": 0.0,
+     "single": 0.0
+    }
+   },
+   "2034": {
+    "income": 2684.1,
+    "rate": 10.0,
+    "starts": {
+     "joint": 0.0,
+     "separate": 0.0,
+     "head": 0.0,
+     "single": 0.0
+    }
+   }
+  },
+  "12": {
+   "2023": {
+    "income": 3712.8,
+    "rate": 12.0,
+    "starts": {
+     "joint": 22000.0,
+     "separate": 11000.0,
+     "head": 15700.0,
+     "single": 11000.0
+    }
+   },
+   "2024": {
+    "income": 3934.9,
+    "rate": 12.0,
+    "starts": {
+     "joint": 23200.0,
+     "separate": 11600.0,
+     "head": 16550.0,
+     "single": 11600.0
+    }
+   },
+   "2025": {
+    "income": 4105.8,
+    "rate": 12.0,
+    "starts": {
+     "joint": 23900.0,
+     "separate": 11950.0,
+     "head": 17050.0,
+     "single": 11950.0
+    }
+   },
+   "2026": {
+    "income": 4107.3,
+    "rate": 15.0,
+    "starts": {
+     "joint": 24400.0,
+     "separate": 12200.0,
+     "head": 17450.0,
+     "single": 12200.0
+    }
+   },
+   "2027": {
+    "income": 4234.3,
+    "rate": 15.0,
+    "starts": {
+     "joint": 24900.0,
+     "separate": 12450.0,
+     "head": 17800.0,
+     "single": 12450.0
+    }
+   },
+   "2028": {
+    "income": 4369.4,
+    "rate": 15.0,
+    "starts": {
+     "joint": 25400.0,
+     "separate": 12700.0,
+     "head": 18100.0,
+     "single": 12700.0
+    }
+   },
+   "2029": {
+    "income": 4513.0,
+    "rate": 15.0,
+    "starts": {
+     "joint": 25850.0,
+     "separate": 12925.0,
+     "head": 18450.0,
+     "single": 12925.0
+    }
+   },
+   "2030": {
+    "income": 4655.7,
+    "rate": 15.0,
+    "starts": {
+     "joint": 26400.0,
+     "separate": 13200.0,
+     "head": 18850.0,
+     "single": 13200.0
+    }
+   },
+   "2031": {
+    "income": 4804.0,
+    "rate": 15.0,
+    "starts": {
+     "joint": 26900.0,
+     "separate": 13450.0,
+     "head": 19200.0,
+     "single": 13450.0
+    }
+   },
+   "2032": {
+    "income": 4955.0,
+    "rate": 15.0,
+    "starts": {
+     "joint": 27450.0,
+     "separate": 13725.0,
+     "head": 19600.0,
+     "single": 13725.0
+    }
+   },
+   "2033": {
+    "income": 5119.5,
+    "rate": 15.0,
+    "starts": {
+     "joint": 28000.0,
+     "separate": 14000.0,
+     "head": 20000.0,
+     "single": 14000.0
+    }
+   },
+   "2034": {
+    "income": 5285.0,
+    "rate": 15.0,
+    "starts": {
+     "joint": 28550.0,
+     "separate": 14275.0,
+     "head": 20400.0,
+     "single": 14275.0
+    }
+   }
+  },
+  "22": {
+   "2023": {
+    "income": 2104.2,
+    "rate": 22.0,
+    "starts": {
+     "joint": 89450.0,
+     "separate": 44725.0,
+     "head": 59850.0,
+     "single": 44725.0
+    }
+   },
+   "2024": {
+    "income": 2226.4,
+    "rate": 22.0,
+    "starts": {
+     "joint": 94300.0,
+     "separate": 47150.0,
+     "head": 63100.0,
+     "single": 47150.0
+    }
+   },
+   "2025": {
+    "income": 2321.0,
+    "rate": 22.0,
+    "starts": {
+     "joint": 97250.0,
+     "separate": 48625.0,
+     "head": 65050.0,
+     "single": 48625.0
+    }
+   },
+   "2026": {
+    "income": 2228.8,
+    "rate": 25.0,
+    "starts": {
+     "joint": 99200.0,
+     "separate": 49600.0,
+     "head": 66400.0,
+     "single": 49600.0
+    }
+   },
+   "2027": {
+    "income": 2313.4,
+    "rate": 25.0,
+    "starts": {
+     "joint": 101200.0,
+     "separate": 50600.0,
+     "head": 67750.0,
+     "single": 50600.0
+    }
+   },
+   "2028": {
+    "income": 2406.1,
+    "rate": 25.0,
+    "starts": {
+     "joint": 103100.0,
+     "separate": 51550.0,
+     "head": 69050.0,
+     "single": 51550.0
+    }
+   },
+   "2029": {
+    "income": 2500.2,
+    "rate": 25.0,
+    "starts": {
+     "joint": 105100.0,
+     "separate": 52550.0,
+     "head": 70400.0,
+     "single": 52550.0
+    }
+   },
+   "2030": {
+    "income": 2596.6,
+    "rate": 25.0,
+    "starts": {
+     "joint": 107200.0,
+     "separate": 53600.0,
+     "head": 71750.0,
+     "single": 53600.0
+    }
+   },
+   "2031": {
+    "income": 2698.7,
+    "rate": 25.0,
+    "starts": {
+     "joint": 109300.0,
+     "separate": 54650.0,
+     "head": 73200.0,
+     "single": 54650.0
+    }
+   },
+   "2032": {
+    "income": 2803.2,
+    "rate": 25.0,
+    "starts": {
+     "joint": 111500.0,
+     "separate": 55750.0,
+     "head": 74650.0,
+     "single": 55750.0
+    }
+   },
+   "2033": {
+    "income": 2922.2,
+    "rate": 25.0,
+    "starts": {
+     "joint": 113700.0,
+     "separate": 56850.0,
+     "head": 76150.0,
+     "single": 56850.0
+    }
+   },
+   "2034": {
+    "income": 3042.4,
+    "rate": 25.0,
+    "starts": {
+     "joint": 116000.0,
+     "separate": 58000.0,
+     "head": 77650.0,
+     "single": 58000.0
+    }
+   }
+  },
+  "24": {
+   "2023": {
+    "income": 1121.8,
+    "rate": 24.0,
+    "starts": {
+     "joint": 190750.0,
+     "separate": 95375.0,
+     "head": 95350.0,
+     "single": 95375.0
+    }
+   },
+   "2024": {
+    "income": 1201.6,
+    "rate": 24.0,
+    "starts": {
+     "joint": 201050.0,
+     "separate": 100525.0,
+     "head": 100500.0,
+     "single": 100525.0
+    }
+   },
+   "2025": {
+    "income": 1264.4,
+    "rate": 24.0,
+    "starts": {
+     "joint": 207300.0,
+     "separate": 103650.0,
+     "head": 103650.0,
+     "single": 103650.0
+    }
+   },
+   "2026": {
+    "income": 906.5,
+    "rate": 28.0,
+    "starts": {
+     "joint": 200100.0,
+     "separate": 100050.0,
+     "head": 171500.0,
+     "single": 120100.0
+    }
+   },
+   "2027": {
+    "income": 952.2,
+    "rate": 28.0,
+    "starts": {
+     "joint": 204100.0,
+     "separate": 102050.0,
+     "head": 174900.0,
+     "single": 122500.0
+    }
+   },
+   "2028": {
+    "income": 993.5,
+    "rate": 28.0,
+    "starts": {
+     "joint": 208050.0,
+     "separate": 104025.0,
+     "head": 178250.0,
+     "single": 124850.0
+    }
+   },
+   "2029": {
+    "income": 1038.1,
+    "rate": 28.0,
+    "starts": {
+     "joint": 212050.0,
+     "separate": 106025.0,
+     "head": 181700.0,
+     "single": 127250.0
+    }
+   },
+   "2030": {
+    "income": 1084.2,
+    "rate": 28.0,
+    "starts": {
+     "joint": 216200.0,
+     "separate": 108100.0,
+     "head": 185300.0,
+     "single": 129750.0
+    }
+   },
+   "2031": {
+    "income": 1132.8,
+    "rate": 28.0,
+    "starts": {
+     "joint": 220500.0,
+     "separate": 110250.0,
+     "head": 188950.0,
+     "single": 132300.0
+    }
+   },
+   "2032": {
+    "income": 1183.0,
+    "rate": 28.0,
+    "starts": {
+     "joint": 224900.0,
+     "separate": 112450.0,
+     "head": 192700.0,
+     "single": 134950.0
+    }
+   },
+   "2033": {
+    "income": 1239.0,
+    "rate": 28.0,
+    "starts": {
+     "joint": 229400.0,
+     "separate": 114700.0,
+     "head": 196550.0,
+     "single": 137650.0
+    }
+   },
+   "2034": {
+    "income": 1299.5,
+    "rate": 28.0,
+    "starts": {
+     "joint": 233950.0,
+     "separate": 116975.0,
+     "head": 200500.0,
+     "single": 140400.0
+    }
+   }
+  },
+  "32": {
+   "2023": {
+    "income": 274.5,
+    "rate": 32.0,
+    "starts": {
+     "joint": 364200.0,
+     "separate": 182100.0,
+     "head": 182100.0,
+     "single": 182100.0
+    }
+   },
+   "2024": {
+    "income": 296.9,
+    "rate": 32.0,
+    "starts": {
+     "joint": 383900.0,
+     "separate": 191950.0,
+     "head": 191950.0,
+     "single": 191950.0
+    }
+   },
+   "2025": {
+    "income": 314.5,
+    "rate": 32.0,
+    "starts": {
+     "joint": 395750.0,
+     "separate": 197875.0,
+     "head": 197850.0,
+     "single": 197875.0
+    }
+   },
+   "2026": {
+    "income": 743.1,
+    "rate": 33.0,
+    "starts": {
+     "joint": 304950.0,
+     "separate": 152475.0,
+     "head": 277700.0,
+     "single": 250450.0
+    }
+   },
+   "2027": {
+    "income": 785.2,
+    "rate": 33.0,
+    "starts": {
+     "joint": 311050.0,
+     "separate": 155525.0,
+     "head": 283250.0,
+     "single": 255500.0
+    }
+   },
+   "2028": {
+    "income": 816.9,
+    "rate": 33.0,
+    "starts": {
+     "joint": 317000.0,
+     "separate": 158500.0,
+     "head": 288700.0,
+     "single": 260400.0
+    }
+   },
+   "2029": {
+    "income": 852.1,
+    "rate": 33.0,
+    "starts": {
+     "joint": 323150.0,
+     "separate": 161575.0,
+     "head": 294300.0,
+     "single": 265400.0
+    }
+   },
+   "2030": {
+    "income": 890.7,
+    "rate": 33.0,
+    "starts": {
+     "joint": 329450.0,
+     "separate": 164725.0,
+     "head": 300050.0,
+     "single": 270650.0
+    }
+   },
+   "2031": {
+    "income": 931.8,
+    "rate": 33.0,
+    "starts": {
+     "joint": 336000.0,
+     "separate": 168000.0,
+     "head": 306000.0,
+     "single": 276000.0
+    }
+   },
+   "2032": {
+    "income": 975.4,
+    "rate": 33.0,
+    "starts": {
+     "joint": 342700.0,
+     "separate": 171350.0,
+     "head": 312100.0,
+     "single": 281500.0
+    }
+   },
+   "2033": {
+    "income": 1022.4,
+    "rate": 33.0,
+    "starts": {
+     "joint": 349550.0,
+     "separate": 174775.0,
+     "head": 318300.0,
+     "single": 287100.0
+    }
+   },
+   "2034": {
+    "income": 1075.5,
+    "rate": 33.0,
+    "starts": {
+     "joint": 356550.0,
+     "separate": 178275.0,
+     "head": 324700.0,
+     "single": 292850.0
+    }
+   }
+  },
+  "35": {
+   "2023": {
+    "income": 423.1,
+    "rate": 35.0,
+    "starts": {
+     "joint": 462500.0,
+     "separate": 231250.0,
+     "head": 231250.0,
+     "single": 231250.0
+    }
+   },
+   "2024": {
+    "income": 462.2,
+    "rate": 35.0,
+    "starts": {
+     "joint": 487450.0,
+     "separate": 243725.0,
+     "head": 243700.0,
+     "single": 243725.0
+    }
+   },
+   "2025": {
+    "income": 491.5,
+    "rate": 35.0,
+    "starts": {
+     "joint": 502550.0,
+     "separate": 251275.0,
+     "head": 251250.0,
+     "single": 251275.0
+    }
+   },
+   "2026": {
+    "income": 100.0,
+    "rate": 35.0,
+    "starts": {
+     "joint": 544550.0,
+     "separate": 272275.0,
+     "head": 544550.0,
+     "single": 544550.0
+    }
+   },
+   "2027": {
+    "income": 105.5,
+    "rate": 35.0,
+    "starts": {
+     "joint": 555400.0,
+     "separate": 277700.0,
+     "head": 555400.0,
+     "single": 555400.0
+    }
+   },
+   "2028": {
+    "income": 108.7,
+    "rate": 35.0,
+    "starts": {
+     "joint": 566100.0,
+     "separate": 283050.0,
+     "head": 566100.0,
+     "single": 566100.0
+    }
+   },
+   "2029": {
+    "income": 112.6,
+    "rate": 35.0,
+    "starts": {
+     "joint": 577050.0,
+     "separate": 288525.0,
+     "head": 577050.0,
+     "single": 577050.0
+    }
+   },
+   "2030": {
+    "income": 117.0,
+    "rate": 35.0,
+    "starts": {
+     "joint": 588350.0,
+     "separate": 294175.0,
+     "head": 588350.0,
+     "single": 588350.0
+    }
+   },
+   "2031": {
+    "income": 121.5,
+    "rate": 35.0,
+    "starts": {
+     "joint": 600000.0,
+     "separate": 300000.0,
+     "head": 600000.0,
+     "single": 600000.0
+    }
+   },
+   "2032": {
+    "income": 126.5,
+    "rate": 35.0,
+    "starts": {
+     "joint": 611950.0,
+     "separate": 305975.0,
+     "head": 611950.0,
+     "single": 611950.0
+    }
+   },
+   "2033": {
+    "income": 131.7,
+    "rate": 35.0,
+    "starts": {
+     "joint": 624200.0,
+     "separate": 312100.0,
+     "head": 624200.0,
+     "single": 624200.0
+    }
+   },
+   "2034": {
+    "income": 137.9,
+    "rate": 35.0,
+    "starts": {
+     "joint": 636650.0,
+     "separate": 318325.0,
+     "head": 636650.0,
+     "single": 636650.0
+    }
+   }
+  },
+  "37": {
+   "2023": {
+    "income": 1272.8,
+    "rate": 37.0,
+    "starts": {
+     "joint": 693750.0,
+     "separate": 346875.0,
+     "head": 578100.0,
+     "single": 578125.0
+    }
+   },
+   "2024": {
+    "income": 1395.0,
+    "rate": 37.0,
+    "starts": {
+     "joint": 731200.0,
+     "separate": 365600.0,
+     "head": 609350.0,
+     "single": 609350.0
+    }
+   },
+   "2025": {
+    "income": 1482.2,
+    "rate": 37.0,
+    "starts": {
+     "joint": 753850.0,
+     "separate": 376925.0,
+     "head": 628200.0,
+     "single": 628225.0
+    }
+   },
+   "2026": {
+    "income": 1675.7,
+    "rate": 39.6,
+    "starts": {
+     "joint": 615100.0,
+     "separate": 307550.0,
+     "head": 580950.0,
+     "single": 546750.0
+    }
+   },
+   "2027": {
+    "income": 1756.9,
+    "rate": 39.6,
+    "starts": {
+     "joint": 627400.0,
+     "separate": 313700.0,
+     "head": 592550.0,
+     "single": 557700.0
+    }
+   },
+   "2028": {
+    "income": 1785.9,
+    "rate": 39.6,
+    "starts": {
+     "joint": 639450.0,
+     "separate": 319725.0,
+     "head": 603950.0,
+     "single": 568400.0
+    }
+   },
+   "2029": {
+    "income": 1825.5,
+    "rate": 39.6,
+    "starts": {
+     "joint": 651800.0,
+     "separate": 325900.0,
+     "head": 615600.0,
+     "single": 579400.0
+    }
+   },
+   "2030": {
+    "income": 1879.7,
+    "rate": 39.6,
+    "starts": {
+     "joint": 664600.0,
+     "separate": 332300.0,
+     "head": 627700.0,
+     "single": 590750.0
+    }
+   },
+   "2031": {
+    "income": 1940.6,
+    "rate": 39.6,
+    "starts": {
+     "joint": 677750.0,
+     "separate": 338875.0,
+     "head": 640100.0,
+     "single": 602450.0
+    }
+   },
+   "2032": {
+    "income": 2006.8,
+    "rate": 39.6,
+    "starts": {
+     "joint": 691250.0,
+     "separate": 345625.0,
+     "head": 652850.0,
+     "single": 614450.0
+    }
+   },
+   "2033": {
+    "income": 2072.6,
+    "rate": 39.6,
+    "starts": {
+     "joint": 705100.0,
+     "separate": 352550.0,
+     "head": 665900.0,
+     "single": 626750.0
+    }
+   },
+   "2034": {
+    "income": 2162.9,
+    "rate": 39.6,
+    "starts": {
+     "joint": 719200.0,
+     "separate": 359600.0,
+     "head": 679250.0,
+     "single": 639250.0
+    }
+   }
+  }
+ }
+}
