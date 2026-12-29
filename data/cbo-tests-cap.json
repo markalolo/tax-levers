@@ -1,0 +1,207 @@
+{
+ "units": "billions of dollars of added revenue, federal fiscal years, unless a row says net of benefits",
+ "retrieved": "2026-12-29",
+ "howRead": "Read from CBO's pages in Mark's browser. Newer pages show negatives because they reduce the deficit; signs are flipped here.",
+ "editions": [
+  {
+   "edition": "December 2026",
+   "url": "https://www.cbo.gov/budget-options/62996",
+   "baseline": "CBO, February 2026 projections",
+   "baselineSource": "Notes page of https://www.cbo.gov/system/files/2026-12/62259-budget-options.pdf",
+   "rows": [
+    {
+     "name": "No cap, no added benefits",
+     "role": "test",
+     "2027": 54.4,
+     "2028": 184.3,
+     "2029": 190.1,
+     "2030": 194.9,
+     "2031": 199.2,
+     "2032": 203.7,
+     "2033": 208.4,
+     "2034": 213.4,
+     "2035": 219.4,
+     "2036": 225.6,
+     "firstFive": 822.9,
+     "tenYear": 1893.3
+    },
+    {
+     "name": "No cap, benefits on all taxed earnings",
+     "role": "context: net of added benefit spending",
+     "2027": 54.4,
+     "2028": 183.6,
+     "2029": 188.3,
+     "2030": 191.8,
+     "2031": 194.6,
+     "2032": 197.4,
+     "2033": 200.0,
+     "2034": 202.6,
+     "2035": 205.8,
+     "2036": 208.7,
+     "firstFive": 812.7,
+     "tenYear": 1827.2
+    }
+   ]
+  },
+  {
+   "edition": "December 2024",
+   "url": "https://www.cbo.gov/budget-options/60955",
+   "baseline": "CBO, February 2024 projections for revenue options",
+   "baselineSource": "Notes page of https://www.cbo.gov/system/files/2024-12/60557-budget-options.pdf",
+   "rows": [
+    {
+     "name": "90 percent of earnings taxed",
+     "role": "context: net of added benefit spending",
+     "newCap": "$305,100 in 2024",
+     "2025": 22.5,
+     "2026": 72.3,
+     "2027": 73.9,
+     "2028": 75.3,
+     "2029": 77.0,
+     "2030": 78.9,
+     "2031": 80.2,
+     "2032": 81.4,
+     "2033": 82.5,
+     "2034": 83.6,
+     "firstFive": 321.0,
+     "tenYear": 727.6
+    },
+    {
+     "name": "Tax earnings over $250,000",
+     "role": "context: the February 2024 projections are not in this project",
+     "2025": 35.7,
+     "2026": 122.0,
+     "2027": 129.4,
+     "2028": 136.7,
+     "2029": 143.7,
+     "2030": 152.5,
+     "2031": 161.7,
+     "2032": 171.5,
+     "2033": 181.5,
+     "2034": 192.0,
+     "firstFive": 567.5,
+     "tenYear": 1426.8
+    }
+   ]
+  },
+  {
+   "edition": "December 2022",
+   "url": "https://www.cbo.gov/budget-options/58630",
+   "baseline": "not checked",
+   "rows": [
+    {
+     "name": "90 percent of earnings taxed",
+     "role": "context: net of added benefit spending",
+     "newCap": "$300,000 in 2023",
+     "2023": 21.7,
+     "2024": 69.2,
+     "2025": 68.6,
+     "2026": 69.6,
+     "2027": 70.8,
+     "2028": 72.2,
+     "2029": 73.2,
+     "2030": 74.0,
+     "2031": 74.8,
+     "2032": 75.9,
+     "firstFive": 299.9,
+     "tenYear": 669.9
+    },
+    {
+     "name": "Tax earnings over $250,000",
+     "role": "context: its projections are not in this project",
+     "2023": 31.4,
+     "2024": 107.8,
+     "2025": 113.4,
+     "2026": 117.1,
+     "2027": 120.8,
+     "2028": 127.5,
+     "2029": 134.3,
+     "2030": 142.0,
+     "2031": 150.3,
+     "2032": 159.3,
+     "firstFive": 490.5,
+     "tenYear": 1203.9
+    }
+   ]
+  },
+  {
+   "edition": "December 2020",
+   "url": "https://www.cbo.gov/budget-options/56862",
+   "baseline": "CBO, September 2020 projections",
+   "rows": [
+    {
+     "name": "90 percent of earnings taxed",
+     "role": "context: the new cap was not published",
+     "2021": 18.5,
+     "2022": 61.1,
+     "2023": 65.0,
+     "2024": 65.0,
+     "2025": 68.3,
+     "2026": 71.1,
+     "2027": 73.9,
+     "2028": 77.2,
+     "2029": 79.7,
+     "2030": 82.0,
+     "firstFive": 277.9,
+     "tenYear": 661.8
+    },
+    {
+     "name": "Tax earnings over $250,000",
+     "role": "test",
+     "2021": 26.6,
+     "2022": 88.9,
+     "2023": 93.6,
+     "2024": 98.0,
+     "2025": 104.0,
+     "2026": 109.5,
+     "2027": 115.1,
+     "2028": 122.5,
+     "2029": 129.4,
+     "2030": 136.5,
+     "firstFive": 411.1,
+     "tenYear": 1024.0
+    }
+   ]
+  },
+  {
+   "edition": "December 2018",
+   "url": "https://www.cbo.gov/budget-options/54806",
+   "baseline": "CBO, April 2018 projections",
+   "rows": [
+    {
+     "name": "90 percent of earnings taxed",
+     "role": "test",
+     "newCap": "$285,000 in 2019",
+     "2019": 23.9,
+     "2020": 77.0,
+     "2021": 81.0,
+     "2022": 83.4,
+     "2023": 84.9,
+     "2024": 86.8,
+     "2025": 89.0,
+     "2026": 90.9,
+     "2027": 92.6,
+     "2028": 95.2,
+     "firstFive": 350.2,
+     "tenYear": 804.9
+    },
+    {
+     "name": "Tax earnings over $250,000",
+     "role": "context: CBO's April 2018 file does not list the cap by year",
+     "2019": 32.7,
+     "2020": 104.2,
+     "2021": 111.6,
+     "2022": 117.6,
+     "2023": 123.9,
+     "2024": 131.0,
+     "2025": 138.7,
+     "2026": 146.0,
+     "2027": 153.5,
+     "2028": 163.4,
+     "firstFive": 490.0,
+     "tenYear": 1222.6
+    }
+   ]
+  }
+ ]
+}

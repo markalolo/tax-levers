@@ -1,0 +1,102 @@
+{
+ "retrieved": "2026-12-29",
+ "sources": {
+  "wages": [
+   "https://www.ssa.gov/cgi-bin/netcomp.cgi?year=2018",
+   "https://www.ssa.gov/cgi-bin/netcomp.cgi?year=2025"
+  ],
+  "coveredEarnings": "https://www.ssa.gov/policy/docs/statcomps/supplement/2025/4b.html, Tables 4.B1 and 4.B2",
+  "taxLaw": "CBO tax parameters, September 2020 and February 2026, in data/raw/cbo"
+ },
+ "preliminary": "SSA marks 2021 to 2024 covered earnings as preliminary",
+ "taxLawYear": "Old law uses 2018 brackets, later law uses 2026, current law uses 2027. Pay is scaled to that year by the growth in the cap",
+ "tests": {
+  "December 2026, no cap": {
+   "sourceYear": 2024,
+   "taxedShare": 0.82639,
+   "abovePerTaxedDollar": 0.21009,
+   "selfEmployedShareOfAbove": 0.14501,
+   "shareOfAboveTaxed": 1,
+   "healthPerAboveDollar": 0.02962,
+   "firstYearShare": 0.5761,
+   "rates": {
+    "all years": {
+     "single": 35.86,
+     "joint": 32.09,
+     "used": 33.98,
+     "extraMedicare": 0.861
+    }
+   }
+  },
+  "December 2018, cap of $285,000": {
+   "sourceYear": 2016,
+   "taxedShare": 0.83091,
+   "abovePerTaxedDollar": 0.20351,
+   "selfEmployedShareOfAbove": 0.1657,
+   "shareOfAboveTaxed": 0.51193,
+   "capOurOwnRuleWouldGive": 230000.0,
+   "shareOfNewTaxFromPeopleAboveNewCap": 0.4538,
+   "firstYearShare": 0.5484,
+   "healthPerAboveDollar": 0.02684,
+   "rates": {
+    "2018 to 2025 law": {
+     "single": 33.5,
+     "joint": 26.54,
+     "used": 30.02,
+     "extraMedicare": 0.58
+    },
+    "law after 2025, as the older editions had it": {
+     "single": 33.55,
+     "joint": 31.77,
+     "used": 32.66,
+     "extraMedicare": 0.766
+    }
+   }
+  },
+  "December 2020, over $250,000": {
+   "sourceYear": 2018,
+   "taxedShare": 0.83214,
+   "abovePerTaxedDollar": 0.20173,
+   "selfEmployedShareOfAbove": 0.16267,
+   "shareOfAboveTaxed": {
+    "2021": 0.585,
+    "2022": 0.585,
+    "2023": 0.6175,
+    "2024": 0.6343,
+    "2025": 0.651,
+    "2026": 0.669,
+    "2027": 0.6894,
+    "2028": 0.7132,
+    "2029": 0.7371,
+    "2030": 0.7622
+   },
+   "firstYearShare": 0.579,
+   "healthPerAboveDollar": {
+    "2021": 0.01017,
+    "2022": 0.01017,
+    "2023": 0.01139,
+    "2024": 0.01205,
+    "2025": 0.01272,
+    "2026": 0.01373,
+    "2027": 0.01467,
+    "2028": 0.0158,
+    "2029": 0.01699,
+    "2030": 0.0184
+   },
+   "rates": {
+    "2018 to 2025 law": {
+     "single": 36.39,
+     "joint": 34.51,
+     "used": 35.45,
+     "extraMedicare": 0.892
+    },
+    "law after 2025, as the older editions had it": {
+     "single": 37.76,
+     "joint": 37.16,
+     "used": 37.46,
+     "extraMedicare": 0.898
+    }
+   }
+  }
+ }
+}
