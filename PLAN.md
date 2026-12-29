@@ -70,6 +70,7 @@ The engine, the tests, and a one-page results note showing our number, CBO's num
 ## Stage 2: First public version
 
 - Seven rate sliders, limited to 5 points up or down. CBO's tests are 2-point changes, so mark anything past 2 as less certain.
+  - **Replaced by Stage 5:** the 5 point limit and the fixed set of seven rates.
 - Large result at the top: 10-year change in revenue, with its range.
 - Side-by-side CBO comparison. When the sliders match a change CBO has scored, show CBO's 10-year number next to ours, with the percent difference, a link to CBO's page, and a plain reason for the gap. For any other setting, say that CBO has not published a matching estimate.
 - Change in the deficit against CBO's baseline. Leave out interest savings at first and say so.
@@ -82,15 +83,15 @@ Household results must use current-year brackets and deductions from the IRS, no
 
 **Done when:** Mark has tried it on his phone and a friend can use it without instructions.
 
-## Stage 3: Put it online
+## Stage 3: Moved
 
-1. Connect the GitHub repo to Cloudflare as a static site.
-2. Use the free Cloudflare address first. Buy a domain only if the site earns one.
-3. Each approved change goes live automatically.
+Putting the site online is now Stage 7, after the new home page.
 
 ## Stage 4: Add levers one at a time
 
-Each lever needs its own test against a published estimate before it goes live.
+Test every lever against a published estimate wherever one exists. Where none exists, the lever can still go live, but the page must say plainly that the number is our own estimate and show its range. A lever that fails a test it could have passed does not go live as is.
+
+The last sentence keeps two decisions in place: the earnings cap shows CBO's numbers only, and the corporate rate slider scales CBO's own number from 21 to 23 percent.
 
 | Order | Lever | Test against | Notes |
 |---|---|---|---|
@@ -118,6 +119,81 @@ Levers 4 and 5 can't be done well from IRS summary tables. Before starting them,
 
 Once two or more levers are live, calculate them together. Do not add separate estimates, because levers change each other's results.
 
+## Stage 5: The bracket editor
+
+**Goal:** people can redesign the income tax brackets and see whether money in matches money out.
+
+**What people can do**
+
+- Set any rate from 0 to 70 percent. This replaces the 5 point limit.
+- Move where a bracket starts.
+- Remove a bracket. Its income is then taxed at the rate just below.
+- Add a bracket at any income.
+
+**Not included:** new kinds of taxes, such as a sales tax or wealth tax.
+
+Do Parts 1 and 2 before any page work. Commit the math before running the tests, then stop for Mark's review of the results.
+
+### Part 1: the math
+
+1. **How income is spread inside a bracket.** The IRS tables give the number of returns and the income in each bracket for each filing status. Fit a smooth curve that matches both exactly. Above the top bracket, use a Pareto curve that matches the IRS count and income there. The mockup (`assets/budget-page-mockup.html`) has a working version, not yet tested against published estimates.
+2. **Scale to CBO.** Keep CBO's projected income in each current bracket, as version C does now.
+3. **Must not change what works.** With only rates changed, results must equal the current engine to within 0.1 billion. Make this an automatic test.
+4. **Behavior.** Keep version C's responses, assigned by the bracket people are in today.
+5. **Fix the low end.** Version C assumes no response at all in the bottom three brackets. That is reasonable for 2 points and too generous for 18. Find published research for large changes, and write down the choice before running it.
+6. **Filing status.** **Decided by Mark:** couples' brackets move in tandem with the single ones, and the page has no separate control for them. Single parents' brackets move the same way. Above today's top bracket, couples start at 1.2 times the single amount, the same ratio as today's top bracket. The Penn Wharton options set couples differently, so the engine must accept separate starting points for each filing status. Only the tests use that.
+
+### Part 2: the tests
+
+CBO's current options only raise rates, so these come from other groups.
+
+| Change | Estimate, 10 years | Source |
+|---|---|---|
+| 39.6% top rate, starting near $547,000 single, $615,000 married | $402 billion | Penn Wharton Budget Model, May 2025 |
+| New 39.6% bracket over $1 million, all filers | $222 billion | Penn Wharton Budget Model, May 2025 |
+| New 39.6% bracket over $2.5 million single, $5 million married | $22 billion | Penn Wharton Budget Model, May 2025 |
+| The same change | About $59 billion | Tax Foundation. Seen secondhand in a forum post, so find the original |
+
+Source: https://budgetmodel.wharton.upenn.edu/issues/2025/5/5/raising-top-ordinary-rates-options-under-tcja-extension
+
+- **These are not blind tests.** The numbers were seen while this plan was drafted. The mockup's math was not compared with them or adjusted to them.
+- They measure against extending the 2017 tax law and start in 2026. Use matching projections and years, or say why that can't be done.
+- **Pass rule, approved by Mark on December 29, 2026, before any run:** our 10-year total is within 20 percent of Penn Wharton's on both of the first two rows. That means 321 to 482 billion on the first and 178 to 267 billion on the second.
+- **If either row misses:** do not adjust the math to fit. Report it and discuss with Mark.
+- **The last change is reported, not graded.** If the two figures hold up, the experts are more than two times apart. That is worth showing readers.
+
+### Part 3: interest savings
+
+Closing the gap lowers future interest. Leaving that out overstates what balance takes over ten years.
+
+- Method: CBO's projected average interest rate times the borrowing avoided so far.
+- First check: applied to CBO's own spending freeze scenario, this gives 303 billion in interest saved over 2027 to 2036. CBO's figure is 298 billion.
+
+## Stage 6: The home page
+
+Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a reference, not site code.
+
+1. **Order:** the big picture, money in, money out, the gap, then the bracket editor.
+2. **Main scale:** per $1,000 spent, with a switch to billions of dollars.
+3. **Actual results for finished years.** Use CBO's summary for fiscal year 2026: https://www.cbo.gov/publication/61986. The February 2026 projection for that year missed by 139 billion on the deficit and 245 billion on tariffs. Update every projection when CBO's next baseline comes out.
+4. **One balance year:** 2028, the first full year after a January 2027 change.
+5. **Say deficit, not debt.** Closing the yearly gap stops new borrowing. It does not pay off what is already owed.
+6. **How sure are we:** one box that changes with the settings: checked against CBO, near what CBO has tested, beyond the CBO estimates we use, or no CBO estimate.
+7. **Households beside the editor,** so people see the cost along with the revenue.
+8. **Say that this version changes taxes only** and that spending levers are planned.
+9. **A "How we got this" link beside each result,** pointing to sections of "How this works" for now and to research pages later.
+10. **Share links must hold any set of brackets.** Old rate links should still open.
+
+**Done when:** Mark has tried it on his phone, a friend can balance the budget without instructions, and that friend can explain the difference between the deficit and the debt.
+
+**Later:** research pages with permanent addresses, one per lever, and spending levers on the same balance bar.
+
+## Stage 7: Put it online
+
+1. Connect the GitHub repo to Cloudflare as a static site.
+2. Use the free Cloudflare address first. Buy a domain only if the site earns one.
+3. Each approved change goes live automatically.
+
 ## Not in this version
 
 Capital gains, wealth tax, tariffs, state taxes, spending changes, economic growth effects, accounts, and ads.
@@ -125,6 +201,7 @@ Capital gains, wealth tax, tariffs, state taxes, spending changes, economic grow
 ## Suggested folders
 
 ```
+assets/          design mockups, for reference only
 data/raw/        original downloaded files, never edited
 data/            cleaned data with sources
 engine/          the math, with no page code in it
