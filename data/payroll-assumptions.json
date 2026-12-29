@@ -1,0 +1,17 @@
+{
+ "about": "Where each fixed number in engine/payroll.js and tests/compare-payroll.js comes from. A record only; the code does not read this file.",
+ "retrieved": "2026-12-29",
+ "sources": {
+  "jct": {"title": "JCX-89-16, Joint Committee on Taxation", "url": "https://www.jct.gov/publications/2016/jcx-89-16/", "year": 2016},
+  "cbo2018": {"title": "CBO, Increase the Payroll Tax Rate for Social Security, December 2018", "url": "https://www.cbo.gov/budget-options/54805", "year": 2018}
+ },
+ "values": [
+  {"name": "Untaxed benefits for each dollar of wages", "value": 0.17, "source": "jct", "page": 13, "dataYear": 2016},
+  {"name": "Flat offset for this change", "value": 0.143, "source": "jct", "page": 13, "dataYear": 2016},
+  {"name": "JCT's older flat offset", "value": 0.1, "source": "jct", "page": 4},
+  {"name": "Self-employment tax, billions", "value": 44.2, "source": "cbo2018", "dataYear": 2017},
+  {"name": "All Social Security payroll tax, billions", "value": 850.6, "source": "cbo2018", "dataYear": 2017},
+  {"name": "Tax rates in law: Social Security 12.4 percent, Medicare 2.9 percent, employers' half of both 7.65 percent", "source": "jct"},
+  {"name": "Response at the low end of the range", "value": 0.15, "source": "Our choice. Same as the bottom three brackets in engine/engine.js"}
+ ]
+}

@@ -56,7 +56,7 @@ Other levers use 15 percent. That is too loose here, because leaving the offset 
 
 ## Details settled before the run
 
-The data and code were committed together with this section, before any comparison.
+The data and code were committed together with this section, before any comparison. These choices were made after opening CBO's projection files.
 
 - Both older projections list Social Security separately, so both editions are tested. CBO's files are in `data/raw/cbo`, and `data/build_payroll.py` turns them into `data/payroll-baselines.json`.
 - Social Security tax is by fiscal year and CBO's marginal rates are by calendar year. Each fiscal year uses the rate for the same-numbered calendar year.
@@ -96,7 +96,8 @@ The +10.2 percent is the year CBO prints as 74.8, which does not fit its own tot
 
 ### What the misses show
 
-- C is high in every row and every year, so this is a steady lean and not noise.
+- C is high in every row and every year, so it leans one way.
+- The miss grows after 2025 in both editions: from 5.6 to 7.2 percent by 2027 in the 2020 edition's 1 point row, and from 3.1 to 4.1 in the 2018 edition's. CBO's income tax rate on labor jumps in 2026, when parts of the 2017 tax law were set to end. That points to the income tax part or its timing for some of the miss.
 - C's offset is 13.8 to 14.2 percent. If our starting amounts are right, matching CBO exactly would take 16.8 to 17.3 percent for 2018 and 18.8 to 19.9 percent for 2020. These figures come from CBO's answers, so using them would be tuning.
 - The flat 14.3 percent (B) was slightly closer than C on all four.
 - We expected the 2020 edition to miss more in its early years. It missed more in its later years instead, so the pandemic explanation is not supported.
@@ -105,6 +106,6 @@ The +10.2 percent is the year CBO prints as 74.8, which does not fit its own tot
 
 - Pay may shift toward untaxed benefits. C leaves this out, and including it would lower C.
 - C takes Social Security tax off wage cuts for people above the earnings cap, who would lose none. Fixing this would raise C and widen the miss.
-- JCT's starting earnings may differ from Social Security tax divided by 12.4.
+- JCT's starting earnings may differ from Social Security tax divided by 12.4. C's offset is already close to JCT's own 14.3 percent, so this is as likely as the offset.
 
 The published pages do not let us tell these apart.
