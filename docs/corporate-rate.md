@@ -1,6 +1,6 @@
 # Corporate rate lever
 
-**Where this stands: the method is written. It has not been built or compared with CBO.**
+**Where this stands: fail.** Our math came out **30 percent** above CBO for 2026, **30 percent** above for 2020, and **63 percent** above for 2018. Nothing was adjusted. This lever is not used on the site. What to do next is not decided.
 
 ## Written before any comparison with CBO
 
@@ -93,3 +93,32 @@ Even a pass would cover only increases of 1 or 2 points. It would say nothing ab
 - Offset to other taxes: [Yale Budget Lab, October 2026](https://budgetlab.yale.edu/research/revenue-potential-taxes-top)
 - Payment dates: [PwC tax summaries](https://taxsummaries.pwc.com/united-states/corporate/tax-administration), seen in a search summary
 - All retrieved December 29, 2026
+
+# Results of the first run: fail
+
+Run once, after the math was committed (`b93c0be`). Nothing was adjusted. To repeat it: `node tests/compare-corporate.js`.
+
+10-year totals in billions, with the miss against CBO:
+
+| Test | CBO | A. Credits fixed | B. Credits in step | **C. Tested** | C without the first year | Range for C |
+|---|---|---|---|---|---|---|
+| 2026, 21 to 23 | 309.8 | 663.4 (+114.1%) | 464.0 (+49.8%) | **401.4 (+29.6%)** | +28.7% | 349.2 to 464.0 |
+| 2020, 21 to 22 | 99.3 | 212.5 (+114.0%) | 148.7 (+49.7%) | **129.5 (+30.5%)** | +32.6% | 112.7 to 148.7 |
+| 2018, 21 to 22 | 96.3 | 257.2 (+167.1%) | 179.9 (+86.8%) | **156.8 (+62.8%)** | +61.6% | 136.4 to 179.9 |
+
+By the rule:
+
+- **Within 10 percent on all three: no.** None of them is.
+- **C closer than B: yes**, on all three.
+- **CBO inside C's range: no**, on all three. CBO is below the low end each time.
+- **More than 20 percent off on any row: yes**, on all three. That makes it a **fail**.
+
+It does no better on PLAN.md's looser marks. 2020 and 2018 are over 30 percent, and 2026 is just under.
+
+## What the run shows
+
+1. **Always too high.** Even taking off Yale's 13 percent for other taxes leaves us 13 percent above CBO for 2026 and 2020, and 42 percent above for 2018. Something large is missing.
+2. **First year.** Ours is 43 percent high for 2026 and 87 percent high for 2018, but 15 percent low for 2020. It is not the main cause, because the misses are about the same without it.
+3. **Yearly pattern.** For 2026 our miss grows from 14 percent in 2029 to 44 percent in 2036. Our gain grows with receipts and CBO's stays nearly flat.
+
+We have not tested any cause. The first two weak spots listed above, saved-up credits and receipts that don't depend on the 21 percent rate, both push in this direction.

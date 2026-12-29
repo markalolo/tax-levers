@@ -1,4 +1,4 @@
-// NOT YET USED ON THE SITE. See docs/corporate-rate.md for its test against CBO.
+// NOT USED ON THE SITE. This failed its test against CBO. See docs/corporate-rate.md.
 // The math for changing the corporate income tax rate.
 // Runs in a browser or in Node. No page code and no file loading in here.
 // Money is in billions of dollars. Sources for every number: data/corporate-inputs.json
