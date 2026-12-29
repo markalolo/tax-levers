@@ -16,7 +16,7 @@ It is a teaching tool. It is not an official score, tax advice, or an argument f
 4. Every input number is stored with its source link, year, and retrieval date.
 5. Never invent or fill in a missing number. If a source can't be reached, stop and say so.
 6. Plain language, no em-dashes. Neutral wording: say "raises" or "lowers," never "fair" or "unfair."
-7. Work on a branch and open a pull request at the end of each stage. Stop there for Mark's review.
+7. No pull requests. At the end of each stage, show Mark the result and stop. Push to `main` after he says yes.
 
 ## Stage 1: Prove the math (no website yet)
 

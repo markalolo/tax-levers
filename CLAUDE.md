@@ -69,6 +69,6 @@ This covers the site, the docs, and messages to Mark.
 
 ## Git
 
-- Start each piece of work on a new branch from the latest `main`. Open a pull request when it is done and stop for Mark's review. Do not merge it yourself.
+- Mark works alone, so don't open pull requests. Start each piece of work from the latest `main`. When it is done, run the tests, commit, show Mark the result, and stop. After he says yes, push it straight to `main`. Never force-push.
 - Mark is new to Git. When he needs to do something, give him the exact commands and say what he should see.
-- When a decision is made, record it in `PLAN.md` or `docs/` in the same pull request, so a new session can pick it up.
+- When a decision is made, record it in `PLAN.md` or `docs/` in the same push, so a new session can pick it up.
