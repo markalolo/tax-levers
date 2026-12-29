@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { RATES, estimate, estimateWithRange, growthFactor, ordinaryIncomeOfTopBracketGroup } from "../engine/engine.js";
+import { RATES, currentLaw, estimate, estimateWithRange, ordinaryIncomeOfTopBracketGroup, sameForAll } from "../engine/engine.js";
 
 const inputs = JSON.parse(readFileSync(new URL("../data/inputs.json", import.meta.url)));
 const near = (a, b, tolerance) => assert.ok(Math.abs(a - b) <= tolerance, `${a} is not within ${tolerance} of ${b}`);
@@ -32,8 +32,7 @@ test("a group's ordinary income is never more than its total taxable income", ()
 test("no change gives zero", () => assert.equal(estimate(inputs, {}).tenYear.total, 0));
 
 test("hand check: 1 point on the 37 percent rate, no behavior, fiscal 2027 is nine months", () => {
-  const grow = inputs.cboCalendarYear.incomeInBracket[37][2027] / inputs.cboCalendarYear.incomeInBracket[37][2023];
-  near(estimate(inputs, { 37: 1 }, { response: 0 }).byYear[2027].total, 0.01 * 1159.70758 * grow * 0.75, 1e-6);
+  near(estimate(inputs, { 37: 1 }, { response: sameForAll(0) }).byYear[2027].total, 0.01 * 1646.1 * 0.75, 1e-6);
 });
 
 test("behavior shrinks a rate increase and the losses from a cut", () => {
@@ -51,5 +50,5 @@ test("the range surrounds the middle for increases and cuts", () => {
 test("bad inputs are refused", () => {
   assert.throws(() => estimate(inputs, { 15: 2 }));
   assert.throws(() => estimate(inputs, { 37: NaN }));
-  assert.throws(() => growthFactor(inputs, 2040, 37));
+  assert.throws(() => currentLaw(inputs).incomeInBracket(37, 2040));
 });

@@ -70,6 +70,22 @@ for status, start in zip(STATUSES, starts):
             "bracketStart2023": params[f"tp_bracket_{i}_{CBO_STATUS[status]}"][2023],
         }
 
+# June 2024 projections, used only to test the model against CBO's December 2024 options
+old, oldp = read_cbo("revenue_detail_annual_cy_iit_2024-06.csv"), read_cbo("tax_parameters_annual_cy_2024-06.csv")
+old_years = range(2023, 2035)
+older = {
+    "units": "billions of dollars; bracket starts in dollars",
+    "sources": {k: {"url": f"https://github.com/US-CBO/cbo-data/blob/{CBO_COMMIT}/data/budget/{f}/annual_cy{x}_2024-06.csv", "year": "June 2024 projections", "retrieved": RETRIEVED}
+                for k, f, x in (("incomeTax", "revenue_detail", "_iit"), ("taxParameters", "tax_parameters", ""))},
+    "returnsMillions": {y: old["rev_iit_returns_total"][y] for y in old_years},
+    "brackets": {rate: {y: {"income": old[f"rev_iit_bracket_{i}"][y],
+                            # The rate in law that year, from CBO's tax divided by CBO's income
+                            "rate": round(100 * old[f"rev_iit_tax_bracket_{i}"][y] / old[f"rev_iit_bracket_{i}"][y], 1),
+                            "starts": {s: oldp[f"tp_bracket_{i}_{CBO_STATUS[s]}"][y] for s in STATUSES}}
+                        for y in old_years} for i, rate in enumerate(RATES, 1)},
+}
+(HERE / "older-baseline-2024.json").write_text(json.dumps(older, indent=1) + "\n")
+
 iit = read_cbo("revenue_detail_annual_cy_iit_2026-02.csv")
 bud = read_cbo("ten_year_budget_annual_fy_2026-02.csv")
 years = range(2023, 2037)

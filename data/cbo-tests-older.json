@@ -1,0 +1,106 @@
+{
+ "units": "billions of dollars of added revenue, federal fiscal years",
+ "howRead": "Mark copied both tables from CBO's pages.",
+ "editions": [
+  {
+   "edition": "December 2024",
+   "url": "https://www.cbo.gov/budget-options/60937",
+   "use": "The test. CBO's June 2024 projections are public, so we can run the model on them.",
+   "rows": [
+    {
+     "name": "All seven rates up 1 point",
+     "changes": {
+      "10": 1,
+      "12": 1,
+      "22": 1,
+      "24": 1,
+      "32": 1,
+      "35": 1,
+      "37": 1
+     },
+     "2025": 82.3,
+     "2026": 106.3,
+     "2027": 106.4,
+     "2028": 111.7,
+     "2029": 116.5,
+     "2030": 121.5,
+     "2031": 126.8,
+     "2032": 132.4,
+     "2033": 137.9,
+     "2034": 143.5,
+     "tenYear": 1185.3
+    },
+    {
+     "name": "Top four rates up 2 points",
+     "changes": {
+      "24": 2,
+      "32": 2,
+      "35": 2,
+      "37": 2
+     },
+     "2025": 45.1,
+     "2026": 53.0,
+     "2027": 50.7,
+     "2028": 53.3,
+     "2029": 55.1,
+     "2030": 57.2,
+     "2031": 59.7,
+     "2032": 62.4,
+     "2033": 65.0,
+     "2034": 67.9,
+     "tenYear": 569.5
+    }
+   ]
+  },
+  {
+   "edition": "2022",
+   "url": "https://www.cbo.gov/budget-options/58634",
+   "use": "Not used. CBO's GitHub data does not include the 2022 projections these rest on.",
+   "rows": [
+    {
+     "name": "All seven rates up 1 point",
+     "changes": {
+      "10": 1,
+      "12": 1,
+      "22": 1,
+      "24": 1,
+      "32": 1,
+      "35": 1,
+      "37": 1
+     },
+     "2023": 72.4,
+     "2024": 106.6,
+     "2025": 111.3,
+     "2026": 102.1,
+     "2027": 102.2,
+     "2028": 107.4,
+     "2029": 112.0,
+     "2030": 117.0,
+     "2031": 122.3,
+     "2032": 127.9,
+     "tenYear": 1081.3
+    },
+    {
+     "name": "Top four rates up 2 points",
+     "changes": {
+      "24": 2,
+      "32": 2,
+      "35": 2,
+      "37": 2
+     },
+     "2023": 37.4,
+     "2024": 54.9,
+     "2025": 57.3,
+     "2026": 47.5,
+     "2027": 45.6,
+     "2028": 47.9,
+     "2029": 49.3,
+     "2030": 51.4,
+     "2031": 53.9,
+     "2032": 56.7,
+     "tenYear": 501.9
+    }
+   ]
+  }
+ ]
+}
