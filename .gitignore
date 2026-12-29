@@ -1,0 +1,5 @@
+# Claude Code working copies and local settings
+.claude/
+
+# Files saved from Claude chats
+Claude outputs/

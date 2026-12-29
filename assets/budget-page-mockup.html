@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: budget home page</title>
+<!-- Design mockup for PLAN.md Stage 6, with the prototype bracket math for Stage 5.
+     Saved December 29, 2026 from https://claude.ai/artifact/UtQovApWz7oNCrSYoc3m2i
+     This is a reference, not site code. Moved, added, and removed brackets are untested. -->
+<style>
+body{margin:0;background:#fff}
+a{color:#0b4a4c;text-underline-offset:3px}a:hover{color:#007d68}
+button:focus-visible,a:focus-visible{outline:3px solid #b84c08;outline-offset:3px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="page">
+<div style="font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 1.5; color: #14191a; background: #ffffff">
+
+<header style="background: #0b4a4c; color: #ffffff">
+<div style="max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px">
+<div style="font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-size: 24px; font-weight: 600">Tax levers</div>
+<nav aria-label="Page sections" style="display: flex; flex-wrap: wrap; gap: 0 22px">
+<a href="#in" style="color: #ffffff; padding: 10px 0">Money in</a>
+<a href="#out" style="color: #ffffff; padding: 10px 0">Money out</a>
+<a href="#gap" style="color: #ffffff; padding: 10px 0">The gap</a>
+<a href="#levers" style="color: #ffffff; padding: 10px 0">Move the levers</a>
+</nav>
+</div>
+</header>
+
+<main style="max-width: 1120px; margin: 0 auto; padding: 0 20px">
+
+<section style="padding: 48px 0 64px; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h1 style="margin: 0; font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1.12; text-wrap: balance">For every $1,000 the government spent in 2026, it borrowed $269</h1>
+<p style="margin: 0; font-size: 19px">Taxes and other income covered the other $731. The two columns are the same height because every dollar spent has to come from somewhere.</p>
+<div><a href="#levers" style="display: inline-block; box-sizing: border-box; min-height: 48px; padding: 11px 22px; border-radius: 6px; background: #0b4a4c; color: #ffffff; font-weight: 600; text-decoration: none">Move the levers</a></div>
+<p style="margin: 0; font-size: 15px; color: #4d5a5b">Final results for fiscal year 2026, which ran October 2025 to September 2026. Total spending was $7.4 trillion. Total income was $5.4 trillion.</p>
+</div>
+<div style="flex: 1.35 1 340px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div role="group" aria-label="Show amounts as" style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ units }}" as="u" hint-placeholder-count="2">
+<button type="button" onClick="{{ u.pick }}" aria-pressed="{{ u.on }}" style="font: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid #4d5a5b; border-radius: 6px; cursor: pointer; background: {{ u.bg }}; color: {{ u.ink }}">{{ u.label }}</button>
+</sc-for>
+</div>
+<sc-for list="{{ columns }}" as="c" hint-placeholder-count="2">
+<div style="min-width: 0">
+<h2 style="margin: 0 0 8px; font-size: 18px; font-weight: 600; line-height: 1.3">{{ c.name }} <span style="font-weight: 400; color: #4d5a5b">{{ c.total }}</span></h2>
+<div style="height: 580px; display: flex; flex-direction: column; gap: 2px; border-radius: 6px; overflow: hidden">
+<sc-for list="{{ c.blocks }}" as="b" hint-placeholder-count="5">
+<div style="flex: {{ b.v }} 1 0px; min-height: 0; box-sizing: border-box; padding: 4px 12px; background: {{ b.fill }}; color: #ffffff; font-size: 15px; line-height: 1.25; display: flex; flex-wrap: wrap; align-content: center; justify-content: space-between; gap: 0 10px"><span>{{ b.name }}</span><b>{{ b.amount }}</b></div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="in" style="padding: 44px 0 56px; border-top: 1px solid #d3dbda">
+<h2 style="margin: 0 0 8px; font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.15">Most of the money comes from two taxes</h2>
+<p style="margin: 0 0 24px; max-width: 66ch">Individual income tax and payroll tax bring in $862 of every $1,000 the government collects.</p>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{ income }}" as="r" hint-placeholder-count="5">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 14px 0; border-top: 1px solid #d3dbda">
+<div style="flex: 1 1 320px; min-width: 0">
+<div style="display: flex; justify-content: space-between; gap: 12px"><b>{{ r.name }}</b><span>{{ r.amount }}</span></div>
+<div style="margin-top: 6px; height: 16px"><div style="height: 16px; width: {{ r.w }}; background: #007d68; border-radius: 0 4px 4px 0"></div></div>
+</div>
+<p style="flex: 1 1 320px; min-width: 0; margin: 0; font-size: 16px; color: #3d494a">{{ r.what }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="out" style="padding: 44px 0 56px; border-top: 1px solid #d3dbda">
+<h2 style="margin: 0 0 8px; font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.15">Most spending happens without a yearly vote</h2>
+<p style="margin: 0 0 20px; max-width: 66ch">Congress votes each year on about a quarter of spending. The rest follows laws already in place, or pays interest on past borrowing.</p>
+<div style="display: flex; gap: 2px; border-radius: 6px; overflow: hidden; color: #ffffff; line-height: 1.3">
+<div style="flex: 59 1 0px; min-width: 0; box-sizing: border-box; background: #3f3788; padding: 12px 4px 12px 8px; font-size: 18px; font-weight: 700; white-space: nowrap">59%</div>
+<div style="flex: 27 1 0px; min-width: 0; box-sizing: border-box; background: #5f55b8; padding: 12px 4px 12px 8px; font-size: 18px; font-weight: 700; white-space: nowrap">27%</div>
+<div style="flex: 14 1 0px; min-width: 0; box-sizing: border-box; background: #56616f; padding: 12px 4px 12px 8px; font-size: 18px; font-weight: 700; white-space: nowrap">14%</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 10px"><span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 3px; background: #3f3788"></span>Set by standing law</span><span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 3px; background: #5f55b8"></span>Voted on each year</span><span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 3px; background: #56616f"></span>Interest</span></div>
+<p style="margin: 8px 0 28px; font-size: 15px; color: #4d5a5b">Share of 2025 spending, the latest year in our data with this split.</p>
+<h3 style="margin: 0 0 12px; font-size: 20px; line-height: 1.3">What it paid for in 2026</h3>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{ spending }}" as="r" hint-placeholder-count="7">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 14px 0; border-top: 1px solid #d3dbda">
+<div style="flex: 1 1 320px; min-width: 0">
+<div style="display: flex; justify-content: space-between; gap: 12px"><b>{{ r.name }}</b><span>{{ r.amount }}</span></div>
+<div style="margin-top: 6px; height: 16px"><div style="height: 16px; width: {{ r.w }}; background: #5f55b8; border-radius: 0 4px 4px 0"></div></div>
+</div>
+<p style="flex: 1 1 320px; min-width: 0; margin: 0; font-size: 16px; color: #3d494a">{{ r.what }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="gap" style="padding: 44px 0 56px; border-top: 1px solid #d3dbda">
+<h2 style="margin: 0 0 8px; font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.15">The gap is filled by borrowing, every year</h2>
+<p style="margin: 0 0 24px; max-width: 66ch">When spending is higher than income, the Treasury sells bonds and other IOUs to cover the difference. That yearly gap is the deficit. The total still owed is the debt.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px">
+<div style="flex: 2 1 340px; min-width: 0">
+<p style="margin: 0 0 6px; font-size: 15px; color: #4d5a5b">Yearly deficit, trillions of dollars. Pick a year.</p>
+<div style="display: flex; gap: 4px; align-items: flex-end">
+<sc-for list="{{ years }}" as="y" hint-placeholder-count="12">
+<button type="button" onClick="{{ y.pick }}" aria-pressed="{{ y.on }}" aria-label="{{ y.label }}" style="flex: 1 1 0px; min-width: 0; height: 280px; padding: 0; border: 0; border-radius: 4px; background: {{ y.bg }}; font: inherit; color: #14191a; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px">
+<span style="font-size: 14px; font-weight: {{ y.weight }}">{{ y.t }}</span>
+<span style="display: block; width: 72%; max-width: 36px; height: {{ y.h }}; box-sizing: border-box; border: 2px solid #b84c08; border-bottom: 0; border-radius: 4px 4px 0 0; background: {{ y.fill }}"></span>
+<span style="font-size: 14px; padding-bottom: 6px; font-weight: {{ y.weight }}">{{ y.short }}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 10px 0 0; font-size: 15px; color: #4d5a5b">Solid bars already happened. Striped bars are projections the Congressional Budget Office (CBO) made in February 2026.</p>
+</div>
+<div aria-live="polite" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px; justify-content: center">
+<h3 style="margin: 0; font-size: 20px; line-height: 1.3">{{ sel.title }}</h3>
+<div><div style="font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-size: 40px; font-weight: 600; line-height: 1.1">{{ sel.deficit }}</div>borrowed to cover the gap</div>
+<div><div style="font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-size: 40px; font-weight: 600; line-height: 1.1">{{ sel.debt }}</div>total debt compared with everything the country produces in a year</div>
+</div>
+</div>
+
+<div style="margin-top: 44px; display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center">
+<div style="flex: 1 1 320px; min-width: 0">
+<h3 style="margin: 0 0 8px; font-size: 20px; line-height: 1.3">Why the Treasury sells far more than the gap</h3>
+<p style="margin: 0">Old IOUs come due all the time, and the Treasury sells new ones to pay them off. That does not add to the debt, but it does mean old debt gets replaced at today's interest rates.</p>
+</div>
+<div style="flex: 1.4 1 340px; min-width: 0">
+<div style="display: flex; gap: 2px; border-radius: 6px; overflow: hidden; color: #ffffff; line-height: 1.3">
+<div style="flex: 9.1 1 0px; min-width: 0; box-sizing: border-box; background: #56616f; padding: 12px 4px 12px 8px; font-size: 18px; font-weight: 700; white-space: nowrap">$9.1T</div>
+<div style="flex: 1.9 1 0px; min-width: 0; box-sizing: border-box; background: #b84c08; padding: 12px 4px 12px 8px; font-size: 18px; font-weight: 700; white-space: nowrap">$1.9T</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 10px"><span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 3px; background: #56616f"></span>$9.1 trillion replaced old debt</span><span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 3px; background: #b84c08"></span>$1.9 trillion was new debt</span></div>
+<p style="margin: 8px 0 0; font-size: 15px; color: #4d5a5b">Fiscal year 2025</p>
+</div>
+</div>
+</section>
+
+<section id="levers" style="padding: 44px 0 64px; border-top: 1px solid #d3dbda">
+<h2 style="margin: 0 0 8px; font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.15">What would it take to stop borrowing?</h2>
+<p style="margin: 0 0 20px; max-width: 66ch">Change the income tax brackets until money in matches money out. Move a rate, change where a bracket starts, remove one, or add your own. We use 2028, the first full year after a change in January 2027. This version changes taxes only. Spending levers are planned.</p>
+<div style="padding: 20px 0 24px">
+<div aria-live="polite" style="font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-size: 34px; font-weight: 600; line-height: 1.15; margin-bottom: 14px">{{ gap.headline }}</div>
+<div style="display: flex; justify-content: space-between; gap: 16px; margin-bottom: 4px"><b>Money out</b><span>$8,151 billion</span></div>
+<div aria-hidden="true" style="height: 40px"><div style="height: 40px; width: {{ gap.outW }}; background: #5f55b8; border-radius: 0 4px 4px 0"></div></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; margin: 12px 0 4px"><b>Money in</b><span>{{ gap.inText }}</span></div>
+<div aria-hidden="true" style="height: 40px; display: flex; border-radius: 0 4px 4px 0; overflow: hidden"><div style="width: {{ gap.baseW }}; background: #007d68"></div><div style="width: {{ gap.addW }}; box-sizing: border-box; background: #0b4a4c; border-left: {{ gap.addEdge }}"></div><div style="width: {{ gap.borrowW }}; box-sizing: border-box; background: #b84c08; border-left: {{ gap.borrowEdge }}"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 10px">
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 3px; background: #007d68"></span>Expected now: $6,071 billion</span>
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 3px; background: #0b4a4c"></span>{{ gap.added }}</span>
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 3px; background: #b84c08"></span>{{ gap.left }}</span>
+</div>
+</div>
+<div style="border: 1px solid #4d5a5b; border-radius: 6px; padding: 14px 16px; margin-bottom: 24px"><b>{{ trust.title }}</b><br>{{ trust.text }}</div>
+<h3 style="margin: 0 0 10px; font-size: 20px; line-height: 1.3">Try an example</h3>
+<div role="group" aria-label="Examples" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px">
+<sc-for list="{{ levers }}" as="l" hint-placeholder-count="4">
+<button type="button" onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="font: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid #4d5a5b; border-radius: 6px; cursor: pointer; background: {{ l.bg }}; color: {{ l.ink }}">{{ l.name }}</button>
+</sc-for>
+</div>
+<h3 style="margin: 0 0 4px; font-size: 20px; line-height: 1.3">Your brackets</h3>
+<p style="margin: 0 0 14px; max-width: 70ch">Each rate applies only to the income inside its step. Income here is taxable income for a single person, after deductions.</p>
+<div style="display: flex; gap: 8px">
+<div aria-hidden="true" style="width: 38px; height: 220px; display: flex; flex-direction: column; justify-content: space-between; text-align: right; font-size: 14px; line-height: 1; color: #4d5a5b"><span>{{ chart.top }}</span><span>{{ chart.mid }}</span><span>0%</span></div>
+<div style="flex: 1 1 0px; min-width: 0">
+<svg role="img" aria-label="{{ chart.label }}" viewBox="0 0 1000 220" preserveAspectRatio="none" style="display: block; width: 100%; height: 220px; border-bottom: 1px solid #4d5a5b"><path d="{{ chart.fill }}" fill="#007d68" fill-opacity="0.18"></path><path d="{{ chart.old }}" fill="none" stroke="#56616f" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"></path><path d="{{ chart.line }}" fill="none" stroke="#007d68" stroke-width="3" vector-effect="non-scaling-stroke"></path></svg>
+<div aria-hidden="true" style="display: flex; justify-content: space-between; font-size: 14px; color: #4d5a5b; margin-top: 4px"><span>$10K</span><span>$100K</span><span>$1M</span><span>$10M</span></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 10px 0 20px"><span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 22px; height: 3px; background: #007d68"></span>Your brackets</span><span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 22px; height: 0; border-top: 2px dashed #56616f"></span>Today's law</span></div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+<div style="border-top: 1px solid #d3dbda; padding: 10px 0; display: flex; flex-wrap: wrap; gap: 6px 28px; align-items: center">
+<div style="flex: 2 1 300px; min-width: 0"><label for="{{ r.rid }}" style="display: flex; justify-content: space-between; gap: 12px"><b style="font-size: 20px">{{ r.rate }}%</b><span style="color: #3d494a">{{ r.was }}</span></label>
+<input type="range" id="{{ r.rid }}" min="0" max="70" step="0.5" value="{{ r.rate }}" onChange="{{ r.move }}" aria-valuetext="{{ r.say }}" style="display: block; width: 100%; height: 44px; margin: 0; accent-color: #0b4a4c; cursor: pointer"></div>
+<div style="flex: 1 1 210px; min-width: 0"><label for="{{ r.sid }}" style="font-size: 15px; color: #3d494a">Starts at, single</label>
+<sc-if value="{{ r.canMove }}" hint-placeholder-val="{{ true }}"><input type="text" inputmode="numeric" id="{{ r.sid }}" value="{{ r.start }}" onChange="{{ r.type }}" onBlur="{{ r.commit }}" onKeyDown="{{ r.key }}" style="display: block; box-sizing: border-box; width: 100%; max-width: 190px; min-height: 44px; font: inherit; padding: 6px 10px; border: 1px solid #4d5a5b; border-radius: 6px; color: #14191a; background: #ffffff"></sc-if>
+<sc-if value="{{ r.fixed }}" hint-placeholder-val="{{ false }}"><div id="{{ r.sid }}" style="min-height: 44px; display: flex; align-items: center">$0</div></sc-if>
+<div style="font-size: 15px; color: #3d494a">{{ r.couple }}</div></div>
+<div style="flex: 0 0 96px"><sc-if value="{{ r.canMove }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ r.remove }}" aria-label="{{ r.removeLabel }}" style="font: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid #4d5a5b; border-radius: 6px; cursor: pointer; background: #ffffff; color: #14191a">Remove</button></sc-if></div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; border-top: 1px solid #d3dbda; padding: 16px 0 28px">
+<button type="button" onClick="{{ addOne }}" style="font: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid #4d5a5b; border-radius: 6px; cursor: pointer; background: #ffffff; color: #14191a">Add a bracket</button>
+<button type="button" onClick="{{ allUp }}" style="font: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid #4d5a5b; border-radius: 6px; cursor: pointer; background: #ffffff; color: #14191a">Raise every rate 1 point</button>
+<button type="button" onClick="{{ allDown }}" style="font: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid #4d5a5b; border-radius: 6px; cursor: pointer; background: #ffffff; color: #14191a">Lower every rate 1 point</button>
+</div>
+<h3 style="margin: 0 0 4px; font-size: 20px; line-height: 1.3">What it means for four sample households</h3>
+<p style="margin: 0 0 8px; font-size: 15px; color: #4d5a5b">Yearly federal income tax after credits, 2027. Below zero means the household gets a payment.</p>
+<sc-for list="{{ homes }}" as="h" hint-placeholder-count="4">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; border-top: 1px solid #d3dbda; padding: 10px 0"><span style="flex: 1 1 280px">{{ h.name }}</span><span style="flex: 0 1 280px">{{ h.before }} now, {{ h.after }} after</span><b style="flex: 0 0 110px; text-align: right">{{ h.diff }}</b></div>
+</sc-for>
+<p style="margin: 18px 0 0; font-size: 15px; color: #4d5a5b; max-width: 76ch">When you remove a bracket, its income is taxed at the rate just below. Couples' and single parents' brackets move in step with the single ones. Closing the yearly gap stops new borrowing. It does not pay off the debt already owed. Spending is held at CBO's projection, and interest savings are left out.</p>
+</section>
+</main>
+
+<footer style="border-top: 1px solid #d3dbda">
+<div style="max-width: 1120px; margin: 0 auto; padding: 24px 20px 40px; font-size: 15px; color: #4d5a5b">
+<p style="margin: 0 0 8px; max-width: 80ch">Sources: <a href="https://www.cbo.gov/publication/61986">CBO, summary for fiscal year 2026</a>. <a href="https://www.cbo.gov/publication/61882">CBO projections, February 2026</a>. <a href="https://www.gao.gov/products/gao-26-107529">GAO, Federal Debt Management, March 2026</a>. <a href="https://www.cbo.gov/budget-options/62984">CBO budget options, December 2026</a>.</p>
+<p style="margin: 0; max-width: 80ch">This is a teaching tool. It is not an official score, tax advice, or an argument for any policy.</p>
+</div>
+</footer>
+</div>
+</template>
+<script>
+// Small runtime so this mockup opens in any browser. It is not part of the design.
+// It fills {{ name }}, repeats <sc-for>, and shows or hides <sc-if>, then updates the page in place.
+class DCLogic { props = {}; setState(next) { Object.assign(this.state, next); draw(); } }
+
+class Component extends DCLogic {
+  state = { unit: 'thousand', year: 2026, b: [[10, 0], [12, 12800], [22, 52025], [24, 109125], [32, 208325], [35, 264550], [37, 661375]], draft: null };
+  renderVals() {
+    const s = this.state, SPENT = 7396;
+    const TEAL = '#007d68', BLUE = '#5f55b8', ORANGE = '#b84c08';
+    const btn = (on) => ({ on: on ? 'true' : 'false', bg: on ? '#0b4a4c' : '#ffffff', ink: on ? '#ffffff' : '#14191a' });
+    const money = (v) => s.unit === 'dollars' ? '$' + v.toLocaleString('en-US') + 'B' : '$' + (v / SPENT * 1000).toFixed(0);
+    const block = (fill) => ([name, v]) => ({ name, v, fill, amount: money(v) });
+    const row = (max, total, word) => ([name, v, what]) => ({ name, what, w: (v / max * 100).toFixed(1) + '%', amount: '$' + v.toLocaleString('en-US') + ' billion, ' + Math.round(v / total * 100) + '%' });
+    const deficits = [1775, 1992, 1887.2, 2079.7, 2019.7, 2200.6, 2285.7, 2439.4, 2780.7, 2818.5, 2779.0, 3115.4];
+    const debt = [99, 100, 102, 104, 106, 108, 110, 111, 114, 116, 118, 120];
+    const T = (v) => (v / 1000).toFixed(1);
+    const i = s.year - 2025;
+    // Prototype. Rate-only changes give the same answer as engine.js. Bracket starts are new and untested.
+    const RATES = [10, 12, 22, 24, 32, 35, 37], OUT = 8151.126, NOW = 6071.468;
+    const INC = [2231.90, 4399.57, 2503.43, 1483.95, 390.35, 631.33, 1697.33]; // fiscal 2028, by bracket
+    const RESP = { less: [0, 0, 0, .02, .02, .22, .22], mid: [0, 0, 0, .15, .15, .35, .35], more: [.15, .15, .15, .3, .3, .5, .5] };
+    const S27 = [0, 12800, 52025, 109125, 208325, 264550, 661375];
+    // IRS 2023: bracket starts, returns (millions), income in top bracket (billions); 2027 starts.
+    const G = [
+      { s: [0, 22000, 89450, 190750, 364200, 462500, 693750], n: [5.605996, 18.275359, 15.404306, 5.648377, .907859, .939085, .870941], i: [61.155129, 610.333802, 619.633646, 353.095825, 39.521237, 88.230693, 917.153948] },
+      { s: [0, 11000, 44725, 95375, 182100, 231250, 346875], n: [.367765, 1.521143, 1.147145, .4186, .048238, .044947, .049342], i: [2.046533, 25.904693, 22.276618, 12.258552, 1.160959, 2.337267, 50.852031] },
+      { s: [0, 15700, 59850, 95350, 182100, 231250, 578100], n: [5.358518, 8.073101, 1.832219, .980197, .126629, .160747, .033327], i: [41.591301, 136.179004, 26.050717, 29.738303, 2.504356, 16.361568, 31.298997] },
+      { s: [0, 11000, 44725, 95375, 182100, 231250, 578125], n: [11.948386, 26.721276, 15.020958, 4.37588, .560352, .743447, .14424], i: [61.041615, 408.91431, 286.418161, 130.796687, 12.113052, 72.600239, 160.402605] }
+    ];
+    const T27 = { single: S27, joint: [0, 25600, 104050, 218250, 416650, 529100, 793650], head: [0, 18250, 69650, 109100, 208300, 264550, 661350] };
+    const at = (x) => { let j = 6; while (j && x < S27[j]) j--; return j; };
+    const map = (x, to) => { const j = at(x); return j === 6 ? x / S27[6] * to[6] : to[j] + (x - S27[j]) / (S27[j + 1] - S27[j]) * (to[j + 1] - to[j]); };
+    // People above x (millions) and income taxed between the bracket's start and x (billions).
+    const curve = (g, j, x) => {
+      const above = (k) => g.n.slice(k).reduce((t, v) => t + v, 0), a = g.s[j];
+      if (j === 6) { const al = 1 + g.n[6] * a / 1000 / g.i[6]; return x === Infinity ? { N: 0, I: g.i[6], xN: 0 } : { N: g.n[6] * (a / x) ** al, I: g.i[6] * (1 - (a / x) ** (al - 1)), xN: x * g.n[6] * (a / x) ** al / 1000 }; }
+      const w = (g.s[j + 1] - a) / 1000, m = g.n[j], N0 = above(j), e = m / (m - g.i[j] / w), t = (x - a) / 1000 / w;
+      const N = N0 - m * t ** (e - 1);
+      return { N, I: w * (N0 * t - m * t ** e / e), xN: x * N / 1000 };
+    };
+    const base = RATES.map((_, j) => G.reduce((t, g) => t + curve(g, j, j === 6 ? Infinity : g.s[j + 1]).I, 0));
+    const added = (b, how) => {
+      const cuts = [...new Set([...S27, ...b.map((r) => r[1])])].sort((p, q) => p - q);
+      let t = 0;
+      cuts.forEach((lo, k) => {
+        const hi = cuts[k + 1] ?? Infinity, j = at(lo), old = RATES[j] / 100;
+        const now = b.filter((r) => r[1] <= lo).pop()[0] / 100;
+        if (now === old) return;
+        let inc = 0, group = 0;
+        for (const g of G) {
+          const p = curve(g, j, map(lo, g.s)), q = curve(g, j, hi === Infinity ? Infinity : map(hi, g.s));
+          inc += q.I - p.I; group += p.xN - q.xN + q.I - p.I;
+        }
+        // Income below lo is counted in xN, so group is all income of people who top out here.
+        t += INC[j] / base[j] * ((now - old) * inc + RESP[how][j] * Math.log((1 - now) / (1 - old)) * group * now);
+      });
+      return t;
+    };
+    const LAW = RATES.map((r, k) => [r, S27[k]]), b = s.b;
+    const add = added(b, 'mid'), ends = [added(b, 'less'), added(b, 'more'), add].sort((p, q) => p - q);
+    const total = NOW + add, short = OUT - total, scale = Math.max(OUT, total);
+    const B = (v) => (Math.round(v) < 0 ? '−$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US') + ' billion';
+    const D = (v) => (Math.round(v) < 0 ? '−$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US');
+    const W = (v) => (Math.max(0, v) / scale * 100).toFixed(2) + '%';
+    const same = (p) => JSON.stringify(p) === JSON.stringify(b);
+    const up = (n, from = 0) => LAW.map(([r, x], k) => [k >= from ? r + n : r, x]);
+    const levers = [['Reset', LAW], ['Every rate up 2 points', up(2)], ['Add 50% over $1 million', [...LAW, [50, 1000000]]], ['Remove the 12% bracket', LAW.filter((r) => r[0] !== 12)], ['One 22% rate for everyone', [[22, 0]]], ['Every rate up 18 points', up(18)]];
+    const moved = b.length !== 7 || b.some((r, k) => r[1] !== S27[k]);
+    const most = moved ? 99 : Math.max(...b.map((r, k) => Math.abs(r[0] - RATES[k])));
+    const spread = ' Our range for this setting is ' + B(ends[0]) + ' to ' + B(ends[2]) + '.';
+    const trust = same(LAW) ? ['How sure are we?', 'This box changes as you edit the brackets. It tells you when you have gone past what official estimates cover.']
+      : moved ? ['No CBO estimate for this', 'The CBO estimates we use only raise rates. Moving, adding, or removing brackets is our own rough estimate, and it has not been tested yet.' + spread]
+      : [0, 3, 5].some((k) => same(up(2, k))) ? ['Checked against CBO', 'CBO has published an estimate for this exact change, and ours is close to it.' + spread]
+      : most <= 2 ? ['Near what CBO has tested', 'CBO has not published this exact change, but it has published others about this size.' + spread]
+      : ['Beyond the CBO estimates we use', 'The CBO estimates we check against stop at 2 points. Treat this as a rough picture. The real result could fall outside our range.' + spread];
+    const set = (nb) => this.setState({ b: nb.sort((p, q) => p[1] - q[1]), draft: null });
+    const shift = (n) => () => set(b.map(([r, x]) => [Math.min(70, Math.max(0, r + n)), x]));
+    const freeSpot = () => { let x = 1000000; while (b.some((r) => r[1] === x)) x *= 2; return x; };
+    const commit = (k) => () => { const d = this.state.draft; if (!d || d.k !== k) return; const v = Math.round(Number(d.v.replace(/[^0-9.]/g, ''))); if (v >= 1 && v <= 1e9 && !b.some((r, m) => m !== k && r[1] === v)) set(b.map((r, m) => m === k ? [r[0], v] : r)); else this.setState({ draft: null }); };
+    const yMax = Math.max(50, ...b.map((r) => Math.ceil(r[0] / 10) * 10));
+    const X = (x) => Math.min(1000, Math.max(0, Math.log10(Math.max(x, 1e4) / 1e4) / 3 * 1000)), Y = (r) => 218 - r / yMax * 214;
+    const step = (p) => p.map(([r, x], k) => (k ? 'H' + X(x).toFixed(1) + 'V' : 'M0 ') + Y(r).toFixed(1)).join('') + 'H1000';
+    const CTC = 2300, taxOf = (p, h) => {
+      const inc = Math.max(0, h.w - h.ded), st = p.map((r) => map(r[1], T27[h.st]));
+      const t = p.reduce((sum, r, k) => sum + Math.max(0, Math.min(inc, st[k + 1] ?? Infinity) - st[k]) * r[0] / 100, 0);
+      const credit = Math.max(0, h.kids * CTC - Math.ceil(Math.max(0, h.w - (h.st === 'joint' ? 400000 : 200000)) / 1000) * 50), used = Math.min(credit, t);
+      return t - used - Math.min(credit - used, h.kids * 1800, Math.max(0, h.w - 2500) * .15) - h.eitc;
+    };
+    const HOMES = [['Single, no children, $40,000 in wages', { st: 'single', w: 40000, ded: 16600, kids: 0, eitc: 0 }], ['Single parent, two children, $45,000', { st: 'head', w: 45000, ded: 24925, kids: 2, eitc: 7552 - (45000 - 24660) * .2106 }], ['Married, two children, $95,000', { st: 'joint', w: 95000, ded: 33200, kids: 2, eitc: 0 }], ['Married, two children, $1,000,000', { st: 'joint', w: 1000000, ded: 33200, kids: 2, eitc: 0 }]];
+    return {
+      units: [['thousand', 'Per $1,000 spent'], ['dollars', 'Billions of dollars']].map(([id, label]) => ({ label, ...btn(s.unit === id), pick: () => this.setState({ unit: id }) })),
+      columns: [
+        { name: 'Money in', total: '', blocks: [
+          block(ORANGE)(['Borrowed', 1992]),
+          ...[['Individual income tax', 2846], ['Payroll tax', 1812], ['All other income', 745]].map(block(TEAL)) ] },
+        { name: 'Money out', total: '', blocks: [['Social Security', 1654], ['Interest', 1142], ['Medicare', 1069], ['Defense', 917], ['Medicaid', 723], ['Veterans', 416], ['Everything else', 1475]].map(block(BLUE)) }
+      ],
+      income: [
+        ['Individual income tax', 2846, 'Paid by people on wages, investments, and many small business profits. This is the tax our levers change.'],
+        ['Payroll tax', 1812, 'Taken out of paychecks and matched by employers. Most of it goes to Social Security and Medicare.'],
+        ['Corporate income tax', 381, 'Paid by corporations on their profits.'],
+        ['Tariffs and customs', 173, 'Collected from importers when goods enter the country. This is after large tariff refunds in 2026.'],
+        ['Everything else', 191, 'Taxes on things like gasoline and alcohol, estate taxes, fees, and fines.']
+      ].map(row(2846, 5403)),
+      spending: [
+        ['Social Security', 1654, 'Monthly payments to retired workers, people with disabilities, and their families.'],
+        ['Interest on the debt', 1142, 'Paid to the people, funds, and governments that hold Treasury debt. It covers past borrowing.'],
+        ['Medicare', 1069, 'Health coverage for people 65 and older and some people with disabilities. Premiums they pay are already subtracted.'],
+        ['Defense', 917, 'Defense Department spending on troops, equipment, operations, and research.'],
+        ['Medicaid', 723, 'The federal share of health coverage for people with low incomes. States pay the rest.'],
+        ['Veterans', 416, 'Disability payments, health care, and education for veterans.'],
+        ['Everything else', 1475, 'Food aid ($137 billion), education ($75 billion), housing ($68 billion), and everything from highways to courts to space.']
+      ].map(row(1654, SPENT)),
+      years: deficits.map((v, k) => {
+        const y = 2025 + k, on = y === s.year, real = k < 2;
+        return { t: T(v), short: '’' + String(y).slice(2), h: Math.round(v / 3115.4 * 210) + 'px', on: on ? 'true' : 'false', weight: on ? 700 : 400, bg: on ? '#e9efee' : 'transparent',
+          label: y + ', ' + (real ? 'actual' : 'projected') + ' deficit ' + T(v) + ' trillion dollars',
+          fill: real ? ORANGE : 'repeating-linear-gradient(135deg, #b84c08 0 3px, #ffffff 3px 8px)', pick: () => this.setState({ year: y }) };
+      }),
+      sel: { title: s.year + (i < 2 ? ', actual' : ', projected'), deficit: '$' + T(deficits[i]) + ' trillion', debt: debt[i] + '%' },
+      levers: levers.map(([name, p]) => ({ name, ...btn(same(p) && name !== 'Reset'), pick: () => set(p.map((r) => r.slice())) })),
+      addOne: () => set([...b, [b[b.length - 1][0], freeSpot()]]), allUp: shift(1), allDown: shift(-1),
+      rows: b.map(([rate, start], k) => {
+        const law = LAW.find((r) => r[1] === start), typing = s.draft && s.draft.k === k;
+        return { rate, rid: 'rate-' + k, sid: 'start-' + k, say: rate + ' percent', canMove: k > 0, fixed: k === 0,
+          was: !law ? 'New or moved' : law[0] === rate ? 'Same as today' : 'Today: ' + law[0] + '%',
+          start: typing ? s.draft.v : '$' + start.toLocaleString('en-US'), couple: k ? 'Married couples: ' + D(map(start, T27.joint)) : 'Everyone starts here',
+          removeLabel: 'Remove the ' + rate + '% bracket',
+          move: (e) => set(b.map((r, m) => m === k ? [Number(e.target.value), r[1]] : r)),
+          type: (e) => this.setState({ draft: { k, v: e.target.value } }), commit: commit(k), key: (e) => { if (e.key === 'Enter') commit(k)(); },
+          remove: () => set(b.filter((r, m) => m !== k)) };
+      }),
+      chart: { top: yMax + '%', mid: yMax / 2 + '%', old: step(LAW), line: step(b), fill: step(b) + 'V220H0Z', label: 'Tax rate by income. Your brackets: ' + b.map(([r, x]) => r + '% from ' + D(x)).join(', ') },
+      homes: HOMES.map(([name, h]) => { const p = taxOf(LAW, h), q = taxOf(b, h), d = Math.round(q) - Math.round(p); return { name, before: D(p), after: D(q), diff: d ? (d > 0 ? '+' : '') + D(d) : 'No change' }; }),
+      trust: { title: trust[0], text: trust[1] },
+      gap: {
+        headline: short > 0 ? 'Still borrowing $' + Math.max(1, Math.round(short / OUT * 1000)) + ' of every $1,000 spent' : 'Balanced. Money in now covers money out',
+        inText: B(total) + ' before borrowing', outW: W(OUT), baseW: W(NOW + Math.min(0, add)), addW: W(add), borrowW: W(short),
+        addEdge: add > 0 ? '2px solid #ffffff' : '0', borrowEdge: short > 0 ? '2px solid #ffffff' : '0',
+        added: add < 0 ? 'Lost from your changes: ' + B(-add) : 'Added by your changes: ' + B(add),
+        left: short > 0 ? 'Borrowed: ' + B(short) : 'Borrowed: $0. Left over: ' + B(-short)
+      }
+    };
+  }
+}
+
+const app = new Component(), root = document.getElementById('app'), template = document.getElementById('page').content;
+const EVENTS = { onclick: 'onclick', onchange: 'oninput', onblur: 'onblur', onkeydown: 'onkeydown' };
+const look = (path, scope) => path.trim().split('.').reduce((v, key) => v?.[key], scope);
+const whole = (text) => /^\{\{([^}]+)\}\}$/.exec(text.trim())?.[1];
+const fill = (text, scope) => text.replace(/\{\{([^}]+)\}\}/g, (_, p) => look(p, scope) ?? '');
+function build(node, scope) {
+  if (node.nodeType === 3) return [document.createTextNode(fill(node.data, scope))];
+  if (node.nodeType !== 1) return [];
+  const kids = (sc) => [...node.childNodes].flatMap((n) => build(n, sc));
+  if (node.localName === 'sc-for') return look(whole(node.getAttribute('list')), scope).flatMap((item) => kids({ ...scope, [node.getAttribute('as')]: item }));
+  if (node.localName === 'sc-if') return look(whole(node.getAttribute('value')), scope) ? kids(scope) : [];
+  const el = document.createElementNS(node.namespaceURI, node.localName);
+  for (const { name, value } of node.attributes) {
+    if (EVENTS[name]) el[EVENTS[name]] = look(whole(value), scope);
+    else el.setAttribute(name, fill(value, scope));
+  }
+  el.append(...kids(scope));
+  return [el];
+}
+function match(old, fresh) {
+  if (old.nodeType !== fresh.nodeType || old.localName !== fresh.localName) return old.replaceWith(fresh);
+  if (old.nodeType === 3) { if (old.data !== fresh.data) old.data = fresh.data; return; }
+  for (const { name } of [...old.attributes]) if (!fresh.hasAttribute(name)) old.removeAttribute(name);
+  for (const { name, value } of fresh.attributes) if (old.getAttribute(name) !== value) old.setAttribute(name, value);
+  for (const e of Object.values(EVENTS)) old[e] = fresh[e];
+  if (old.localName === 'input' && old.value !== fresh.getAttribute('value')) old.value = fresh.getAttribute('value');
+  matchKids(old, [...fresh.childNodes]);
+}
+function matchKids(parent, fresh) {
+  const old = [...parent.childNodes];
+  fresh.forEach((n, i) => (old[i] ? match(old[i], n) : parent.append(n)));
+  old.slice(fresh.length).forEach((n) => n.remove());
+}
+function draw() { const values = app.renderVals(); matchKids(root, [...template.childNodes].flatMap((n) => build(n, values))); }
+draw();
+</script>
+</body>
+</html>
