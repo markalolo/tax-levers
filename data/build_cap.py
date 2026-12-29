@@ -208,6 +208,13 @@ def health(rows, edition, start, top=None):
     return round(people * AVERAGE_PAY[year] * hpw / pay_above(rows, CAP[year]), 5)
 
 
+def affected_pay(rows, start, top=None):
+    """All the pay of those same people, for each dollar of pay above the old cap. Used only for the low end of the range."""
+    everyone = lambda z: workers_above(rows, z) * z + pay_above(rows, z)
+    cap = CAP[2018] if rows is rows18 else CAP[2025]
+    return round((everyone(start) - (everyone(top) if top else 0)) / pay_above(rows, cap), 4)
+
+
 def split(year):
     allc, allt, wc, wt, sc, st = COVERED[year]
     return {"sourceYear": year, "taxedShare": round(allt / allc, 5), "abovePerTaxedDollar": round((allc - allt) / allt, 5),
@@ -225,7 +232,7 @@ out = {
 G18 = pay_above(rows18, CAP[2018])
 OLD, LATE, NOW = LAWS
 s = split(2024)
-out["tests"]["December 2026, no cap"] = {**s, "shareOfAboveTaxed": 1, "healthPerAboveDollar": health(rows25, "Current", CAP[2025]),
+out["tests"]["December 2026, no cap"] = {**s, "shareOfAboveTaxed": 1, "healthPerAboveDollar": health(rows25, "Current", CAP[2025]), "affectedPayPerAboveDollar": affected_pay(rows25, CAP[2025]),
     "firstYearShare": first_year(rows25, CAP[2025]), "rates": {"all years": rates_for(NOW, CAP[2025])}}
 s = split(2016)
 keep = (0.9 - s["taxedShare"]) / (1 - s["taxedShare"])
@@ -234,12 +241,13 @@ top = NEW_CAP_2019 / CAP_2019 * CAP[2018]
 out["tests"]["December 2018, cap of $285,000"] = {**s, "shareOfAboveTaxed": round(1 - pay_above(rows18, top) / G18, 5),
     "capOurOwnRuleWouldGive": round(derived_cap, -3),
     "shareOfNewTaxFromPeopleAboveNewCap": round(workers_above(rows18, top) * (top - CAP[2018]) / (G18 - pay_above(rows18, top)), 4),
-    "firstYearShare": first_year(rows18, CAP[2018], top=top), "healthPerAboveDollar": health(rows18, "December 2018", CAP[2018], top),
+    "firstYearShare": first_year(rows18, CAP[2018], top=top), "healthPerAboveDollar": health(rows18, "December 2018", CAP[2018], top), "affectedPayPerAboveDollar": affected_pay(rows18, CAP[2018], top),
     "rates": {k: rates_for(k, CAP[2018], top) for k in (OLD, LATE)}}
 caps = cap_path()
 z = {y: 250000 / c * CAP[2018] for y, c in caps.items()}
 out["tests"]["December 2020, over $250,000"] = {**split(2018), "shareOfAboveTaxed": {y: round(pay_above(rows18, z[y]) / G18, 4) for y in z},
     "firstYearShare": first_year(rows18, z[2021]), "healthPerAboveDollar": {y: health(rows18, "December 2020", z[y]) for y in z},
+    "affectedPayPerAboveDollar": {y: affected_pay(rows18, z[y]) for y in z},
     "rates": {k: rates_for(k, z[y]) for k, y in ((OLD, 2023), (LATE, 2028))}}
 (HERE / "cap-inputs.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
 print(json.dumps(out["tests"], indent=1))

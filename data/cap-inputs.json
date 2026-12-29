@@ -18,6 +18,7 @@
    "selfEmployedShareOfAbove": 0.14501,
    "shareOfAboveTaxed": 1,
    "healthPerAboveDollar": 0.02962,
+   "affectedPayPerAboveDollar": 1.9442,
    "firstYearShare": 0.5761,
    "rates": {
     "all years": {
@@ -38,6 +39,7 @@
    "shareOfNewTaxFromPeopleAboveNewCap": 0.4538,
    "firstYearShare": 0.5484,
    "healthPerAboveDollar": 0.02684,
+   "affectedPayPerAboveDollar": 1.0896,
    "rates": {
     "2018 to 2025 law": {
      "single": 33.5,
@@ -82,6 +84,18 @@
     "2028": 0.0158,
     "2029": 0.01699,
     "2030": 0.0184
+   },
+   "affectedPayPerAboveDollar": {
+    "2021": 1.1186,
+    "2022": 1.1186,
+    "2023": 1.1807,
+    "2024": 1.2127,
+    "2025": 1.2446,
+    "2026": 1.2913,
+    "2027": 1.3329,
+    "2028": 1.3815,
+    "2029": 1.4313,
+    "2030": 1.4878
    },
    "rates": {
     "2018 to 2025 law": {
