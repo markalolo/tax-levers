@@ -1,6 +1,6 @@
 # Balancing Social Security by itself: plan for a new page
 
-**Where this stands:** Mark approved the plan on December 29, 2026. The fund math is written ([engine/trust-fund.js](../engine/trust-fund.js)). It passed test 1. Tests 2 and 3 have not been run. No page code yet. See "Results" in Part 3.
+**Where this stands:** Mark approved the plan on December 29, 2026. The fund math is written ([engine/trust-fund.js](../engine/trust-fund.js)). It passed tests 1 and 2. Test 3, on adding changes together, has not been run. No page code yet. See "Results" in Part 3.
 
 All sources were opened on December 29, 2026, unless marked "not confirmed."
 
@@ -348,7 +348,28 @@ Add the yearly effects. No correction for overlap, because no source gives one.
 - **Most of that is interest.** Ours is 1.0 to 2.4 billion a year lower than the Trustees', or 12.2 billion over the eight years. We have not worked out why, and we did not change the math.
 - **What this does not show.** It checks eight years under today's law. Changes that keep the fund going for decades are checked only by test 2.
 
-**Test 2:** not run yet. It needs the files below.
+**Test 2: pass, all 14.** Run once on December 29, 2026, with the math and rules from commit `f9a4546`. Nothing was adjusted, and the script needed no fix to read the files. The yearly tables were unopened for 13 of the 14. E1.1 was not blind.
+
+| Change | Our run-out year | Official | Worst year | Our January level then | Official |
+|---|---|---|---|---|---|
+| C1.4 | 2034 | 2034 | 2034 | 10.2 | 11 |
+| A1 | 2036 | 2036 | 2035 | 15.2 | 16 |
+| A3 | 2034 | 2034 | 2033 | 27.3 | 28 |
+| A6 | 2034 | 2034 | 2033 | 21.4 | 22 |
+| E2.1 | 2058 | 2058 | 2034 | 113.8 | 113 |
+| E2.2 | 2055 | 2055 | 2047 | 69.6 | 69 |
+| B3.8 | 2034 | 2034 | 2031 | 56.4 | 57 |
+| E3.1 | 2036 | 2036 | 2035 | 19.1 | 20 |
+| E1.4 | 2034 | 2034 | 2031 | 56.4 | 57 |
+| E1.10 | 2035 | 2035 | 2035 | 6.9 | 8 |
+| E1.1 | never | never | 2100 | 125.5 | 131 |
+| B7.2 | 2034 | 2034 | 2031 | 57.3 | 58 |
+| B7.5 | 2032 | 2032 | 2032 | 16.3 | 17 |
+| C1.2 | 2034 | 2034 | 2034 | 10.3 | 11 |
+
+- **"Worst year"** is the largest miss measured against the rule. Levels are percent of the year's cost.
+- **The closest call was E1.1,** the only change that keeps the fund going to 2100. We are 5.5 points low there, and the limit was 6.55 points.
+- **What this does not show:** whether changes can be added together. That is test 3.
 
 **Test 3:** not run yet. The adding math comes first.
 
