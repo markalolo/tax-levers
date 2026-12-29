@@ -8,57 +8,102 @@
 <script type="module" src="how.js"></script>
 </head>
 <body>
-<header class="band">
+<header class="band how">
   <h1>How this works</h1>
   <p>Where the numbers come from, how we tested them, and what they leave out.</p>
-  <nav><a href="index.html">Back to the sliders</a></nav>
+  <nav aria-label="On this site"><a href="index.html">Back to the home page</a></nav>
 </header>
 <main>
 <article class="band">
-  <h2>The method</h2>
-  <ol>
-    <li><b>Start with projected income.</b> The Congressional Budget Office (CBO) projects how much income will be taxed in each bracket from 2027 through 2036. We use those amounts directly. Income taxed at capital gains rates is left out.</li>
-    <li><b>Add who is in each bracket.</b> The IRS publishes how many people top out in each bracket and how much they earn. The latest year is 2023.</li>
-    <li><b>Multiply.</b> The change in a rate, times the income taxed at that rate, gives the change in revenue if nobody did anything differently.</li>
-    <li><b>Adjust for behavior.</b> When people keep less of each extra dollar, they tend to report a little less income. When they keep more, they report a little more. We apply this to people whose top bracket changed.</li>
-    <li><b>Line up the calendar.</b> The government's year runs October to September. A change that starts in January 2027 reaches only nine months of fiscal year 2027.</li>
-  </ol>
+  <nav aria-label="On this page"><ul>
+    <li><a href="#budget">The budget numbers</a></li>
+    <li><a href="#brackets">Added revenue from the brackets</a></li>
+    <li><a href="#responses">How strongly people respond</a></li>
+    <li><a href="#interest">Interest saved</a></li>
+    <li><a href="#tests">How we tested it</a></li>
+    <li><a href="#households">The sample households</a></li>
+    <li><a href="#limits">What this leaves out</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ul></nav>
 
-  <h2>How strongly people respond</h2>
+  <h2 id="budget">The budget numbers</h2>
+  <p>Money in, money out, the deficit, and the debt come from the Congressional Budget Office (CBO), February 2026. We copy them. We do not adjust them.</p>
+  <ul>
+    <li><b>Only 2025 is an actual result.</b> Everything from 2026 on is a projection. Fiscal year 2026 has ended and CBO has published the results, but we have not added them yet. They are different from the projection shown here.</li>
+    <li><b>Per $1,000 spent</b> means each amount, divided by that year’s total spending, times 1,000.</li>
+    <li><b>Medicare</b> is shown after premiums and other payments into the program. <b>Everything else</b> is CBO’s total less the other rows.</li>
+    <li><b>The debt</b> is what the government owes to the public at the end of the year. It leaves out what one part of the government owes another.</li>
+    <li><b>2028 is the balance year.</b> It is the first full year after a change that starts in January 2027. CBO’s 2028 spending includes about <span id="moved">some</span> of payments that move into that year because of the calendar. We leave them in, so the 2028 gap is that much larger.</li>
+  </ul>
+
+  <h2 id="brackets">Added revenue from the brackets</h2>
+  <ol>
+    <li><b>Start with projected income.</b> CBO projects how much income will be taxed in each of today’s brackets from 2027 through 2036. We use those amounts directly. Income taxed at capital gains rates is left out.</li>
+    <li><b>Work out where people are inside each bracket.</b> The IRS publishes how many people top out in each bracket and how much income they have there. The latest year is 2023. We draw a smooth curve through each bracket that matches both numbers. That is how we know what happens when a bracket starts somewhere new.</li>
+    <li><b>Cut income into pieces.</b> We cut at every old start and every new start. Each piece then has one old rate and one new rate.</li>
+    <li><b>Multiply.</b> The change in the rate, times the income in the piece, gives the change in revenue if nobody did anything differently.</li>
+    <li><b>Adjust for behavior.</b> When people keep less of each extra dollar, they tend to report a little less income. When they keep more, they report a little more. We apply this to people whose next dollar is taxed at a new rate.</li>
+    <li><b>Line up the calendar.</b> The government’s year runs October to September. A change that starts in January 2027 reaches only nine months of fiscal year 2027.</li>
+  </ol>
+  <p>The editor shows brackets for a single person in 2027. Brackets for couples, single parents, and married people who file separately move to the same position in their own brackets. Above today’s top bracket, couples start at 1.2 times the single amount. In later years, every start grows along with today’s brackets.</p>
+  <p>When you remove a bracket, its income is taxed at the rate just below.</p>
+
+  <h2 id="responses">How strongly people respond</h2>
   <p>A response of 0.25 means that if people keep 1 percent less of an extra dollar, they report 0.25 percent less income. A review of the research puts the best available estimates between 0.12 and 0.40 overall. It also reports that estimates are generally higher for people with higher incomes, though those differences are uncertain.</p>
-  <div class="scroll wide"><table>
-    <thead><tr><th scope="col">Top bracket</th><th scope="col">We use</th><th scope="col">Range</th></tr></thead>
+  <div class="scroll wide" tabindex="0" role="region" aria-label="Responses we use"><table>
+    <thead><tr><th scope="col">Today’s bracket</th><th scope="col">We use</th><th scope="col">Range</th></tr></thead>
     <tbody>
-      <tr><th scope="row">10, 12, and 22 percent</th><td>0</td><td>0 to 0.15</td></tr>
+      <tr><th scope="row">10, 12, and 22 percent, changes up to 2 points</th><td>0</td><td>0 to 0.15</td></tr>
+      <tr><th scope="row">10, 12, and 22 percent, large changes</th><td>0.11</td><td>0 to 0.25</td></tr>
       <tr><th scope="row">24 and 32 percent</th><td>0.15</td><td>0.02 to 0.30</td></tr>
       <tr><th scope="row">35 and 37 percent</th><td>0.35</td><td>0.22 to 0.50</td></tr>
     </tbody>
   </table></div>
-  <p>We chose the middle values by looking at CBO's December 2026 estimates, then rounding. The range around our results comes only from this response. It does not cover surprises in the economy or errors in the projections.</p>
+  <p>“Large” means the share people keep of an extra dollar changes by 20 percent or more. That is about 16 to 18 points for the bottom three brackets. Between 2 points and that size, the response rises in a straight line. Two studies support the general size. The exact shape is our judgment, and we have found no published estimate that tests it.</p>
+  <p>We chose the other middle values by looking at CBO’s December 2026 estimates, then rounding. The range around added revenue comes only from this response. It does not cover surprises in the economy or errors in the projections.</p>
 
-  <h2>How we tested it</h2>
-  <p>CBO publishes these estimates. The staff of the Joint Committee on Taxation makes them. We compared 10-year totals.</p>
-  <div id="tests" class="scroll wide"><p>Loading the comparison.</p></div>
+  <h2 id="interest">Interest saved</h2>
+  <p>When the deficit is smaller, the government borrows less and later pays less interest. When it is larger, it pays more. For each year, we take the borrowing avoided so far, add half of that year’s added revenue, and multiply by CBO’s projected average interest rate on the debt. The interest saved also lowers later borrowing.</p>
+  <p>We work this out separately for the middle, low, and high revenue estimates. So the range covers how people respond to taxes. <b>It does not cover interest rates turning out different from CBO’s projection.</b> Much less borrowing could also lower interest rates. We leave that out.</p>
+
+  <h2 id="tests">How we tested it</h2>
+  <p>We compared our 10-year totals with published estimates. A test is “blind” if we set the method and the pass rule before seeing the answer.</p>
+
+  <h3>Changing the rates, against CBO</h3>
+  <p>CBO publishes these estimates. The staff of the Joint Committee on Taxation makes them.</p>
+  <div id="cbo-tests" class="scroll wide" tabindex="0" role="region" aria-label="Rate changes compared with CBO"><p>Loading the comparison.</p></div>
   <p>The 2024 rows are the real test, because we did not use them to set anything. We ran the model on the projections CBO was using then. Our earlier version, with one response for everyone, came closer on those two rows but missed the 2026 estimate for the top two rates by 10 percent. We chose this version because it stays close on all five.</p>
-  <p>There is no 2024 estimate for the top two rates alone, so that match has not been tested independently. CBO's estimates are all increases of 1 or 2 points. Rate cuts, larger changes, and changes to a single bracket have not been checked against a published estimate.</p>
+  <p>There is no 2024 estimate for the top two rates alone, so that match has not been tested independently. CBO’s estimates are all increases of 1 or 2 points. We have not checked rate cuts, larger changes, or changes to a single rate against a published estimate.</p>
 
-  <h2>The sample households</h2>
-  <p>These use the 2027 brackets, standard deductions, and credits from the IRS. Each household has only wages, takes the standard deduction, and is under 65. Children are under 17. We hold income the same before and after. We count the child tax credit and the earned income credit. We do not count Social Security, Medicare, state taxes, or the newer deductions for things like tips, overtime, and car loans.</p>
+  <h3>Moving and adding brackets, against two other groups</h3>
+  <p>CBO’s options do not move or add brackets, so we used the Penn Wharton Budget Model and the Tax Foundation. <b>This was not a blind test.</b> We saw their totals while planning. We set the method and the pass rule before our run, and changed nothing after it. The rule was to be within 20 percent of Penn Wharton on the first two rows.</p>
+  <div id="bracket-tests" class="scroll wide" tabindex="0" role="region" aria-label="Bracket changes compared with other groups"><p>Loading the comparison.</p></div>
+  <p>The first two rows pass. The Tax Foundation’s second row uses a 40% rate, so it gets its own run. <b>The last row was not graded, and we run far too high on it.</b> The further above $1 million a bracket starts, the higher we run. Both groups’ numbers fall below our range there, so the range does not cover the doubt.</p>
+  <p><b>Big changes to the lower brackets have not been tested.</b> That includes one flat rate or removing the 12% bracket. We have found no published estimate to compare with. A narrow range there does not mean we are sure.</p>
 
-  <h2>What this leaves out</h2>
+  <h3>Interest, against CBO</h3>
+  <p>CBO publishes scenarios that show how a change in spending would change interest. We fed in the change and compared our interest with CBO’s. The rule was to be within 10 percent on each blind row.</p>
+  <div id="interest-tests" class="scroll wide" tabindex="0" role="region" aria-label="Interest compared with CBO"><p>Loading the comparison.</p></div>
+  <p>We run about 2 percent high each time. The largest scenario is about 300 billion dollars of interest. Balancing the budget would save far more than that. <b>We have not tested changes that big.</b></p>
+
+  <h2 id="households">The sample households</h2>
+  <p>These use the 2027 brackets, standard deductions, and credits from the IRS, with your brackets in place of today’s. Each household has only wages, takes the standard deduction, and is under 65. Children are under 17. We hold income the same before and after. We count the child tax credit and the earned income credit. We do not count Social Security, Medicare, state taxes, or the newer deductions for things like tips, overtime, and car loans.</p>
+
+  <h2 id="limits">What this leaves out</h2>
   <ul>
-    <li>The makeup of each bracket is from 2023, before the 2025 tax law. CBO's income projections include that law.</li>
+    <li>Spending changes. This version changes taxes only.</li>
+    <li>The mix of people and the spread of income inside each bracket are from 2023, before the 2025 tax law. CBO’s income projections include that law.</li>
     <li>Effects on the size of the whole economy.</li>
-    <li>Interest on the debt. A smaller deficit would lower it, and a larger one would raise it.</li>
-    <li>The alternative minimum tax, and how credits change what the government collects.</li>
-    <li>People moving income from one year to another to avoid a higher rate.</li>
+    <li>The alternative minimum tax, capital gains, and how credits change what the government collects.</li>
+    <li>People moving income from one year to another, or keeping income just under a new bracket.</li>
+    <li>Interest rates changing because the government borrows more or less.</li>
   </ul>
 
-  <h2>Sources</h2>
-  <ul id="sources"></ul>
+  <h2 id="sources">Sources</h2>
+  <ul id="source-list"></ul>
 
-  <h2>Your privacy</h2>
-  <p>All the math runs in your browser. There are no accounts, and this site does not collect information about you. A shared link holds only the slider settings.</p>
+  <h2 id="privacy">Your privacy</h2>
+  <p>All the math runs in your browser. There are no accounts, and this site does not collect information about you. A shared link holds only the brackets.</p>
 </article>
 </main>
 <footer class="band"><p>This is a teaching tool. It is not an official score, tax advice, or an argument for any policy.</p></footer>
