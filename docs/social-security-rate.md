@@ -53,3 +53,14 @@ Other levers use 15 percent. That is too loose here, because leaving the offset 
 - No current estimate exists to test against. CBO's December 2026 edition does not include raising the existing rate.
 - CBO's new payroll tax option (62995) is context only. Employees pay all of it, so it cannot test the offset, and it has no earnings cap.
 - In CBO's 2018 table, the 1 point row prints 74.8 for 2026. The years then add to 710.4, not the printed 715.5. CBO's PDF has the same number. We keep it as printed and test on the printed total.
+
+## Details settled before the run
+
+The data and code were committed together with this section, before any comparison.
+
+- Both older projections list Social Security separately, so both editions are tested. CBO's files are in `data/raw/cbo`, and `data/build_payroll.py` turns them into `data/payroll-baselines.json`.
+- Social Security tax is by fiscal year and CBO's marginal rates are by calendar year. Each fiscal year uses the rate for the same-numbered calendar year.
+- The flat offsets (14.3 and 10 percent) come off the whole increase, because JCT's 14.3 percent is measured that way.
+- For the low end, the share of an extra dollar that workers keep falls by the full points added. The 0.15 response applies to all taxed earnings, and the income lost is taxed as in step 4.
+- The September 2020 projection has Social Security tax falling from 965.4 billion in 2020 to 898.3 in 2021. We use it as published.
+- The unit tests check the wage formula against JCT's own worked example for a $10,000 worker.
