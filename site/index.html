@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax levers</title>
+<meta name="description" content="Move the seven federal income tax rates and see the estimated change in revenue, the deficit, and what sample households pay.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#levers">Skip to the sliders</a>
+<header class="band">
+  <h1>Tax levers</h1>
+  <p>Move the federal income tax rates. See what changes for the government and for six sample households.</p>
+  <nav><a href="how-it-works.html">How this works</a></nav>
+</header>
+
+<main>
+<section class="band result" aria-labelledby="result-title">
+  <div>
+    <h2 id="result-title">Federal revenue over 10 years, 2027 to 2036</h2>
+    <p id="headline" class="headline">Loading</p>
+    <p id="range" class="range">&nbsp;</p>
+  </div>
+  <p id="live" class="hidden" role="status"></p>
+</section>
+
+<div class="band two">
+  <section id="levers" aria-labelledby="levers-title" tabindex="-1">
+    <h2 id="levers-title">Income tax rates</h2>
+    <p>Each rate applies only to income inside its bracket. Changes start January 1, 2027.</p>
+    <h3 id="presets-title">Try a change CBO has scored</h3>
+    <div id="presets" class="buttons" role="group" aria-labelledby="presets-title"></div>
+    <h3>Or set your own</h3>
+    <div id="sliders"></div>
+    <p id="caution" class="caution" hidden>A change of more than 2 points is less certain. CBO's scored examples, which we checked against, are all 2-point increases.</p>
+    <div class="buttons">
+      <button id="reset" type="button">Reset</button>
+      <button id="share" type="button">Copy link to these settings</button>
+    </div>
+    <p id="share-status" role="status"></p>
+  </section>
+
+  <div>
+    <section aria-labelledby="cbo-title">
+      <h2 id="cbo-title">Compared with CBO</h2>
+      <div id="cbo"></div>
+    </section>
+    <section aria-labelledby="year-title">
+      <h2 id="year-title">Year by year</h2>
+      <div id="chart"></div>
+      <details><summary>See the yearly numbers</summary><div class="scroll" id="year-table"></div></details>
+    </section>
+    <section aria-labelledby="deficit-title">
+      <h2 id="deficit-title">The deficit</h2>
+      <div id="deficit"></div>
+    </section>
+  </div>
+</div>
+
+<section class="band" aria-labelledby="homes-title">
+  <h2 id="homes-title">What six sample households pay</h2>
+  <p>Federal income tax for 2027, after the child tax credit and the earned income credit. These are examples, not real people. All income is from wages, everyone is under 65, and children are under 17.</p>
+  <div id="homes"></div>
+  <p class="note">Income is held the same before and after, so these amounts have no range. Social Security, Medicare, and state taxes are not included.</p>
+</section>
+</main>
+
+<footer class="band">
+  <p>This is a teaching tool. It is not an official score, tax advice, or an argument for any policy. <a href="how-it-works.html">Sources, method, and limits</a></p>
+</footer>
+<noscript><p class="band">This page does its math in your browser, so it needs JavaScript turned on.</p></noscript>
+</body>
+</html>
