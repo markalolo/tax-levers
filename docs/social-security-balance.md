@@ -1,16 +1,16 @@
 # Balancing Social Security by itself: plan for a new page
 
-**Where this stands:** research and plan only. No engine or page code is written, and no math has been run. **Waiting for Mark's decisions**, listed next.
+**Where this stands:** Mark approved the plan on December 29, 2026. The fund math is written ([engine/trust-fund.js](../engine/trust-fund.js)). No page code yet. Test results are under "Results" in Part 3.
 
 All sources were opened on December 29, 2026, unless marked "not confirmed."
 
-## Decisions for Mark
+## Mark's decisions, December 29, 2026
 
-1. **Design.** Recommended: Design B, built in two steps. Step 1 shows official estimates for one change at a time. Step 2 lets people combine changes, and only goes live if our adding passes a test.
-2. **Benefit changes.** Recommended: include them. `PLAN.md` leaves spending changes out of this version, so this needs a yes. A page with only tax changes would show only part of the choices.
-3. **No range on each change.** The site's rule is a range with every estimate. Social Security's actuaries publish none for these changes. Recommended: say so on the page, as we do for the corporate rate, and show the official range for the run-out date instead.
-4. **A higher tax rate together with a cap change.** The home page keeps these apart, because a higher rate would also apply to the newly taxed pay ([combining.md](combining.md)). Recommended: block that pair in step 2, unless adding passes on a letter from the actuaries that has both.
-5. **Data files.** The list is near the end. Nothing has been downloaded.
+1. **Design B, in two steps.** Step 1 shows official estimates for one change at a time. Step 2 lets people combine changes, and only goes live if our adding passes its test.
+2. **Benefit changes are included.** The home page still changes taxes only.
+3. **No range on each change.** Social Security's actuaries publish none, and the page says so. It shows the official range for the run-out date instead.
+4. **A higher tax rate and a cap change cannot be picked together,** unless a test supports it. The home page keeps these apart too, because a higher rate would also apply to the newly taxed pay ([combining.md](combining.md)).
+5. **Social Security's tables may be downloaded.** The first ones are in [data/raw/ssa](../data/raw/ssa/SOURCES.md).
 
 # Part 1: the facts
 
@@ -226,7 +226,7 @@ The first and third rows follow CBO. The second and fourth are our reasoning.
 
 The story, then a table of official estimates. Nothing to add up. Simple and fully official. But people cannot try to close the gap, so it falls short of what Mark asked for.
 
-### B. Pick changes and see how long full benefits last (recommended)
+### B. Pick changes and see how long full benefits last (chosen)
 
 The same story, then five groups of choices using the actuaries' own yearly tables.
 
@@ -258,7 +258,7 @@ Any tax rate, any cap, any retirement age, with our own formulas. The most freed
 
 ## Should benefit changes be on the page?
 
-**Yes, we recommend it.**
+**Yes. Mark approved this on December 29, 2026.** The reasons:
 
 - Money in and money out both decide when the fund runs out. Showing only taxes would suggest that taxes are the only answer.
 - The official estimates already exist, so this needs no spending math of our own.
@@ -271,18 +271,42 @@ This page does not need our formula. The actuaries publish the cap changes with 
 
 # Part 3: the math and its tests
 
-**Nothing here has been run.** Step 1 needs no math. Step 2 needs these two pieces.
+Step 1 of the page needs no math of ours. Step 2 needs these two pieces.
 
 ## Piece 1: how long the fund lasts
 
-For each calendar year:
+**Final method, written before any run.** The code is in [engine/trust-fund.js](../engine/trust-fund.js). It covers both funds combined, by calendar year.
 
-1. **Money in and out.** Add each chosen change's effect on the income rate and the cost rate to today's law. Multiply by projected taxed pay for that year.
-2. **Interest rate.** This year's trust fund interest factor over last year's, from [table VI.G1](https://www.ssa.gov/OACT/TR/2026/lr6g1.html).
-3. **Fund at year end:** last year's fund with a full year of interest, plus the year's gap with half a year of interest.
-4. **Run-out year:** the first year the fund ends below zero.
+Start with 2,561.3 billion at the end of 2025. Then for each year from 2026 to 2100:
 
-Start from 2,561.3 billion at the end of 2025. First confirm the note that defines the interest factor. We did not read it.
+1. **Money in and money out.** Take today's income rate and cost rate, and add the change's effect on each. Multiply by projected taxed pay.
+2. **Interest.** This year's interest rate, times the fund at the start of the year plus half of the year's gap. The gap is money in less money out.
+3. **Fund at the end of the year:** the start, plus the gap, plus the interest.
+4. **Run-out year:** the first year the fund ends below zero. The math stops there.
+
+The **January level** is the fund at the start of the year, as a percent of that year's cost.
+
+### Getting the interest rate from the factor
+
+The Trustees do not print a yearly rate in these tables. They print a factor that builds up over time. Our first plan was to divide each year's factor by the last one. **That was wrong,** and note c on [table VI.G1](https://www.ssa.gov/OACT/TR/2026/lr6g1.html) shows why. It says:
+
+- The factor builds up the fund's effective yield, with half a year of interest in each row for that row's year.
+- The effective yield is the interest earned, divided by everything that was exposed to interest: the fund, and all money in and out during the year.
+
+So each row is a mid-year value. Dividing one row by the last mixes half of last year's rate with half of this year's. Instead:
+
+- Keep a running total of interest built up to January 1. It starts at 1 on January 1, 2026.
+- This year's factor is that total, times 1 plus half of this year's rate. Solve for the rate.
+- Then grow the total by the full rate, and go to the next year.
+
+The same definition gives step 2. Money that comes in through the year is exposed for half of it on average.
+
+**Two parts are our reading, not the note's words:**
+
+- **The total is 1 on January 1, 2026.** The note does not say so. The report values everything as of that date.
+- **Half a year's interest means half the rate.** It could mean the square root of a full year's growth. At these rates, the two differ by about 0.03 percent or less.
+
+**We chose this from the definition,** before running it and without comparing it with the published fund. The factors are rounded to four decimals, so single-year rates are slightly rough.
 
 ## Piece 2: adding changes
 
@@ -292,15 +316,50 @@ Add the yearly effects. No correction for overlap, because no source gives one.
 
 | Test | Compare with | Pass | Blind? |
 |---|---|---|---|
-| **1. Today's law** | Fund at each year end, 2026 to 2033, and the run-out year | Within 1 percent of that year's cost, and 2034 exactly | **No.** Numbers are in this page. |
-| **2. One change at a time** | The run-out year and the fund level each January, for all 14 | Same run-out year on all 14, or no run-out where they show none. Fund level within 5 points, or 5 percent if larger, in every year before it runs out | **Yes for 13,** if their yearly tables stay unopened. **No for E1.1.** |
+| **1. Today's law** | The fund at each year end, 2026 to 2033, and the run-out year | Every year within 1 percent of that year's cost, and 2034 exactly | **No.** The numbers are in this page. |
+| **2. One change at a time** | The run-out year and the January level, for all 14 | Same run-out year on all 14, or no run-out where they show none. January level within 5 points, or within 5 percent of theirs if that is larger, in every year | **Yes for 13,** if their yearly tables stay unopened until this is committed. **No for E1.1.** |
 | **3. Adding changes** | Actuaries' letters that show each change alone and all together | Our sum within 10 percent of their combined 75-year effect, on every letter | **Yes,** if the letters stay unopened until then |
 
-- **Close:** test 2 has run-out years no more than one year off, or test 3 is within 20 percent. Stop and discuss. Do not adjust.
+- **Years compared in test 2:** 2026 through 2100, or through the run-out year if there is one. The January level that year still counts, because the fund has money in January. If the two run-out years differ, we compare through the earlier one.
+- **Test 1 has only pass or miss.** On a miss, stop. Do not adjust.
+- **Close, for test 2:** every January level is within the limit, but a run-out year is one year off. **Close, for test 3:** within 20 percent. Stop and discuss. Do not adjust.
 - **Fail:** anything worse. Step 2 does not go live.
 - **Test 2 is only partly blind.** We have seen the 75-year effect of all 14, though not the run-out years. It also checks only the fund math, because the yearly effects come from the same tables.
-- **To keep test 2 blind, run it before step 1 is built.** Step 1 loads the same tables. So the fund math must be committed before those 13 tables are opened.
 - **The run-out year for a combination has no full test.** Test 3 checks the 75-year effect only. Tests 2 and 3 together make the year likely, but do not prove it. If a letter gives a combined run-out year, report it beside ours. If none does, step 2 shows only the share of the 75-year gap.
+- **To repeat them:** `node tests/compare-social-security.js 1`, or `2`.
+
+### Results
+
+- **Test 1:** not run yet.
+- **Test 2:** not run yet. It needs the files below.
+- **Test 3:** not run yet. The adding math comes first.
+
+### Files for test 2
+
+One file for each change: `data/raw/ssa/provisions/run<NNN>.csv`, with the number as in the web address (`run099.csv` keeps its zero).
+
+- **First line, exactly:** `year,cost_rate,income_rate,balance,fund_level,change_cost_rate,change_income_rate,change_balance`
+- **76 rows,** 2026 to 2101, in the same column order as the web page. The 2101 row is saved but not used, because taxed pay ends in 2100.
+- **Units:** all are percent of taxed pay under today's law, except `fund_level`. That is the fund on January 1 as a percent of the year's cost.
+- **Copy numbers as printed,** without commas or percent signs. After the fund runs out, copy whatever mark is printed for the level.
+
+And one file, `summary.csv`, from the "Summarized Estimates" line at the bottom of each page:
+
+- **First line, exactly:** `run,code,cost_rate,income_rate,actuarial_balance,runs_out,change_cost_rate,change_income_rate,change_actuarial_balance`
+- **14 rows.** `run` keeps its zero (`099`). `runs_out` is the year, or `N/A` as printed.
+
+| Code | Run | Code | Run | Code | Run |
+|---|---|---|---|---|---|
+| E1.1 | 202 | E3.1 | 180 | B7.5 | 210 |
+| E1.4 | 195 | C1.2 | 099 | A1 | 113 |
+| E1.10 | 201 | C1.4 | 101 | A3 | 115 |
+| E2.1 | 137 | B3.8 | 159 | A6 | 116 |
+| E2.2 | 149 | B7.2 | 209 | | |
+
+The script checks every file before it shows any result. The columns come from the one table we have opened, E1.1.
+
+## Test 3, for later
+
 - **Test 3 is the one that matters.** It should include letters with benefit cuts, retirement age, and yearly raises together, not only tax changes. Letters on proposals by Ribble (2016), Johnson (2016), and the Bipartisan Policy Center (October 2016) use these kinds of changes. Newer ones include [Hirono, August 2025](https://www.ssa.gov/OACT/solvency/MHirono_20250807.pdf), [Moore, May 2025](https://www.ssa.gov/OACT/solvency/GMoore_20250520.pdf), and [Larson, July 2023](https://www.ssa.gov/OACT/solvency/JLarson_20230712.pdf).
 - **What test 3 cannot show.** The letters use older projections, so they test adding, not our totals.
 - **Already seen:** pages 8 and 9 of the Moore letter, which describe its Table A but do not give the values. Pick the final list of letters, and commit it, before opening any.
@@ -322,21 +381,19 @@ A slider between the official rates may be possible later. It would need its own
 
 ## Data files needed
 
-**None downloaded.** Mark approves each one first.
-
-| File | Source | Size | Needed for |
+| File | Source | Needed for | Where it stands |
 |---|---|---|---|
-| `SingleYearTRTables_TR2026.xlsx` | [SSA single-year tables](https://www.ssa.gov/OACT/TR/2026/lrIndex.html) | Unknown | Step 1: chart, yearly money in and out. Step 2: taxed pay, interest |
-| `table_run202.html` (E1.1) and 13 more like it, one for each change | [SSA provisions](https://www.ssa.gov/OACT/solvency/provisions/index.html) | About 11 KB for the first. Others unknown | Step 1 |
-| `62556-2026-Long-Term-Social-Security-Projections.xlsx` | [CBO 62556](https://www.cbo.gov/publication/62556) | 106.7 KB | Step 1: CBO's yearly numbers. CBO refused our scripted request for its size, so Mark would need to download it in Chrome |
-| Actuaries' letters, about six PDFs | [SSA proposals](https://www.ssa.gov/OACT/solvency/index.html) | Unknown | Step 2, test 3 only |
+| Three single-year tables: rates, taxed pay and interest, and dollars | [SSA single-year tables](https://www.ssa.gov/OACT/TR/2026/lrIndex.html) | Step 1 chart, tests 1 and 2 | Saved in `data/raw/ssa`. They replace the Excel file |
+| 14 yearly tables and `summary.csv` | [SSA provisions](https://www.ssa.gov/OACT/solvency/provisions/index.html) | Step 1, test 2 | To be saved after the fund math is committed |
+| `62556-2026-Long-Term-Social-Security-Projections.xlsx`, 106.7 KB | [CBO 62556](https://www.cbo.gov/publication/62556) | CBO's yearly numbers, if the page shows them | Not saved. CBO blocks scripts, so it has to be downloaded in Chrome |
+| Actuaries' letters, about six PDFs | [SSA proposals](https://www.ssa.gov/OACT/solvency/index.html) | Test 3 only | Leave unopened until the adding math is committed |
 
 The retirement fund's yearly dollars (table IV.A1) are on a web page and can be copied by hand with a source link.
 
 ## Not confirmed, or not opened
 
 - **Bot check, stopped there:** the Congressional Research Service report "Social Security: What Would Happen If the Trust Funds Ran Out?" It covers how the spending law would apply. **Mark can open** [congress.gov/crs-product/RL33514](https://www.congress.gov/crs-product/RL33514) in Chrome and look for the part on the Antideficiency Act. CBO already covers the main point, so this does not hold anything up.
-- **Not opened:** the CBO workbook, the Excel tables, and 13 of the 14 yearly tables. The 13 were left closed on purpose, for test 2.
+- **Not opened when the fund math was committed:** the CBO workbook, and 13 of the 14 yearly tables. The 13 were left closed on purpose, for test 2.
 - **Partly read:** CBO's options 17, 18, and 49 are long. We read the parts used here, not the last alternatives on each page. For the cap with added benefits, we read "5 years later" and "11 years later" but not the notes that give the exact years.
 - **No number in this page comes only from a search summary.**
 
@@ -365,14 +422,13 @@ The retirement fund's yearly dollars (table IV.A1) are on a web page and can be 
 
 ## Build order
 
-1. Mark decides the five points at the top.
-2. Mark approves the files. Save the single-year tables with source, year, and date.
-3. Commit the fund math, tests 1 and 2, and their pass rules. **Do this before opening the 13 yearly tables.**
-4. Save the 14 yearly tables. Run tests 1 and 2 once, and record the result.
-5. Build step 1: the story, the chart, and one change at a time. Check every number against the source by test. Step 1 does not depend on the fund math passing.
-6. Show Mark, on a phone. Publish after a yes.
-7. Commit the adding math, test 3, and the list of letters.
-8. Open the letters, run once, and record the result, pass or fail. Stop for Mark.
-9. If all three tests pass and Mark agrees, turn on combining.
+1. Commit the fund math, tests 1 and 2, and their pass rules, before opening the 13 yearly tables.
+2. Run test 1 once and record the result.
+3. Save the 14 yearly tables. Run test 2 once and record the result.
+4. Build step 1: the story, the chart, and one change at a time. Check every number against the source by test. Step 1 does not depend on the fund math passing.
+5. Show Mark, on a phone. Publish after a yes.
+6. Commit the adding math, test 3, and the list of letters.
+7. Open the letters, run once, and record the result, pass or fail. Stop for Mark.
+8. If all three tests pass and Mark agrees, turn on combining.
 
 **Yearly upkeep:** a new Trustees report usually comes out by summer, and the actuaries then update their estimates. All of the page's numbers must change together.
