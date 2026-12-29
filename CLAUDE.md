@@ -1,0 +1,56 @@
+# Tax levers
+
+A free public website that teaches how federal income and spending work, and lets people change taxes to see what it takes to close the gap. It is a teaching tool, not an official score, tax advice, or an argument for any policy.
+
+## Start here
+
+1. Read `PLAN.md`. It has the stages, the decisions Mark has made, and what is out of scope.
+2. Read the page in `docs/` for the part you are working on.
+3. Work only on the stage or part Mark asked for.
+
+## Testing the math
+
+These rules matter more than speed.
+
+- Before any run against a published estimate, write down and commit the method, the pass rule, and the math.
+- After seeing the results, do not adjust the math to fit. Record the result, including a fail, and stop for Mark's review.
+- If Mark approves another try, label it "second try, after seeing the answers."
+- Say so when a test is not blind.
+- Never invent or fill in a missing number. If a source can't be reached, stop and say so.
+- Store every input number with its source link, year, and retrieval date. Never edit files in `data/raw/`.
+
+## Decisions already made
+
+Do not reopen these unless Mark asks.
+
+- Income tax rates use version C. See `docs/math-update.md`.
+- The Social Security rate uses version E. See `docs/social-security-rate.md`.
+- The Social Security earnings cap shows CBO's numbers only, with no slider. `engine/cap.js` failed its test and is not used on the site.
+- The corporate rate slider goes from 21 to 23 percent and scales CBO's number, using `engine/corporate-cbo.js`. `engine/corporate.js` failed its test and is not used on the site.
+- Couples' brackets move in tandem with single ones.
+
+## Code
+
+- Plain HTML, CSS, and JavaScript modules. No framework, no build step, and no added packages.
+- Everything runs in the browser. No accounts, server code, or visitor data.
+- `engine/` holds the math, with no page code or file loading in it. `site/` holds the pages.
+- `assets/budget-page-mockup.html` is a reference for Stages 5 and 6, not site code. Its math for moved, added, and removed brackets is untested.
+- The site must work on a phone, by keyboard, and with a screen reader.
+- `npm test` runs all the tests. Run it before every commit.
+- `npm run compare` compares the income tax math with CBO.
+- To view the site, serve the repo's top folder with a local web server and open `/site/`. Opening the file directly won't load the data.
+
+## Writing
+
+This covers the site, the docs, and messages to Mark.
+
+- Plain language and short sentences. No em-dashes.
+- Neutral wording. Say "raises" or "lowers," never "fair" or "unfair."
+- Say "deficit" for one year's gap and "debt" for the total owed.
+- Show a range with every estimate, and say plainly when no official estimate exists.
+
+## Git
+
+- Start each piece of work on a new branch from the latest `main`. Open a pull request when it is done and stop for Mark's review. Do not merge it yourself.
+- Mark is new to Git. When he needs to do something, give him the exact commands and say what he should see.
+- When a decision is made, record it in `PLAN.md` or `docs/` in the same pull request, so a new session can pick it up.
