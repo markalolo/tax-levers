@@ -80,8 +80,8 @@ function showCbo(result, match, changed) {
 
 function showYears(result, match) {
   const years = Object.keys(result.byYear);
-  const low = estimate(inputs, changes, { response: RESPONSE.high }).byYear;
-  const high = estimate(inputs, changes, { response: RESPONSE.low }).byYear;
+  const low = estimate(inputs, changes, { response: RESPONSE.more }).byYear;
+  const high = estimate(inputs, changes, { response: RESPONSE.less }).byYear;
   const rows = years.map((y) => ({
     y, ours: result.byYear[y].total,
     ends: [low[y].total, high[y].total].sort((a, b) => a - b),
