@@ -1,7 +1,7 @@
 // Compares our starting amount, before the offset, with JCT's figure for 2016.
 // Run with: node tests/check-start-2016.js
 import { readFileSync } from "node:fs";
-import { onEarnings } from "../engine/payroll.js";
+import { HEALTH_RESPONSE, benefitShiftLoss, onEarnings, selfEmploymentLoss } from "../engine/payroll.js";
 
 const d = JSON.parse(readFileSync(new URL("../data/payroll-start-2016.json", import.meta.url)));
 const start = (tax) => onEarnings(tax / 0.124, 1, 0).beforeOffset;
@@ -30,3 +30,13 @@ const show = (name, ssCut, allCut) =>
   console.log(`${name.padEnd(24)} Social Security ${(employees * ssCut * 1340).toFixed(1)}%, the rest ${(employees * allCut * (2.9 + taxRate * 100) * 100).toFixed(1)}%`);
 show("Offset as we have it:", simple, simple);
 show("With the cap fix:", (1 - atCap) * below, (1 - atCap) * below + atCap * above);
+
+// The whole 2016 estimate with and without the shift toward benefits. JCT: 55.4 after the offset.
+const { health, wages } = JSON.parse(readFileSync(new URL("../data/payroll-benefit-shift.json", import.meta.url))).healthAndWages["2016 check"];
+const earnings = (all - d.federalEmployerShareFiscal2016.value) / 0.124;
+const base = onEarnings(earnings, 1, taxRate), self = selfEmploymentLoss(earnings, 1, taxRate);
+for (const [name, r] of [["D, no shift", 0], ["E, with the shift", HEALTH_RESPONSE]]) {
+  const shift = benefitShiftLoss(earnings, 1, taxRate, r, health / wages);
+  const total = base.total - self.payrollTax - self.incomeTax - shift;
+  console.log(`${name.padEnd(24)} offset ${(((shift - base.offset) / base.beforeOffset) * 100).toFixed(1)}%, JCT 14.3%   after offset ${total.toFixed(1)}, JCT 55.4: ${pct(total, 55.4)}`);
+}

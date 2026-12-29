@@ -1,10 +1,10 @@
 # Social Security payroll rate lever
 
-**Where this stands:** close to CBO, not a pass.
+**Where this stands:** the model is now within 2.4 percent of CBO on all four rows, but we reached that on a second try, after seeing CBO's answers. The first try's grade is **close**, and that is the fair one.
 
 - **First try, version C:** 3.6 to 7.1 percent above CBO on the 10-year totals. Mark reviewed it and kept it.
 - **Second try, version D:** adds two self-employment rules from the tax code. 2.4 to 5.8 percent above CBO. One of four rows still misses the 5 percent mark. Mark reviewed it and chose to add version E's shift.
-- **Now, version E:** D plus a shift toward untaxed health benefits, at the middle of a published range. Chosen after seeing CBO's answers. Not run yet.
+- **Now, version E:** D plus a shift toward untaxed health benefits, at the middle of a published range. 0.7 percent below to 2.4 percent above CBO. It fits JCT's 2016 offset worse than D does. Mark has not reviewed this result yet.
 
 ## Written before any comparison with CBO
 
@@ -258,3 +258,35 @@ The range works as before: its high end uses the flat 10 percent offset and its 
 ### Rule
 
 The same three checks as before. If E meets them all, we will say it **meets the marks on a second try, after seeing the answers**. We will not call it a pass. The first try's grade stays **close**.
+
+## Results of the third run
+
+Run once, after the method and code were committed (`b042bbf`). Nothing was adjusted. Versions C and D and both ends of E came out the same as before.
+
+10-year totals in billions, with the miss against CBO:
+
+| Test | CBO | C. First try | D | **E. The model** | Range for E |
+|---|---|---|---|---|---|
+| 2020 edition, 1 point | 711.9 | 755.4 (+6.1%) | 747.2 (+5.0%) | **723.9 (+1.7%)** | 655.3 to 757.9 |
+| 2020 edition, 2 points | 1,406.0 | 1,505.2 (+7.1%) | 1,488.2 (+5.8%) | **1,440.3 (+2.4%)** | 1,298.5 to 1,514.0 |
+| 2018 edition, 1 point | 715.5 | 741.0 (+3.6%) | 732.9 (+2.4%) | **710.4 (-0.7%)** | 643.6 to 743.4 |
+| 2018 edition, 2 points | 1,422.1 | 1,476.4 (+3.8%) | 1,459.9 (+2.7%) | **1,413.5 (-0.6%)** | 1,275.2 to 1,485.0 |
+
+E is within 5 percent on all four, closer than A on all four, and CBO is inside its range on all four. It **meets the marks on a second try, after seeing the answers**.
+
+### One check that goes the other way
+
+We ran this after the results, because the same table was our reason for leaving out the earnings cap fix. For 1 point in 2016, using `node tests/check-start-2016.js`:
+
+| | Offset | After the offset, billions |
+|---|---|---|
+| JCT | 14.3% | 55.4 |
+| D, no shift | 14.0% | 56.2 (+1.5%) |
+| E, with the shift | 16.6% | 54.5 (-1.7%) |
+
+D's offset is close to JCT's. E's is larger. JCT's 2016 formula keeps benefits at a fixed share of wages, so it has no shift in it, while CBO says the later estimates do count one. That could explain the gap, but it is not proven. The other possibility is that E's shift makes up for some different error.
+
+### Still not explained
+
+- The 2020 edition runs about 2 to 3 points higher than the 2018 edition.
+- Our estimates still rise a little against CBO after 2025 in the 2020 edition.

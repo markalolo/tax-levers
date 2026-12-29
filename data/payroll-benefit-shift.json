@@ -13,6 +13,7 @@
   "urls": ["https://fred.stlouisfed.org/data/B4923C1A027NBEA", "https://fred.stlouisfed.org/data/A4102C1A027NBEA"],
   "units": "billions of dollars, last updated 2026-09-30",
   "yearRule": "Last full calendar year before each edition or projection was published",
+  "2016 check": {"year": 2016, "health": 684.812, "wages": 8102.227},
   "December 2018": {"year": 2017, "health": 722.082, "wages": 8485.016},
   "December 2020": {"year": 2019, "health": 801.727, "wages": 9337.004},
   "Current": {"year": 2025, "health": 1027.929, "wages": 12999.012}
