@@ -103,6 +103,8 @@ The last sentence keeps two decisions in place: the earnings cap shows CBO's num
 
 ### Come back to this: a Social Security cap formula that works
 
+**Looked at again on December 29, 2026. Decided by Mark: no third try for now, and the site keeps CBO's numbers.** No source we found says how much pay CBO expects to move away from the tax, or what tax that pay still owes. Reopen this only if a source for those sizes turns up. The research is at the end of docs/social-security-cap.md. It also lists estimates we have kept unseen, so do not open those.
+
 For now, the site shows CBO's numbers for the earnings cap. We still want our own formula that passes its test. This is about lever 2 only. The payroll rate lever (lever 1) keeps its formula.
 
 What to work out next time, with details in docs/social-security-cap.md:
@@ -208,6 +210,10 @@ Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a refere
 3. Each approved change goes live automatically.
 
 **Online since December 29, 2026, at https://tax-levers.mark-db1.workers.dev.** Mark deployed it. Not tried on a real phone yet, and the address has not been shared. Every push to `main` now goes public, so show Mark the result and wait for a yes before each push. The settings are in `wrangler.jsonc`, `_redirects`, and `.assetsignore`, which lists every file that becomes public. When a page starts loading a new file, add it there. `npm test` fails if the list and the pages don't match. Mark's steps are in docs/going-live.md.
+
+## Next: a page about balancing Social Security by itself
+
+Asked for by Mark on December 29, 2026. The research and plan are in docs/social-security-balance.md, along with the decisions it needs from Mark. No page or engine code until those are made.
 
 ## Not in this version
 

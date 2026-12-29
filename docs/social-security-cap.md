@@ -229,7 +229,7 @@ The engine has both versions. D is still the default, because neither one is rea
 
 Mark reopened this question for research. Nothing in the engine changed. All sources here were read on December 29, 2026. No new or changed version was run against CBO's numbers, with one slip that is described under "What we have seen."
 
-**Recommendation: do not try a third time now. Keep CBO's published numbers on the site.**
+**Recommendation: do not try a third time now. Keep CBO's published numbers on the site.** Mark agreed on December 29, 2026.
 
 - The biggest missing pieces are how much pay moves away from the tax and what tax the moved pay still owes. No source we found gives the sizes CBO and the Joint Committee on Taxation (JCT) use. We would have to guess, and we already know which guess brings us closer.
 - The good match on the two older rows is weaker proof than it looked. See finding 1.
