@@ -4,7 +4,7 @@
 
 - **First try, version C:** 3.6 to 7.1 percent above CBO on the 10-year totals. Mark reviewed it and kept it.
 - **Second try, version D:** adds two self-employment rules from the tax code. 2.4 to 5.8 percent above CBO. One of four rows still misses the 5 percent mark. Mark reviewed it and chose to add version E's shift.
-- **Now, version E:** D plus a shift toward untaxed health benefits, at the middle of a published range. 0.7 percent below to 2.4 percent above CBO. It fits JCT's 2016 offset worse than D does. Mark has not reviewed this result yet.
+- **Now, version E:** D plus a shift toward untaxed health benefits, at the middle of a published range. 0.7 percent below to 2.4 percent above CBO. Part of the improvement could be hiding a starting amount that is too high. Mark has not reviewed this result yet.
 
 ## Written before any comparison with CBO
 
@@ -227,7 +227,7 @@ It also sets aside a rule we wrote for the second try, that a piece goes in only
 
 ### What the study says
 
-[Gruber and Lettau](https://www.nber.org/papers/w8021), November 2000. Payroll records from 48,605 workplaces, 1983 to 1995.
+[Gruber and Lettau](https://www.nber.org/papers/w8021), November 2000. A government survey of what 48,605 workplaces paid for wages and benefits, 1983 to 1995. Page numbers are the ones printed on the pages.
 
 - **The range is the authors' own conclusion** (page 23). It comes from three versions of their math, which give 0.66, 0.84, and 0.99 (page 42).
 - **They do not name a best value.** The middle, 0.825, is our pick.
@@ -274,7 +274,7 @@ Run once, after the method and code were committed (`b042bbf`). Nothing was adju
 
 E is within 5 percent on all four, closer than A on all four, and CBO is inside its range on all four. It **meets the marks on a second try, after seeing the answers**.
 
-### One check that goes the other way
+### Checking E against JCT's 2016 table
 
 We ran this after the results, because the same table was our reason for leaving out the earnings cap fix. For 1 point in 2016, using `node tests/check-start-2016.js`:
 
@@ -284,7 +284,20 @@ We ran this after the results, because the same table was our reason for leaving
 | D, no shift | 14.0% | 56.2 (+1.4%) |
 | E, with the shift | 16.6% | 54.5 (-1.7%) |
 
-D's offset is close to JCT's. E's is larger. JCT's 2016 formula keeps benefits at a fixed share of wages, so it has no shift in it, while CBO says the later estimates do count one. That could explain the gap, but it is not proven. The other possibility is that E's shift makes up for some different error.
+**D is the version that should match this table, and it does.** JCT keeps benefits at a fixed share of wages for the offset (pages 6 and 7). It says the table leaves out all other changes in behavior, and so differs from its revenue estimates (page 13, footnote 16). CBO says its estimates do count the shift. So the shift belongs on top of D's offset. The table cannot tell us if E's size for it is right.
+
+### The main doubt
+
+Our starting amount was 2.1 percent above JCT's in 2016. If it is that much too high in every year, the results would be:
+
+| Test | D | E |
+|---|---|---|
+| 2020 edition, 1 point | +2.8% | -0.4% |
+| 2020 edition, 2 points | +3.7% | +0.3% |
+| 2018 edition, 1 point | +0.3% | -2.8% |
+| 2018 edition, 2 points | +0.5% | -2.7% |
+
+D would then be within 5 percent on all four with no shift at all. E would be too, but would not be clearly better. So the four CBO rows do not prove that E's shift is the right size. This is arithmetic from one year, not a new version or a grade.
 
 ### Still not explained
 
