@@ -142,7 +142,7 @@ function showSure(sure, effect) {
     checked: "CBO has published an estimate for this exact change. See it next to ours under “Over 10 years.”",
     near: "CBO has not published this exact change. It has published others about this size.",
     beyond: "The CBO estimates we check against are all increases of 1 or 2 points. Treat this as a rough picture. The real result could fall outside our range.",
-    noEstimate: "The CBO estimates we use only raise rates. They do not move, add, or remove brackets. We did compare two changes at high incomes with the Penn Wharton Budget Model. Both set a 39.6% rate, one starting near $550,000 and one at $1 million. We came within 20 percent on each. Other changes have not been checked.",
+    noEstimate: "The CBO estimates we use only raise rates. They do not move, add, or remove brackets. We did compare two changes at high incomes with the Penn Wharton Budget Model. Both set a 39.6% rate, one starting near $550,000 and one at $1 million. We came within 20 percent on each. It was not a blind test, because we had seen their totals first. Other changes have not been checked.",
   }[sure.level];
   const extra = [];
   if (sure.cut) extra.push("<b>Part of this change lowers a rate.</b> We have not checked any rate cut against a published estimate.");
@@ -210,6 +210,7 @@ function update({ rebuild = false } = {}) {
   showTenYears(effect, match, changed);
   const settings = toHash(brackets, starts, law.taxYear);
   examples().forEach(([, b], i) => $("examples").children[i].setAttribute("aria-pressed", toHash(b, starts, law.taxYear) === settings));
+  $("problem").hidden = true;
   $("done").textContent = $("add-error").textContent = "";
   $("add-start").removeAttribute("aria-invalid");
   clearTimeout(speak);
