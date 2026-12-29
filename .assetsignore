@@ -9,6 +9,9 @@
 !/site/style.css
 !/site/app.js
 !/site/how.js
+!/site/social-security.html
+!/site/social-security.js
+!/site/social-security-words.js
 !/site/overview.js
 !/site/state.js
 !/site/format.js
@@ -42,3 +45,4 @@
 !/data/payroll-assumptions.json
 !/data/payroll-baselines.json
 !/data/payroll-benefit-shift.json
+!/data/social-security-page.json

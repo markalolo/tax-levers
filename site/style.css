@@ -153,6 +153,45 @@ tbody th small { display: block; color: var(--soft); font-size: 14px; }
 summary { cursor: pointer; padding: 10px 0; }
 .note { color: var(--soft); font-size: 15px; margin-top: 12px; }
 
+/* The Social Security page */
+.columns { display: flex; gap: 4px; align-items: flex-end; max-width: 760px; margin: 12px 0; font-size: 14px; }
+.columns div { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.columns i { width: 72%; max-width: 40px; background: var(--in); border-radius: 4px 4px 0 0; }
+.steps .grid { stroke: var(--rule); stroke-width: 1; }
+.steps .cross { stroke: var(--soft); stroke-width: 1; }
+.steps .money-in, .steps .was-in { stroke: var(--in); stroke-width: 2.5; }
+.steps .money-out, .steps .was-out { stroke: var(--out); stroke-width: 2.5; }
+.steps .was-in, .steps .was-out { stroke-width: 1.5; stroke-dasharray: 5 5; }
+#today-chart { max-width: 760px; }
+.lines-key { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 8px 0; padding: 0; font-size: 15px; }
+.lines-key li::before { content: ""; display: inline-block; width: 22px; margin-right: 8px; vertical-align: 4px; border-top: 3px solid var(--in); }
+.lines-key .money-out::before, .lines-key .was-out::before { border-color: var(--out); }
+.lines-key .was-in::before, .lines-key .was-out::before { border-top-width: 2px; border-top-style: dashed; }
+.readout { font-size: 15px; margin: 6px 0 12px; font-variant-numeric: tabular-nums; }
+.tall { max-height: 420px; overflow: auto; }
+table.short { max-width: 620px; margin-bottom: 12px; }
+table.words { max-width: 860px; }
+table.words :is(th, td) { text-align: left; }
+.bullets { max-width: 72ch; }
+.bullets li { margin-bottom: 8px; }
+.picks fieldset { border: 0; border-top: 1px solid var(--rule); margin: 16px 0 0; padding: 12px 0 0; }
+.picks legend { float: left; width: 100%; padding: 0; font: 600 19px/1.15 var(--serif); }
+.picks legend + p { clear: both; margin: 0; padding-top: 4px; }
+.picks label { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 48px; padding: 8px 12px; margin-top: 8px; border: 1px solid var(--soft); border-radius: 6px; cursor: pointer; }
+.picks label:hover { border-color: var(--in); }
+.picks label:has(:checked) { background: var(--field); border-color: var(--field); color: #fff; }
+.picks label:has(:focus-visible) { outline: 3px solid var(--gap); outline-offset: 3px; }
+.picks input { width: 20px; height: 20px; margin: 0; accent-color: var(--in); }
+.picks input:focus-visible { outline: none; }
+#changes :is(input, button, a, summary, h3) { scroll-margin-top: 190px; }
+.alone { opacity: .85; font-size: 15px; }
+.measures { margin: 0 0 12px; }
+.measures div { border-top: 1px solid var(--rule); padding: 8px 0; }
+.measures dt { font-size: 15px; color: var(--soft); }
+.measures dd { margin: 0; }
+.measures b { display: block; }
+button:disabled { opacity: .6; cursor: default; }
+
 footer { border-top: 1px solid var(--rule); }
 article.band > * { max-width: 72ch; }
 article h2 { margin-top: 36px; }
@@ -174,6 +213,6 @@ article .wide { max-width: 860px; }
   .rows li > button { align-self: start; margin-top: 26px; }
   form.add { grid-template-columns: minmax(0, 1fr) auto; }
   form.add label { grid-column: 1 / -1; }
-  #gap-chart { gap: 1px; font-size: 11px; }
+  #gap-chart, .columns { gap: 1px; font-size: 11px; }
   th, td { padding-left: 8px; }
 }

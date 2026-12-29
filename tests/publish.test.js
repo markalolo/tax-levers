@@ -1,4 +1,4 @@
-// What Cloudflare would publish: exactly the files the two pages load, and nothing else.
+// What Cloudflare would publish: exactly the files the pages load, and nothing else.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -10,7 +10,7 @@ const lines = (path) => read(path).split(/\r?\n/).filter((line) => line && !line
 
 // Starts at the pages and follows every link, script, import, and data file.
 function loadedByPages() {
-  const found = new Set(), waiting = ["site/index.html", "site/how-it-works.html"];
+  const found = new Set(), waiting = ["site/index.html", "site/how-it-works.html", "site/social-security.html"];
   while (waiting.length) {
     const path = waiting.pop();
     if (found.has(path)) continue;

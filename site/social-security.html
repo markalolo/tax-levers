@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long can Social Security pay full benefits? Tax levers</title>
+<meta name="description" content="When Social Security’s trust funds are projected to run out, what happens then, and what single changes would do.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="social-security.js"></script>
+</head>
+<body>
+<a class="skip" href="#changes">Skip to the changes</a>
+<header class="band">
+  <p class="brand">Tax levers</p>
+  <nav aria-label="On this site">
+    <a href="index.html">Home page</a>
+    <a href="#after">When it runs out</a>
+    <a href="#changes">Try a change</a>
+    <a href="#deficit">The whole deficit</a>
+    <a href="#method">How we got this</a>
+  </nav>
+</header>
+
+<main>
+<p id="problem" class="band caution" role="alert" hidden></p>
+
+<section class="band" id="answer" aria-labelledby="answer-title">
+  <h1 id="answer-title">How long can Social Security pay full benefits?</h1>
+  <p class="lead">The retirement fund is projected to run out in late <b data-fact="trustees.retirementRunsOut">2032</b>. Benefits would not stop. The money coming in would cover about <b><span data-fact="trustees.retirementPays">78</span> percent</b> of them.</p>
+  <p>Social Security has two trust funds. One pays for retirement and survivors. The other pays for disability, and it is not projected to run out through 2100. If a new law combined them, both together would run out in <span data-fact="trustees.combinedRunsOut">2034</span>.</p>
+  <p>These are projections, so the dates could change. Social Security’s Trustees publish a range:</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Range for the run-out years"><table class="short">
+    <caption>Year the money is projected to run out, Trustees, June 2026</caption>
+    <thead><tr><th scope="col">Fund</th><th scope="col">Worse case</th><th scope="col">Best estimate</th><th scope="col">Better case</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Retirement fund</th><td data-fact="range.retirementEarly">2031</td><td data-fact="trustees.retirementRunsOut">2032</td><td data-fact="range.retirementLate">2035</td></tr>
+      <tr><th scope="row">Both, if combined</th><td data-fact="range.combinedEarly">2032</td><td data-fact="trustees.combinedRunsOut">2034</td><td data-fact="range.combinedLate">2048</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The Trustees also ran 5,000 simulations. In 95 percent of them, both funds together run out between <span data-fact="range.simulatedEarly">2032</span> and <span data-fact="range.simulatedLate">2039</span>.</p>
+</section>
+
+<section class="band" id="money" aria-labelledby="money-title" tabindex="-1">
+  <h2 id="money-title">Money in and money out</h2>
+  <p>Most money in is payroll tax. Most money out is benefits. More is going out than coming in, so Social Security is using up its savings. All the numbers in this part are for both funds together, under today’s law.</p>
+
+  <h3>What is left in the funds</h3>
+  <p class="note">Trillions of dollars at the end of each calendar year. These are projections.</p>
+  <div id="fund-chart" class="columns" aria-hidden="true"></div>
+  <details><summary>See the dollars for each year</summary><div class="scroll" id="fund-table" tabindex="0" role="region" aria-label="Dollars in, dollars out, and what is left"></div></details>
+
+  <h3>Money in and money out, through 2100</h3>
+  <p class="note">For each $100 of pay that owes the tax. We call this “taxed pay.” Interest on the funds is left out.</p>
+  <div id="today-chart"></div>
+  <details><summary>See the numbers for each year</summary><div class="scroll tall" id="today-table" tabindex="0" role="region" aria-label="Money in and money out for each year under today’s law"></div></details>
+  <p class="note"><a href="#method">How we got this</a></p>
+</section>
+
+<section class="band" id="after" aria-labelledby="after-title" tabindex="-1">
+  <h2 id="after-title">What happens when a fund runs out</h2>
+  <p><b>Payroll taxes keep coming in, so benefits do not stop.</b> The money coming in would no longer cover all of them.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Share of benefits the money coming in would cover"><table class="short">
+    <caption>Share of scheduled benefits the money coming in would cover, Trustees</caption>
+    <thead><tr><th scope="col">Fund</th><th scope="col">When it runs out</th><th scope="col">In 2100</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Retirement fund</th><td><span data-fact="trustees.retirementPays">78</span>%</td><td><span data-fact="trustees.retirementPays2100">62</span>%</td></tr>
+      <tr><th scope="row">Both, if combined</th><td><span data-fact="trustees.combinedPays">83</span>%</td><td><span data-fact="trustees.combinedPays2100">65</span>%</td></tr>
+    </tbody>
+  </table></div>
+  <h3>What the law says</h3>
+  <ul class="bullets">
+    <li>Benefits can be paid only from the trust funds.</li>
+    <li>After a fund runs out, Social Security would not have legal authority to pay full benefits on time.</li>
+    <li>People would still have a legal right to their full scheduled benefits.</li>
+  </ul>
+  <h3>What the law does not say</h3>
+  <p>The Social Security Act does not say how payments should change. They could be delayed, lowered, or both, for some people or for everyone. So we can’t say what any one person would get.</p>
+  <p class="note">The points about the law are from the <a href="https://www.cbo.gov/publication/62890">Congressional Budget Office (CBO), December 2026</a>.</p>
+</section>
+
+<section class="band" id="changes" aria-labelledby="changes-title" tabindex="-1">
+  <h2 id="changes-title">What would a change do?</h2>
+  <p>Pick one change at a time. Each result is an official estimate by Social Security’s actuaries. We copy it and do not adjust it. The order of the choices means nothing.</p>
+
+  <div class="result" role="group" aria-label="Result">
+    <p id="headline" class="headline">Loading</p>
+    <p id="result-more" class="range">&nbsp;</p>
+    <p class="range alone">Retirement fund alone, under today’s law: late <span data-fact="trustees.retirementRunsOut">2032</span>.</p>
+  </div>
+  <p id="live" class="hidden" role="status"></p>
+
+  <div class="sure" role="group" aria-labelledby="dates-title">
+    <h3 id="dates-title">Why two dates, <span data-fact="trustees.retirementRunsOut">2032</span> and <span data-fact="trustees.combinedRunsOut">2034</span>?</h3>
+    <p><b><span data-fact="trustees.retirementRunsOut">2032</span> is the date for the retirement fund alone.</b> That is the one that counts under today’s law, because the two funds can’t share money.</p>
+    <p><b><span data-fact="trustees.combinedRunsOut">2034</span> is the date for both funds together.</b> The actuaries publish yearly tables for these changes only that way, so the results here use it. Under today’s law, the retirement fund alone would run out sooner. They do not publish that date for each change.</p>
+  </div>
+
+  <div class="two">
+    <form id="picks" class="picks" aria-label="Pick one change"><p>Loading the changes.</p></form>
+
+    <section aria-labelledby="detail-title" class="beside-chart">
+      <h3 id="detail-title">Today’s law</h3>
+      <p id="why"></p>
+      <dl id="measures" class="measures"></dl>
+      <h4>Money in and money out</h4>
+      <p class="note">For each $100 of taxed pay, both funds together.</p>
+      <div id="change-chart"></div>
+      <h4>How full the funds are each January</h4>
+      <p class="note">Percent of that year’s cost. At 100%, the funds could pay for one full year.</p>
+      <div id="level-chart"></div>
+      <details><summary>See the numbers for each year</summary><div class="scroll tall" id="change-table" tabindex="0" role="region" aria-label="Numbers for each year with this change"></div></details>
+      <div id="official"></div>
+      <div class="buttons">
+        <button type="button" id="reset">Back to today’s law</button>
+        <button type="button" id="share">Copy link to this change</button>
+      </div>
+      <p id="done" class="done" role="status"></p>
+    </section>
+  </div>
+
+  <h3>How to read the results</h3>
+  <ul class="bullets">
+    <li><b>The 75-year gap</b> is the average shortfall from 2026 to 2100. Under today’s law it is <span data-today="shortfall75">4.42</span>% of taxed pay.</li>
+    <li><b>A change can close much of that gap and still leave the run-out year the same.</b> Many changes start small and grow. The funds run out before most of the money arrives.</li>
+    <li><b>Closing the 75-year gap is not the whole story.</b> A gap can remain in 2100 and grow after that. So we show the gap in 2100 too.</li>
+    <li><b>Don’t add two results together.</b> Changes affect each other, and run-out years can’t be added at all. This version shows one change at a time.</li>
+    <li><b>There is no range for a single change,</b> because the actuaries do not publish one. The <a href="#answer">range for the run-out years</a> at the top shows how uncertain the projections are.</li>
+  </ul>
+</section>
+
+<section class="band" id="cbo" aria-labelledby="cbo-title" tabindex="-1">
+  <h2 id="cbo-title">What CBO projects</h2>
+  <p>The Congressional Budget Office makes its own projections. <b>Do not mix them with the numbers above.</b> CBO expects a different population and economy, and it counts by the government’s year, October to September.</p>
+  <ul class="bullets">
+    <li><b>The retirement fund</b> runs out in fiscal year <span data-fact="cbo.retirementRunsOut">2032</span>.</li>
+    <li><b>Both funds, if combined,</b> run out in fiscal year <span data-fact="cbo.combinedRunsOut">2033</span>.</li>
+    <li><b>The money coming in</b> would cover about <span data-fact="cbo.retirementPays2033">74</span> percent of retirement benefits in 2033 and about <span data-fact="cbo.retirementPays2100">60</span> percent in 2100.</li>
+    <li><b>The 75-year gap</b> is <span data-fact="cbo.shortfall75">4.6</span>% of taxed pay.</li>
+  </ul>
+  <details><summary>See what CBO says some changes would do</summary><div class="scroll" id="cbo-table" tabindex="0" role="region" aria-label="CBO’s estimates of some changes"></div></details>
+  <p>For removing the cap without added benefits, the actuaries’ effect is <span id="cap-ssa">2.55</span> and CBO’s is <span id="cap-cbo">3.0</span>. We do not know exactly why they differ.</p>
+</section>
+
+<section class="band" id="deficit" aria-labelledby="deficit-title" tabindex="-1">
+  <h2 id="deficit-title">This is not the whole deficit</h2>
+  <p>Our <a href="index.html">home page</a> shows the deficit for the whole government. This page shows one program. They overlap, but closing one gap does not close the other.</p>
+  <ul class="bullets">
+    <li><b>Social Security already adds to the deficit.</b> Leaving out interest, CBO puts its gap at $<span data-fact="cbo.gapBillions2026">243</span> billion in fiscal year 2026 and more than $<span data-fact="cbo.gapBillions2036">600</span> billion in 2036.</li>
+    <li><b>The trust funds hold Treasury securities.</b> Social Security has a legal claim on that money. To pay it, the Treasury has to use taxes or borrowing.</li>
+    <li><b>The home page assumes full benefits are always paid.</b> The law tells CBO to project them that way, even after a fund runs out. If payments were limited to the money coming in, deficits would be smaller than CBO projects.</li>
+  </ul>
+  <div class="scroll" tabindex="0" role="region" aria-label="How changes affect Social Security and the whole deficit"><table class="words">
+    <thead><tr><th scope="col">Change</th><th scope="col">Social Security’s funds</th><th scope="col">The whole deficit</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Move general tax money into the funds</th><td>Last longer</td><td>No change right away</td></tr>
+      <tr><th scope="row">Raise income tax rates*</th><td>Little change</td><td>Smaller</td></tr>
+      <tr><th scope="row">Raise the Social Security tax rate or the cap</th><td>Last longer</td><td>Smaller, but by less, because income tax falls</td></tr>
+      <tr><th scope="row">Lower scheduled benefits*</th><td>Last longer, if it starts soon enough</td><td>Smaller</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">*These two rows are our own reasoning. The other two follow CBO. The home page has a slider for the <a href="index.html#payroll-title">Social Security tax rate</a>. It measures the deficit, so its numbers are not the ones on this page.</p>
+</section>
+
+<section class="band" id="method" aria-labelledby="method-title" tabindex="-1">
+  <h2 id="method-title">How we got this</h2>
+  <ul class="bullets">
+    <li><b>We copy the numbers.</b> The run-out years, yearly rates, fund levels, and 75-year effects are the Trustees’ and actuaries’ own. They use the 2026 Trustees report and its best estimate.</li>
+    <li><b>We work out two simple things.</b> The share of the gap closed is the change’s 75-year effect, divided by <span data-today="shortfall75">4.42</span>. The fund level under today’s law is the money left at the end of the year before, divided by the year’s cost.</li>
+    <li><b>The estimates count some changes in behavior.</b> The actuaries assume people respond to tax changes, and that employers’ part of a higher tax comes out of pay.</li>
+    <li><b>We chose 14 changes</b> from a much longer official list. Two of them raise benefits. The full list is linked below.</li>
+  </ul>
+  <h3>What this leaves out</h3>
+  <ul class="bullets">
+    <li>Results for the retirement fund alone with each change.</li>
+    <li>Which people would pay more or get less.</li>
+    <li>Effects on the size of the whole economy.</li>
+    <li>What happens after 2100.</li>
+    <li>Medicare, which has its own trust fund.</li>
+    <li>Other kinds of changes, such as taxing benefits differently, covering more workers, or investing the funds in stocks.</li>
+  </ul>
+  <h3>Sources</h3>
+  <ul id="source-list" class="bullets"></ul>
+</section>
+</main>
+
+<footer class="band">
+  <p>This is a teaching tool. It is not an official score, tax advice, or an argument for any policy. <a href="how-it-works.html">How the rest of this site works</a></p>
+</footer>
+<noscript><p class="band">The changes and charts on this page need JavaScript turned on.</p></noscript>
+</body>
+</html>

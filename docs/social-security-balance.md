@@ -1,6 +1,6 @@
 # Balancing Social Security by itself: plan for a new page
 
-**Where this stands:** Mark approved the plan on December 29, 2026. The fund math is written ([engine/trust-fund.js](../engine/trust-fund.js)). It passed tests 1 and 2. Test 3, on adding changes together, has not been run. No page code yet. See "Results" in Part 3.
+**Where this stands:** Mark approved the plan on December 29, 2026. The fund math is written ([engine/trust-fund.js](../engine/trust-fund.js)). It passed tests 1 and 2. Test 3, on adding changes together, has not been run. Step 1 of the page is built but not public yet. See "Results" in Part 3.
 
 All sources were opened on December 29, 2026, unless marked "not confirmed."
 
@@ -458,6 +458,18 @@ The retirement fund's yearly dollars (table IV.A1) are on a web page and can be 
 - **List the groups in a fixed order** and say that the order means nothing. No starting choice, no "popular" picks, and no score.
 - **"Full retirement age" is changing.** A law signed November 20, 2026, has Social Security switch to "standard monthly benefit age" over 12 months. Use "full retirement age" for now, with the new name in parentheses.
 - **Say "deficit" for the whole budget only.** For this program, say "gap" or "shortfall."
+
+## Step 1, as built
+
+The page is `site/social-security.html`. `data/build_social_security_page.py` makes its numbers from the saved tables. `tests/social-security-page.test.js` checks every one against the raw files.
+
+- **The result stays at the top of the screen,** not the bottom, to match the home page.
+- **One set of 15 radio buttons:** today's law and the 14 changes. Picking one clears the last. Today's law is selected at the start.
+- **When the run-out year stays at 2034,** the page says "Still 2034," gives the reason for that change, and shows the fund level on January 1, 2034, the share of the 75-year gap closed, and the gap in 2100.
+- **Today's 2034 fund level, 7 percent, is worked out,** not copied: the fund at the end of 2033, divided by 2034's cost. Our levels for 2026 to 2034 match an official table to the nearest percent. B3.8 changes nothing before 2034, so its table shows today's levels.
+- **CBO's list leaves out the 10-year dollars,** because the spending and tax rows count different things.
+- **The page does not use our fund math.** Step 2 would.
+- **Not checked yet:** how it looks in a real browser, on a phone, and with a screen reader.
 
 ## Build order
 
