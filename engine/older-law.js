@@ -1,6 +1,6 @@
 // Rebuilds the law and projections behind CBO's December 2024 options, so the
 // engine can be tested on them. Under that law, brackets and rates changed in 2026.
-import { RATES } from "../engine/engine.js";
+import { RATES } from "./engine.js";
 
 // Taxpayers in one filing status, spread out inside each IRS bracket group so that
 // the number of returns and the income in each group match IRS Table 3.4.

@@ -39,5 +39,5 @@ CBO and the IRS measure the same thing. Their 2021 and 2022 figures for this bra
 
 ## Status
 
-Waiting for Mark to choose between A and C. The words on the site still describe A.
+Mark chose C on review, because it stays closest to CBO across all five estimates.
 The numbers in `docs/stage-1-results.md` come from the Stage 1 engine and can be reproduced from commit a4436cd.

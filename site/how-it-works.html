@@ -17,30 +17,37 @@
 <article class="band">
   <h2>The method</h2>
   <ol>
-    <li><b>Start with real tax data.</b> The IRS publishes how much income was taxed at each rate. The latest year is 2023. Income taxed at capital gains rates is left out.</li>
-    <li><b>Grow it to 2027 through 2036.</b> The Congressional Budget Office (CBO) projects the income in each bracket. We use its growth for each one.</li>
+    <li><b>Start with projected income.</b> The Congressional Budget Office (CBO) projects how much income will be taxed in each bracket from 2027 through 2036. We use those amounts directly. Income taxed at capital gains rates is left out.</li>
+    <li><b>Add who is in each bracket.</b> The IRS publishes how many people top out in each bracket and how much they earn. The latest year is 2023.</li>
     <li><b>Multiply.</b> The change in a rate, times the income taxed at that rate, gives the change in revenue if nobody did anything differently.</li>
     <li><b>Adjust for behavior.</b> When people keep less of each extra dollar, they tend to report a little less income. When they keep more, they report a little more. We apply this to people whose top bracket changed.</li>
     <li><b>Line up the calendar.</b> The government's year runs October to September. A change that starts in January 2027 reaches only nine months of fiscal year 2027.</li>
   </ol>
 
-  <h2>What the range means</h2>
-  <p>Nobody knows exactly how much people respond to tax rates. A review of the research puts the best available estimates between 0.12 and 0.40, with 0.25 near the middle. A response of 0.25 means that if people keep 1 percent less of an extra dollar, they report 0.25 percent less income. Our main number uses 0.25. The ends of the range use 0.12 and 0.40.</p>
-  <p>The range covers only this one question. It does not cover surprises in the economy or errors in the projections.</p>
+  <h2>How strongly people respond</h2>
+  <p>A response of 0.25 means that if people keep 1 percent less of an extra dollar, they report 0.25 percent less income. A review of the research puts the best available estimates between 0.12 and 0.40 overall. It also reports that estimates are generally higher for people with higher incomes, though those differences are uncertain.</p>
+  <div class="scroll wide"><table>
+    <thead><tr><th scope="col">Top bracket</th><th scope="col">We use</th><th scope="col">Range</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">10, 12, and 22 percent</th><td>0</td><td>0 to 0.15</td></tr>
+      <tr><th scope="row">24 and 32 percent</th><td>0.15</td><td>0.02 to 0.30</td></tr>
+      <tr><th scope="row">35 and 37 percent</th><td>0.35</td><td>0.22 to 0.50</td></tr>
+    </tbody>
+  </table></div>
+  <p>We chose the middle values by looking at CBO's December 2026 estimates, then rounding. The range around our results comes only from this response. It does not cover surprises in the economy or errors in the projections.</p>
 
   <h2>How we tested it</h2>
-  <p>CBO has published estimates for three rate changes. The staff of the Joint Committee on Taxation made them. We ran our model and compared the 10-year totals. We did not adjust the model to fit.</p>
+  <p>CBO publishes these estimates. The staff of the Joint Committee on Taxation makes them. We compared 10-year totals.</p>
   <div id="tests" class="scroll wide"><p>Loading the comparison.</p></div>
-  <p>Our goal was to be within 15 percent on the last two rows. We compared two ways of growing income, and both met it. We chose the one that follows CBO bracket by bracket after seeing the results, so this test is a little weaker than a fully blind one.</p>
-  <p>We run highest on the top two rates. The research notes that the highest earners may respond more than others, and we use one response for everyone.</p>
-  <p>CBO's three estimates are all 2-point increases. Rate cuts, larger changes, and changes to a single bracket have not been checked against a published estimate.</p>
+  <p>The 2024 rows are the real test, because we did not use them to set anything. We ran the model on the projections CBO was using then. Our earlier version, with one response for everyone, came closer on those two rows but missed the 2026 estimate for the top two rates by 10 percent. We chose this version because it stays close on all five.</p>
+  <p>There is no 2024 estimate for the top two rates alone, so that match has not been tested independently. CBO's estimates are all increases of 1 or 2 points. Rate cuts, larger changes, and changes to a single bracket have not been checked against a published estimate.</p>
 
   <h2>The sample households</h2>
   <p>These use the 2027 brackets, standard deductions, and credits from the IRS. Each household has only wages, takes the standard deduction, and is under 65. Children are under 17. We hold income the same before and after. We count the child tax credit and the earned income credit. We do not count Social Security, Medicare, state taxes, or the newer deductions for things like tips, overtime, and car loans.</p>
 
   <h2>What this leaves out</h2>
   <ul>
-    <li>The starting data is from 2023, before the 2025 tax law. CBO's growth includes that law, but the 2023 starting point does not.</li>
+    <li>The makeup of each bracket is from 2023, before the 2025 tax law. CBO's income projections include that law.</li>
     <li>Effects on the size of the whole economy.</li>
     <li>Interest on the debt. A smaller deficit would lower it, and a larger one would raise it.</li>
     <li>The alternative minimum tax, and how credits change what the government collects.</li>

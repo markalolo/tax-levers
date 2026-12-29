@@ -2,7 +2,7 @@
 // Run with: npm run compare
 import { readFileSync } from "node:fs";
 import { RESPONSE, currentLaw, estimate, estimateWithRange, sameForAll } from "../engine/engine.js";
-import { olderLaw, startFromIrs } from "./older-law.js";
+import { olderLaw, startFromIrs } from "../engine/older-law.js";
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url)));
 const inputs = load("inputs.json");

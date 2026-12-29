@@ -10,12 +10,8 @@ const load = async (name) => {
   return reply.json();
 };
 
-// Why our number differs. Written for each change CBO has scored.
-const REASONS = [
-  "We come in lower. We assume people report somewhat less income when rates rise. CBO's total fits a smaller response than ours when every rate goes up together.",
-  "The two are close. Small gaps are expected, because the official estimate uses detailed tax returns and we use published totals.",
-  "We come in higher. We use the same response for everyone. A major research review notes that the highest earners may respond more, which would lower our number.",
-];
+// Shown beside every CBO comparison.
+const REASON = "Small gaps are expected. The official estimate uses detailed tax returns, and we use published totals. We also looked at this CBO estimate when we set how strongly people respond, so a close match here is not independent proof.";
 
 let inputs, cbo, law;
 let changes = noChanges();
@@ -74,7 +70,7 @@ function showCbo(result, match, changed) {
         <tr class="change"><th scope="row">Difference</th><td>${percent(ours / match.tenYear - 1)}</td></tr>
       </tbody>
     </table>
-    <p class="note">${REASONS[cbo.rows.indexOf(match)]}</p>
+    <p class="note">${REASON}</p>
     <p><a href="${cbo.source.url}">See CBO's page</a>. Published by CBO, December 2026. Estimated by the staff of the Joint Committee on Taxation.</p>`;
 }
 
