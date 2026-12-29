@@ -4,7 +4,7 @@
 
 - **First try, version C:** 3.6 to 7.1 percent above CBO on the 10-year totals. Mark reviewed it and kept it.
 - **Second try, version D:** adds two self-employment rules from the tax code. 2.4 to 5.8 percent above CBO. One of four rows still misses the 5 percent mark. Mark reviewed it and chose to add version E's shift.
-- **Now, version E:** D plus a shift toward untaxed health benefits, at the middle of a published range. 0.7 percent below to 2.4 percent above CBO. Part of the improvement could be hiding a starting amount that is too high. Mark has not reviewed this result yet.
+- **Now, version E:** D plus a shift toward untaxed health benefits, at the middle of a published range. 0.7 percent below to 2.4 percent above CBO. Part of the improvement could be hiding a starting amount that is too high. Mark reviewed it and kept it.
 
 ## Written before any comparison with CBO
 
