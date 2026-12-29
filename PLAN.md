@@ -95,7 +95,7 @@ Each lever needs its own test against a published estimate before it goes live.
 | Order | Lever | Test against | Notes |
 |---|---|---|---|
 | 1 | Social Security payroll rate | CBO payroll options | Employers' share affects wages, which offsets some income tax |
-| 2 | Social Security earnings cap | CBO option 49: 1,827 to 1,893 billion | The two figures treat benefits differently. Confirm how |
+| 2 | Social Security earnings cap | CBO option 49: 1,827 to 1,893 billion | **Decided: show CBO's numbers only, no slider.** Our math failed its test twice. 1,893 gives no added benefits; 1,827 is net of added benefits. See docs/social-security-cap.md |
 | 3 | Corporate rate | CBO option 51: 310 billion | Confirm the size of the rate change |
 | 4 | Standard deduction | Find a published score | Needs household-level data |
 | 5 | Child tax credit | Find a published score | Needs household-level data |
