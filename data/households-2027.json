@@ -1,0 +1,30 @@
+{
+  "taxYear": 2027,
+  "units": "dollars",
+  "sources": {
+    "irs": { "title": "IRS Revenue Procedure 2026-35", "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf", "covers": "brackets, standard deductions, child tax credit amounts, earned income credit amounts", "year": 2027, "retrieved": "2026-12-29" },
+    "irsChildCredit": { "title": "IRS, Child Tax Credit", "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit-and-credit-for-other-dependents", "covers": "incomes where the child tax credit starts to shrink", "year": 2026, "retrieved": "2026-12-29" },
+    "cbo": { "title": "CBO tax parameters, February 2026", "url": "https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/budget/tax_parameters/annual_cy_2026-02.csv", "covers": "credit percentages set by law: 15 percent refund rate above $2,500, and earned income credit rates", "year": 2027, "retrieved": "2026-12-29" },
+    "irsForm": { "title": "IRS Schedule 8812", "url": "https://www.irs.gov/pub/irs-pdf/f1040s8.pdf", "covers": "how the child tax credit shrinks at higher incomes and how much can be refunded", "year": 2026, "retrieved": "2026-12-29" }
+  },
+  "bracketStarts": {
+    "joint": [0, 25600, 104050, 218250, 416650, 529100, 793650],
+    "head": [0, 18250, 69650, 109100, 208300, 264550, 661350],
+    "single": [0, 12800, 52025, 109125, 208325, 264550, 661375]
+  },
+  "standardDeduction": { "joint": 33200, "head": 24925, "single": 16600 },
+  "childTaxCredit": { "perChild": 2300, "maxRefundable": 1800, "refundRate": 0.15, "refundStartsAt": 2500, "shrinksAbove": { "joint": 400000, "head": 200000, "single": 200000 }, "shrinkPer1000": 50 },
+  "earnedIncomeCredit": {
+    "0": { "max": 685, "phaseInRate": 0.0765, "phaseOutRate": 0.0765, "phaseOutStart": { "joint": 18730, "other": 11210 } },
+    "1": { "max": 4573, "phaseInRate": 0.34, "phaseOutRate": 0.1598, "phaseOutStart": { "joint": 32170, "other": 24660 } },
+    "2": { "max": 7552, "phaseInRate": 0.4, "phaseOutRate": 0.2106, "phaseOutStart": { "joint": 32170, "other": 24660 } }
+  },
+  "households": [
+    { "id": "h1", "name": "Single, no children", "status": "single", "children": 0, "wages": 40000 },
+    { "id": "h2", "name": "Single parent, two children", "status": "head", "children": 2, "wages": 45000 },
+    { "id": "h3", "name": "Married, two children", "status": "joint", "children": 2, "wages": 95000 },
+    { "id": "h4", "name": "Married, one child", "status": "joint", "children": 1, "wages": 300000 },
+    { "id": "h5", "name": "Single, no children", "status": "single", "children": 0, "wages": 325000 },
+    { "id": "h6", "name": "Married, two children", "status": "joint", "children": 2, "wages": 1000000 }
+  ]
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How this works: Tax levers</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="how.js"></script>
+</head>
+<body>
+<header class="band">
+  <h1>How this works</h1>
+  <p>Where the numbers come from, how we tested them, and what they leave out.</p>
+  <nav><a href="index.html">Back to the sliders</a></nav>
+</header>
+<main>
+<article class="band">
+  <h2>The method</h2>
+  <ol>
+    <li><b>Start with real tax data.</b> The IRS publishes how much income was taxed at each rate. The latest year is 2023. Income taxed at capital gains rates is left out.</li>
+    <li><b>Grow it to 2027 through 2036.</b> The Congressional Budget Office (CBO) projects the income in each bracket. We use its growth for each one.</li>
+    <li><b>Multiply.</b> The change in a rate, times the income taxed at that rate, gives the change in revenue if nobody did anything differently.</li>
+    <li><b>Adjust for behavior.</b> When people keep less of each extra dollar, they tend to report a little less income. When they keep more, they report a little more. We apply this to people whose top bracket changed.</li>
+    <li><b>Line up the calendar.</b> The government's year runs October to September. A change that starts in January 2027 reaches only nine months of fiscal year 2027.</li>
+  </ol>
+
+  <h2>What the range means</h2>
+  <p>Nobody knows exactly how much people respond to tax rates. A review of the research puts the best available estimates between 0.12 and 0.40, with 0.25 near the middle. A response of 0.25 means that if people keep 1 percent less of an extra dollar, they report 0.25 percent less income. Our main number uses 0.25. The ends of the range use 0.12 and 0.40.</p>
+  <p>The range covers only this one question. It does not cover surprises in the economy or errors in the projections.</p>
+
+  <h2>How we tested it</h2>
+  <p>CBO has published estimates for three rate changes. The staff of the Joint Committee on Taxation made them. We ran our model and compared the 10-year totals. We did not adjust the model to fit.</p>
+  <div id="tests" class="scroll wide"><p>Loading the comparison.</p></div>
+  <p>Our goal was to be within 15 percent on the last two rows. We compared two ways of growing income, and both met it. We chose the one that follows CBO bracket by bracket after seeing the results, so this test is a little weaker than a fully blind one.</p>
+  <p>We run highest on the top two rates. The research notes that the highest earners may respond more than others, and we use one response for everyone.</p>
+  <p>CBO's three estimates are all 2-point increases. Rate cuts, larger changes, and changes to a single bracket have not been checked against a published estimate.</p>
+
+  <h2>The sample households</h2>
+  <p>These use the 2027 brackets, standard deductions, and credits from the IRS. Each household has only wages, takes the standard deduction, and is under 65. Children are under 17. We hold income the same before and after. We count the child tax credit and the earned income credit. We do not count Social Security, Medicare, state taxes, or the newer deductions for things like tips, overtime, and car loans.</p>
+
+  <h2>What this leaves out</h2>
+  <ul>
+    <li>The starting data is from 2023, before the 2025 tax law. CBO's growth includes that law, but the 2023 starting point does not.</li>
+    <li>Effects on the size of the whole economy.</li>
+    <li>Interest on the debt. A smaller deficit would lower it, and a larger one would raise it.</li>
+    <li>The alternative minimum tax, and how credits change what the government collects.</li>
+    <li>People moving income from one year to another to avoid a higher rate.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul id="sources"></ul>
+
+  <h2>Your privacy</h2>
+  <p>All the math runs in your browser. There are no accounts, and this site does not collect information about you. A shared link holds only the slider settings.</p>
+</article>
+</main>
+<footer class="band"><p>This is a teaching tool. It is not an official score, tax advice, or an argument for any policy.</p></footer>
+</body>
+</html>
