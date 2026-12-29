@@ -95,9 +95,9 @@ The last sentence keeps two decisions in place: the earnings cap shows CBO's num
 
 | Order | Lever | Test against | Notes |
 |---|---|---|---|
-| 1 | Social Security payroll rate | CBO payroll options | Employers' share affects wages, which offsets some income tax |
-| 2 | Social Security earnings cap | CBO option 49: 1,827 to 1,893 billion | **Decided: show CBO's numbers only, no slider.** Our math failed its test twice. 1,893 gives no added benefits; 1,827 is net of added benefits. See docs/social-security-cap.md |
-| 3 | Corporate rate | CBO option 51: 310 billion | Confirmed: 2 points, from 21 to 23 percent. **Decided: slider from 21 to 23 percent that scales CBO's own number.** Our math failed its test, 30 to 63 percent too high. Can't be calculated together with other levers, so the site must say so. See docs/corporate-rate.md |
+| 1 | Social Security payroll rate | CBO payroll options | **Built.** Slider from no change to 2 points higher. Employers' share affects wages, which offsets some income tax |
+| 2 | Social Security earnings cap | CBO option 49: 1,827 to 1,893 billion | **Built, as information only.** It does not feed the balance. **Decided: show CBO's numbers only, no slider.** Our math failed its test twice. 1,893 gives no added benefits; 1,827 is net of added benefits. See docs/social-security-cap.md |
+| 3 | Corporate rate | CBO option 51: 310 billion | **Built.** Confirmed: 2 points, from 21 to 23 percent. **Decided: slider from 21 to 23 percent that scales CBO's own number.** Our math failed its test, 30 to 63 percent too high. Can't be calculated together with other levers, so the site must say so. See docs/corporate-rate.md |
 | 4 | Standard deduction | Find a published score | Needs household-level data |
 | 5 | Child tax credit | Find a published score | Needs household-level data |
 
@@ -118,6 +118,8 @@ CBO's list of options: https://www.cbo.gov/system/files/2026-12/62259-Summary-Ta
 Levers 4 and 5 can't be done well from IRS summary tables. Before starting them, look at PolicyEngine's data and license, and see whether results can be calculated ahead of time and shipped as small files.
 
 Once two or more levers are live, calculate them together. Do not add separate estimates, because levers change each other's results.
+
+**How it is done now:** docs/combining.md. The brackets and the Social Security rate are calculated together. The corporate number can't be, so it is added on its own line and has no range. Levers 1 to 3 are on the home page in the code, but have not been checked in a browser yet.
 
 ## Stage 5: The bracket editor
 
@@ -180,7 +182,7 @@ Closing the gap lowers future interest. Leaving that out overstates what balance
 - A friend tries it without instructions (see "Done when").
 - Add CBO's actual results for 2026 (point 3). CBO's page blocked us, so the page shows the February 2026 projection and says so. It also has a button for 2025, the latest actual year we have.
 
-The Social Security and corporate levers are not on this page yet. A later piece adds them.
+The Social Security and corporate levers were added later the same day. See Stage 4.
 
 Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a reference, not site code.
 
@@ -204,6 +206,8 @@ Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a refere
 1. Connect the GitHub repo to Cloudflare as a static site.
 2. Use the free Cloudflare address first. Buy a domain only if the site earns one.
 3. Each approved change goes live automatically.
+
+**Ready for Mark, not online.** The settings are in `wrangler.jsonc`, `_redirects`, and `.assetsignore`, which lists every file that becomes public. When a page starts loading a new file, add it there. `npm test` fails if the list and the pages don't match. Mark's steps are in docs/going-live.md.
 
 ## Not in this version
 

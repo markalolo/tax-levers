@@ -1,0 +1,2 @@
+# The main address opens the home page. Cloudflare reads this file and does not publish it.
+/ /site/ 302

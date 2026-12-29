@@ -39,6 +39,7 @@ Do not reopen these unless Mark asks.
 - The bracket editor uses `engine/brackets.js`. Brackets that start above $1 million are allowed, with a warning that we run high there. See `docs/bracket-editor.md`.
 - Interest savings use `engine/interest.js`. See `docs/interest-savings.md`.
 - Couples' brackets move in tandem with single ones.
+- Levers are put together by `engine/plan.js`. The corporate number is added, with no range. See `docs/combining.md`.
 
 ## Code
 
@@ -57,6 +58,7 @@ Do not reopen these unless Mark asks.
 
 - GitHub runs no automatic checks. Tests only run when someone runs them.
 - `npm run compare` compares the income tax math with CBO.
+- Cloudflare publishes only the files named in `.assetsignore`. When a page loads a new file, add it there. `npm test` checks this.
 - To view the site, serve the repo's top folder with a local web server and open `/site/`. Opening the file directly won't load the data.
 
 ## Writing

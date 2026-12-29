@@ -2,7 +2,7 @@
 
 On December 29, 2026, Mark asked Claude to keep working for 15 hours without checking in, accepted Claude's recommendations, and said work could be undone with Git. This log lists each piece, what Claude decided alone, and what is waiting for Mark.
 
-**The last commit before this began is `b9233b1`.** The site is not online, so none of this is public beyond the GitHub repo.
+**The last commit before this began is `b9233b1`.** The site is not online and the GitHub repo is private, so nothing done so far is public at all.
 
 ## Done
 
@@ -10,6 +10,8 @@ On December 29, 2026, Mark asked Claude to keep working for 15 hours without che
 |---|---|---|
 | Interest savings (Stage 5, Part 3) | `bb80cf5` and the one after it | Pass, within 2 percent of CBO on three blind scenarios |
 | The new home page (Stage 6) | The commits after `000d995`, starting with `eb6b675` | Built and used in the browser at desktop and phone width. Not done until Mark and a friend try it |
+| Social Security rate, corporate rate, and cap on the home page (Stage 4) | From `d0a50a7` | Built, tests pass. **Not checked in a browser. Not pushed** |
+| Getting ready for Cloudflare (Stage 7) | The commits after that | Settings, publish list, tests, and steps written. **Not deployed. Not pushed** |
 
 ## Decided without Mark
 
@@ -37,7 +39,34 @@ For the home page:
 - **Old links open.** For the bottom three rates, changes past 2 points now give a slightly different answer than the old site did. That comes from the approved math in docs/bracket-editor.md.
 - **`tests/bracket-rows.js` moved to `engine/`,** because the site uses it now. Nothing in it changed.
 
+For the Social Security and corporate levers (method in docs/combining.md):
+
+- **How they combine.** The Social Security math uses CBO's income tax rate on pay, moved in proportion to how your brackets change the average rate. No published estimate can test this, and the page says so.
+- **The range** pairs every bracket result with every Social Security result and shows the lowest and highest. The corporate number goes in as one fixed amount. When it is the only change, no range is shown.
+- **The cap is information only.** It overlaps with the Social Security rate and the top brackets, and CBO's two numbers are not enough to work that out.
+- **The sliders:** Social Security from 12.4 to 14.4 percent, corporate from 21 to 23, in tenths. Social Security cuts are not offered, because they were never tested.
+- **Households** show the workers' half of a Social Security increase on its own line. For couples above the cap, it shows the lowest and highest, because it depends on who earns what. Employers' half and the corporate rate are not in these amounts, and the page says so.
+- **A new number:** the 2027 cap, $192,300. We read it in the Federal Register notice and stored it in `data/households-2027.json`.
+- **Links:** `#plan-2027-ss_13.4-corp_23-` and then the brackets. Links with only brackets look the same as before, and old links still open.
+- **Examples start over from today's law.** Two were added: Social Security up 1 point, and corporate at 23%.
+- **The failed tests are shown** on "How this works," with a test that keeps the written numbers equal to the math.
+- **Your name was taken out of five data files** that will be public. They said who copied the CBO tables. No numbers changed.
+
+For Cloudflare:
+
+- **The publish list blocks everything, then names 32 files.** A new private file stays private unless someone adds it.
+- **The site's folders stay as they are.** The main address sends people to `/site/`.
+- **We read the source of Cloudflare's deploy tool** (commit `d60b13a`), because its documentation does not say if this kind of list works. The source shows that it does. Git's own matcher gave the same 32 files.
+- **Extra public addresses for each version are turned off.**
+
+## Not finished: the browser check
+
+The preview server needs someone to approve it on Mark's computer, and nobody was there. We did not work around that. Instead we ran both pages' scripts against a stand-in page, which caught errors and let us read the text. **That does not show layout, phone width, the keyboard, or a screen reader.** Because the page was not checked, nothing was pushed. The commits are only on this computer.
+
 ## Waiting for Mark
+
+**First: approve the preview server** when Claude asks, so the new page can be checked at desktop and phone width and then pushed.
+
 
 1. **Confirm a note added to your decision.** In docs/bracket-editor.md, your warning said to show 104 billion for our number. We added a note saying the page shows 103.5, and why.
 2. **CBO's actual results for 2026.** Open https://www.cbo.gov/publication/61986 in Chrome. We need money in and money out by category, the deficit, and the debt. Then we can replace the projection.

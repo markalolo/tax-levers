@@ -1,0 +1,74 @@
+// What Cloudflare would publish: exactly the files the two pages load, and nothing else.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { posix } from "node:path";
+
+const root = new URL("../", import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), "utf8");
+const lines = (path) => read(path).split(/\r?\n/).filter((line) => line && !line.startsWith("#"));
+
+// Starts at the pages and follows every link, script, import, and data file.
+function loadedByPages() {
+  const found = new Set(), waiting = ["site/index.html", "site/how-it-works.html"];
+  while (waiting.length) {
+    const path = waiting.pop();
+    if (found.has(path)) continue;
+    found.add(path);
+    const text = read(path), near = (name) => waiting.push(posix.join(posix.dirname(path), name));
+    if (path.endsWith(".html")) for (const m of text.matchAll(/(?:href|src)="([^"#:]+)(?:#[^"]*)?"/g)) near(m[1]);
+    if (path.endsWith(".js")) {
+      for (const m of text.matchAll(/(?:from\s+|import\s*\(?\s*)"(\.[^"]+)"/g)) near(m[1]);
+      for (const m of text.matchAll(/"([\w.-]+\.json)"/g)) waiting.push(`data/${m[1]}`);
+      for (const m of text.matchAll(/href="([\w-]+\.html)/g)) near(m[1]);
+    }
+    if (path.endsWith(".css")) assert.doesNotMatch(text, /url\(|@import/, "this test does not follow files loaded by CSS");
+  }
+  return [...found].sort();
+}
+const listed = () => lines(".assetsignore").filter((line) => /^!.*[^/]$/.test(line)).map((line) => line.slice(2)).sort();
+
+test("the publish list has a shape that can only allow, never leak", () => {
+  // Everything is blocked first. A folder is opened, then blocked again, and then single files are named.
+  const [first, ...rest] = lines(".assetsignore");
+  assert.equal(first, "/*");
+  let folder = null, blockedAgain = true;
+  for (const line of rest) {
+    if (/^!\/[\w-]+\/$/.test(line)) {
+      assert.ok(blockedAgain, `${folder} was opened and not blocked again`);
+      folder = line.slice(1);
+      blockedAgain = false;
+    } else if (line === `${folder}*`) blockedAgain = true;
+    else {
+      assert.ok(blockedAgain && line.startsWith(`!${folder}`), line);
+      assert.match(line, /^!\/[\w-]+\/[\w.-]+\.(html|css|js|json)$/);
+    }
+  }
+  assert.ok(blockedAgain);
+});
+
+test("every file the pages load is published, and nothing else is", () => {
+  const files = loadedByPages();
+  for (const path of files) assert.ok(existsSync(new URL(path, root)), `${path} is missing`);
+  assert.ok(files.length > 25);
+  assert.deepEqual(listed(), files);
+});
+
+test("private files are not on the list", () => {
+  const list = listed();
+  for (const path of list) {
+    assert.match(path, /^(site|engine|data)\//);
+    assert.doesNotMatch(path, /raw|\.py$|\/(cap|corporate|budget)\.js$/);
+    assert.doesNotMatch(read(path), /\bMark\b|PLAN\.md|CLAUDE\.md|@[\w-]+\.(org|com)/, `${path} mentions something private`);
+  }
+  for (const name of readdirSync(root)) assert.ok(!list.includes(name), name);
+});
+
+test("Cloudflare settings", () => {
+  const settings = JSON.parse(read("wrangler.jsonc").replace(/^\s*\/\/.*$/gm, ""));
+  assert.equal(settings.name, "tax-levers");
+  assert.deepEqual(settings.assets, { directory: "." });
+  assert.equal(settings.main, undefined); // no server code
+  assert.equal(settings.preview_urls, false);
+  assert.deepEqual(lines("_redirects"), ["/ /site/ 302"]);
+});
