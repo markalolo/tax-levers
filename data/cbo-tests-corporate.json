@@ -1,0 +1,149 @@
+{
+ "units": "billions of dollars of added revenue, federal fiscal years",
+ "retrieved": "2026-12-29",
+ "howRead": "Read from CBO's pages in Mark's browser. Newer pages show negatives because they reduce the deficit; signs are flipped here.",
+ "estimatedBy": "Staff of the Joint Committee on Taxation, for every edition",
+ "editions": [
+  {
+   "edition": "December 2026",
+   "url": "https://www.cbo.gov/budget-options/62998",
+   "role": "test",
+   "pointsAdded": 2,
+   "newRate": 23,
+   "starts": "January 2027",
+   "baseline": "CBO, February 2026 projections",
+   "baselineSource": "Notes page of https://www.cbo.gov/system/files/2026-12/62259-budget-options.pdf",
+   "years": {
+    "2027": 18.1,
+    "2028": 30.6,
+    "2029": 32.6,
+    "2030": 31.9,
+    "2031": 31.9,
+    "2032": 32.8,
+    "2033": 32.9,
+    "2034": 32.9,
+    "2035": 33.0,
+    "2036": 33.0
+   },
+   "firstFive": 145.1,
+   "tenYear": 309.8
+  },
+  {
+   "edition": "December 2024",
+   "url": "https://www.cbo.gov/budget-options/60956",
+   "role": "context: we do not have CBO's February 2024 corporate projections",
+   "pointsAdded": 1,
+   "newRate": 22,
+   "starts": "January 2025",
+   "baseline": "CBO, February 2024 projections for revenue options",
+   "baselineSource": "Notes page of https://www.cbo.gov/system/files/2024-12/60557-budget-options.pdf",
+   "years": {
+    "2025": 7.5,
+    "2026": 12.7,
+    "2027": 13.6,
+    "2028": 13.7,
+    "2029": 14.1,
+    "2030": 14.4,
+    "2031": 14.5,
+    "2032": 14.6,
+    "2033": 14.9,
+    "2034": 15.7
+   },
+   "firstFive": 61.6,
+   "tenYear": 135.7
+  },
+  {
+   "edition": "December 2022",
+   "url": "https://www.cbo.gov/budget-options/58701",
+   "role": "context: projections were updated for laws passed by August 2022, and no single file shows them",
+   "pointsAdded": 1,
+   "newRate": 22,
+   "starts": "January 2023",
+   "baseline": "CBO, May 2022 projections, updated for laws passed before August 17, 2022",
+   "baselineSource": "Notes page of https://www.cbo.gov/system/files/2022-12/58163-budget-options-small-effects.pdf",
+   "years": {
+    "2023": 8.2,
+    "2024": 11.2,
+    "2025": 11.3,
+    "2026": 12.6,
+    "2027": 13.3,
+    "2028": 13.8,
+    "2029": 14.2,
+    "2030": 14.5,
+    "2031": 14.8,
+    "2032": 15.4
+   },
+   "firstFive": 56.6,
+   "tenYear": 129.3
+  },
+  {
+   "edition": "December 2020",
+   "url": "https://www.cbo.gov/budget-options/56864",
+   "role": "test",
+   "pointsAdded": 1,
+   "newRate": 22,
+   "starts": "January 2021",
+   "baseline": "CBO, September 2020 projections",
+   "baselineSource": "Notes page of https://www.cbo.gov/system/files/2020-12/56783-budget-options.pdf",
+   "years": {
+    "2021": 4.5,
+    "2022": 7.3,
+    "2023": 8.5,
+    "2024": 9.1,
+    "2025": 9.8,
+    "2026": 11.0,
+    "2027": 12.0,
+    "2028": 12.3,
+    "2029": 12.4,
+    "2030": 12.5
+   },
+   "firstFive": 39.2,
+   "tenYear": 99.3
+  },
+  {
+   "edition": "December 2018",
+   "url": "https://www.cbo.gov/budget-options/54810",
+   "role": "test",
+   "pointsAdded": 1,
+   "newRate": 22,
+   "starts": "January 2019",
+   "baseline": "CBO, April 2018 projections",
+   "baselineSource": "Notes page of https://www.cbo.gov/system/files/2019-06/54667-budgetoptions-2.pdf",
+   "years": {
+    "2019": 4.6,
+    "2020": 6.8,
+    "2021": 7.8,
+    "2022": 8.4,
+    "2023": 9.5,
+    "2024": 10.4,
+    "2025": 11.2,
+    "2026": 11.9,
+    "2027": 12.7,
+    "2028": 13.0
+   },
+   "firstFive": 37.1,
+   "tenYear": 96.3
+  }
+ ],
+ "largerChange": {
+  "name": "Raise the rate to 28 percent",
+  "role": "context: a 7 point change, on 2024 projections we do not have",
+  "url": "https://www.cbo.gov/publication/60814",
+  "table": "Table 1",
+  "dated": "2024",
+  "years": {
+   "2025": 104,
+   "2026": 72,
+   "2027": 81,
+   "2028": 84,
+   "2029": 87,
+   "2030": 89,
+   "2031": 90,
+   "2032": 89,
+   "2033": 90,
+   "2034": 94
+  },
+  "firstFive": 429,
+  "tenYear": 881
+ }
+}

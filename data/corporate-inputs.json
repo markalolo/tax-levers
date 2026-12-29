@@ -1,0 +1,82 @@
+{
+ "units": "billions of dollars, federal fiscal years, unless noted",
+ "receipts": {
+  "2026": {
+   "values": {
+    "2027": 419.298,
+    "2028": 432.534,
+    "2029": 451.539,
+    "2030": 477.34,
+    "2031": 493.465,
+    "2032": 509.962,
+    "2033": 525.923,
+    "2034": 539.067,
+    "2035": 551.906,
+    "2036": 575.645
+   },
+   "source": "CBO, February 2026 projections, data/raw/cbo/revenue_detail_annual_fy_2026-02.csv"
+  },
+  "2020": {
+   "values": {
+    "2021": 122.754,
+    "2022": 234.076,
+    "2023": 289.276,
+    "2024": 318.899,
+    "2025": 347.329,
+    "2026": 352.277,
+    "2027": 355.589,
+    "2028": 368.086,
+    "2029": 377.565,
+    "2030": 386.582
+   },
+   "source": "CBO, September 2020 projections, data/raw/cbo/51138-2020-09-revenueprojections.xlsx"
+  },
+  "2018": {
+   "values": {
+    "2019": 276.335,
+    "2020": 307.374,
+    "2021": 326.654,
+    "2022": 352.816,
+    "2023": 388.066,
+    "2024": 420.589,
+    "2025": 446.538,
+    "2026": 449.047,
+    "2027": 431.381,
+    "2028": 447.798
+   },
+   "source": "CBO, April 2018 projections, data/raw/cbo/51138-2018-04-revenueprojections.xlsx"
+  }
+ },
+ "currentRate": {
+  "value": 0.21,
+  "source": "https://www.cbo.gov/budget-options/62998",
+  "retrieved": "2026-12-29"
+ },
+ "credits2023": {
+  "beforeCredits": 681.7,
+  "afterCredits": 476.8,
+  "year": 2023,
+  "source": "IRS Publication 16 (Rev. 9-2026), text on corporate returns, https://www.irs.gov/pub/irs-pdf/p16.pdf",
+  "retrieved": "2026-12-29"
+ },
+ "incomeResponse": {
+  "value": 0.46,
+  "standardError": 0.11,
+  "meaning": "percent change in taxable profit for a 1 percent change in the share kept after tax (1 minus the rate)",
+  "year": 2024,
+  "source": "Kennedy, Dobridge, Landefeld and Mortenson, March 2024, https://conference.nber.org/conf_papers/f193670/f193670.pdf",
+  "retrieved": "2026-12-29"
+ },
+ "otherTaxOffset": {
+  "value": 0.13,
+  "use": "low end of the range only",
+  "year": 2026,
+  "source": "Yale Budget Lab, October 2026, https://budgetlab.yale.edu/research/revenue-potential-taxes-top",
+  "retrieved": "2026-12-29"
+ },
+ "firstYearShare": {
+  "value": 0.75,
+  "source": "Three of the four estimated payments for a calendar year (April 15, June 15, September 15) fall before October 1. https://taxsummaries.pwc.com/united-states/corporate/tax-administration",
+  "retrieved": "2026-12-29"
+ }
+}
