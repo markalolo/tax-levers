@@ -1,0 +1,9 @@
+{
+  "name": "tax-levers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "compare": "node tests/compare.js"
+  }
+}

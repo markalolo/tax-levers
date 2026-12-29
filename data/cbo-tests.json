@@ -1,0 +1,16 @@
+{
+  "units": "billions of dollars of added revenue, federal fiscal years",
+  "source": {
+    "title": "CBO, Options for Reducing the Deficit: 2027 to 2036, Option 37",
+    "url": "https://www.cbo.gov/budget-options/62984",
+    "report": "https://www.cbo.gov/system/files/2026-12/62259-budget-options.pdf",
+    "year": "December 2026",
+    "retrieved": "2026-12-29",
+    "howRead": "CBO's site refused automated downloads. 2028, 2036 and 10-year figures come from PLAN.md and matched a web search summary of the CBO report. 2027 and 2027-2031 figures come only from that summary. Check all of them against the page by eye."
+  },
+  "rows": [
+    { "name": "All seven rates up 2 points", "role": "tune", "changes": { "10": 2, "12": 2, "22": 2, "24": 2, "32": 2, "35": 2, "37": 2 }, "2027": 174.7, "2028": 248.4, "2036": 360.2, "2027-2031": 1268.4, "tenYear": 2933.1 },
+    { "name": "Top four rates up 2 points", "role": "test", "changes": { "24": 2, "32": 2, "35": 2, "37": 2 }, "2027": 47.5, "2028": 62.3, "2036": 95.4, "2027-2031": 327.5, "tenYear": 763.5 },
+    { "name": "Top two rates up 2 points", "role": "test", "changes": { "35": 2, "37": 2 }, "2027": 24.5, "2028": 29.0, "2036": 42.9, "2027-2031": 155.6, "tenYear": 353.3 }
+  ]
+}
