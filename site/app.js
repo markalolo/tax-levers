@@ -229,8 +229,9 @@ function openLink() {
   const found = fromHash(location.hash, starts);
   brackets = found ?? todayBrackets(starts);
   update({ rebuild: true });
-  if (!found) $("done").textContent = "We could not read the brackets in that link, so this shows today’s law.";
-  $("levers").scrollIntoView();
+  $("problem").textContent = found ? "" : "We could not read the brackets in that link, so this page shows today’s law.";
+  $("problem").hidden = Boolean(found);
+  $(found ? "levers" : "problem").scrollIntoView();
   return true;
 }
 

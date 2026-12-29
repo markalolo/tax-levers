@@ -79,7 +79,6 @@ out = {
     "source": {
         "title": "CBO, 10-year budget projections",
         "url": f"https://github.com/US-CBO/cbo-data/blob/{CBO_COMMIT}/data/budget/ten_year_budget/annual_fy_2026-02.csv",
-        "report": "https://www.cbo.gov/publication/61882",
         "year": "February 2026 projections",
         "retrieved": "2026-12-29",
     },

@@ -3,7 +3,6 @@
  "source": {
   "title": "CBO, 10-year budget projections",
   "url": "https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/budget/ten_year_budget/annual_fy_2026-02.csv",
-  "report": "https://www.cbo.gov/publication/61882",
   "year": "February 2026 projections",
   "retrieved": "2026-12-29"
  },
