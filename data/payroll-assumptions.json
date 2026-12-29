@@ -12,6 +12,7 @@
   {"name": "Self-employment tax, billions", "value": 44.2, "source": "cbo2018", "dataYear": 2017},
   {"name": "All Social Security payroll tax, billions", "value": 850.6, "source": "cbo2018", "dataYear": 2017},
   {"name": "Tax rates in law: Social Security 12.4 percent, Medicare 2.9 percent, employers' half of both 7.65 percent", "source": "jct"},
-  {"name": "Response at the low end of the range", "value": 0.15, "source": "Our choice. Same as the bottom three brackets in engine/engine.js"}
+  {"name": "Response at the low end of the range", "value": 0.15, "source": "Our choice. Same as the bottom three brackets in engine/engine.js"},
+  {"name": "Response of health benefits to their after-tax price", "value": 0.825, "source": "Our choice: halfway between 0.66 and 0.99 in Gruber and Lettau, page 23. See data/payroll-benefit-shift.json", "dataYear": "1983 to 1995"}
  ]
 }
