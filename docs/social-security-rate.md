@@ -109,3 +109,34 @@ The +10.2 percent is the year CBO prints as 74.8, which does not fit its own tot
 - JCT's starting earnings may differ from Social Security tax divided by 12.4. C's offset is already close to JCT's own 14.3 percent, so this is as likely as the offset.
 
 The published pages do not let us tell these apart.
+
+## Checking the starting amount against JCT's 2016 figure
+
+Mark asked for this after seeing the results. It has no pass rule, and it changes nothing in the engine or in the "close" result. The published figures were read before this section was written. Inputs and sources are in `data/payroll-start-2016.json`. To repeat it: `node tests/check-start-2016.js`.
+
+**Answer: our starting amount is about 2 percent too high for 2016. That is part of the miss, not all of it.**
+
+For 1 added point in calendar 2016, before the offset, in billions:
+
+| Starting amount | Amount | Against JCT's 64.7 |
+|---|---|---|
+| **Our step 1, using CBO's definition of the tax** | **66.1** | **+2.1%** |
+| 1 percent of Social Security's published taxable earnings | 66.6 | +3.0% |
+| Our step 1, with tax federal agencies pay on their own workers | 67.4 | +4.2% |
+
+The first row is the closest match to our method. CBO counts revenue without the federal agencies' share, which was 16.9 billion in fiscal 2016. The first row takes that fiscal year amount off a calendar year total, so it is approximate.
+
+### Where the 2.1 percent comes from
+
+- **About 0.5 points: a piece we leave out.** Self-employed people deduct half of their payroll tax, so a higher rate lowers their income tax. JCT counts a loss of 0.3 billion, which is why its 65.0 of added Social Security tax becomes 64.7.
+- **About 1.6 points: more taxed earnings than JCT has.** Tax collected in a year includes corrections for earlier years. Those were 8.8 billion in fiscal 2016, or 1.0 percent of the tax, and may explain some of this. JCT also used a model of 2016, not final figures.
+
+### What it says about the offset
+
+The Social Security part of our offset is 5.1 percent, and JCT's is 5.2. That part of the formula holds up. The income tax part was not checked, because we have no CBO marginal rate for 2016.
+
+### What it does not settle
+
+- If the same 2.1 percent applied in every year, C would still be about 1.5 to 5 percent high. This is arithmetic, not a new grade.
+- One year cannot show that the gap stays at 2.1 percent. The corrections for earlier years change from year to year.
+- It does not explain why the 2020 edition misses by more than the 2018 edition, or why the misses grow after 2025.
