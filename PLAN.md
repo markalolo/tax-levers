@@ -132,7 +132,7 @@ Once two or more levers are live, calculate them together. Do not add separate e
 
 **Not included:** new kinds of taxes, such as a sales tax or wealth tax.
 
-The method is in docs/bracket-editor.md. **Approved by Mark on December 29, 2026,** before any engine code or run. The engine is built in engine/brackets.js and passes its own checks. The Penn Wharton comparison has not been run.
+The method is in docs/bracket-editor.md. **Approved by Mark on December 29, 2026,** before any engine code or run. The engine is built in engine/brackets.js and passes its own checks. **First run: pass,** 3.6 percent below and 15.8 percent above Penn Wharton on the two graded rows. On the ungraded $2.5 million row we are far too high, 4.6 times Penn Wharton. **Still to decide:** what the site does for brackets that start above $1 million.
 
 Do Parts 1 and 2 before any page work. Commit the math before running the tests, then stop for Mark's review of the results.
 

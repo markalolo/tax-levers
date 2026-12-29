@@ -1,6 +1,6 @@
-# Bracket editor: method
+# Bracket editor: method and results
 
-**Where this stands:** the engine is built and passes all seven checks below. It has **not** been compared with Penn Wharton. Mark approved the method on December 29, 2026, before any engine code.
+**Where this stands:** **pass** on both graded rows, 3.6 percent below and 15.8 percent above Penn Wharton. But on the ungraded $2.5 million row we are **far too high**. See the results at the end. Mark approved the method on December 29, 2026, before any engine code.
 
 This covers Stage 5, Parts 1 and 2. Interest savings (Part 3) will get its own page.
 
@@ -133,7 +133,6 @@ The current site allows 5 point changes. Past 2 points, the new low-end rule wil
 
 All seven pass. They are in [tests/brackets.test.js](../tests/brackets.test.js) and run with `npm test`. The engine is [engine/brackets.js](../engine/brackets.js).
 
-The comparison is ready but has not been run: `node tests/compare-brackets.js`.
 
 **Changed on this page since Mark approved it,** all before the comparison. The math did not change.
 
@@ -189,6 +188,40 @@ We will also report each year, our range, and how the Tax Foundation compares. I
 - **Very high rates.** At the high end of the range, raising the 22 percent rate past 66 percent starts to lower revenue. The middle estimate does not do this for any of the bottom three rates, up to 70 percent. We found this when checking the finished engine, after the method was approved.
 - **2023 shape.** The spread of income inside each bracket, and the mix of filing statuses, stay as they were in 2023.
 - **Other taxes and credits** are left out, including the alternative minimum tax and capital gains.
+
+# Results of the first run: pass, with a problem at the very top
+
+Run once, on December 29, 2026, after the engine was committed and pushed (`0f29049`). Nothing was adjusted. This is **not a blind test**. To repeat it: `node tests/compare-brackets.js`.
+
+10-year totals in billions, 2026 to 2035:
+
+| Change | Ours | Our range | Penn Wharton | Difference | Approved range | Result |
+|---|---|---|---|---|---|---|
+| Old top bracket at 39.6% | 387.0 | 289.1 to 471.8 | 401.6 | **-3.6%** | 321 to 482 | In range |
+| New 39.6% bracket over $1 million | 257.5 | 194.1 to 312.4 | 222.4 | **+15.8%** | 178 to 267 | In range |
+| New 39.6% bracket over $2.5 million | 103.5 | 78.4 to 125.2 | 22.3 | **+364%** | Not graded | Far too high |
+
+Against the Tax Foundation, not graded:
+
+| Change | Ours | Tax Foundation | Difference |
+|---|---|---|---|
+| Old top bracket at 39.6% | 387.0 | 409.0 | -5.4% |
+| New 40% bracket over $1 million | 291.5 | 274.8 | +6.1% |
+| New 39.6% bracket over $2.5 million | 103.5 | 67.3 | +53.8% |
+
+## What the run shows
+
+1. **Both graded rows are in range, so it passes.** The second one is not far from the edge.
+2. **The higher the new bracket starts, the higher we run.** This holds against both groups. We go from slightly low, to somewhat high, to much too high.
+3. **The $2.5 million row is not usable as is.** We are 4.6 times Penn Wharton and 1.5 times the Tax Foundation. Both of their numbers are below the bottom of our range. The two groups also disagree with each other, but we are outside both.
+4. **The first year.** We expected to run high in 2026. On row 1 we did not: 23.5 against 23.6. On row 2 we did: 15.7 against 12.3.
+5. **The yearly pattern** on row 1 stays within 2.1 billion of Penn Wharton every year. On row 2 our lead grows from 2.2 billion in 2027 to 4.5 billion in 2035.
+
+**We have not tested any cause.** Two weak spots written down before the run point this way. The Pareto curve may put too much income at the very top, and people with the highest incomes may respond more than we assume.
+
+**What this supports:** moving or adding a bracket at high incomes, up to about $1 million. It does not support our number for a bracket that starts at $2.5 million. Between those two we have no test.
+
+**Not decided yet:** what the site should do above $1 million.
 
 ## Sources
 
