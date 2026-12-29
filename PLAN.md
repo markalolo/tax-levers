@@ -71,6 +71,7 @@ The engine, the tests, and a one-page results note showing our number, CBO's num
 
 - Seven rate sliders, limited to 5 points up or down. CBO's tests are 2-point changes, so mark anything past 2 as less certain.
 - Large result at the top: 10-year change in revenue, with its range.
+- Side-by-side CBO comparison. When the sliders match a change CBO has scored, show CBO's 10-year number next to ours, with the percent difference, a link to CBO's page, and a plain reason for the gap. For any other setting, say that CBO has not published a matching estimate.
 - Change in the deficit against CBO's baseline. Leave out interest savings at first and say so.
 - Six sample households, with tax before and after. Vary income, filing status, and children.
 - A shareable link that holds the slider settings.
