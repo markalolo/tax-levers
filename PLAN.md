@@ -170,6 +170,7 @@ Closing the gap lowers future interest. Leaving that out overstates what balance
 
 - Method: CBO's projected average interest rate times the borrowing avoided so far.
 - First check: applied to CBO's own spending freeze scenario, this gives 303 billion in interest saved over 2027 to 2036. CBO's figure is 298 billion.
+- **Done, December 29, 2026.** It also passed a blind test on three more CBO scenarios, within 2 percent on each. See docs/interest-savings.md.
 
 ## Stage 6: The home page
 

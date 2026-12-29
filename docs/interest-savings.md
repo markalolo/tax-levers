@@ -1,6 +1,6 @@
 # Interest savings
 
-**Where this stands:** method and code only. The blind test has not been run.
+**Where this stands: pass.** Within 2 percent of CBO on all three blind scenarios. Results are at the end.
 
 When added revenue shrinks the deficit, the government borrows less and later pays less interest. This is Part 3 of Stage 5.
 
@@ -44,5 +44,21 @@ Interest is worked out separately for the middle, low, and high revenue estimate
 - **One average rate.** New borrowing would really be avoided at that year's rates, not at the average on all debt.
 - **Interest rates stay the same.** Much less borrowing could lower rates. We leave that out.
 - **Interest is not taxed back.** People and banks who earn less interest pay a little less tax. We leave that out too.
+
+# Results: pass
+
+Run once on December 29, 2026, after the method and code were committed (`bb80cf5`). Nothing was adjusted. To repeat it: `node tests/compare-interest.js`.
+
+Interest saved over 2027 to 2036, in billions. Minus means added interest.
+
+| CBO scenario | Role | Ours | CBO | Difference |
+|---|---|---|---|---|
+| Spending grows with the economy | **Blind test** | -206.2 | -202.6 | 1.8% |
+| Emergency spending | **Blind test** | -143.0 | -140.5 | 1.8% |
+| Without IIJA and BSCA funding | **Blind test** | 55.0 | 54.0 | 1.9% |
+| Spending freeze | Seen before | 303.0 | 297.7 | 1.8% |
+
+- **We run about 2 percent high every time.** We start slightly low and end slightly high.
+- **The largest scenario is about 300 billion of interest.** Balancing the budget would save far more than that. We have not tested changes that big, and the page must say so.
 
 Source: CBO's February 2026 budget projections, listed with the link and date in [data/interest-inputs.json](../data/interest-inputs.json).

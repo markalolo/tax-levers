@@ -37,6 +37,7 @@ Do not reopen these unless Mark asks.
 - The Social Security earnings cap shows CBO's numbers only, with no slider. `engine/cap.js` failed its test and is not used on the site.
 - The corporate rate slider goes from 21 to 23 percent and scales CBO's number, using `engine/corporate-cbo.js`. `engine/corporate.js` failed its test and is not used on the site.
 - The bracket editor uses `engine/brackets.js`. Brackets that start above $1 million are allowed, with a warning that we run high there. See `docs/bracket-editor.md`.
+- Interest savings use `engine/interest.js`. See `docs/interest-savings.md`.
 - Couples' brackets move in tandem with single ones.
 
 ## Code
