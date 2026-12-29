@@ -9,7 +9,8 @@ All sources were opened on December 29, 2026, unless marked "not confirmed."
 1. **Design.** Recommended: Design B, built in two steps. Step 1 shows official estimates for one change at a time. Step 2 lets people combine changes, and only goes live if our adding passes a test.
 2. **Benefit changes.** Recommended: include them. `PLAN.md` leaves spending changes out of this version, so this needs a yes. A page with only tax changes would show only part of the choices.
 3. **No range on each change.** The site's rule is a range with every estimate. Social Security's actuaries publish none for these changes. Recommended: say so on the page, as we do for the corporate rate, and show the official range for the run-out date instead.
-4. **Data files.** The list is near the end. Nothing has been downloaded.
+4. **A higher tax rate together with a cap change.** The home page keeps these apart, because a higher rate would also apply to the newly taxed pay ([combining.md](combining.md)). Recommended: block that pair in step 2, unless adding passes on a letter from the actuaries that has both.
+5. **Data files.** The list is near the end. Nothing has been downloaded.
 
 # Part 1: the facts
 
@@ -118,7 +119,9 @@ Calendar years, billions of dollars, Trustees' best estimate. 2025 is actual. Fr
 
 **Recommended: lead with "full benefits through what year,"** and show the share of the 75-year shortfall closed right beside it. Neither is enough alone. CBO's options show why:
 
-> CBO looked at paying every new retiree the same base amount, 150 percent of the poverty guideline. That more than closes the 75-year gap: 4.8 against a shortfall of 4.6. Yet the retirement fund still runs out in 2032, because the savings come too slowly. ([Option 18](https://www.cbo.gov/budget-options/62965))
+- CBO looked at giving all newly eligible people the same base benefit, 150 percent of the poverty guideline ([option 18](https://www.cbo.gov/budget-options/62965)).
+- That more than closes the 75-year gap: 4.8 against a shortfall of 4.6.
+- Yet the retirement fund still runs out in 2032. Our reading is that the savings build up too slowly: 25 billion in 2032, and 100 billion by 2036.
 
 Add a third, smaller line: **the gap left in the last year, 2100.** CBO and the Trustees both warn that a plan can cover 75 years and still leave a large gap after that.
 
@@ -234,7 +237,7 @@ The same story, then five groups of choices using the actuaries' own yearly tabl
 3. **What would happen then,** and what the law does not say.
 4. **What would it take?** Five groups: tax rate, cap, retirement age, benefit formula, and yearly raise. Each has "No change" and two or three choices.
 5. **The result,** which stays in view:
-   - "Full benefits through: 2034" (combined funds)
+   - "Runs out in: 2034" (combined funds)
    - "Share of the 75-year gap closed: 0 percent"
    - "Gap left in 2100"
 6. **CBO's numbers beside it,** labeled as a separate source, including its dates for the retirement fund alone.
@@ -290,12 +293,14 @@ Add the yearly effects. No correction for overlap, because no source gives one.
 | Test | Compare with | Pass | Blind? |
 |---|---|---|---|
 | **1. Today's law** | Fund at each year end, 2026 to 2033, and the run-out year | Within 1 percent of that year's cost, and 2034 exactly | **No.** Numbers are in this page. |
-| **2. One change at a time** | The run-out year and yearly fund levels, for all 14 | Same run-out year on all 14, or no run-out where they show none. Fund level within 5 points, or 5 percent if larger, in every year | **Yes for 13,** if their yearly tables stay unopened. **No for E1.1.** |
+| **2. One change at a time** | The run-out year and the fund level each January, for all 14 | Same run-out year on all 14, or no run-out where they show none. Fund level within 5 points, or 5 percent if larger, in every year before it runs out | **Yes for 13,** if their yearly tables stay unopened. **No for E1.1.** |
 | **3. Adding changes** | Actuaries' letters that show each change alone and all together | Our sum within 10 percent of their combined 75-year effect, on every letter | **Yes,** if the letters stay unopened until then |
 
 - **Close:** test 2 has run-out years no more than one year off, or test 3 is within 20 percent. Stop and discuss. Do not adjust.
 - **Fail:** anything worse. Step 2 does not go live.
 - **Test 2 is only partly blind.** We have seen the 75-year effect of all 14, though not the run-out years. It also checks only the fund math, because the yearly effects come from the same tables.
+- **To keep test 2 blind, run it before step 1 is built.** Step 1 loads the same tables. So the fund math must be committed before those 13 tables are opened.
+- **The run-out year for a combination has no full test.** Test 3 checks the 75-year effect only. Tests 2 and 3 together make the year likely, but do not prove it. If a letter gives a combined run-out year, report it beside ours. If none does, step 2 shows only the share of the 75-year gap.
 - **Test 3 is the one that matters.** It should include letters with benefit cuts, retirement age, and yearly raises together, not only tax changes. Letters on proposals by Ribble (2016), Johnson (2016), and the Bipartisan Policy Center (October 2016) use these kinds of changes. Newer ones include [Hirono, August 2025](https://www.ssa.gov/OACT/solvency/MHirono_20250807.pdf), [Moore, May 2025](https://www.ssa.gov/OACT/solvency/GMoore_20250520.pdf), and [Larson, July 2023](https://www.ssa.gov/OACT/solvency/JLarson_20230712.pdf).
 - **What test 3 cannot show.** The letters use older projections, so they test adding, not our totals.
 - **Already seen:** pages 8 and 9 of the Moore letter, which describe its Table A but do not give the values. Pick the final list of letters, and commit it, before opening any.
@@ -309,7 +314,7 @@ Add the yearly effects. No correction for overlap, because no source gives one.
 - **It is tested only for 1 and 2 points.** Closing the whole gap takes over 4.
 - **It uses fiscal years and CBO's projections.** The actuaries use calendar years and their own.
 
-There is one useful check. For E1.1, the actuaries' income rises by 4.34 percent of taxed pay for a 4.6 point increase, so about 5.7 percent is lost. The Social Security part of our own offset is 5.1 percent. The two are close. We noticed this while planning, so it is not a test.
+One comparison may help later. For E1.1, the actuaries' income rises by 4.34 percent of taxed pay for a 4.6 point increase, so about 5.7 percent is lost. The Social Security part of our own offset is 5.1 percent, but that was for a 1 point increase, so the two are not a direct match. We noticed this while planning, so it is not a test.
 
 A slider between the official rates may be possible later. It would need its own plan and test.
 
@@ -323,7 +328,7 @@ A slider between the official rates may be possible later. It would need its own
 |---|---|---|---|
 | `SingleYearTRTables_TR2026.xlsx` | [SSA single-year tables](https://www.ssa.gov/OACT/TR/2026/lrIndex.html) | Unknown | Step 1: chart, yearly money in and out. Step 2: taxed pay, interest |
 | `table_run202.html` (E1.1) and 13 more like it, one for each change | [SSA provisions](https://www.ssa.gov/OACT/solvency/provisions/index.html) | About 11 KB for the first. Others unknown | Step 1 |
-| `62556-2026-Long-Term-Social-Security-Projections.xlsx` | [CBO 62556](https://www.cbo.gov/publication/62556) | 106.7 KB | Step 1: CBO's yearly numbers |
+| `62556-2026-Long-Term-Social-Security-Projections.xlsx` | [CBO 62556](https://www.cbo.gov/publication/62556) | 106.7 KB | Step 1: CBO's yearly numbers. CBO refused our scripted request for its size, so Mark would need to download it in Chrome |
 | Actuaries' letters, about six PDFs | [SSA proposals](https://www.ssa.gov/OACT/solvency/index.html) | Unknown | Step 2, test 3 only |
 
 The retirement fund's yearly dollars (table IV.A1) are on a web page and can be copied by hand with a source link.
@@ -360,12 +365,14 @@ The retirement fund's yearly dollars (table IV.A1) are on a web page and can be 
 
 ## Build order
 
-1. Mark decides the four points at the top.
-2. Mark approves the step 1 files. Save them with source, year, and date.
-3. Build step 1: the story, the chart, and one change at a time. Check every number against the source by test.
-4. Show Mark, on a phone. Publish after a yes.
-5. Commit the step 2 math, the tests, and the list of letters.
-6. Open the letters, run once, and record the result, pass or fail. Stop for Mark.
-7. If it passes and Mark agrees, turn on combining.
+1. Mark decides the five points at the top.
+2. Mark approves the files. Save the single-year tables with source, year, and date.
+3. Commit the fund math, tests 1 and 2, and their pass rules. **Do this before opening the 13 yearly tables.**
+4. Save the 14 yearly tables. Run tests 1 and 2 once, and record the result.
+5. Build step 1: the story, the chart, and one change at a time. Check every number against the source by test. Step 1 does not depend on the fund math passing.
+6. Show Mark, on a phone. Publish after a yes.
+7. Commit the adding math, test 3, and the list of letters.
+8. Open the letters, run once, and record the result, pass or fail. Stop for Mark.
+9. If all three tests pass and Mark agrees, turn on combining.
 
 **Yearly upkeep:** a new Trustees report usually comes out by summer, and the actuaries then update their estimates. All of the page's numbers must change together.
