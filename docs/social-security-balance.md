@@ -1,6 +1,6 @@
 # Balancing Social Security by itself: plan for a new page
 
-**Where this stands:** Mark approved the plan on December 29, 2026. The fund math is written ([engine/trust-fund.js](../engine/trust-fund.js)). No page code yet. Test results are under "Results" in Part 3.
+**Where this stands:** Mark approved the plan on December 29, 2026. The fund math is written ([engine/trust-fund.js](../engine/trust-fund.js)). It passed test 1. Tests 2 and 3 have not been run. No page code yet. See "Results" in Part 3.
 
 All sources were opened on December 29, 2026, unless marked "not confirmed."
 
@@ -330,9 +330,27 @@ Add the yearly effects. No correction for overlap, because no source gives one.
 
 ### Results
 
-- **Test 1:** not run yet.
-- **Test 2:** not run yet. It needs the files below.
-- **Test 3:** not run yet. The adding math comes first.
+**Test 1: pass.** Run once on December 29, 2026, after commit `f9a4546`. Nothing was adjusted. The test was not blind.
+
+| Year | Our fund at year end (billions) | Trustees | Miss, percent of the year's cost |
+|---|---|---|---|
+| 2026 | 2,355.6 | 2,357.7 | -0.12 |
+| 2027 | 2,099.1 | 2,102.2 | -0.18 |
+| 2028 | 1,831.3 | 1,835.3 | -0.21 |
+| 2029 | 1,542.9 | 1,548.5 | -0.28 |
+| 2030 | 1,232.6 | 1,240.2 | -0.37 |
+| 2031 | 903.2 | 912.0 | -0.40 |
+| 2032 | 547.9 | 559.4 | -0.50 |
+| 2033 | 168.8 | 182.9 | -0.59 |
+| Runs out in | 2034 | 2034 | Same |
+
+- **We run a little low every year,** and the miss grows. By 2033 it is 14.1 billion.
+- **Most of that is interest.** Ours is 1.0 to 2.4 billion a year lower than the Trustees', or 12.2 billion over the eight years. We have not worked out why, and we did not change the math.
+- **What this does not show.** It checks eight years under today's law. Changes that keep the fund going for decades are checked only by test 2.
+
+**Test 2:** not run yet. It needs the files below.
+
+**Test 3:** not run yet. The adding math comes first.
 
 ### Files for test 2
 
