@@ -40,3 +40,26 @@ for (const [name, r] of [["D, no shift", 0], ["E, with the shift", HEALTH_RESPON
   const total = base.total - self.payrollTax - self.incomeTax - shift;
   console.log(`${name.padEnd(24)} offset ${(((shift - base.offset) / base.beforeOffset) * 100).toFixed(1)}%, JCT 14.3%   after offset ${total.toFixed(1)}, JCT 55.4: ${pct(total, 55.4)}`);
 }
+
+// Three starting points for 2016, after the self-employment rules, against JCT's 64.7 before the offset.
+console.log("\n2016, version D:");
+const federal = d.federalEmployerShareFiscal2016.value;
+const bases = {
+  "Tax collected / 12.4%": (all - federal) / 0.124,
+  "Same, less prior-year corrections": (all - federal - d.priorYearAdjustmentsFiscal2016.value) / 0.124,
+  "Taxed earnings, less half the federal share": d.taxableEarningsCalendar2016.value - (0.5 * federal) / 0.062, // agencies' half is not revenue
+};
+for (const [name, base] of Object.entries(bases)) {
+  const o = onEarnings(base, 1, taxRate), s = selfEmploymentLoss(base, 1, taxRate);
+  const before = o.beforeOffset - s.payrollTax - s.incomeTax, after = before + o.offset;
+  console.log(`${name.padEnd(44)} before ${before.toFixed(1)}: ${pct(before, 64.7)}   after ${after.toFixed(1)}, JCT 55.4: ${pct(after, 55.4)}`);
+}
+
+const history = JSON.parse(readFileSync(new URL("../data/payroll-start-years.json", import.meta.url)));
+for (const [name, years] of [["Past", history.past.years], ["Trustees' 2018 projections", history.projected.years]]) {
+  const tax = (y) => y.tax + (y.reimbursed ?? 0);
+  console.log(`\n${name}: tax collected / 12.4%, against taxed earnings`);
+  console.log(Object.entries(years).map(([y, v]) => `${y} ${pct(tax(v) / 0.124, v.earnings)}`).join("  "));
+  const sum = (f) => Object.values(years).reduce((a, v) => a + f(v), 0);
+  console.log(`All years together: ${pct(sum(tax) / 0.124, sum((v) => v.earnings))}`);
+}
