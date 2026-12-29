@@ -33,17 +33,17 @@ GROUPS = [
         ("E2.1", "Remove the cap in 2027, without added benefits", None),
     ]),
     ("Retirement age", "This is the full retirement age, when a person can get a full benefit. A 2026 law gives it a new name, “standard monthly benefit age.”", [
-        ("C1.2", "Raise it to 68, for people who turn 62 in 2032", "It rises in steps, by the year people turn 62. So few people are affected by 2034."),
-        ("C1.4", "Raise it to 69 for people who turn 62 in 2038, then 1 month every 2 years", "It rises in steps, by the year people turn 62. So few people are affected by 2034."),
+        ("C1.2", "Raise the full retirement age to 68, for people who turn 62 in 2032", "The age rises in steps, by the year people turn 62. So few people are affected by 2034."),
+        ("C1.4", "Raise the full retirement age to 69 for people who turn 62 in 2038, then 1 month every 2 years", "The age rises in steps, by the year people turn 62. So few people are affected by 2034."),
     ]),
     ("Benefit formula", "A formula turns a person’s past pay into a monthly benefit.", [
-        ("B7.2", "Lower benefits 5% for people newly eligible in 2027 or later", "It affects only people who become eligible in 2027 or later. So the savings build up slowly."),
-        ("B3.8", "Lower benefits mostly for the upper half of earners, phased in from 2033 to 2066", "It starts with people newly eligible in 2033, and it takes until 2066 to finish."),
+        ("B7.2", "Lower benefits 5% for people newly eligible in 2027 or later", "The change affects only people who become eligible in 2027 or later. So the savings build up slowly."),
+        ("B3.8", "Lower benefits mostly for the upper half of earners, phased in from 2033 to 2066", "The change starts with people newly eligible in 2033, and it takes until 2066 to finish."),
         ("B7.5", "Raise benefits 5% for everyone from 2027", None),
     ]),
     ("Yearly cost-of-living raise", "Benefits rise each year to keep up with prices.", [
         ("A3", "Use a slower price index, about 0.3 points less a year, from December 2027", "Each yearly raise is only a little smaller. So the savings build up slowly."),
-        ("A1", "Make each raise 1 point smaller, from December 2027", None),
+        ("A1", "Make each yearly raise 1 point smaller, from December 2027", None),
         ("A6", "Use a price index for older people, about 0.15 points more a year, from December 2028", "Each yearly raise is only a little larger. So the added cost builds up slowly."),
     ]),
 ]

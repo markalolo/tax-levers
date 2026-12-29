@@ -72,7 +72,7 @@ function showStory() {
   moneyChart("today-chart", null);
   $("today-table").innerHTML = ratesTable("Today’s law, both funds together.", data.today);
 
-  $("cbo-table").innerHTML = `<table><caption>CBO, December 2026. The effect is percent of taxed pay over 75 years. CBO’s gap is ${data.facts.cbo.shortfall75}. The years compare with today’s law, as CBO prints them.</caption>
+  $("cbo-table").innerHTML = `<table><caption>CBO, December 2026. The effect is percent of taxed pay over 75 years. CBO’s gap is ${data.facts.cbo.shortfall75}. Changes are compared with today’s law. The run-out years in this table are calendar years, while CBO’s dates for today’s law are fiscal years.</caption>
     <thead><tr><th scope="col">Change</th><th scope="col">Effect</th><th scope="col">Retirement fund runs out</th><th scope="col">Both funds run out</th></tr></thead>
     <tbody>${data.facts.cboChanges.map((c) => `<tr><th scope="row"><a href="${c.source.url}">${c.name}</a></th><td>${c.effect75.toFixed(1)}</td><td>${c.retirement}</td><td>${c.combined}</td></tr>`).join("")}</tbody></table>`;
 
@@ -150,6 +150,12 @@ try {
   $("share").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(link()); $("done").textContent = "Link copied."; }
     catch { $("done").textContent = `Copy this link: ${link()}`; }
+  });
+  // Moves down without changing the address, so a reload keeps the choice.
+  $("to-charts").addEventListener("click", (e) => {
+    e.preventDefault();
+    $("detail-title").scrollIntoView();
+    $("detail-title").focus({ preventScroll: true });
   });
   addEventListener("hashchange", openLink);
   // The charts push the page down, so go back to the part the link asked for.
