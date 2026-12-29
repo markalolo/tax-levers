@@ -10,7 +10,7 @@ export const LAST_YEAR = 2036;
 // Federal fiscal years run October to September, so nine of twelve months.
 export const SAME_FISCAL_YEAR_SHARE = 9 / 12;
 
-export const RESPONSE = { low: 0.1, middle: 0.25, high: 0.4 };
+export const RESPONSE = { low: 0.12, middle: 0.25, high: 0.4 };
 
 // How much bigger income is in `year` than in 2023, from CBO's projections.
 // "byBracket" (default): each bracket grows with CBO's projection for that bracket.

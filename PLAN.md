@@ -38,7 +38,7 @@ If the cloud session can't download a file, ask Mark to download it and add it t
 1. Take 2023 income taxed at each ordinary rate. Keep capital gains rates (0, 15, 20 percent) separate.
 2. Grow it to 2027 through 2036 using CBO's projections. Look for CBO's projected taxable income first. If it isn't published, use growth in individual income tax receipts and label that as an approximation.
 3. Before-behavior estimate: change in rate times income taxed at that rate.
-4. Behavior adjustment: when the share of an extra dollar that people keep changes, reported income changes too. Apply this to taxpayers whose top bracket is the one that changed. Start with a response of 0.25, and use 0.10 and 0.40 for the ends of the range. Confirm these against published research and cite it.
+4. Behavior adjustment: when the share of an extra dollar that people keep changes, reported income changes too. Apply this to taxpayers whose top bracket is the one that changed. Start with a response of 0.25, and use 0.12 and 0.40 for the ends of the range. Confirm these against published research and cite it.
 5. Convert calendar years to federal fiscal years (October to September). A January 2027 start gives only a partial first year.
 
 ### Known gaps to write down

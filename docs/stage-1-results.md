@@ -8,9 +8,9 @@ Added revenue, fiscal years 2027 to 2036, in billions of dollars. Each bracket g
 
 | Change | Role | Ours | CBO | Difference | Our range |
 |---|---|---|---|---|---|
-| All seven rates up 2 points | Tune | 2,788.0 | 2,933.1 | -4.9% | 2,602.4 to 2,973.7 |
-| Top four rates up 2 points | Test | 773.5 | 763.5 | **+1.3%** | 643.3 to 903.8 |
-| Top two rates up 2 points | Test | 388.8 | 353.3 | **+10.0%** | 307.1 to 470.5 |
+| All seven rates up 2 points | Tune | 2,788.0 | 2,933.1 | -4.9% | 2,602.4 to 2,948.9 |
+| Top four rates up 2 points | Test | 773.5 | 763.5 | **+1.3%** | 643.3 to 886.4 |
+| Top two rates up 2 points | Test | 388.8 | 353.3 | **+10.0%** | 307.1 to 459.6 |
 
 Both test rows are within 15 percent. CBO's number is inside our range on all three rows.
 
@@ -49,10 +49,10 @@ The plan allows tuning to the first row only. Making that row match exactly take
 1. Income taxed at each rate in 2023 comes from IRS Table 3.6. Capital gains rates are left out.
 2. Each bracket grows with CBO's February 2026 projection of the income in that bracket. No receipts approximation was needed.
 3. Before behavior: rate change times income.
-4. Behavior: percent change in what people keep of an extra dollar, times 0.25, times the ordinary income of people whose top bracket changed (IRS Table 3.4). That income change is taxed at the new rate. The range uses 0.10 and 0.40.
+4. Behavior: percent change in what people keep of an extra dollar, times 0.25, times the ordinary income of people whose top bracket changed (IRS Table 3.4). That income change is taxed at the new rate. The range uses 0.12 and 0.40.
 5. The change starts January 1, 2027. Each fiscal year gets nine months of its own calendar year and three of the one before.
 
-The response values follow Saez, Slemrod, and Giertz, Journal of Economic Literature, 2012, page 42 (https://eml.berkeley.edu/~saez/saez-slemrod-giertzJEL12.pdf): "While there are no truly convincing estimates of the long-run elasticity, the best available estimates range from 0.12 to 0.40." They call 0.25 the approximate midpoint. The plan's low end of 0.10 is slightly below their range.
+The response values follow Saez, Slemrod, and Giertz, Journal of Economic Literature, 2012, page 42 (https://eml.berkeley.edu/~saez/saez-slemrod-giertzJEL12.pdf): "While there are no truly convincing estimates of the long-run elasticity, the best available estimates range from 0.12 to 0.40." They call 0.25 the approximate midpoint. The plan first used 0.10 for the low end. Mark changed it to 0.12 on review so that every value comes from the paper.
 
 The same page notes that top earners could respond more than 0.25. That may be part of why we run high on the top two rates: a response of about 0.315 there would match CBO. We have not made that change, because it would be tuning to a test row.
 
