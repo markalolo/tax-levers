@@ -1,6 +1,6 @@
 # Bracket editor: method
 
-**Where this stands:** method only. No engine code exists yet, and nothing has been run or compared.
+**Where this stands:** method only, approved by Mark on December 29, 2026. No engine code exists yet, and nothing has been run or compared.
 
 This covers Stage 5, Parts 1 and 2. Interest savings (Part 3) will get its own page.
 
