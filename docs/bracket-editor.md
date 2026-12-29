@@ -228,7 +228,7 @@ Mark chose this on December 29, 2026, after seeing the results. The math stays a
 People can still start a bracket above $1 million for single filers. When they do, the page must:
 
 - Say that our number runs high there, and that it runs higher the further up the bracket starts.
-- Show both groups' numbers for a 39.6 percent bracket over $2.5 million single, $5 million married: 22 billion from Penn Wharton and 67 billion from the Tax Foundation. Show ours for the same change beside them: 104 billion.
+- Show both groups' numbers for a 39.6 percent bracket over $2.5 million single, $5 million married: 22 billion from Penn Wharton and 67 billion from the Tax Foundation. Show ours for the same change beside them: 104 billion. (The exact figure is 103.475, so the page shows 103.5. The 104 came from rounding twice.)
 - Make clear those figures are for that one change, not for whatever the person has set.
 - Say that both groups' numbers fall below our range, so our range does not cover the doubt here.
 

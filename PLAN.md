@@ -174,6 +174,14 @@ Closing the gap lowers future interest. Leaving that out overstates what balance
 
 ## Stage 6: The home page
 
+**Built December 29, 2026, and not done yet.** All ten points below are on the page, in `site/`. Still to do:
+
+- Mark tries it on his phone.
+- A friend tries it without instructions (see "Done when").
+- Add CBO's actual results for 2026 (point 3). CBO's page blocked us, so the page shows the February 2026 projection and says so. It also has a button for 2025, the latest actual year we have.
+
+The Social Security and corporate levers are not on this page yet. A later piece adds them.
+
 Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a reference, not site code.
 
 1. **Order:** the big picture, money in, money out, the gap, then the bracket editor.
