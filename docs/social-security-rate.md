@@ -1,6 +1,9 @@
 # Social Security payroll rate lever
 
-**Where this stands:** close to CBO, not a pass. Our 10-year totals run 3.6 to 7.1 percent above CBO. Mark reviewed the results and the 2016 check, and chose to keep version C with no changes.
+**Where this stands:** close to CBO, not a pass.
+
+- **First try, version C:** 3.6 to 7.1 percent above CBO on the 10-year totals. Mark reviewed it and kept it.
+- **Second try, version D:** adds two self-employment rules from the tax code. 2.4 to 5.8 percent above CBO. One of four rows still misses the 5 percent mark. Mark has not reviewed it yet.
 
 ## Written before any comparison with CBO
 
@@ -184,3 +187,31 @@ Our starting amount is not scaled down to match JCT's 2016 figure. One year is n
 The same rule as the first try, applied to D: within 5 percent on all four, closer than A, and CBO inside the range. We will report E beside it. If only E gets within 5 percent, D still does not pass.
 
 We expect D to miss the 5 percent mark on at least the 2020 edition's 2 point row.
+
+## Results of the second run: closer, still not a pass
+
+Run once, after the method and code were committed (`baba9fa`). Nothing was adjusted. Version C came out the same as before.
+
+10-year totals in billions, with the miss against CBO:
+
+| Test | CBO | C. First try | **D. The model** | E. Shift, low end | E. Shift, high end |
+|---|---|---|---|---|---|
+| 2020 edition, 1 point | 711.9 | 755.4 (+6.1%) | **747.2 (+5.0%)** | 728.5 (+2.3%) | 719.2 (+1.0%) |
+| 2020 edition, 2 points | 1,406.0 | 1,505.2 (+7.1%) | **1,488.2 (+5.8%)** | 1,450.0 (+3.1%) | 1,430.6 (+1.8%) |
+| 2018 edition, 1 point | 715.5 | 741.0 (+3.6%) | **732.9 (+2.4%)** | 714.9 (-0.1%) | 705.9 (-1.3%) |
+| 2018 edition, 2 points | 1,422.1 | 1,476.4 (+3.8%) | **1,459.9 (+2.7%)** | 1,422.9 (+0.1%) | 1,404.1 (-1.3%) |
+
+For D:
+
+- **Within 5 percent on all four: no.** The 2020 edition's 2 point row is 5.8 percent high. Its 1 point row is only just inside, at 4.96.
+- **Closer than A on all four: yes.**
+- **CBO inside the range on all four: yes.** The narrowest is 678.6 to 781.2 around 711.9.
+- By the rule, D is **close**, not a pass.
+
+### What this shows
+
+- The self-employment rules are worth about 1 point, as expected.
+- E is within 5 percent on all four at both ends of the published response, so its grade does not depend on which value is picked. CBO is inside its range at both ends too.
+- E fits CBO's own description of its estimates, but we knew the answers when we added it. It also covers health insurance only.
+- The 2020 edition still runs about 2 to 3 points higher than the 2018 edition in every version. Nothing we tried explains that.
+- Our estimates still drift up against CBO after 2025 in both editions.
