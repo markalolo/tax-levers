@@ -3,6 +3,7 @@
 **Where this stands: fail.** The first run came out above CBO on all three rows. The two older rows are 11 to 12 percent high. The 2026 row, which matters most, is **41 percent** high. This lever is not ready to use. See the results at the end.
 
 - **First run:** version D, as written. Fail by our own rule. Nothing was adjusted.
+- **Cause of the 2026 miss:** about half is likely high earners changing how they are paid. Another part is timing. The rest is still unexplained. See the last section.
 - **Next:** waiting for Mark's decision.
 
 ## Written before any comparison with CBO
@@ -126,3 +127,54 @@ Found after the run, by looking at CBO's answers. Any fix built from these numbe
 - We have not shown which of these causes the 2026 miss, or how much each one adds.
 - The older rows look better, but errors may be canceling. They depend on more of our own assumptions than the 2026 row does.
 - Three rows is a small test.
+
+# Looking for the cause of the 2026 miss
+
+Done after the results, using outside sources. The engine did not change. To repeat the sizes: `node tests/diagnose-cap.js`.
+
+**Answer: the likely main cause is that high earners shift pay away from the tax, which we barely count.** It could explain about half of the 784 billion miss. Even with it, we would still be about 21 percent high.
+
+## Checked and probably not the cause: the amount of pay above the cap
+
+- Social Security's actuaries say removing the cap raises 2.55 percent of taxed pay over 75 years ([E2.1](https://www.ssa.gov/oact/solvency/provisions/payrolltax_summary.html), 2026). Ours before the offset is 2.61.
+- We wondered if CBO expects pay above the cap to shrink. Its own files point the other way. Medicare tax has no cap, and CBO projects it to grow faster than Social Security tax.
+- The choice of year still matters. With SSA's 2023 share in place of 2024, our total would be 2,483 billion, or 31 percent high. Both years are preliminary.
+
+## Likely main cause: shifting pay
+
+- The [Tax Policy Center](https://taxpolicycenter.org/tax-model-analysis/revenue-option-subject-all-earnings-social-security-payroll-taxes) (July 2026) publishes the size it uses. Taxed earnings fall 0.4 percent for each point added to the gap between the tax on earnings and the tax on other income. Here the gap grows by about 12.4 points.
+- It counts shifts to business profits as well as benefits. We count only health benefits.
+- CBO says its older estimates count a shift too, but does not publish the size.
+
+With that response in place of our health shift, and shifted pay still under the income tax:
+
+| Test | D, as tested | With the Tax Policy Center's response |
+|---|---|---|
+| 2026, no cap | +41.4% | +21.3% |
+| 2020, over $250,000 | +11.5% | -4.9% |
+| 2018, cap of $285,000 | +10.6% | -5.0% |
+
+The result depends heavily on where the pay goes. If all of it escaped income tax as well, the 2026 row would be 26 percent **low**.
+
+## Smaller cause: the first year
+
+CBO's first year is about 30 percent of its second. Ours is 58 percent. Using CBO's share would take 65 billion off the 2026 row. We found no outside source for it.
+
+## Still unexplained
+
+About a fifth of CBO's figure. CBO is also lower than the other groups we found:
+
+| Source | 10-year estimate | Notes |
+|---|---|---|
+| CBO | 1.9 trillion | 2027 to 2036 |
+| Tax Policy Center | about 2.5 trillion | 2026 to 2036, so a longer window |
+| **Ours, D** | **2.7 trillion** | 2027 to 2036 |
+| [Tax Foundation](https://taxfoundation.org/blog/save-social-security-payroll-tax-cap-proposal/) | 3.2 trillion | 2027 to 2036, before economic effects |
+
+So our method is within the spread of outside estimates, but not close to CBO.
+
+## What this means
+
+- Adding the Tax Policy Center's response would be a second try, chosen after seeing CBO's answers. It has an outside source, but the choice of where the pay goes would be ours.
+- **It would still fail our rule**, because 21 percent is over the 20 percent limit.
+- We have not shown that CBO uses a response of this size.
