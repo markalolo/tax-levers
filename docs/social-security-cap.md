@@ -1,9 +1,10 @@
 # Social Security earnings cap lever
 
-**Where this stands: fail.** The first run came out above CBO on all three rows. The two older rows are 11 to 12 percent high. The 2026 row, which matters most, is **41 percent** high. This lever is not ready to use. See the results at the end.
+**Where this stands: fail, twice.** The 2026 row, which matters most, was **41 percent** above CBO on the first try and **21 percent** above on the second. The two older rows went from 11 or 12 percent high to 5 percent low. This lever is not ready to use.
 
 - **First run:** version D, as written. Fail by our own rule. Nothing was adjusted.
 - **Cause of the 2026 miss:** about half is likely high earners changing how they are paid. Another part is timing. The rest is still unexplained. See the last section.
+- **Second run:** version E adds the Tax Policy Center's published response, chosen after seeing CBO's answers. Closer, but still a fail.
 - **Next:** waiting for Mark's decision.
 
 ## Written before any comparison with CBO
@@ -197,3 +198,29 @@ So our method is within the spread of outside estimates, but not close to CBO.
 **Not included:** the Tax Policy Center also uses a general response of taxable income. It does not give the size on that page, so we leave it out.
 
 **Pass rule:** the same as the first try, applied to E. Even if E met the marks, it would be "on a second try, after seeing the answers", not a pass.
+
+## Results of the second run: closer, still a fail
+
+Run once, after the method and code were committed (`2103d02`). Nothing was adjusted. D came out the same as before.
+
+| Test | CBO | D. First try | **E. Second try** | E without the first year | Range for E |
+|---|---|---|---|---|---|
+| 2026, no cap | 1,893.3 | 2,677.4 (+41.4%) | **2,297.4 (+21.3%)** | +18.7% | 1,401.6 to 3,050.9 |
+| 2020, over $250,000 | 1,024.0 | 1,141.7 (+11.5%) | **974.3 (-4.9%)** | -6.5% | 561.3 to 1,313.3 |
+| 2018, cap of $285,000 | 804.9 | 890.1 (+10.6%) | **765.0 (-5.0%)** | -6.7% | 477.1 to 982.9 |
+
+By the rule:
+
+- **Within 10 percent on all three: no.** The two older rows are. The 2026 row is not.
+- **More than 20 percent off on any row: yes**, by a little. That makes it a **fail**.
+- **Closer than A: yes**, on all three.
+- **CBO inside the range: yes**, on all three. The range is even wider than before, about 1.4 to 3.1 trillion on the 2026 row.
+
+What this shows:
+
+- E is closer on all three rows, but it misses in both directions. A bigger response would fix 2026 and break the other two. So the size of the response is not the whole story.
+- The first year is still 52 to 112 percent high. In the older rows this hides some of the miss: later years run from 1 to 17 percent low.
+- The 2026 miss still grows, from 13 percent in 2028 to 24 percent in 2036.
+- Something about the 2026 row is different, and we have not found it.
+
+The engine has both versions. D is still the default, because neither one is ready to use.
