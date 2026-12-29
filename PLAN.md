@@ -119,7 +119,7 @@ Levers 4 and 5 can't be done well from IRS summary tables. Before starting them,
 
 Once two or more levers are live, calculate them together. Do not add separate estimates, because levers change each other's results.
 
-**How it is done now:** docs/combining.md. The brackets and the Social Security rate are calculated together. The corporate number can't be, so it is added on its own line and has no range. Levers 1 to 3 are on the home page in the code, but have not been checked in a browser yet.
+**How it is done now:** docs/combining.md. The brackets and the Social Security rate are calculated together. The corporate number can't be, so it is added on its own line and has no range. Levers 1 to 3 are on the home page. What was checked, and what was not, is in docs/away-log.md.
 
 ## Stage 5: The bracket editor
 

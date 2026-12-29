@@ -10,8 +10,8 @@ On December 29, 2026, Mark asked Claude to keep working for 15 hours without che
 |---|---|---|
 | Interest savings (Stage 5, Part 3) | `bb80cf5` and the one after it | Pass, within 2 percent of CBO on three blind scenarios |
 | The new home page (Stage 6) | The commits after `000d995`, starting with `eb6b675` | Built and used in the browser at desktop and phone width. Not done until Mark and a friend try it |
-| Social Security rate, corporate rate, and cap on the home page (Stage 4) | From `d0a50a7` | Built, tests pass. **Not checked in a browser. Not pushed** |
-| Getting ready for Cloudflare (Stage 7) | The commits after that | Settings, publish list, tests, and steps written. **Not deployed. Not pushed** |
+| Social Security rate, corporate rate, and cap on the home page (Stage 4) | From `d0a50a7` | Built, tests pass, and checked in a browser by the coordinating session. See the limits below |
+| Getting ready for Cloudflare (Stage 7) | The commits after that | Settings, publish list, tests, and steps written. **Not deployed** |
 
 ## Decided without Mark
 
@@ -59,13 +59,18 @@ For Cloudflare:
 - **We read the source of Cloudflare's deploy tool** (commit `d60b13a`), because its documentation does not say if this kind of list works. The source shows that it does. Git's own matcher gave the same 32 files.
 - **Extra public addresses for each version are turned off.**
 
-## Not finished: the browser check
+## The browser check for the new levers
 
-The preview server needs someone to approve it on Mark's computer, and nobody was there. We did not work around that. Instead we ran both pages' scripts against a stand-in page, which caught errors and let us read the text. **That does not show layout, phone width, the keyboard, or a screen reader.** Because the page was not checked, nothing was pushed. The commits are only on this computer.
+The session that built this could not open a browser, because the preview server needed an approval that timed out. It ran both pages' scripts against a stand-in page instead. **The coordinating Claude session then checked commit `a50d7ca` in a browser.** No page, engine, or data file has changed since. It reported:
+
+- At 375 pixels wide, the page stayed 375 wide, with no console errors. It also looked at the levers at desktop width.
+- Three plans matched `engine/plan.js` run directly: Social Security up 1 point, corporate at 23%, and all seven rates up 2 with Social Security up 2 points and corporate at 22%.
+- An arrow key moved the Social Security slider and updated the result and the link. A rate outside the limits showed the error. An old `#rates-` link opened correctly.
+- "How this works" loaded with no console errors.
+
+**Not checked:** a real phone, a screen reader, a full pass by keyboard, opening a `#plan-` link fresh, a successful "Copy link," or a real Cloudflare deploy.
 
 ## Waiting for Mark
-
-**First: approve the preview server** when Claude asks, so the new page can be checked at desktop and phone width and then pushed.
 
 
 1. **Confirm a note added to your decision.** In docs/bracket-editor.md, your warning said to show 104 billion for our number. We added a note saying the page shows 103.5, and why.
@@ -74,3 +79,5 @@ The preview server needs someone to approve it on Mark's computer, and nobody wa
 4. **Have a friend balance the budget** without instructions, then explain the difference between the deficit and the debt.
 5. **Try it with a screen reader.** We checked the labels, the keyboard, and the spoken result text, but did not run a screen reader.
 6. **Click "Copy link" once.** Our test browser blocked copying, so we saw only the backup, which shows the link to copy by hand.
+7. **Try the new sliders on a phone** (Social Security and corporate), and open a copied link there.
+8. **Put the site online when you are ready.** The steps are in docs/going-live.md. After that, every push to `main` is public.
