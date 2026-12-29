@@ -132,13 +132,15 @@ Once two or more levers are live, calculate them together. Do not add separate e
 
 **Not included:** new kinds of taxes, such as a sales tax or wealth tax.
 
+The method is in docs/bracket-editor.md, waiting for Mark's review.
+
 Do Parts 1 and 2 before any page work. Commit the math before running the tests, then stop for Mark's review of the results.
 
 ### Part 1: the math
 
 1. **How income is spread inside a bracket.** The IRS tables give the number of returns and the income in each bracket for each filing status. Fit a smooth curve that matches both exactly. Above the top bracket, use a Pareto curve that matches the IRS count and income there. The mockup (`assets/budget-page-mockup.html`) has a working version, not yet tested against published estimates.
 2. **Scale to CBO.** Keep CBO's projected income in each current bracket, as version C does now.
-3. **Must not change what works.** With only rates changed, results must equal the current engine to within 0.1 billion. Make this an automatic test.
+3. **Must not change what works.** With only rates changed, results must equal the current engine to within 0.1 billion. Make this an automatic test. Run it with version C's responses passed in, because step 5 changes the low end.
 4. **Behavior.** Keep version C's responses, assigned by the bracket people are in today.
 5. **Fix the low end.** Version C assumes no response at all in the bottom three brackets. That is reasonable for 2 points and too generous for 18. Find published research for large changes, and write down the choice before running it.
 6. **Filing status.** **Decided by Mark:** couples' brackets move in tandem with the single ones, and the page has no separate control for them. Single parents' brackets move the same way. Above today's top bracket, couples start at 1.2 times the single amount, the same ratio as today's top bracket. The Penn Wharton options set couples differently, so the engine must accept separate starting points for each filing status. Only the tests use that.
@@ -152,15 +154,15 @@ CBO's current options only raise rates, so these come from other groups.
 | 39.6% top rate, starting near $547,000 single, $615,000 married | $402 billion | Penn Wharton Budget Model, May 2025 |
 | New 39.6% bracket over $1 million, all filers | $222 billion | Penn Wharton Budget Model, May 2025 |
 | New 39.6% bracket over $2.5 million single, $5 million married | $22 billion | Penn Wharton Budget Model, May 2025 |
-| The same change | About $59 billion | Tax Foundation. Seen secondhand in a forum post, so find the original |
+| The same change | $67 billion | Tax Foundation, April 2025. Replaces the $59 billion first seen in a forum post |
 
-Source: https://budgetmodel.wharton.upenn.edu/issues/2025/5/5/raising-top-ordinary-rates-options-under-tcja-extension
+Sources: https://budgetmodel.wharton.upenn.edu/p/2025-05-05-raising-top-ordinary-rates-options-for-reform-under-tcja-extension/ and https://taxfoundation.org/blog/trump-millionaire-tax-raising-top-income-tax-rate/
 
 - **These are not blind tests.** The numbers were seen while this plan was drafted. The mockup's math was not compared with them or adjusted to them.
 - They measure against extending the 2017 tax law and start in 2026. Use matching projections and years, or say why that can't be done.
 - **Pass rule, approved by Mark on December 29, 2026, before any run:** our 10-year total is within 20 percent of Penn Wharton's on both of the first two rows. That means 321 to 482 billion on the first and 178 to 267 billion on the second.
 - **If either row misses:** do not adjust the math to fit. Report it and discuss with Mark.
-- **The last change is reported, not graded.** If the two figures hold up, the experts are more than two times apart. That is worth showing readers.
+- **The last change is reported, not graded.** Both figures are now confirmed at the source. The experts are three times apart. That is worth showing readers.
 
 ### Part 3: interest savings
 
