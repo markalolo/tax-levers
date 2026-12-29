@@ -135,6 +135,13 @@ All seven pass. They are in [tests/brackets.test.js](../tests/brackets.test.js) 
 
 The comparison is ready but has not been run: `node tests/compare-brackets.js`.
 
+**Changed on this page since Mark approved it,** all before the comparison. The math did not change.
+
+- Where the yearly bracket starts are stored
+- That the billion-dollar ranges decide a pass
+- The starts used for the Tax Foundation's 40 percent option, which is not graded
+- The weak spot about very high rates
+
 ## The test
 
 ### Setup
@@ -159,10 +166,11 @@ The comparison is ready but has not been run: `node tests/compare-brackets.js`.
 Approved by Mark on December 29, 2026, before any run. Copied from PLAN.md:
 
 - **Pass:** our 10-year total is within 20 percent of Penn Wharton's on both of the first two rows. That means **321 to 482 billion** on the first and **178 to 267 billion** on the second.
+- **The billion-dollar ranges decide it.** They are what Mark approved, and they are rounded.
 - **If either row misses:** do not adjust the math to fit. Report it and discuss with Mark.
 - **Row 3** is reported, not graded.
 
-We will also report each year, our range, and how the Tax Foundation compares. Its $1 million option uses a 40 percent rate, so it gets its own run. None of that is graded.
+We will also report each year, our range, and how the Tax Foundation compares. Its $1 million option uses a 40 percent rate and the same start for every filing status, so it gets its own run. Its page doesn't say which year's dollars its starts are in, so we use 2025. None of that is graded.
 
 ### What a pass would and would not mean
 
@@ -178,6 +186,7 @@ We will also report each year, our range, and how the Tax Foundation compares. I
 - **Bunching is left out.** Some people would keep income just under a new start.
 - **The new rate applies to all the income people stop reporting.** With a big change, some of it would have been taxed in a lower bracket.
 - **Very large changes.** The formula overstates the response when a rate moves a lot. Going from 37 to 70 percent, it takes away about 26 percent of income, where the exact form takes about 23. We keep it because today's engine uses it. It hardly matters for a 2.6 point change.
+- **Very high rates.** At the high end of the range, raising the 22 percent rate past 66 percent starts to lower revenue. The middle estimate does not do this for any of the bottom three rates, up to 70 percent. We found this when checking the finished engine, after the method was approved.
 - **2023 shape.** The spread of income inside each bracket, and the mix of filing statuses, stay as they were in 2023.
 - **Other taxes and credits** are left out, including the alternative minimum tax and capital gains.
 

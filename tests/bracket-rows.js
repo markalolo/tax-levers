@@ -11,8 +11,9 @@ export function bracketRows(older) {
     oldTopBracket: { rate: 39.6, starts: older.brackets[37][2026].starts, dollarsOf: 2026, replacesTop: true },
     overOneMillion: { rate: 39.6, starts: overOneMillion, dollarsOf: 2025 },
     overTwoAndAHalfMillion: { rate: 39.6, starts: { single: 2500000, head: 2500000, joint: 5000000, separate: 2500000 }, dollarsOf: 2025 },
-    // The Tax Foundation's version. Its page does not say which year's dollars, so we use the same as above.
-    overOneMillionAt40: { rate: 40, starts: overOneMillion, dollarsOf: 2025 },
+    // The Tax Foundation's version: $1 million for every filing status. Its page does not say
+    // which year's dollars, so we use 2025 as above.
+    overOneMillionAt40: { rate: 40, starts: { single: 1000000, head: 1000000, joint: 1000000, separate: 1000000 }, dollarsOf: 2025 },
   };
 }
 

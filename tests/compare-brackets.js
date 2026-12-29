@@ -11,30 +11,36 @@ const yearStarts = load("bracket-starts.json").starts;
 const [penn, taxFoundation] = load("bracket-tests.json").groups;
 const rows = bracketRows(load("older-baseline-2024.json"));
 
-const PASS = 0.2;
+// The ranges Mark approved, in billions. They are 20 percent either side of Penn Wharton's totals.
+const APPROVED = { first: [321, 482], second: [178, 267] };
 const years = Array.from({ length: 10 }, (_, i) => 2026 + i);
 const off = (ours, theirs) => `${ours >= theirs ? "+" : ""}${((ours / theirs - 1) * 100).toFixed(1)}%`;
 
-function report(name, row, source, graded) {
+function compare(name, row, group, i) {
+  const theirs = group.rows[i];
   const ours = withRange((response) => estimateByStatus(inputs, yearStarts, bracketsFor(yearStarts, row),
     { response, firstYear: 2026, lastYear: 2035 }), versionC);
   const total = ours.tenYear.total;
-  console.log(`\n${name}, against ${source.group}`);
-  console.log(`  Ours ${total.toFixed(1)}, range ${ours.range.from.toFixed(1)} to ${ours.range.to.toFixed(1)}. Before behavior ${ours.tenYear.beforeBehavior.toFixed(1)}`);
-  console.log(`  Theirs ${source.row.tenYear}. Difference ${off(total, source.row.tenYear)}`);
-  for (const y of years) console.log(`    ${y}  ${ours.byYear[y].total.toFixed(1).padStart(6)}  ${String(source.row[y]).padStart(6)}`);
-  if (!graded) return true;
-  const within = Math.abs(total / source.row.tenYear - 1) <= PASS;
-  console.log(`  Within 20 percent: ${within ? "yes" : "NO"}`);
-  return within;
+  const text = [
+    `\n${name}, against ${group.group}`,
+    `  Ours ${total.toFixed(1)}, range ${ours.range.from.toFixed(1)} to ${ours.range.to.toFixed(1)}. Before behavior ${ours.tenYear.beforeBehavior.toFixed(1)}`,
+    `  Theirs ${theirs.tenYear}. Difference ${off(total, theirs.tenYear)}`,
+    ...years.map((y) => `    ${y}  ${ours.byYear[y].total.toFixed(1).padStart(6)}  ${theirs[y].toFixed(1).padStart(6)}`),
+  ].join("\n");
+  return { total, text };
 }
 
-const from = (group, i) => ({ group: group.group, row: group.rows[i] });
-const first = report("Old top bracket at 39.6%", rows.oldTopBracket, from(penn, 0), true);
-const second = report("39.6% over $1 million", rows.overOneMillion, from(penn, 1), true);
-console.log(`\nResult: ${first && second ? "PASS" : "MISS. Report it and stop."}`);
-console.log("\nReported, not graded:");
-report("39.6% over $2.5 million", rows.overTwoAndAHalfMillion, from(penn, 2));
-report("Old top bracket at 39.6%", rows.oldTopBracket, from(taxFoundation, 0));
-report("40% over $1 million", rows.overOneMillionAt40, from(taxFoundation, 1));
-report("39.6% over $2.5 million", rows.overTwoAndAHalfMillion, from(taxFoundation, 2));
+// Work out every row before printing any, so a crash can't leave some answers on screen.
+const first = compare("Old top bracket at 39.6%", rows.oldTopBracket, penn, 0);
+const second = compare("39.6% over $1 million", rows.overOneMillion, penn, 1);
+const ungraded = [
+  compare("39.6% over $2.5 million", rows.overTwoAndAHalfMillion, penn, 2),
+  compare("Old top bracket at 39.6%", rows.oldTopBracket, taxFoundation, 0),
+  compare("40% over $1 million", rows.overOneMillionAt40, taxFoundation, 1),
+  compare("39.6% over $2.5 million", rows.overTwoAndAHalfMillion, taxFoundation, 2),
+];
+const within = ({ total }, [low, high]) => total >= low && total <= high;
+const passed = [within(first, APPROVED.first), within(second, APPROVED.second)];
+for (const [i, r] of [first, second].entries()) console.log(`${r.text}\n  In the approved range: ${passed[i] ? "yes" : "NO"}`);
+console.log(`\nResult: ${passed.every(Boolean) ? "PASS" : "MISS. Report it and stop."}`);
+console.log(`\nReported, not graded:${ungraded.map((r) => r.text).join("\n")}`);

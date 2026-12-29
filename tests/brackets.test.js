@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { RATES, RESPONSE, estimate, estimateWithRange, sameForAll } from "../engine/engine.js";
-import { LOW_END, LOW_END_LARGE, STATUSES, estimateBrackets, estimateByStatus, fitCurves, largePoints, samePosition, versionC, withLowEnd, withRange } from "../engine/brackets.js";
+import { LOW_END, LOW_END_LARGE, STATUSES, checkBrackets, estimateBrackets, estimateByStatus, fitCurves, largePoints, samePosition, versionC, withLowEnd, withRange } from "../engine/brackets.js";
 import { bracketRows, bracketsFor, startIn } from "./bracket-rows.js";
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url)));
@@ -169,6 +169,24 @@ test("other filing statuses move in tandem with single", () => {
   near(samePosition(1000000, irs2027.single, fit.starts.separate) * 2, samePosition(1000000, irs2027.single, fit.starts.joint), 0.01);
   RATES.forEach((_, j) => assert.equal(position(irs2027.single[j], "joint"), irs2027.joint[j]));
   assert.equal(samePosition(150, [0, 100, 200, 300, 400, 500, 600], [0, 10, 30, 40, 50, 60, 70]), 20);
+});
+
+test("every comparison row builds good brackets, in the right place, for every year", () => {
+  const rows = bracketRows(load("older-baseline-2024.json"));
+  const groups = load("bracket-tests.json").groups;
+  assert.equal(Object.keys(rows).length, 4);
+  for (let year = 2026; year <= 2035; year++) {
+    for (const g of groups) for (const r of g.rows) assert.ok(Number.isFinite(r[year]));
+    for (const [name, row] of Object.entries(rows)) for (const status of STATUSES) {
+      const brackets = bracketsFor(yearStarts, row)(year)[status];
+      const today = yearStarts[year][status], start = brackets.at(-1).start;
+      checkBrackets(brackets);
+      // The old top bracket starts inside today's 35 percent bracket. The rest start above today's top.
+      if (name === "oldTopBracket") assert.ok(start > today[5] && start < today[6]);
+      else assert.ok(start > today[6]);
+    }
+  }
+  assert.equal(rows.overOneMillionAt40.starts.separate, 1000000);
 });
 
 test("the starts for the comparison match the method page", () => {
