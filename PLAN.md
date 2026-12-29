@@ -132,7 +132,7 @@ Once two or more levers are live, calculate them together. Do not add separate e
 
 **Not included:** new kinds of taxes, such as a sales tax or wealth tax.
 
-The method is in docs/bracket-editor.md. **Approved by Mark on December 29, 2026,** before any engine code or run. The engine is built in engine/brackets.js and passes its own checks. **First run: pass,** 3.6 percent below and 15.8 percent above Penn Wharton on the two graded rows. On the ungraded $2.5 million row we are far too high, 4.6 times Penn Wharton. **Still to decide:** what the site does for brackets that start above $1 million.
+The method is in docs/bracket-editor.md. **Approved by Mark on December 29, 2026,** before any engine code or run. The engine is built in engine/brackets.js and passes its own checks. **First run: pass,** 3.6 percent below and 15.8 percent above Penn Wharton on the two graded rows. On the ungraded $2.5 million row we are far too high, 4.6 times Penn Wharton. **Decided by Mark:** brackets can start above $1 million, but the page warns that we run high there and shows both groups' numbers. Details are in docs/bracket-editor.md.
 
 Do Parts 1 and 2 before any page work. Commit the math before running the tests, then stop for Mark's review of the results.
 
@@ -180,7 +180,7 @@ Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a refere
 3. **Actual results for finished years.** Use CBO's summary for fiscal year 2026: https://www.cbo.gov/publication/61986. The February 2026 projection for that year missed by 139 billion on the deficit and 245 billion on tariffs. Update every projection when CBO's next baseline comes out.
 4. **One balance year:** 2028, the first full year after a January 2027 change.
 5. **Say deficit, not debt.** Closing the yearly gap stops new borrowing. It does not pay off what is already owed.
-6. **How sure are we:** one box that changes with the settings: checked against CBO, near what CBO has tested, beyond the CBO estimates we use, or no CBO estimate.
+6. **How sure are we:** one box that changes with the settings: checked against CBO, near what CBO has tested, beyond the CBO estimates we use, or no CBO estimate. For a bracket that starts above $1 million, it shows the warning in docs/bracket-editor.md.
 7. **Households beside the editor,** so people see the cost along with the revenue.
 8. **Say that this version changes taxes only** and that spending levers are planned.
 9. **A "How we got this" link beside each result,** pointing to sections of "How this works" for now and to research pages later.
