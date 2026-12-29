@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { WAGE_CUT, capYear, estimateCap, estimateCapWithRange } from "../engine/cap.js";
+import { VERSION_E, WAGE_CUT, capYear, estimateCap, estimateCapWithRange } from "../engine/cap.js";
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url)));
 const { tests } = load("cap-inputs.json");
@@ -41,6 +41,13 @@ test("the shift and the lower reporting both reduce the total", () => {
   const withHealth = { ...simple, healthPerAboveDollar: 0.03 };
   assert.ok(capYear(1000, withHealth, 2027) < capYear(1000, simple, 2027));
   assert.ok(capYear(1000, simple, 2027, { response: 0.15 }) < capYear(1000, simple, 2027));
+});
+
+test("version E moves 0.4 percent of pay for each of 12.4 points", () => {
+  const C = capYear(1000, simple, 2027, { healthResponse: 0 });
+  const moved = 400 * 0.004 * 12.4; // 400 is all the pay of the people affected
+  near(C - capYear(1000, simple, 2027, VERSION_E), moved * (0.124 + 0.029), 1e-9);
+  near(C - capYear(1000, simple, 2027, { ...VERSION_E, shiftedPayIsIncomeTaxed: false }), moved * (0.124 + 0.029 + 0.3), 1e-9);
 });
 
 test("the first year uses its own share, and the estimate sits in its range", () => {

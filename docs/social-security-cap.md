@@ -178,3 +178,22 @@ So our method is within the spread of outside estimates, but not close to CBO.
 - Adding the Tax Policy Center's response would be a second try, chosen after seeing CBO's answers. It has an outside source, but the choice of where the pay goes would be ours.
 - **It would still fail our rule**, because 21 percent is over the 20 percent limit.
 - We have not shown that CBO uses a response of this size.
+
+# Second try
+
+## Written before the second run
+
+**This is not a fresh test.** Mark asked us to add the Tax Policy Center's response after seeing CBO's answers. We already worked out its size in the section above, so we know roughly what will come out: about 21 percent high on the 2026 row and about 5 percent low on the other two. **We expect it to fail.**
+
+**Version E** is version C plus one change:
+
+- Taxed pay of the people affected falls by 0.4 percent for each of the 12.4 points added, or about 5 percent.
+- This replaces D's shift to health benefits, because the Tax Policy Center's figure already counts benefits.
+- Moved pay stops owing Social Security and Medicare tax. We assume it **still owes income tax**, as business profits do. That choice is ours, not the Tax Policy Center's.
+- Nothing else changes. The first year stays as it was, because we have no outside source for a slower start.
+
+**Range for E:** the high end is the same as D's. The low end assumes none of the moved pay owes income tax.
+
+**Not included:** the Tax Policy Center also uses a general response of taxable income. It does not give the size on that page, so we leave it out.
+
+**Pass rule:** the same as the first try, applied to E. Even if E met the marks, it would be "on a second try, after seeing the answers", not a pass.

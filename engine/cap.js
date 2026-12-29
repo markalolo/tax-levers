@@ -9,6 +9,11 @@ const UNTAXED_BENEFITS = 0.17; // for each dollar of wages
 const RANGE_RESPONSE = 0.15;
 const FLAT_OFFSET = 0.1; // JCT's older figure, for the high end of the range
 
+// Second try, version E. Percent drop in taxed pay for each point added to the gap between
+// the tax on earnings and the tax on other income. From the Tax Policy Center, July 2026.
+export const SHIFT_RESPONSE = 0.4;
+export const VERSION_E = { healthResponse: 0, shiftResponse: SHIFT_RESPONSE };
+
 // Share of newly taxed pay that employees lose when employers keep total pay the same.
 export const WAGE_CUT = HALF / (1 + EMPLOYER_RATE + UNTAXED_BENEFITS + HALF);
 
@@ -20,7 +25,7 @@ function ratesFor(rates, year) {
 }
 
 // One full year. taxedPay is pay below the cap today.
-export function capYear(taxedPay, inputs, year, { offset = true, healthResponse = HEALTH_RESPONSE, response = 0 } = {}) {
+export function capYear(taxedPay, inputs, year, { offset = true, healthResponse = HEALTH_RESPONSE, response = 0, shiftResponse = 0, shiftedPayIsIncomeTaxed = true } = {}) {
   const above = taxedPay * inputs.abovePerTaxedDollar;
   const newlyTaxed = above * forYear(inputs.shareOfAboveTaxed, year);
   const beforeOffset = newlyTaxed * SOCIAL_SECURITY_RATE;
@@ -41,11 +46,16 @@ export function capYear(taxedPay, inputs, year, { offset = true, healthResponse 
   const moreHealth = health * ((price(HALF) / price(0)) ** -healthResponse - 1);
   const shift = (moreHealth / (1 + EMPLOYER_RATE + HALF)) * fullRate;
 
+  // Version E: pay moves to business profits, which still owe income tax, or to untaxed benefits.
+  const payOfAffected = above * forYear(inputs.affectedPayPerAboveDollar, year);
+  const moved = payOfAffected * (shiftResponse / 100) * (SOCIAL_SECURITY_RATE * 100);
+  const movedLoss = moved * (fullRate - (shiftedPayIsIncomeTaxed ? incomeTax : 0));
+
   // Low end of the range only: people also report less when they keep less of an extra dollar.
   const keptChange = Math.log((1 - fullRate) / (1 - fullRate + SOCIAL_SECURITY_RATE));
-  const lessReported = response * keptChange * above * forYear(inputs.affectedPayPerAboveDollar, year) * fullRate;
+  const lessReported = response * keptChange * payOfAffected * fullRate;
 
-  return beforeOffset - wageCut - deduction - shift + lessReported;
+  return beforeOffset - wageCut - deduction - shift - movedLoss + lessReported;
 }
 
 export function estimateCap(baseline, inputs, options = {}) {
@@ -62,8 +72,9 @@ export function estimateCap(baseline, inputs, options = {}) {
   return { byYear, tenYear, afterFirstYear: tenYear - byYear[baseline.firstYear] };
 }
 
-export function estimateCapWithRange(baseline, inputs) {
+// Version E's low end is the same shift with none of the moved pay owing income tax.
+export function estimateCapWithRange(baseline, inputs, options = {}) {
   const high = estimateCap(baseline, inputs, { offset: false }).tenYear * (1 - FLAT_OFFSET);
-  const low = estimateCap(baseline, inputs, { response: RANGE_RESPONSE }).tenYear;
-  return { ...estimateCap(baseline, inputs), range: { from: Math.min(low, high), to: Math.max(low, high) } };
+  const low = estimateCap(baseline, inputs, options.shiftResponse ? { ...options, shiftedPayIsIncomeTaxed: false } : { ...options, response: RANGE_RESPONSE }).tenYear;
+  return { ...estimateCap(baseline, inputs, options), range: { from: Math.min(low, high), to: Math.max(low, high) } };
 }
