@@ -236,7 +236,7 @@ Mark reopened this question for research. Nothing in the engine changed. All sou
 
 ## What we found
 
-### 1. The odd one out may be 2018, not 2026
+### 1. The older rows are weaker proof than they looked
 
 **What CBO says.** Several editions include the same change: raise the cap until 90 percent of earnings are taxed. Each says what cap that takes.
 
@@ -252,20 +252,20 @@ Our arithmetic from CBO's tables, comparing CBO only with itself:
 
 | CBO's number for the first full year, as a share of all wages it projected | 2018 | 2020 | 2024 |
 |---|---|---|---|
-| 90 percent of earnings taxed | 0.97 percent | 0.70 | 0.61 |
-| Pay over $250,000 taxed | 1.31 percent | 1.02 | 1.03 |
+| 90 percent of earnings taxed | 0.87 percent | 0.70 | 0.61 |
+| Pay over $250,000 taxed | 1.18 percent | 1.02 | 1.03 |
 
 The years are 2020, 2022, and 2026. The 2024 column uses wages from June 2024. That edition used February 2024, which we do not have. Its 90 percent row also takes off a small amount of added benefits.
 
-**What we infer.** The same change raises much less for each dollar of wages in the later editions. The big drop comes between 2018 and 2020. Part of it could be the September 2020 projections, which include the pandemic. The falling caps suggest JCT's picture of pay above the cap changed too. CBO does not say so.
+**What we infer.** The same change raises less for each dollar of wages in the later editions. From 2018 to 2020 the drop is about 20 percent for the first row and 14 percent for the second. That is bigger than our 10 percent pass mark. Part of it could be the September 2020 projections, which include the pandemic. The falling caps suggest JCT's picture of pay above the cap changed too. CBO does not say so.
 
-**Why it matters.** Our 2018 row uses CBO's $285,000 cap with Social Security's pay tables. On our own inputs, that taxes about 92 percent of earnings, not 90. So JCT and our tables do not agree about pay above the cap in that edition. Our 5 percent miss there may be two errors canceling out.
+**Why it matters.** Our 2018 row uses CBO's $285,000 cap with Social Security's pay tables. On our own inputs, that taxes about 92 percent of earnings, not 90. So JCT and our tables do not agree about pay above the cap in that edition. Our 5 percent miss there may be two errors canceling out. This covers the 2018 row only. We have no such evidence for the 2020 row.
 
 ### 2. "No cap at all" is probably not the reason for the 2026 miss
 
 - In the 2024 edition, taxing pay over $250,000 raises 192.0 billion in 2034. By then CBO's cap is about $242,000, so almost all pay is taxed.
 - In the 2026 edition, having no cap raises 213.4 billion in 2034, with nearly the same wages and cap.
-- These are fairly close. **We infer** that the 2026 number fits CBO's 2024 number, so a new method in 2026 is not needed to explain it.
+- The 2024 number is about 10 percent lower. Some of that gap is expected, because it leaves a little pay untaxed. Our 2026 miss is 21 percent high, in the other direction. **We infer** that CBO's numbers were already this low in 2024, so a new method in 2026 is not needed to explain it.
 - The miss also grows by about 1 to 2 points a year in all three rows, not just 2026. What is special about 2026 is that it starts so high.
 - The 2018 and 2022 pages describe a shift to untaxed pay. The 2020, 2024, and 2026 pages mention only the offset. They are shorter pages, so this does not show that the method changed.
 
@@ -276,7 +276,7 @@ The [2026 page](https://www.cbo.gov/budget-options/62996) has a second table we 
 - Revenue for Social Security rises by **0.9 percent of GDP** in 2056. Over 75 years the gain is 3.0 percent of taxed pay.
 - CBO says this leaves out "significant on-budget effects, such as reducing individual income tax revenues."
 - The budget table's 225.6 billion in 2036 is about **0.48 percent of GDP** (our arithmetic).
-- The 2024 page shows a similar gap for its 90 percent change: 0.4 percent of GDP for Social Security in 2054, against about half that in the budget table in 2034.
+- The 2024 page shows a similar gap for its 90 percent change: 0.4 percent of GDP for Social Security in 2054. Its budget table shows 83.6 billion in 2034, or about 0.19 percent of GDP, using CBO's February 2026 GDP.
 
 **What we infer.** Much of the difference between our high number and CBO's could be income tax lost elsewhere in the budget, not a smaller amount of pay above the cap. **This is not proof.** The years are 20 apart, the figures are rounded, and the two tables may come from different models.
 
@@ -342,7 +342,7 @@ Each change needs an outside source that sets its size and leaves us nothing to 
 
 ## Other options we looked at
 
-- **A slider only for caps near $285,000, or for pay over $250,000: not recommended.** Those rows came within 5 percent, but finding 1 suggests that was partly luck. They also use old projections and old tax law.
+- **A slider only for caps near $285,000, or for pay over $250,000: not recommended.** Those rows came within 5 percent, but finding 1 suggests the 2018 match was partly luck. Both rows also use old projections and old tax law.
 - **Show the spread between groups: possible.** The site could say that CBO's 1.9 trillion is the lowest of the estimates we found, and that others run to 3.2 trillion. The years covered differ, and the page would need to say so. This needs no formula.
 - **Ask CBO.** One question would help most: for the 2026 change, how much is added Social Security tax, how much is lost income tax, and how much is the response? Mark would have to send it.
 
@@ -409,3 +409,5 @@ No page showed a bot check. These are downloads, so they wait for Mark's yes. No
 | T26-0069.xlsx | [Tax Policy Center, July 2026](https://taxpolicycenter.org/model-estimates/t26-0069) | 51 KB | The first year against the second |
 
 CBO's December 2026 [report on Social Security](https://www.cbo.gov/publication/62890) opened, but Claude could read only its summary, not the PDF.
+
+Yale Budget Lab's [Revenue Potential from Taxes at the Top](https://budgetlab.yale.edu/research/revenue-potential-taxes-top) would not load for the helper. A listing says it lets people change the cap. It might be a held-out test under today's law. If Mark opens it, please check only the settings and years, not the results.
