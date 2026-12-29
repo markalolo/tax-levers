@@ -5,8 +5,10 @@
     "irs": { "title": "IRS Revenue Procedure 2026-35", "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf", "covers": "brackets, standard deductions, child tax credit amounts, earned income credit amounts", "year": 2027, "retrieved": "2026-12-29" },
     "irsChildCredit": { "title": "IRS, Child Tax Credit", "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit-and-credit-for-other-dependents", "covers": "incomes where the child tax credit starts to shrink", "year": 2026, "retrieved": "2026-12-29" },
     "cbo": { "title": "CBO tax parameters, February 2026", "url": "https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/budget/tax_parameters/annual_cy_2026-02.csv", "covers": "credit percentages set by law: 15 percent refund rate above $2,500, and earned income credit rates", "year": 2027, "retrieved": "2026-12-29" },
-    "irsForm": { "title": "IRS Schedule 8812", "url": "https://www.irs.gov/pub/irs-pdf/f1040s8.pdf", "covers": "how the child tax credit shrinks at higher incomes and how much can be refunded", "year": 2026, "retrieved": "2026-12-29" }
+    "irsForm": { "title": "IRS Schedule 8812", "url": "https://www.irs.gov/pub/irs-pdf/f1040s8.pdf", "covers": "how the child tax credit shrinks at higher incomes and how much can be refunded", "year": 2026, "retrieved": "2026-12-29" },
+    "socialSecurityCap": { "title": "Social Security Administration, Cost-of-Living Increase and Other Determinations for 2027, Federal Register, October 26, 2026", "url": "https://www.federalregister.gov/documents/2026/10/26/2026-21796/cost-of-living-increase-and-other-determinations-for-2027", "covers": "the most pay that owes Social Security tax, for each worker", "year": 2027, "retrieved": "2026-12-29" }
   },
+  "socialSecurityCap": 192300,
   "bracketStarts": {
     "joint": [0, 25600, 104050, 218250, 416650, 529100, 793650],
     "head": [0, 18250, 69650, 109100, 208300, 264550, 661350],

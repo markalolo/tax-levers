@@ -1,6 +1,6 @@
 # Combining the levers
 
-**Where this stands:** method written before its code. No published estimate exists to test the combination, so nothing here can pass or fail against an outside number. The page must say so.
+**Where this stands:** built, and both exact checks pass. No published estimate exists to test the combination, so nothing here can pass or fail against an outside number. The page must say so.
 
 This covers putting four things on one balance: the income tax brackets, the Social Security rate, the corporate rate, and interest savings. The earnings cap is shown as information only.
 
@@ -83,3 +83,21 @@ The page adds one line for each household: the **workers' half** of the Social S
 - The cap applies to each worker. For couples with wages above it, the amount depends on how pay is split. We show the lowest and highest it can be.
 - **Employers' half is not shown.** Our revenue math assumes it comes out of pay over time. The households hold pay the same, so the page says this is missing.
 - The corporate rate is not shown for households. We have no tested way to split it.
+
+# How much the two choices matter
+
+Added after the code was written. Nothing was changed because of it. To repeat it: `node tests/show-combining.js`. The code is in [engine/plan.js](../engine/plan.js) and its tests are in [tests/plan.test.js](../tests/plan.test.js).
+
+Added revenue from a 1 point Social Security increase, 2027 to 2036, in billions. Alone, with today's brackets, it is 1,099.3.
+
+| Brackets | **Used:** by income, multiplied | Counting each person once | By income, adding points |
+|---|---|---|---|
+| All seven rates up 2 points | **1,089.3** | 1,083.7 | 1,086.3 |
+| Top two rates up 10 points | **1,084.9** | 1,097.5 | 1,080.6 |
+| All seven rates up 10 points | **1,049.1** | 1,020.1 | 1,033.6 |
+| One 22% rate for everyone | **1,115.2** | 1,053.5 | 1,120.0 |
+| Every rate at zero | **1,220.9** | 1,220.9 | 1,256.8 |
+
+- **For small changes the choices hardly matter:** under 6 billion out of about 1,090.
+- **For one flat rate, even the direction depends on the choice.** Counting by income, a flat 22 percent lowers the average rate. Counting each person once, it raises it. The gap is about 62 billion, or 6 percent. The page's range does not include this.
+- In 2027 our average is 25.1 percent by income and 16.1 percent by person. CBO's is 18.5, between the two.
