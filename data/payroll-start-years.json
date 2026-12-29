@@ -1,0 +1,42 @@
+{
+ "about": "Does Social Security tax divided by 12.4 percent match taxed earnings? Used only by tests/check-start-2016.js. Billions of dollars, calendar years.",
+ "retrieved": "2026-12-29",
+ "past": {
+  "taxSource": "Social Security Administration, Trust Fund Data, combined funds: net payroll tax contributions plus general fund reimbursements, which replaced payroll tax that was cut in some years",
+  "taxUrl": "https://www.ssa.gov/oact/STATS/table4a3.html",
+  "earningsSource": "Social Security Administration, Annual Statistical Supplement 2024, Table 4.B1, reported taxable earnings. Figures for 2020 and later are preliminary, so they are left out",
+  "earningsUrl": "https://www.ssa.gov/policy/docs/statcomps/supplement/2024/4b.html",
+  "years": {
+   "2008": {"tax": 672.122, "reimbursed": 0, "earnings": 5432.8},
+   "2009": {"tax": 667.257, "reimbursed": 0, "earnings": 5271.2},
+   "2010": {"tax": 637.283, "reimbursed": 2.405, "earnings": 5307.1},
+   "2011": {"tax": 564.231, "reimbursed": 102.680, "earnings": 5485.5},
+   "2012": {"tax": 589.508, "reimbursed": 114.280, "earnings": 5706.5},
+   "2013": {"tax": 726.217, "reimbursed": 4.899, "earnings": 5908.6},
+   "2014": {"tax": 755.969, "reimbursed": 0.465, "earnings": 6178.7},
+   "2015": {"tax": 794.892, "reimbursed": 0.325, "earnings": 6470.9},
+   "2016": {"tax": 836.178, "reimbursed": 0.102, "earnings": 6663.4},
+   "2017": {"tax": 873.592, "reimbursed": 0.020, "earnings": 7005.5},
+   "2018": {"tax": 885.051, "reimbursed": 0.022, "earnings": 7338.2},
+   "2019": {"tax": 944.468, "reimbursed": 0.013, "earnings": 7695.9}
+  }
+ },
+ "projected": {
+  "source": "2018 Trustees Report, intermediate estimates: tax from Table IV.A3, taxable payroll from Table VI.G6",
+  "urls": ["https://www.ssa.gov/oact/tr/2018/IV_A_SRest.html", "https://www.ssa.gov/oact/tr/2018/VI_G3_OASDHI_dollars.html"],
+  "years": {
+   "2018": {"tax": 883.4, "earnings": 7261}, "2019": {"tax": 941.0, "earnings": 7608},
+   "2020": {"tax": 988.5, "earnings": 7994}, "2021": {"tax": 1039.7, "earnings": 8407},
+   "2022": {"tax": 1093.3, "earnings": 8836}, "2023": {"tax": 1147.9, "earnings": 9278},
+   "2024": {"tax": 1205.7, "earnings": 9739}, "2025": {"tax": 1263.5, "earnings": 10213},
+   "2026": {"tax": 1324.2, "earnings": 10702}, "2027": {"tax": 1383.2, "earnings": 11185}
+  }
+ },
+ "cboWages": {
+  "about": "Salaries and wages in CBO's individual income tax detail, calendar years. They include pay above the earnings cap, so only the pattern matters, not the level",
+  "files": {"December 2018": "data/raw/cbo/51138-2018-04-revenueprojections.xlsx, tab 3", "December 2020": "data/raw/cbo/51138-2020-09-revenueprojections.xlsx, tab 3", "Current": "data/raw/cbo/revenue_detail_annual_cy_iit_2026-02.csv, rev_iit_wages"},
+  "December 2018": {"2019": 8436.2, "2020": 8853.5, "2021": 9217.8, "2022": 9581.0, "2023": 9958.0, "2024": 10353.7, "2025": 10773.8, "2026": 11203.2, "2027": 11661.3, "2028": 12140.4},
+  "December 2020": {"2021": 8352.8, "2022": 8737.1, "2023": 9090.6, "2024": 9472.9, "2025": 9890.7, "2026": 10340.7, "2027": 10808.8, "2028": 11264.0, "2029": 11691.1, "2030": 12118.7},
+  "Current": {"2027": 12350.9, "2028": 12861.9, "2029": 13377.8, "2030": 13905.4, "2031": 14443.0, "2032": 14985.2, "2033": 15538.3, "2034": 16113.0, "2035": 16708.7, "2036": 17325.9}
+ }
+}
