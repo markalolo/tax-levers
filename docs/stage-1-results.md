@@ -52,7 +52,9 @@ The plan allows tuning to the first row only. Making that row match exactly take
 4. Behavior: percent change in what people keep of an extra dollar, times 0.25, times the ordinary income of people whose top bracket changed (IRS Table 3.4). That income change is taxed at the new rate. The range uses 0.10 and 0.40.
 5. The change starts January 1, 2027. Each fiscal year gets nine months of its own calendar year and three of the one before.
 
-The response values follow Saez, Slemrod, and Giertz (Journal of Economic Literature, 2012, https://www.aeaweb.org/articles?id=10.1257%2Fjel.50.1.3). They put the best available estimates between 0.12 and 0.40. The plan's low end of 0.10 is slightly below that.
+The response values follow Saez, Slemrod, and Giertz, Journal of Economic Literature, 2012, page 42 (https://eml.berkeley.edu/~saez/saez-slemrod-giertzJEL12.pdf): "While there are no truly convincing estimates of the long-run elasticity, the best available estimates range from 0.12 to 0.40." They call 0.25 the approximate midpoint. The plan's low end of 0.10 is slightly below their range.
+
+The same page notes that top earners could respond more than 0.25. That may be part of why we run high on the top two rates: a response of about 0.315 there would match CBO. We have not made that change, because it would be tuning to a test row.
 
 ## Known gaps
 
@@ -61,7 +63,6 @@ The response values follow Saez, Slemrod, and Giertz (Journal of Economic Litera
 - The alternative minimum tax, credits, and people moving income between years are not modeled.
 - People whose highest rate is a capital gains rate are left out of the behavior step.
 - CBO's website refused automated downloads. CBO's projections come from its official GitHub data. Mark copied the test numbers from [CBO's page](https://www.cbo.gov/budget-options/62984), and all of them match. The estimates there were made by the staff of the Joint Committee on Taxation.
-- Still to check by eye: the 0.12 to 0.40 range was read from search results, not from [the paper](https://eml.berkeley.edu/~saez/saez-slemrod-giertzJEL12.pdf).
 
 ## Run it again
 
