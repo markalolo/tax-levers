@@ -1,0 +1,418 @@
+{
+ "units": "billions of dollars unless a field says otherwise",
+ "sources": {
+  "irsTable36": {
+   "url": "https://www.irs.gov/pub/irs-soi/23in36tr.xls",
+   "year": 2023,
+   "retrieved": "2026-12-29"
+  },
+  "irsTable34": {
+   "url": "https://www.irs.gov/pub/irs-soi/23in34tr.xls",
+   "year": 2023,
+   "retrieved": "2026-12-29"
+  },
+  "cboIncomeTax": {
+   "url": "https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/budget/revenue_detail/annual_cy_iit_2026-02.csv",
+   "year": "February 2026 projections, calendar years",
+   "retrieved": "2026-12-29"
+  },
+  "cboTaxParameters": {
+   "url": "https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/budget/tax_parameters/annual_cy_2026-02.csv",
+   "year": "2023 bracket starts, February 2026 file",
+   "retrieved": "2026-12-29"
+  },
+  "cboBudget": {
+   "url": "https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/budget/ten_year_budget/annual_fy_2026-02.csv",
+   "year": "February 2026 projections, fiscal years",
+   "retrieved": "2026-12-29"
+  }
+ },
+ "irs2023": {
+  "source": [
+   "irsTable36",
+   "irsTable34",
+   "cboTaxParameters"
+  ],
+  "incomeAtRate": {
+   "10": 1849.028282,
+   "12": 3731.171569,
+   "22": 2173.528896,
+   "24": 1166.516291,
+   "32": 291.028034,
+   "35": 448.232685,
+   "37": 1159.70758
+  },
+  "taxAtRate": {
+   "10": 184.902828,
+   "12": 447.740588,
+   "22": 478.176357,
+   "24": 279.96391,
+   "32": 93.128971,
+   "35": 156.88144,
+   "37": 429.091805
+  },
+  "capitalGainsIncomeAtRate": {
+   "0": 80.732484,
+   "15": 344.293332,
+   "20": 682.639547,
+   "25": 11.316911,
+   "28": 2.43659
+  },
+  "byTopBracket": {
+   "joint": {
+    "10": {
+     "returns": 5605996.0,
+     "allTaxableIncome": 68.149783,
+     "incomeInTopBracket": 61.155129,
+     "bracketStart2023": 0.0
+    },
+    "12": {
+     "returns": 18275359.0,
+     "allTaxableIncome": 1027.697434,
+     "incomeInTopBracket": 610.333802,
+     "bracketStart2023": 22000.0
+    },
+    "22": {
+     "returns": 15404306.0,
+     "allTaxableIncome": 2092.694992,
+     "incomeInTopBracket": 619.633646,
+     "bracketStart2023": 89450.0
+    },
+    "24": {
+     "returns": 5648377.0,
+     "allTaxableIncome": 1522.7106,
+     "incomeInTopBracket": 353.095825,
+     "bracketStart2023": 190750.0
+    },
+    "32": {
+     "returns": 907859.0,
+     "allTaxableIncome": 405.708961,
+     "incomeInTopBracket": 39.521237,
+     "bracketStart2023": 364200.0
+    },
+    "35": {
+     "returns": 939085.0,
+     "allTaxableIncome": 576.667245,
+     "incomeInTopBracket": 88.230693,
+     "bracketStart2023": 462500.0
+    },
+    "37": {
+     "returns": 870941.0,
+     "allTaxableIncome": 1814.923949,
+     "incomeInTopBracket": 917.153948,
+     "bracketStart2023": 693750.0
+    }
+   },
+   "separate": {
+    "10": {
+     "returns": 367765.0,
+     "allTaxableIncome": 2.141381,
+     "incomeInTopBracket": 2.046533,
+     "bracketStart2023": 0.0
+    },
+    "12": {
+     "returns": 1521143.0,
+     "allTaxableIncome": 42.826212,
+     "incomeInTopBracket": 25.904693,
+     "bracketStart2023": 11000.0
+    },
+    "22": {
+     "returns": 1147145.0,
+     "allTaxableIncome": 75.540676,
+     "incomeInTopBracket": 22.276618,
+     "bracketStart2023": 44725.0
+    },
+    "24": {
+     "returns": 418600.0,
+     "allTaxableIncome": 54.178955,
+     "incomeInTopBracket": 12.258552,
+     "bracketStart2023": 95375.0
+    },
+    "32": {
+     "returns": 48238.0,
+     "allTaxableIncome": 10.664981,
+     "incomeInTopBracket": 1.160959,
+     "bracketStart2023": 182100.0
+    },
+    "35": {
+     "returns": 44947.0,
+     "allTaxableIncome": 13.817382,
+     "incomeInTopBracket": 2.337267,
+     "bracketStart2023": 231250.0
+    },
+    "37": {
+     "returns": 49342.0,
+     "allTaxableIncome": 89.017959,
+     "incomeInTopBracket": 50.852031,
+     "bracketStart2023": 346875.0
+    }
+   },
+   "head": {
+    "10": {
+     "returns": 5358518.0,
+     "allTaxableIncome": 42.098435,
+     "incomeInTopBracket": 41.591301,
+     "bracketStart2023": 0.0
+    },
+    "12": {
+     "returns": 8073101.0,
+     "allTaxableIncome": 263.488796,
+     "incomeInTopBracket": 136.179004,
+     "bracketStart2023": 15700.0
+    },
+    "22": {
+     "returns": 1832219.0,
+     "allTaxableIncome": 137.64895,
+     "incomeInTopBracket": 26.050717,
+     "bracketStart2023": 59850.0
+    },
+    "24": {
+     "returns": 980197.0,
+     "allTaxableIncome": 126.224373,
+     "incomeInTopBracket": 29.738303,
+     "bracketStart2023": 95350.0
+    },
+    "32": {
+     "returns": 126629.0,
+     "allTaxableIncome": 26.59923,
+     "incomeInTopBracket": 2.504356,
+     "bracketStart2023": 182100.0
+    },
+    "35": {
+     "returns": 160747.0,
+     "allTaxableIncome": 57.50427,
+     "incomeInTopBracket": 16.361568,
+     "bracketStart2023": 231250.0
+    },
+    "37": {
+     "returns": 33327.0,
+     "allTaxableIncome": 57.877336,
+     "incomeInTopBracket": 31.298997,
+     "bracketStart2023": 578100.0
+    }
+   },
+   "single": {
+    "10": {
+     "returns": 11948386.0,
+     "allTaxableIncome": 64.373323,
+     "incomeInTopBracket": 61.041615,
+     "bracketStart2023": 0.0
+    },
+    "12": {
+     "returns": 26721276.0,
+     "allTaxableIncome": 708.280392,
+     "incomeInTopBracket": 408.91431,
+     "bracketStart2023": 11000.0
+    },
+    "22": {
+     "returns": 15020958.0,
+     "allTaxableIncome": 994.302147,
+     "incomeInTopBracket": 286.418161,
+     "bracketStart2023": 44725.0
+    },
+    "24": {
+     "returns": 4375880.0,
+     "allTaxableIncome": 578.476479,
+     "incomeInTopBracket": 130.796687,
+     "bracketStart2023": 95375.0
+    },
+    "32": {
+     "returns": 560352.0,
+     "allTaxableIncome": 122.621682,
+     "incomeInTopBracket": 12.113052,
+     "bracketStart2023": 182100.0
+    },
+    "35": {
+     "returns": 743447.0,
+     "allTaxableIncome": 268.847735,
+     "incomeInTopBracket": 72.600239,
+     "bracketStart2023": 231250.0
+    },
+    "37": {
+     "returns": 144240.0,
+     "allTaxableIncome": 293.668102,
+     "incomeInTopBracket": 160.402605,
+     "bracketStart2023": 578125.0
+    }
+   }
+  }
+ },
+ "cboCalendarYear": {
+  "source": "cboIncomeTax",
+  "ordinaryTaxableIncome": {
+   "2023": 10825.3,
+   "2024": 11632.8,
+   "2025": 11727.9,
+   "2026": 12400.4,
+   "2027": 12977.1,
+   "2028": 13458.1,
+   "2029": 14427.1,
+   "2030": 15136.1,
+   "2031": 15663.0,
+   "2032": 16276.3,
+   "2033": 16913.1,
+   "2034": 17584.9,
+   "2035": 18301.3,
+   "2036": 19028.9
+  },
+  "incomeInBracket": {
+   "10": {
+    "2023": 1868.0,
+    "2024": 1992.9,
+    "2025": 2007.5,
+    "2026": 2107.8,
+    "2027": 2180.0,
+    "2028": 2249.2,
+    "2029": 2379.8,
+    "2030": 2455.0,
+    "2031": 2528.9,
+    "2032": 2604.9,
+    "2033": 2679.4,
+    "2034": 2753.7,
+    "2035": 2834.9,
+    "2036": 2912.7
+   },
+   "12": {
+    "2023": 3725.1,
+    "2024": 3950.0,
+    "2025": 3967.9,
+    "2026": 4141.6,
+    "2027": 4295.7,
+    "2028": 4434.2,
+    "2029": 4776.4,
+    "2030": 4951.4,
+    "2031": 5111.9,
+    "2032": 5285.6,
+    "2033": 5464.7,
+    "2034": 5649.2,
+    "2035": 5842.8,
+    "2036": 6043.5
+   },
+   "22": {
+    "2023": 2128.8,
+    "2024": 2247.3,
+    "2025": 2277.3,
+    "2026": 2337.1,
+    "2027": 2438.7,
+    "2028": 2525.0,
+    "2029": 2741.9,
+    "2030": 2893.9,
+    "2031": 2998.1,
+    "2032": 3122.9,
+    "2033": 3255.6,
+    "2034": 3395.2,
+    "2035": 3544.6,
+    "2036": 3698.3
+   },
+   "24": {
+    "2023": 1136.2,
+    "2024": 1220.6,
+    "2025": 1254.6,
+    "2026": 1356.9,
+    "2027": 1435.5,
+    "2028": 1500.1,
+    "2029": 1600.4,
+    "2030": 1739.6,
+    "2031": 1810.0,
+    "2032": 1895.9,
+    "2033": 1988.1,
+    "2034": 2087.2,
+    "2035": 2193.4,
+    "2036": 2301.7
+   },
+   "32": {
+    "2023": 284.2,
+    "2024": 310.7,
+    "2025": 320.1,
+    "2026": 352.0,
+    "2027": 375.8,
+    "2028": 395.2,
+    "2029": 418.9,
+    "2030": 453.4,
+    "2031": 472.5,
+    "2032": 496.1,
+    "2033": 521.0,
+    "2034": 548.8,
+    "2035": 578.4,
+    "2036": 609.1
+   },
+   "35": {
+    "2023": 438.6,
+    "2024": 488.4,
+    "2025": 507.5,
+    "2026": 563.3,
+    "2027": 605.3,
+    "2028": 640.0,
+    "2029": 679.2,
+    "2030": 725.7,
+    "2031": 757.0,
+    "2032": 795.7,
+    "2033": 836.7,
+    "2034": 882.3,
+    "2035": 931.3,
+    "2036": 981.3
+   },
+   "37": {
+    "2023": 1244.4,
+    "2024": 1422.9,
+    "2025": 1393.0,
+    "2026": 1541.7,
+    "2027": 1646.1,
+    "2028": 1714.4,
+    "2029": 1830.4,
+    "2030": 1917.1,
+    "2031": 1984.5,
+    "2032": 2075.2,
+    "2033": 2167.5,
+    "2034": 2268.6,
+    "2035": 2375.8,
+    "2036": 2482.3
+   }
+  }
+ },
+ "cboFiscalYear": {
+  "source": [
+   "cboIncomeTax",
+   "cboBudget"
+  ],
+  "individualIncomeTaxReceipts": {
+   "2026": 2751.3,
+   "2027": 2947.0,
+   "2028": 3044.2,
+   "2029": 3193.3,
+   "2030": 3339.0,
+   "2031": 3461.1,
+   "2032": 3594.4,
+   "2033": 3743.9,
+   "2034": 3902.6,
+   "2035": 4071.9,
+   "2036": 4249.0
+  },
+  "totalRevenue": {
+   "2026": 5595.916,
+   "2027": 5885.198,
+   "2028": 6071.468,
+   "2029": 6319.789,
+   "2030": 6594.999,
+   "2031": 6869.493,
+   "2032": 7129.682,
+   "2033": 7391.476,
+   "2034": 7668.923,
+   "2035": 7971.863,
+   "2036": 8300.755
+  },
+  "deficit": {
+   "2026": -1852.703,
+   "2027": -1887.203,
+   "2028": -2079.658,
+   "2029": -2019.715,
+   "2030": -2200.642,
+   "2031": -2285.695,
+   "2032": -2439.418,
+   "2033": -2780.735,
+   "2034": -2818.5,
+   "2035": -2779.034,
+   "2036": -3115.387
+  }
+ }
+}

@@ -38,7 +38,7 @@ If the cloud session can't download a file, ask Mark to download it and add it t
 1. Take 2023 income taxed at each ordinary rate. Keep capital gains rates (0, 15, 20 percent) separate.
 2. Grow it to 2027 through 2036 using CBO's projections. Look for CBO's projected taxable income first. If it isn't published, use growth in individual income tax receipts and label that as an approximation.
 3. Before-behavior estimate: change in rate times income taxed at that rate.
-4. Behavior adjustment: when the share of an extra dollar that people keep changes, reported income changes too. Apply this to taxpayers whose top bracket is the one that changed. Start with a response of 0.25, and use 0.10 and 0.40 for the ends of the range. Confirm these against published research and cite it.
+4. Behavior adjustment: when the share of an extra dollar that people keep changes, reported income changes too. Apply this to taxpayers whose top bracket is the one that changed. Start with a response of 0.25, and use 0.12 and 0.40 for the ends of the range. Confirm these against published research and cite it.
 5. Convert calendar years to federal fiscal years (October to September). A January 2027 start gives only a partial first year.
 
 ### Known gaps to write down
@@ -71,6 +71,7 @@ The engine, the tests, and a one-page results note showing our number, CBO's num
 
 - Seven rate sliders, limited to 5 points up or down. CBO's tests are 2-point changes, so mark anything past 2 as less certain.
 - Large result at the top: 10-year change in revenue, with its range.
+- Side-by-side CBO comparison. When the sliders match a change CBO has scored, show CBO's 10-year number next to ours, with the percent difference, a link to CBO's page, and a plain reason for the gap. For any other setting, say that CBO has not published a matching estimate.
 - Change in the deficit against CBO's baseline. Leave out interest savings at first and say so.
 - Six sample households, with tax before and after. Vary income, filing status, and children.
 - A shareable link that holds the slider settings.
