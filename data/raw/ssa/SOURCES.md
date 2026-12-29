@@ -13,3 +13,11 @@ Read December 29, 2026, from Social Security's web pages. Only the best estimate
 - Social Security also offers these as one Excel file, `SingleYearTRTables_TR2026.xlsx`. We did not save it.
 
 **Interest factor, note c on table VI.G1, in our words:** the factor builds up the yearly effective yield over time, and each year's row includes half a year of interest for that year.
+
+## `provisions/`: what 14 single changes would do
+
+Read December 29, 2026, after the trust fund math and its pass rules were committed (`f9a4546`). Both funds combined, 2026 to 2101, best estimate. A script copied the rows from the page text.
+
+- `run<NNN>.csv` comes from `https://www.ssa.gov/OACT/solvency/provisions/tables/table_run<NNN>.html`. Rates are percent of taxed pay under today's law. `fund_level` is the fund on January 1 as a percent of that year's cost. A long dash is printed after the fund runs out, and it is kept.
+- `summary.csv` is the "Summarized Estimates" line for 2026 to 2100 on each page, without the percent signs.
+- `descriptions.csv` has the official description from the top of each page, word for word.

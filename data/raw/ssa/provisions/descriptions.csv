@@ -1,0 +1,15 @@
+run,code,official_description
+202,E1.1,Increase the payroll tax rate (currently 12.4 percent) to 17.0 percent in 2027 and later.
+195,E1.4,"Increase the payroll tax rate (currently 12.4 percent) by 0.1 percentage points each year from 2032-2051, until the rate reaches 14.4 percent in 2051 and later."
+201,E1.10,"Increase the payroll tax rate by 0.1 percentage points per year for 2028 through 2037 so that it equals 13.4 percent for 2037 and later. The increase would be split evenly between the employer and employee share, and would be split between OASI and DI in proportion to currently scheduled payroll tax rates."
+137,E2.1,"Eliminate the taxable maximum in years 2027 and later, and apply full 12.4 percent payroll tax rate to all earnings. Do not provide benefit credit for earnings above the current-law taxable maximum."
+149,E2.2,"Eliminate the taxable maximum in years 2027 and later, and apply full 12.4 percent payroll tax rate to all earnings. Provide benefit credit for earnings above the current-law taxable maximum."
+180,E3.1,Increase the taxable maximum such that 90 percent of earnings would be subject to the payroll tax (phased in 2027-2036). Provide benefit credit for earnings up to the revised taxable maximum.
+099,C1.2,Increase the normal retirement age (NRA) 2 months per year for those age 62 starting in 2027 and ending in 2032 (NRA reaches 68 for those age 62 in 2032).
+101,C1.4,"Increase the normal retirement age (NRA) 2 months per year for those age 62 starting in 2027 and ending in 2038 (NRA reaches 69 for those age 62 in 2038). Thereafter, increase the NRA 1 month every 2 years."
+159,B3.8,"Beginning with those newly eligible for OASDI benefits in 2033, create a new bend point at the 50th percentile of the AIME distribution of newly retired workers and gradually reduce all PIA factors except for the 90 percent factor. By 2066: a) the 32 percent PIA factor below the new bend point reduces to 30 percent; b) the 32 percent PIA factor above the new bend point reduces to 10 percent; and c) the 15 percent PIA factor reduces to 5 percent."
+209,B7.2,Reduce benefits by 5 percent for those newly eligible for benefits in 2027 and later.
+210,B7.5,Increase benefits by 5 percent for all beneficiaries as of the beginning of 2027 and for those newly eligible for benefits after the beginning of 2027.
+113,A1,"Starting December 2027, reduce the annual COLA by 1 percentage point."
+115,A3,"Starting December 2027, compute the COLA using a chained version of the consumer price index for wage and salary workers (CPI-W). We estimate this new computation will reduce the annual COLA by about 0.3 percentage points, on average."
+116,A6,"Starting December 2028, compute the COLA using the Consumer Price Index for the Elderly (CPI-E). We estimate this new computation will increase the annual COLA by about 0.15 percentage points, on average."
