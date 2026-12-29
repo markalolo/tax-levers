@@ -9,7 +9,7 @@ On December 29, 2026, Mark asked Claude to keep working for 15 hours without che
 | Piece | Commits | Result |
 |---|---|---|
 | Interest savings (Stage 5, Part 3) | `bb80cf5` and the one after it | Pass, within 2 percent of CBO on three blind scenarios |
-| The new home page (Stage 6) | Four commits after `000d995`, starting with "New home page" | Built and used in the browser at desktop and phone width. Not done until Mark and a friend try it |
+| The new home page (Stage 6) | The commits after `000d995`, starting with `eb6b675` | Built and used in the browser at desktop and phone width. Not done until Mark and a friend try it |
 
 ## Decided without Mark
 

@@ -74,7 +74,7 @@ main > section + section { border-top: 1px solid var(--rule); }
 /* Leave room for the sticky result when the keyboard moves up the page. */
 #levers :is(input, button, a, summary) { scroll-margin-top: 130px; }
 .sure { border: 1px solid var(--soft); border-radius: 6px; padding: 14px 18px 4px; margin: 20px 0; }
-.sure h3 { margin-top: 0; }
+.sure h3 { margin-top: 0; scroll-margin-top: 130px; }
 .sure p { max-width: 80ch; }
 .level { font-size: 19px; }
 .warning { border-left: 4px solid var(--gap); padding-left: 14px; margin: 16px 0; }

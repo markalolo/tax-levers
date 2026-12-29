@@ -5,7 +5,7 @@ import { budgetEffect } from "../engine/budget.js";
 import { bracketsForStatus, householdTax, householdTaxWithBrackets } from "../engine/household.js";
 import { bar, key, showGapYears, showOverview } from "./overview.js";
 import {
-  MAX_BRACKETS, MAX_START, addBracket, confidence, findCboMatch, fromHash, isSettingsHash, isToday, moveStart, rateAt,
+  MAX_BRACKETS, MAX_START, WARN_ABOVE, addBracket, confidence, findCboMatch, fromHash, isSettingsHash, isToday, moveStart, rateAt,
   readDollars, removeBracket, setRate, shiftRates, startLimits, toHash, todayBrackets, withChanges,
 } from "./state.js";
 import { dollars, exact, percent, points, signedDollars, signedWhole, wholeBillions } from "./format.js";
@@ -59,7 +59,7 @@ function showRows() {
     $(`was-${i}`).textContent = `Today’s rate at this income: ${was}%${rate === was ? "" : `. Yours is ${points(Math.round(Math.abs(rate - was) * 10) / 10)} ${rate > was ? "higher" : "lower"}.`}`;
     if (i > 0) {
       $(`start-${i}`).value = dollars(start);
-      $(`couple-${i}`).textContent = `Married: ${dollars(joint[i].start)}`;
+      $(`couple-${i}`).innerHTML = `Married: ${dollars(joint[i].start)}${start > WARN_ABOVE ? '. <a href="#sure-title">Warning: our number runs high here</a>' : ""}`;
     }
     showError(i, "");
   });
