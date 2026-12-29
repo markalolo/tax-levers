@@ -461,11 +461,15 @@ The retirement fund's yearly dollars (table IV.A1) are on a web page and can be 
 
 ## Step 1, as built
 
-The page is `site/social-security.html`. `data/build_social_security_page.py` makes its numbers from the saved tables. `tests/social-security-page.test.js` checks every one against the raw files.
+The page is `site/social-security.html`. `data/build_social_security_page.py` makes its numbers from the saved tables. `tests/social-security-page.test.js` checks the yearly tables, run-out years, and 75-year effects against the raw files.
+
+- **About 30 facts have no raw file:** the Trustees' dates, range, and shares of benefits, and every CBO number. They were read at the original pages and typed into the build script. The tests only check that the page shows what the script holds.
+- **The reasons the run-out year stays the same are our words,** from the official descriptions and yearly tables. A test checks that each of those changes has a bigger effect in 2100 than in 2034.
 
 - **The result stays at the top of the screen,** not the bottom, to match the home page.
 - **One set of 15 radio buttons:** today's law and the 14 changes. Picking one clears the last. Today's law is selected at the start.
 - **When the run-out year stays at 2034,** the page says "Still 2034," gives the reason for that change, and shows the fund level on January 1, 2034, the share of the 75-year gap closed, and the gap in 2100.
+- **The fund level chart stops in 2040,** or later if the fund lasts longer, so short lines are not squeezed.
 - **Today's 2034 fund level, 7 percent, is worked out,** not copied: the fund at the end of 2033, divided by 2034's cost. Our levels for 2026 to 2034 match an official table to the nearest percent. B3.8 changes nothing before 2034, so its table shows today's levels.
 - **CBO's list leaves out the 10-year dollars,** because the spending and tax rows count different things.
 - **The page does not use our fund math.** Step 2 would.

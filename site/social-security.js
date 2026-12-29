@@ -10,15 +10,15 @@ let data, change = null, speak;
 
 const WIDTH = 1000, HEIGHT = 200;
 // lines: [{ kind, name, values, unit }], one value a year from the first year. The top is a round number.
-function lineChart(id, lines, { step, unit, say }) {
-  const count = data.lastYear - data.firstYear;
+function lineChart(id, lines, { step, unit, say, lastYear = data.lastYear }) {
+  const count = lastYear - data.firstYear;
   const top = Math.ceil(Math.max(...lines.flatMap((l) => l.values)) / step) * step;
   const x = (i) => (i / count) * WIDTH, y = (v) => HEIGHT - (v / top) * HEIGHT;
   const path = (values) => values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
   $(id).innerHTML = `<ul class="lines-key">${lines.map((l) => `<li class="${l.kind}">${l.name}</li>`).join("")}</ul>
     <div class="steps" aria-hidden="true"><div class="y"><span>${unit(top)}</span><span>${unit(top / 2)}</span><span>${unit(0)}</span></div>
       <svg viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="none"><path class="grid" d="M0,${HEIGHT / 2}H${WIDTH}"/>${lines.map((l) => `<path class="${l.kind}" d="${path(l.values)}"/>`).join("")}<path class="cross" d=""/></svg>
-      <div class="x"><span>2026</span><span>2050</span><span>2075</span><span>2100</span></div></div>
+      <div class="x">${[0, 1, 2, 3].map((k) => `<span>${data.firstYear + Math.round((k * count) / 3)}</span>`).join("")}</div></div>
     <p class="readout" aria-hidden="true"></p>`;
   const svg = $(id).querySelector("svg"), cross = svg.querySelector(".cross"), readout = $(id).querySelector(".readout");
   const show = (i) => {
@@ -46,10 +46,12 @@ function moneyChart(id, picked) {
 const levelText = (values, i) => (values[i] === undefined ? "run out" : `${Math.round(values[i])}%`);
 function levelChart(picked) {
   const was = data.today.januaryLevel;
+  // Most lines end by 2036, so the chart stops soon after the longer one instead of running to 2100.
+  const lastYear = Math.max(2040, data.firstYear + Math.max(was.length, picked?.januaryLevel.length ?? 0) - 1);
   lineChart("level-chart", [
     ...(picked ? [{ kind: "was-in", name: "Today’s law", values: was }, { kind: "money-in", name: "With this change", values: picked.januaryLevel }]
       : [{ kind: "money-in", name: "Today’s law", values: was }]),
-  ], { step: 100, unit: (v) => `${v}%`, say: (i) => (picked ? `${levelText(picked.januaryLevel, i)}. Today’s law: ${levelText(was, i)}` : levelText(was, i)) });
+  ], { lastYear, step: 100, unit: (v) => `${v}%`, say: (i) => (picked ? `${levelText(picked.januaryLevel, i)}. Today’s law: ${levelText(was, i)}` : levelText(was, i)) });
 }
 
 function ratesTable(caption, r) {

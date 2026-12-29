@@ -86,6 +86,13 @@ test("the words about each result are true", () => {
   assert.match(describe(data, null).headline, /Today’s law.*2034/);
 });
 
+test("where the run-out year stays the same, more of the effect does come later", () => {
+  const effect = (c, year) => Math.abs(c.balance[year - 2026] - data.today.balance[year - 2026]);
+  const same = changes.filter((c) => c.slow);
+  assert.equal(same.length, 7);
+  for (const c of same) assert.ok(effect(c, 2034) < 0.3 && effect(c, 2100) > 1.5 * effect(c, 2034), `${c.code} ${effect(c, 2034)} ${effect(c, 2100)}`);
+});
+
 test("every number written into the page matches the data, or is on a short list", () => {
   const marked = [...html.matchAll(/data-(fact|today)="([\w.]+)">([^<]+)</g)];
   assert.ok(marked.length > 25);
