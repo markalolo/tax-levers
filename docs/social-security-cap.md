@@ -1,6 +1,9 @@
 # Social Security earnings cap lever
 
-**Where this stands:** method and pass rule written, waiting for Mark's review. Nothing has been run against CBO.
+**Where this stands: fail.** The first run came out above CBO on all three rows. The two older rows are 11 to 12 percent high. The 2026 row, which matters most, is **41 percent** high. This lever is not ready to use. See the results at the end.
+
+- **First run:** version D, as written. Fail by our own rule. Nothing was adjusted.
+- **Next:** waiting for Mark's decision.
 
 ## Written before any comparison with CBO
 
@@ -88,3 +91,38 @@ The rate lever used 5 and 10 percent. This one is looser because it also depends
 - SSA covered and taxed earnings: [Annual Statistical Supplement 2025, Tables 4.B1 and 4.B2](https://www.ssa.gov/policy/docs/statcomps/supplement/2025/4b.html)
 - Wage cut formula: [JCX-89-16](https://www.jct.gov/publications/2016/jcx-89-16/)
 - All retrieved December 29, 2026
+
+# Results of the first run: fail
+
+Run once, after the math was committed (`1b223ec`). Nothing was adjusted. To repeat it: `node tests/compare-cap.js`.
+
+10-year totals in billions, with the miss against CBO:
+
+| Test | CBO | A. No offset | C. Offset | **D. Tested** | D without the first year | Range for D |
+|---|---|---|---|---|---|---|
+| 2026, no cap | 1,893.3 | 3,389.9 (+79.0%) | 2,723.5 (+43.8%) | **2,677.4 (+41.4%)** | +38.3% | 1,789.6 to 3,050.9 |
+| 2020, over $250,000 | 1,024.0 | 1,459.3 (+42.5%) | 1,156.6 (+13.0%) | **1,141.7 (+11.5%)** | +9.6% | 720.9 to 1,313.3 |
+| 2018, cap of $285,000 | 804.9 | 1,092.1 (+35.7%) | 913.2 (+13.5%) | **890.1 (+10.6%)** | +8.6% | 612.9 to 982.9 |
+
+By the rule:
+
+- **Within 10 percent on all three: no.** Without the first year, the two older rows are inside 10 percent. The 2026 row is not close.
+- **More than 20 percent off on any row: yes.** That makes it a **fail**.
+- **Closer than A: yes**, on all three.
+- **CBO inside the range: yes**, on all three. The ranges are very wide, so this says little.
+
+The rough guess before the run was 20 to 30 percent high on the 2026 row. It was worse than that.
+
+## What the misses look like
+
+Found after the run, by looking at CBO's answers. Any fix built from these numbers would be tuning.
+
+1. **The first year is far too high in all three, by 76 to 147 percent.** CBO's first year is 29 to 31 percent of its second year in every edition. Ours is 55 to 58 percent. This looks like a real timing gap, but it is a small part of the 10-year miss in 2026.
+2. **The misses grow over time.** The 2026 row goes from 31 percent high in 2028 to 44 percent in 2036. CBO's answer grows 2.6 percent a year, while its Social Security tax grows 3.8. We hold pay above the cap at a steady share of taxed pay. CBO may expect that share to shrink, or may count a response that builds up.
+3. **The 2026 row starts high.** Even in 2028 it is 31 percent over, while the older rows start within 5 percent in their second year. We do not know why. It is the only row with no cap at all, so it reaches the highest-paid people and the most self-employment income. It also uses the newest pay data, and today's Social Security tax is high for each dollar of wages, as the rate lever found.
+
+## Limits
+
+- We have not shown which of these causes the 2026 miss, or how much each one adds.
+- The older rows look better, but errors may be canceling. They depend on more of our own assumptions than the 2026 row does.
+- Three rows is a small test.
