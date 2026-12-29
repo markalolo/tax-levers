@@ -1,6 +1,8 @@
 # Corporate rate lever
 
-**Where this stands: fail.** Our math came out **30 percent** above CBO for 2026, **30 percent** above for 2020, and **63 percent** above for 2018. Nothing was adjusted. This lever is not used on the site. What to do next is not decided.
+**Where this stands: fail.** Our math came out **30 percent** above CBO for 2026, **30 percent** above for 2020, and **63 percent** above for 2018. Nothing was adjusted. That math is not used.
+
+**Decision:** Mark chose a slider from 21 to 23 percent that scales CBO's own number. See the last section.
 
 ## Written before any comparison with CBO
 
@@ -122,3 +124,25 @@ It does no better on PLAN.md's looser marks. 2020 and 2018 are over 30 percent, 
 3. **Yearly pattern.** For 2026 our miss grows from 14 percent in 2029 to 44 percent in 2036. Our gain grows with receipts and CBO's stays nearly flat.
 
 We have not tested any cause. The first two weak spots listed above, saved-up credits and receipts that don't depend on the 21 percent rate, both push in this direction.
+
+# Decision: scale CBO's number
+
+Mark chose this after seeing the results. The slider uses CBO's December 2026 estimate and no formula of ours.
+
+- **At 23 percent** it shows CBO's own number: 309.8 billion over 10 years.
+- **Between 21 and 23** it takes a matching share. At 22 percent that is half, or 154.9 billion.
+- **Outside 21 to 23** it is not available. CBO's option does not cover cuts or bigger increases.
+
+The math is in [engine/corporate-cbo.js](../engine/corporate-cbo.js). It is not on the site yet. That comes with the site redesign.
+
+**What the site must say:**
+
+- This is CBO's estimate, scaled by us. It has not passed a test of our own.
+- At 23 percent, call it CBO's number. Anywhere between, call it scaled from CBO's number.
+- CBO gives no range, so we have none to show.
+
+**Limits:**
+
+- Scaling assumes each point raises the same amount. CBO has not published a 1 point estimate on the same projections, so we can't check that directly.
+- One hint suggests later points raise a little less. JCT's 881 billion for 7 points is 126 billion a point. CBO's 2024 option was 136 billion for 1 point. The two used different 2024 projections, so this is only a hint. If it holds, our 22 percent figure is slightly low.
+- It does not account for changes made with other levers at the same time. PLAN.md says levers should be calculated together, and this one can't be. The site should say so when it is combined with others.
