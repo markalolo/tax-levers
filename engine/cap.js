@@ -1,3 +1,4 @@
+// NOT USED ON THE SITE. This failed its test against CBO twice, so the site shows CBO's numbers only.
 // The math for taxing pay above the Social Security earnings cap.
 // Runs in a browser or in Node. No page code and no file loading in here.
 // Money is in billions of dollars. Sources for every number: docs/social-security-cap.md

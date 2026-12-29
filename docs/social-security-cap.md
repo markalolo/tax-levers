@@ -1,11 +1,11 @@
 # Social Security earnings cap lever
 
-**Where this stands: fail, twice.** The 2026 row, which matters most, was **41 percent** above CBO on the first try and **21 percent** above on the second. The two older rows went from 11 or 12 percent high to 5 percent low. This lever is not ready to use.
+**Where this stands: fail, twice.** The 2026 row, which matters most, was **41 percent** above CBO on the first try and **21 percent** above on the second. The two older rows went from 11 or 12 percent high to 5 percent low. This lever is not used.
 
 - **First run:** version D, as written. Fail by our own rule. Nothing was adjusted.
 - **Cause of the 2026 miss:** about half is likely high earners changing how they are paid. Another part is timing. The rest is still unexplained. See the last section.
 - **Second run:** version E adds the Tax Policy Center's published response, chosen after seeing CBO's answers. Closer, but still a fail.
-- **Next:** waiting for Mark's decision.
+- **Decision:** Mark chose to show CBO's published numbers only. The site gets no slider of ours for the cap. The math stays in the engine folder as a record and should not be used on the site.
 
 ## Written before any comparison with CBO
 
