@@ -224,3 +224,188 @@ What this shows:
 - Something about the 2026 row is different, and we have not found it.
 
 The engine has both versions. D is still the default, because neither one is ready to use.
+
+# Should we try a third time? Research, December 29, 2026
+
+Mark reopened this question for research. Nothing in the engine changed. All sources here were read on December 29, 2026. No new or changed version was run against CBO's numbers, with one slip that is described under "What we have seen."
+
+**Recommendation: do not try a third time now. Keep CBO's published numbers on the site.**
+
+- The biggest missing pieces are how much pay moves away from the tax and what tax the moved pay still owes. No source we found gives the sizes CBO and the Joint Committee on Taxation (JCT) use. We would have to guess, and we already know which guess brings us closer.
+- The good match on the two older rows is weaker proof than it looked. See finding 1.
+
+## What we found
+
+### 1. The odd one out may be 2018, not 2026
+
+**What CBO says.** Several editions include the same change: raise the cap until 90 percent of earnings are taxed. Each says what cap that takes.
+
+| Edition | Share taxed before the change | Cap needed for 90 percent | Times the cap it is compared with |
+|---|---|---|---|
+| [2018](https://www.cbo.gov/budget-options/54806) | about 83 percent (2016) | $285,000 in 2019 | 2.14 |
+| [2022](https://www.cbo.gov/budget-options/58630) | about 83 percent (2020) | $300,000 in 2023 | 1.87 |
+| [2024](https://www.cbo.gov/budget-options/60955) | about 82 percent (2022) | $305,100 in 2024 | 1.81 |
+
+For 2024, CBO's page says "in 2024," though the change starts in 2025. Against the 2025 cap it is 1.73 times.
+
+Our arithmetic from CBO's tables, comparing CBO only with itself:
+
+| CBO's number for the first full year, as a share of all wages it projected | 2018 | 2020 | 2024 |
+|---|---|---|---|
+| 90 percent of earnings taxed | 0.97 percent | 0.70 | 0.61 |
+| Pay over $250,000 taxed | 1.31 percent | 1.02 | 1.03 |
+
+The years are 2020, 2022, and 2026. The 2024 column uses wages from June 2024. That edition used February 2024, which we do not have. Its 90 percent row also takes off a small amount of added benefits.
+
+**What we infer.** The same change raises much less for each dollar of wages in the later editions. The big drop comes between 2018 and 2020. Part of it could be the September 2020 projections, which include the pandemic. The falling caps suggest JCT's picture of pay above the cap changed too. CBO does not say so.
+
+**Why it matters.** Our 2018 row uses CBO's $285,000 cap with Social Security's pay tables. On our own inputs, that taxes about 92 percent of earnings, not 90. So JCT and our tables do not agree about pay above the cap in that edition. Our 5 percent miss there may be two errors canceling out.
+
+### 2. "No cap at all" is probably not the reason for the 2026 miss
+
+- In the 2024 edition, taxing pay over $250,000 raises 192.0 billion in 2034. By then CBO's cap is about $242,000, so almost all pay is taxed.
+- In the 2026 edition, having no cap raises 213.4 billion in 2034, with nearly the same wages and cap.
+- These are fairly close. **We infer** that the 2026 number fits CBO's 2024 number, so a new method in 2026 is not needed to explain it.
+- The miss also grows by about 1 to 2 points a year in all three rows, not just 2026. What is special about 2026 is that it starts so high.
+- The 2018 and 2022 pages describe a shift to untaxed pay. The 2020, 2024, and 2026 pages mention only the offset. They are shorter pages, so this does not show that the method changed.
+
+### 3. CBO's own page shows a much bigger gain for Social Security alone
+
+The [2026 page](https://www.cbo.gov/budget-options/62996) has a second table we had not used. It covers Social Security's finances only.
+
+- Revenue for Social Security rises by **0.9 percent of GDP** in 2056. Over 75 years the gain is 3.0 percent of taxed pay.
+- CBO says this leaves out "significant on-budget effects, such as reducing individual income tax revenues."
+- The budget table's 225.6 billion in 2036 is about **0.48 percent of GDP** (our arithmetic).
+- The 2024 page shows a similar gap for its 90 percent change: 0.4 percent of GDP for Social Security in 2054, against about half that in the budget table in 2034.
+
+**What we infer.** Much of the difference between our high number and CBO's could be income tax lost elsewhere in the budget, not a smaller amount of pay above the cap. **This is not proof.** The years are 20 apart, the figures are rounded, and the two tables may come from different models.
+
+JCT's published offset is far too small to explain such a gap alone. See finding 5.
+
+### 4. Does CBO publish the share of earnings that is taxed?
+
+- **Not in the files we have.** We checked everything in `data/raw/cbo/`.
+- In [March 2026 testimony](https://www.cbo.gov/publication/62271), CBO said earnings grow faster for higher earners, so earnings below the cap decline as a share of GDP over 30 years. It gave no yearly share.
+- That points to **more** pay above the cap over time. We hold it steady. Fixing this would move us further from CBO, not closer.
+- The 2018 page says the share above the cap was expected to rise until 2019 and then hold steady. CBO's 90 percent row in that edition still grows more slowly than wages. So something other than the share must slow it. We do not know what.
+- A correction to an earlier note: we said Medicare tax growing faster shows that pay above the cap is not shrinking. That is weak evidence. Medicare covers more workers and may include the added 0.9 percent tax. The testimony is the better source.
+- CBO's [2026 long-term Social Security workbook](https://www.cbo.gov/publication/62556) may have the yearly share. It is a download, so we did not open it.
+
+### 5. JCT worked an example of raising the cap
+
+We had used [JCX-89-16](https://www.jct.gov/publications/2016/jcx-89-16/) for the wage cut formula, but had missed two parts on PDF pages 15 and 16 (printed 13 and 14).
+
+| Raise the cap from $118,500 to $200,000 in 2016 | Billions |
+|---|---|
+| Before the offset | 59.2 |
+| After the offset | 50.6 |
+| Offset | 14.5 percent |
+| Part of the offset in Social Security | 2.5 percent |
+| Part in the rest of the budget | 12.0 percent |
+
+- JCT says these figures leave out any response other than the wage cut. So its revenue estimates can include more, but it does not say how much.
+- JCT says workers above the cap get untaxed benefits worth **10 percent** of wages. We use 17 percent, which is the average for all workers. The 10 percent figure is the better one for this lever. It makes the wage cut slightly larger.
+- Only the employers' half has an offset, as we already assume.
+
+### 6. How pay shifts, and what it still owes
+
+| Source | What it says | Size given? |
+|---|---|---|
+| CBO [2018](https://www.cbo.gov/budget-options/54806) and [2022](https://www.cbo.gov/budget-options/58630) | Pay shifts to **untaxed** pay, such as health insurance | No |
+| [Tax Policy Center](https://taxpolicycenter.org/tax-model-analysis/revenue-option-subject-all-earnings-social-security-payroll-taxes), July 2026 | Pay shifts to profits, benefits, and other income. It also uses a general response | 0.4 percent for each point. Not where it goes, and not the general response |
+| Social Security's actuaries, [2016 method page](https://www.ssa.gov/oact/solvency/provisions_tr2016/updatedEstimates.html) | No shift below 10 percent of the cap. A growing share above it | No |
+| [Treasury paper 107](https://home.treasury.gov/system/files/131/wp-107.pdf), 2016 | After Medicare's cap ended in 1994, some business owners appear to have taken less in wages and more in profits | No |
+
+- Our version E assumed moved pay still owes income tax. The CBO pages describe the opposite: pay that owes no income tax.
+- That one choice moves the 2026 row from 21 percent high to 26 percent low. CBO is between them. Picking a point in between would be tuning.
+- **Benefits are separate.** Shifting changes revenue within the 10 years. Added benefits build up slowly, as people retire. They cost 66 billion over the 10 years, but 0.3 percent of GDP a year by 2056.
+
+### 7. The first year
+
+- CBO's first year is 29 to 31 percent of its second in **every row**, from 2018 to 2026. The kind of change does not matter.
+- A cause tied to when high earners are paid should differ between rows. So we think it is a standard timing rule. **We did not find it written down.**
+- Real effects do point to a low first year. Treasury paper 107 cites evidence that pay was moved from 1994 into 1993 to avoid the Medicare change. The paper gives no size we could use. Self-employed people may also pay much of a new tax the next April. We saw that rule only in search summaries.
+
+## Does the evidence support a version F?
+
+Each change needs an outside source that sets its size and leaves us nothing to pick.
+
+| Possible change | Does a source set the size? | Direction |
+|---|---|---|
+| Use 10 percent for untaxed benefits, not 17 | **Yes**, JCT | A little closer to CBO |
+| Let pay above the cap grow faster | CBO gives the direction, not the size | Further from CBO |
+| Response beyond the wage cut, as JCT counts it | No | Closer |
+| What moved pay still owes | No | Either way |
+| A lower first year | No | Closer |
+
+**One small change passes.** It cannot explain the miss. So we do not propose a version F.
+
+## Other options we looked at
+
+- **A slider only for caps near $285,000, or for pay over $250,000: not recommended.** Those rows came within 5 percent, but finding 1 suggests that was partly luck. They also use old projections and old tax law.
+- **Show the spread between groups: possible.** The site could say that CBO's 1.9 trillion is the lowest of the estimates we found, and that others run to 3.2 trillion. The years covered differ, and the page would need to say so. This needs no formula.
+- **Ask CBO.** One question would help most: for the 2026 change, how much is added Social Security tax, how much is lost income tax, and how much is the response? Mark would have to send it.
+
+## If Mark wants to go on anyway
+
+### First, a small check of half the math
+
+JCT's 2016 example tests the starting pay and the wage cut with no guessing about shifting. **We have seen the answer, so it is not blind.** We have not run ours.
+
+- **Method:** version C, for calendar 2016, with a cap of $200,000, 2016 tax brackets, and 10 percent for untaxed benefits. No first-year step. The remaining inputs would be written down and committed before the run.
+- **Pass:** before the offset, within 5 percent of 59.2 billion. The offset is between 12.5 and 16.5 percent.
+- **Fail:** anything else. Record it and stop.
+- **What a pass allows:** nothing on the site. It would only show that the miss comes from the parts JCT does not publish.
+
+### What a third try would need
+
+- A published size for the response, and for what moved pay still owes.
+- The label **"third try, after seeing the answers."**
+- The same pass rule as before: within 10 percent on all three CBO rows, with and without the first year; closer than no offset; CBO inside the range. **None of those rows is blind.**
+- Also within 10 percent on a held-out test, run once.
+- A range narrow enough to mean something. Version E's was 1.4 to 3.1 trillion.
+
+**Best held-out test:** JCT's [May 23, 2019 letter](https://republicans-waysandmeansforms.house.gov/UploadedFiles/JCT_05.23.19.pdf) on H.R. 860. It covers pay over $400,000, year by year for 2020 to 2029, and splits Social Security from the rest of the budget. Its limits: 2019 tax law, and the row is counted after another change in the same bill.
+
+**What a pass would allow:** a lever for removing the cap only, at the 12.4 percent rate, with its range. Not a slider for other caps.
+
+**How it would join the other levers in `engine/plan.js`:**
+
+1. Brackets run first, as now.
+2. The cap math uses the new bracket rates for people above the cap, not CBO's average for all workers.
+3. The cap and the Social Security rate run together, so newly taxed pay owes the new rate. No published estimate tests that mix, and the page would say so.
+4. The wage cut from both is counted once. Interest runs last, on the total.
+5. With no change to the cap, the result must match today's exactly.
+
+## What we have seen
+
+**Not blind any more:**
+
+- All CBO rows from 2018 to 2026, and both tables on the 2026 page.
+- CBO's 692 billion for the 2022 edition's 90 percent row, before added benefits.
+- JCT's 2016 example above.
+- Totals from the Tax Policy Center and the Tax Foundation for removing the cap.
+- The actuaries' 75-year figure for removing the cap, and some statements in search results about how much of the shortfall cap changes would close.
+
+**A slip:** while weighing the 10 percent benefits figure, Claude worked out its rough size mentally. It would take about 1 to 2 points off the 2026 miss, which leaves it right around our 20 percent fail line. The rule was not to do this, even by hand. It did not change the recommendation. It does mean any later version with that change is not blind.
+
+**Held out.** A separate helper found these and was told not to report any results. We have not seen the numbers:
+
+- JCT's 2019 letter, above.
+- CBO's [2016](https://www.cbo.gov/budget-options/2016/52266), [2014](https://www.cbo.gov/budget-options/2014/49592), and [2013](https://www.cbo.gov/budget-options/2013/44811) options. The helper saw only listings. We opened the 2016 page but read just one paragraph with no numbers.
+- Penn Wharton, [cap of $300,000](https://budgetmodel.wharton.upenn.edu/issues/2019/12/17/policy-options-raising-the-social-security-taxable-maximum), December 2019.
+- Tax Foundation, [pay over $400,000](https://taxfoundation.org/tax-reform-guide/option/apply-the-payroll-tax-to-earnings-above-400-000/) and [90 percent of wages](https://taxfoundation.org/tax-reform-guide/option/expand-the-payroll-tax-cap-to-cover-90-percent-of-wages/), 2026. We have seen this group's estimate for removing the cap.
+- The actuaries' yearly tables for pay over [$250,000](https://www.ssa.gov/oact/solvency/provisions/tables/table_run214.pdf) and [$400,000](https://www.ssa.gov/OACT/solvency/provisions/tables/table_run426.pdf). These cover Social Security only.
+
+**The limit:** we found no held-out JCT estimate under today's law. Passing any of these would not prove the 2026 number.
+
+## What we could not reach
+
+No page showed a bot check. These are downloads, so they wait for Mark's yes. None is needed if we stop here.
+
+| File | Source | Size | What to look for |
+|---|---|---|---|
+| Projections Underlying Social Security Estimates | [CBO, September 2026](https://www.cbo.gov/publication/62556) | 106.7 KB | The share of earnings taxed, by year |
+| T26-0069.xlsx | [Tax Policy Center, July 2026](https://taxpolicycenter.org/model-estimates/t26-0069) | 51 KB | The first year against the second |
+
+CBO's December 2026 [report on Social Security](https://www.cbo.gov/publication/62890) opened, but Claude could read only its summary, not the PDF.
