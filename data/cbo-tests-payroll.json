@@ -1,0 +1,172 @@
+{
+ "units": "billions of dollars of added revenue, federal fiscal years",
+ "retrieved": "2026-12-29",
+ "howRead": "Read from CBO's pages in Mark's browser. The two 2026 pages show negatives because they reduce the deficit; signs are flipped here.",
+ "editions": [
+  {
+   "edition": "December 2020",
+   "url": "https://www.cbo.gov/budget-options/56861",
+   "role": "test",
+   "estimatedBy": "Staff of the Joint Committee on Taxation",
+   "starts": "January 2021",
+   "baseline": "CBO, An Update to the Budget Outlook: 2020 to 2030, September 2020",
+   "baselineSource": "Notes page of https://www.cbo.gov/system/files/2020-12/56783-budget-options.pdf",
+   "rows": [
+    {
+     "name": "Social Security rate up 1 point",
+     "points": 1,
+     "2021": 44.9,
+     "2022": 63.5,
+     "2023": 66.2,
+     "2024": 68.9,
+     "2025": 71.8,
+     "2026": 73.9,
+     "2027": 76.2,
+     "2028": 79.2,
+     "2029": 82.2,
+     "2030": 85.1,
+     "firstFive": 315.3,
+     "tenYear": 711.9
+    },
+    {
+     "name": "Social Security rate up 2 points",
+     "points": 2,
+     "2021": 88.8,
+     "2022": 125.5,
+     "2023": 130.8,
+     "2024": 136.2,
+     "2025": 141.8,
+     "2026": 146.0,
+     "2027": 150.4,
+     "2028": 156.4,
+     "2029": 162.1,
+     "2030": 167.9,
+     "firstFive": 623.1,
+     "tenYear": 1406.0
+    }
+   ]
+  },
+  {
+   "edition": "December 2018",
+   "url": "https://www.cbo.gov/budget-options/54805",
+   "role": "test",
+   "estimatedBy": "Staff of the Joint Committee on Taxation",
+   "starts": "January 2019",
+   "baseline": "CBO, The Budget and Economic Outlook: 2018 to 2028, April 2018",
+   "baselineSource": "Notes page of https://www.cbo.gov/system/files/2019-06/54667-budgetoptions-2.pdf",
+   "note": "In the 1 point row, CBO prints 74.8 for 2026 on the web page and in the PDF (page 253). The years then add to 710.4, not the printed 715.5. Kept as printed. Tests use the printed total.",
+   "rows": [
+    {
+     "name": "Social Security rate up 1 point",
+     "points": 1,
+     "2019": 44.7,
+     "2020": 63.8,
+     "2021": 66.4,
+     "2022": 69.1,
+     "2023": 71.8,
+     "2024": 74.7,
+     "2025": 77.6,
+     "2026": 74.8,
+     "2027": 82.2,
+     "2028": 85.3,
+     "firstFive": 315.8,
+     "tenYear": 715.5
+    },
+    {
+     "name": "Social Security rate up 2 points",
+     "points": 2,
+     "2019": 88.8,
+     "2020": 126.8,
+     "2021": 132.0,
+     "2022": 137.4,
+     "2023": 142.8,
+     "2024": 148.4,
+     "2025": 154.2,
+     "2026": 158.6,
+     "2027": 163.4,
+     "2028": 169.6,
+     "firstFive": 627.8,
+     "tenYear": 1422.1
+    }
+   ]
+  },
+  {
+   "edition": "December 2026, new payroll tax",
+   "url": "https://www.cbo.gov/budget-options/62995",
+   "role": "context only: a different tax, paid entirely by employees, with no earnings cap",
+   "estimatedBy": "Staff of the Joint Committee on Taxation",
+   "starts": "January 2027",
+   "rows": [
+    {
+     "name": "New 2 percent tax on all earnings",
+     "2027": 121.0,
+     "2028": 252.2,
+     "2029": 261.2,
+     "2030": 270.4,
+     "2031": 279.8,
+     "2032": 289.4,
+     "2033": 299.2,
+     "2034": 309.2,
+     "2035": 319.7,
+     "2036": 330.3,
+     "firstFive": 1184.6,
+     "tenYear": 2732.6
+    },
+    {
+     "name": "New 2 percent tax on all compensation",
+     "2027": 176.8,
+     "2028": 336.2,
+     "2029": 349.0,
+     "2030": 361.9,
+     "2031": 375.2,
+     "2032": 389.0,
+     "2033": 403.1,
+     "2034": 417.6,
+     "2035": 432.8,
+     "2036": 448.3,
+     "firstFive": 1599.1,
+     "tenYear": 3689.9
+    }
+   ]
+  },
+  {
+   "edition": "December 2026, tax all earnings",
+   "url": "https://www.cbo.gov/budget-options/62996",
+   "role": "for the earnings cap lever",
+   "estimatedBy": "CBO; Staff of the Joint Committee on Taxation",
+   "starts": "January 2027",
+   "rows": [
+    {
+     "name": "No added benefits above the cap",
+     "2027": 54.4,
+     "2028": 184.3,
+     "2029": 190.1,
+     "2030": 194.9,
+     "2031": 199.2,
+     "2032": 203.7,
+     "2033": 208.4,
+     "2034": 213.4,
+     "2035": 219.4,
+     "2036": 225.6,
+     "firstFive": 822.9,
+     "tenYear": 1893.3
+    },
+    {
+     "name": "Benefits on all taxed earnings (net of added benefit spending)",
+     "2027": 54.4,
+     "2028": 183.6,
+     "2029": 188.3,
+     "2030": 191.8,
+     "2031": 194.6,
+     "2032": 197.4,
+     "2033": 200.0,
+     "2034": 202.6,
+     "2035": 205.8,
+     "2036": 208.7,
+     "firstFive": 812.7,
+     "tenYear": 1827.2
+    }
+   ]
+  }
+ ]
+}
