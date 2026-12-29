@@ -19,6 +19,15 @@ These rules matter more than speed.
 - Never invent or fill in a missing number. If a source can't be reached, stop and say so.
 - Store every input number with its source link, year, and retrieval date. Never edit files in `data/raw/`.
 
+## Getting sources
+
+- CBO and SSA pages block automated reading. They open normally in Mark's Chrome. If a CAPTCHA appears, stop and let Mark do it.
+- Ask Mark before downloading any file. Give its name, source, and size.
+- Each CBO options report says which projections it used on its Notes page (PDF page 2). Check every time. The 2024 tax options used February 2024, not June.
+- Look up other groups' estimates before building a lever, not after. For the earnings cap they were spread widely, with CBO the lowest.
+- We don't have CBO's February 2024 corporate projections. With them, the 2024 corporate rate row could become a test.
+- In `docs/corporate-rate.md`, the Tax Foundation and Treasury figures and the payment dates were seen only in search summaries. Open the originals before using them on the site.
+
 ## Decisions already made
 
 Do not reopen these unless Mark asks.
@@ -37,6 +46,14 @@ Do not reopen these unless Mark asks.
 - `assets/budget-page-mockup.html` is a reference for Stages 5 and 6, not site code. Its math for moved, added, and removed brackets is untested.
 - The site must work on a phone, by keyboard, and with a screen reader.
 - `npm test` runs all the tests. Run it before every commit.
+- On Mark's laptop, Node was not on the path as of December 2026, so `npm test` may not run. VS Code's built-in copy works, from Git Bash:
+
+  ```bash
+  export ELECTRON_RUN_AS_NODE=1
+  "$LOCALAPPDATA/Programs/Microsoft VS Code/Code.exe" --test tests/*.test.js
+  ```
+
+- GitHub runs no automatic checks. Tests only run when someone runs them.
 - `npm run compare` compares the income tax math with CBO.
 - To view the site, serve the repo's top folder with a local web server and open `/site/`. Opening the file directly won't load the data.
 
@@ -48,6 +65,7 @@ This covers the site, the docs, and messages to Mark.
 - Neutral wording. Say "raises" or "lowers," never "fair" or "unfair."
 - Say "deficit" for one year's gap and "debt" for the total owed.
 - Show a range with every estimate, and say plainly when no official estimate exists.
+- Exception: CBO gives no range for the corporate rate slider. Say so on the page. Do not make one up.
 
 ## Git
 
