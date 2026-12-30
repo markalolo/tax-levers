@@ -2,6 +2,8 @@
 
 **Where this stands:** Mark approved the plan on December 29, 2026. The fund math is written ([engine/trust-fund.js](../engine/trust-fund.js)). It passed tests 1 and 2. The adding math for step 2 and the rules for test 3 are written, but test 3 has not been run and no letter has been opened. Step 1 of the page is public. See "Results" in Part 3.
 
+**The design changed later that day.** The page will show the retirement fund only, with bigger changes, and a tax rate change with a cap change. The new math and its tests are in Part 5. None of those tests has been run. The public page has not changed.
+
 All sources were opened on December 29, 2026, unless marked "not confirmed."
 
 ## Mark's decisions, December 29, 2026
@@ -10,6 +12,7 @@ All sources were opened on December 29, 2026, unless marked "not confirmed."
 2. **Benefit changes are included.** The home page still changes taxes only.
 3. **No range on each change.** Social Security's actuaries publish none, and the page says so. It shows the official range for the run-out date instead.
 4. **A higher tax rate and a cap change cannot be picked together,** unless a test supports it. The home page keeps these apart too, because a higher rate would also apply to the newly taxed pay ([combining.md](combining.md)).
+   **Replaced later that day:** the two can be picked together if the math for the pair passes its own test. See Part 5.
 5. **Social Security's tables may be downloaded.** The first ones are in [data/raw/ssa](../data/raw/ssa/SOURCES.md).
 
 # Part 1: the facts
@@ -558,6 +561,8 @@ The script checks both files before it shows any result: the six names, dates, l
 - **These letters are public, and Claude wrote this section.** Its training may include text about these plans. It used no remembered result to choose the list or the rules, but it cannot rule out some influence.
 - **Not opened:** the rest of the Moore letter, the other five letters, and the actuaries' list of letters. No summary of their results was read for this work.
 
+**Added December 29, 2026, still before any letter was opened.** While choosing benefit changes for Part 5, Claude read the actuaries' lists of [benefit changes](https://www.ssa.gov/OACT/solvency/provisions/benefitlevel_summary.html) and [yearly raise changes](https://www.ssa.gov/OACT/solvency/provisions/cola_summary.html). They name the plans that use each change, including the Ribble, Johnson, and Bipartisan Policy Center plans, next to what each change would do alone today. They give no plan totals and nothing on overlap. We did not add them up. The letter list and rules did not change.
+
 ### What test 3 cannot show
 
 - The letters use older projections, so they test adding, not our totals.
@@ -648,3 +653,217 @@ The page is `site/social-security.html`. `data/build_social_security_page.py` ma
 8. If all three tests pass and Mark agrees, turn on combining.
 
 **Yearly upkeep:** a new Trustees report usually comes out by summer, and the actuaries then update their estimates. All of the page's numbers must change together.
+
+# Part 5: the retirement fund alone, with bigger changes
+
+**Written and committed December 29, 2026, before any test below was run.** Do not change the math or the rules afterward.
+
+## What Mark asked for
+
+> "it's too complicated to include all the scenarios for combining disability with the old age benefits. Let's condense that by removing the idea of combining them. We also need bigger changes because too many of the options don't actually change the date like increasing the witholding by .1% per year. We need bigger changes combined with cap changes."
+
+How we read it. Mark can still correct this:
+
+1. **Retirement fund only.** One date, 2032. No 2034 date. Disability gets one sentence.
+2. **Bigger changes.** The tax rate goes up 1, 2, 3, or 4 points in 2027.
+3. **A rate change and a cap change can be picked together,** if the math for the pair passes its test.
+
+**The cost of this design:** the actuaries publish these changes for both funds together. So every retirement fund date except today's is our estimate, and the page must say so. For benefit changes, we found no official retirement-only date to test against, except CBO's "no change" for the slower price index.
+
+## The choices
+
+At most one from each of three groups. Everything starts from official yearly tables.
+
+| Group | Choice | Built from |
+|---|---|---|
+| **Tax rate** | Up 1, 2, 3, or 4 points in 2027 | E1.1, scaled |
+| **Cap** | Cover 90 percent of pay by 2036, with added benefits | E3.1 |
+| | Tax pay above $250,000 | E2.5, not saved yet |
+| | Remove it, without added benefits | E2.1 |
+| **Benefits** | Each yearly raise 1 point smaller | A1 |
+| | 10 percent lower for everyone from 2027 | B7.5, turned around and doubled |
+| | Full retirement age to 69, then up slowly | C1.4 |
+| | 5 percent higher for everyone from 2027 | B7.5 |
+
+- **One benefit choice at a time.** That removes the worst overlap we found, which is two or three benefit cuts together.
+- **Why these four.** The fund runs out in about five years, so only changes that reach people already getting benefits can do much by then. On the actuaries' lists of benefit and yearly raise changes, the large cuts apply only to people newly eligible. The two that reach current retirees soon are the smaller yearly raises (A1), and A9, which gives no raise above an income limit and is hard to explain.
+- **"10 percent lower for everyone" is not on the official lists we read.** We made it from the official 5 percent increase. Mark should decide whether to include it.
+- **The retirement age change may not move the date by itself.** It is here because it matters when other changes keep the fund going for decades.
+- **Left out:** the 0.1-point rate steps, the slower price index, the index for older people, and formula changes for new retirees.
+- **Removing the cap with added benefits (E2.2)** also works in the math. The page can show it instead of E2.1, or beside it.
+
+## The math
+
+The code is [engine/retirement-fund.js](../engine/retirement-fund.js). It uses `runFund` from piece 1, unchanged.
+
+### Today's law
+
+- **Rates:** the retirement fund's own income and cost rates, from table IV.B1. Already saved.
+- **Start:** the fund at the end of 2025, from table IV.A1. The web page shows 2,338.3 billion. It has to be saved first.
+- **Interest:** the same factors as before. We use them as if both funds earn the same rate. The retirement fund holds nearly all the money, so its own rate should be close.
+- **We give a year, not a quarter.** The Trustees say October to December 2032.
+
+### Share of benefits payable
+
+Take the tax on benefits off both the money in and the money out, then divide. If benefits are cut, the tax on them falls too.
+
+- The tax on benefits is the income rate less 10.6, plus the change's own effect on it.
+- **Not blind.** Dividing money in by money out gives 64 percent in 2100, and the Trustees say 62. We saw that before choosing this method.
+
+### Splitting each change between the two funds
+
+| Part of a change | Retirement fund's share | Low | High | Why, and how wrong it could be |
+|---|---|---|---|---|
+| **Rate and cap income** | 10.6 / 12.4, or 85.5 percent | same | same | This is the split in today's law. The official text for E1.10 uses it. It is wrong only if a law split the money another way |
+| **Benefits that change for everyone:** A1, B7.5, and benefits that follow pay | The fund's share of that year's cost, about 90 percent | 85.5 | 100 | A 5 percent change is 5 percent in both funds. For A1 the true share is likely a little higher, because smaller raises add up most for the oldest people |
+| **Retirement age:** C1.4 | 100 percent | 100 | 120 | People would stay on disability benefits longer. That adds cost there and saves more here than the total shows. The 120 is our guess, with no source |
+
+- **The low and high shares are run too,** so a wrong share turns into a difference in years.
+- **The income tax on benefits follows the same share** as the benefits.
+
+### Bigger tax rates
+
+For each year, take E1.1's effect on income and on cost, divide by its 4.6 points, and multiply by the points picked.
+
+**Is straight scaling fair?** We think so:
+
+- E1.1 brings in 4.34 for 4.6 points, so 5.7 percent is lost because pay falls.
+- A smaller increase should lose a slightly smaller share, because less of each dollar is taxed. We estimate about 1 percent more income than straight scaling gives, for a 1 point increase. So our dates may be a little early.
+- E1.1 shows less in 2027 (4.17) than later. Our rates also start in 2027, so that carries over correctly. For rates that rise later in steps, it does not matter.
+- All four choices are inside the official 4.6 points. We do not scale beyond it.
+
+### A rate change with a cap change
+
+For each year:
+
+> extra income = the rate change's income alone x the cap change's income alone / 12.4
+
+- **Why:** the cap's income divided by 12.4 is the newly taxed pay, as a share of pay taxed today. The higher rate should bring in as much on each of those dollars as on today's.
+- **Lower pay is counted.** Both official numbers already allow for it.
+- **It may run a little high.** When a person above the cap is paid less, today's taxed pay does not fall. Without a cap it does. We estimate the total added rate income could be up to about 2 percent too high.
+- **With added benefits, it runs slightly high too,** because a small part of the cap's income is tax on benefits.
+- **Cost:** just added. The rate change barely affects benefits.
+- **It is switched off in the code** until its test passes. `combineChanges` still refuses the pair.
+
+### Benefit changes with the others
+
+Just added, year by year. The overlap should be small: a benefit cut would also apply to benefits added by a cap change, so our result would be slightly too pessimistic there.
+
+## What the page can show
+
+- The year the retirement fund runs out, labeled "our estimate."
+- The share of benefits the money coming in would cover then.
+- The gap in 2100, for the retirement fund alone.
+- **Not the 75-year share for combinations.** Those numbers are for both funds together.
+
+## Tests, and pass rules set before any run
+
+Run with `node tests/compare-retirement.js 1`, up to `5`. Each is run once and recorded.
+
+| Test | Compare with | Pass | Blind? |
+|---|---|---|---|
+| **R1. Today's law** | Table IV.A1 for 2026 to 2031, the 2032 date, and the shares payable, 78 percent in 2032 and 62 in 2100 | Every year end within 1 percent of that year's cost, 2032 exactly, and both shares within 1 point | **No.** All of it was seen |
+| **R2. Scaled rates** | E1.4, E1.10, E1.8, and E1.9, both funds together | Each year's change in the balance within 0.05 points, or 5 percent if larger, and the same run-out year | **No** for E1.4 and E1.10. **Yes for the yearly tables** of E1.8 and E1.9, though an earlier session saw the list page they are on |
+| **R3. Rate with cap** | Official estimates that show a rate change alone, a cap change alone, and just those two together | Total within 5 percent, and the extra within 25 percent, or 0.03 if larger, on every one | **Yes** |
+| **R4. CBO's dates** | Removing the cap: 6 years later, or 5 with added benefits. Slower price index: no change | Not graded. More than 2 years apart means stop and show Mark | **No** |
+| **R5. The split** | Nothing. It compares our own low and high dates | Each single choice moves by 1 year at most. If not, leave that choice out | Not a comparison |
+
+- **R1** has only pass or miss.
+- **R2, close:** the yearly numbers pass but a run-out year is one year off. **R3, close:** the total is within 10 percent. Anything worse fails. Close or fail means stop.
+- **R2 needs at least one blind table.** If E1.8 and E1.9 both turn out to change more than the rate, the result is "NO BLIND TEST," and we stop.
+- **R2 tests scaling, not the split.** It uses both funds because the official tables do.
+- **R3 looks at the extra by itself** because straight adding can pass a loose test. With 1 more point, the extra is only about 6 percent of the total.
+- **R3 grades only caps without added benefits.** With them, the cap's printed effect hides how much new pay is taxed. Others are listed but not graded.
+- **If no official pair can be found,** R3 says "NOT TESTED" and the pair stays off. Mark decides what to do then.
+- **R4 cannot prove or disprove our math.** CBO uses its own projections. It gives removing the cap 3.0 percent of taxed pay, and the actuaries give 2.55. That alone could move the date by a year or so. It can only catch a large mistake.
+- **For combinations on the page:** if the low and high dates are more than 1 year apart, show both years, not one.
+
+### Does test 3 still cover what the page needs?
+
+Only part of it. It stays as written, with the same letters and rules, and still has to pass before any changes are combined.
+
+- **It covers** adding tax changes and benefit changes together.
+- **It does not cover** the retirement fund's date, the split, the scaled rates, or the extra for a rate and cap pair. R1 to R5 do that, as far as official numbers allow.
+- **One side effect:** a letter with both a rate and a cap change is still graded by straight adding, without the extra. It could fail for a reason the new math fixes. We are not changing the rule. If that happens, record the fail and stop for Mark.
+
+### What has to pass
+
+| To show | Needs |
+|---|---|
+| A cap or benefit change alone | R1 and R5 |
+| A rate change alone | R1, R2, and R5 |
+| A benefit change with a rate or cap change | All of those, and test 3 |
+| A rate change with a cap change | All of those, and R3 |
+
+**Not tested by anything:** the retirement fund's date for a combination.
+
+## Files needed
+
+All go in `data/raw/ssa/retirement/`. No commas inside a cell. Use `-` where nothing applies.
+
+### Inputs, safe to open now
+
+**1. `iv-a1-2026-intermediate.csv`,** from [table IV.A1](https://www.ssa.gov/OACT/TR/2026/IV_A_SRest.html), the retirement fund (OASI) by calendar year. Best estimate only. 2025 (actual) to 2031, seven rows. Billions, as printed, without commas. First line, exactly:
+
+`year,payroll_tax,tax_on_benefits,interest,total_income,total_cost,reserves_end_of_year`
+
+**2. The yearly table for E2.5,** as `run<NNN>.csv`, in the same format as the 14 tables for test 2.
+
+**3. `input-runs.csv`,** one row for E2.5. First line, exactly:
+
+`code,run,runs_out,effect_75,url,retrieved,usable,reason`
+
+`run` is three digits. `runs_out` is the year, or `N/A` as printed. `effect_75` is the change in the 75-year balance. Use `yes` and `-` for the last two columns.
+
+Also save E2.5's official description in `descriptions.csv`, with the same columns as the one in `provisions/`. We need to know if it adds benefits.
+
+### Test tables, open only after this commit
+
+**4. The yearly tables for E1.8 and E1.9,** as `run<NNN>.csv`, in the same format.
+
+**5. `test-runs.csv`,** two rows, E1.8 and E1.9, with the same columns as `input-runs.csv`. If the official description changes anything besides the payroll tax rate on pay already taxed, put `no` and `not_only_rate`, and do not save its yearly table. Add both descriptions to `descriptions.csv`.
+
+**6. `rate-steps.csv`,** the points added to the 12.4 percent rate, from the official descriptions. First line, exactly:
+
+`code,first_year,last_year,points_first,points_last`
+
+Each row is a straight line between two years. The last row for each code must reach 2100. Years not listed are zero. These four rows are for the two we already have:
+
+```
+E1.4,2032,2051,0.1,2.0
+E1.4,2052,2100,2.0,2.0
+E1.10,2028,2037,0.1,1.0
+E1.10,2038,2100,1.0,1.0
+```
+
+Add rows for E1.8 and E1.9 if they are usable.
+
+**7. `pairs.csv`,** for R3. First line, exactly:
+
+`pair,date,trustees_report,url,retrieved,page,rate_points,rate_alone,cap_alone,cap_credit,together,overlap`
+
+| Column | What goes in it |
+|---|---|
+| `pair` | A short name, no two the same |
+| `date`, `trustees_report`, `url`, `retrieved`, `page` | As in `letters.csv`. Use page 1 for a web page |
+| `rate_points` | The points added to the rate, once fully in place |
+| `rate_alone`, `cap_alone` | The 75-year effect of each alone, as printed |
+| `cap_credit` | `none` if the newly taxed pay adds no benefits, `some` if it does |
+| `together` | The effect of just those two together, if printed. If not, `-` |
+| `overlap` | The overlap between just those two, if that is what is printed. If not, `-` |
+
+**How to find pairs, so nobody can pick favorites:**
+
+- Look first at the actuaries' [payroll tax changes](https://www.ssa.gov/OACT/solvency/provisions/payrolltax_summary.html) and their [explanation of overlap](https://www.ssa.gov/OACT/solvency/provisions/interaction.html). Then look at their [letters](https://www.ssa.gov/OACT/solvency/index.html), newest to oldest, back to 2010.
+- **A pair is usable if** the rate change and the cap change are each measured alone against the law at that time, the cap change is measured at 12.4 percent, and the two together, or their overlap, is shown with nothing else mixed in.
+- **An overlap number for a whole plan does not count.**
+- Save every usable pair until there are five, then stop. Decide from how the table is built, never from the numbers.
+- If none is usable, save only the first line, and list in `SOURCES.md` what was checked.
+- If a pair comes from one of test 3's six letters, save that letter's test 3 numbers at the same time.
+
+## What was seen before this was written
+
+- Everything in Parts 1 to 3, including CBO's dates and the Trustees' retirement fund table.
+- A few yearly rows of the saved tables for E1.1, E2.1, E2.2, E3.1, A1, A3, B7.5, and C1.4. They are inputs here.
+- The actuaries' lists of benefit changes and yearly raise changes.
+- **Not opened by the session that wrote this:** the lists of payroll tax and retirement age changes, the yearly tables for E1.8, E1.9, and E2.5, and all letters. The saved tables for E1.4 and E1.10 were not looked at while writing this, but their run-out years are on our page.
