@@ -496,3 +496,7 @@ Mark answered these on December 29, 2026. The answers are at the top of this pag
 - **Pairs in one group are refused.** So is a name we do not have.
 - `borrowingLeft` gives what is still borrowed in 2028 and 2036.
 - 10-year totals use CBO's printed total where there is one, as the corporate rate does.
+
+## The interest check in part 2: passed December 29, 2026
+
+It was run once, after the method was committed. We came within 2 percent of CBO's calculator on all three plans. The check was partly blind. The details are in [interest-savings.md](interest-savings.md). No file was downloaded.

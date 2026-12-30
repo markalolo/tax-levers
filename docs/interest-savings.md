@@ -1,6 +1,6 @@
 # Interest savings
 
-**Where this stands: pass.** Within 2 percent of CBO on all three blind scenarios. Results are at the end.
+**Where this stands: pass.** Within 2 percent of CBO on all three blind scenarios. A second check, on much larger amounts, also passed on December 29, 2026. It was only partly blind.
 
 When added revenue shrinks the deficit, the government borrows less and later pays less interest. This is Part 3 of Stage 5.
 
@@ -88,3 +88,20 @@ The home page warns when interest savings are larger than any we tested. This ch
 **Miss.** Any one is further off. Change nothing, keep the warning on the page, and report it.
 
 **How blind it is: partly.** We opened the calculator with every amount at zero and have not run it with any other amount. We had seen one worked example: CBO says 50 less borrowing in 2027 saves about 20 in interest from 2028 to 2036. We also knew our math ran about 2 percent high on CBO's spending scenarios. We have not worked out our own totals for these three plans.
+
+## Results: pass
+
+Run once on December 29, 2026, after the method and script were committed (`3065ce0`). Nothing was adjusted. To repeat it: `node tests/compare-calculator.js`. CBO's rows are saved in `data/raw/cbo/61912-calculator-results.csv`.
+
+Interest saved over 2027 to 2036, in billions:
+
+| Plan | Ours | CBO | Difference |
+|---|---|---|---|
+| 250 a year | 537.0 | 530 | 1.3% |
+| 750 a year | 1,610.9 | 1,590 | 1.3% |
+| Rising from 100 to 900 | 745.6 | 733 | 1.7% |
+
+- **The same pattern as before.** We start a little low and end a little high. In 2036 we are about 3 to 4 percent high.
+- **This is a partly blind pass,** for the reasons above.
+- **It covers up to about 1,600 billion of interest over 10 years.** It does not show that interest rates would stay the same after changes that big. CBO's calculator leaves that out too, because it uses the rates in its projections.
+- **The site still says we have not tested changes that big.** We left those words alone, because this check was not meant to change the home page. They can be updated in step 4 of [spending.md](spending.md).
