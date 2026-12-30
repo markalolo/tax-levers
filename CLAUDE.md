@@ -39,6 +39,7 @@ Do not reopen these unless Mark asks.
 - The bracket editor uses `engine/brackets.js`. Brackets that start above $1 million are allowed, with a warning that we run high there. See `docs/bracket-editor.md`.
 - Interest savings use `engine/interest.js`. See `docs/interest-savings.md`.
 - Couples' brackets move in tandem with single ones.
+- Spending has its own page with nine changes, using CBO's numbers with no range. The home page counts taxes and spending together. See `docs/spending.md`.
 - Levers are put together by `engine/plan.js`. The corporate number is added, with no range. See `docs/combining.md`.
 
 ## Code

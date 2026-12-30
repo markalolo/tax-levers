@@ -1,6 +1,6 @@
 # Spending changes: a plan for a new page
 
-**Where this stands:** Mark approved the plan on December 29, 2026, with the decisions below. Step 0, the check of other estimates and 2027 funding, is done. Its results are below. **Steps 1, 2, and 3 are built:** the numbers, the adding, and the links. The interest check passed. **Steps 4 and 5, the home page and the spending page, are built too, and not public yet.** Nothing from steps 3 to 5 has been looked at in a browser yet, so do that first. Then Mark sees it. Then step 6, trying it on a phone. See "What was built" at the end.
+**Where this stands:** Mark approved the plan on December 29, 2026, with the decisions below. Step 0, the check of other estimates and 2027 funding, is done. Its results are below. **Steps 1, 2, and 3 are built:** the numbers, the adding, and the links. The interest check passed. **Steps 4 and 5, the home page and the spending page, are built and public.** Mark said "Push it live!" on December 29, 2026. Before that, the pages were looked at in a browser at phone and computer width, with a few keys tried by keyboard. Next is step 6, trying it on a real phone. A screen reader and the "Copy link" button are also not tried yet. See "What was built" at the end.
 
 ## Mark's decisions, December 29, 2026
 
