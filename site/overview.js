@@ -39,8 +39,9 @@ export function showOverview(budget, { year, unit }) {
     <p class="bar-title"><b>Money out</b> <span>${unit === "thousand" ? "$1,000" : whole(y.totalOut)}</span></p>${bar([{ kind: "out", v: y.totalOut }], y.totalOut)}
     <p class="bar-title"><b>Money in</b> <span>${whole(y.totalIn)}, and the rest is borrowed</span></p>${bar(inParts, y.totalOut)}${key(inParts)}`;
   const last = Object.keys(budget.actuals.years).at(-1), expected = budget.years[last];
-  $("year-note").innerHTML = `These are actual results, <a href="${budget.actuals.source.url}">reported by the Congressional Budget Office (CBO)</a>. The government’s year runs October to September.${year === last
-    ? ` The deficit was about ${wholeBillions(Math.round((y.deficit - expected.deficit) / 10) * 10)} larger than CBO projected in February ${year}. Tariffs brought in ${wholeBillions(y.moneyIn.customs)}, and CBO had projected ${wholeBillions(expected.moneyIn.customs)}.` : ""}`;
+  $("year-note").innerHTML = `These are actual results, <a href="${budget.actuals.source.url}">reported by the Congressional Budget Office (CBO)</a>.`;
+  $("year-miss").textContent = year === last
+    ? `The deficit was about ${wholeBillions(Math.round((y.deficit - expected.deficit) / 10) * 10)} larger than CBO projected in February ${year}. Tariffs brought in ${wholeBillions(y.moneyIn.customs)}, and CBO had projected ${wholeBillions(expected.moneyIn.customs)}.` : "";
 
   const list = (rows, parts, total, kind) => {
     const sorted = Object.entries(parts).sort((a, b) => (a[0] === "other" || a[0] === "everythingElse") - (b[0] === "other" || b[0] === "everythingElse") || b[1] - a[1]);
