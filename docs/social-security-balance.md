@@ -918,13 +918,14 @@ With other changes, the split matters more:
 
 ## The new page, as built
 
-Built December 29, 2026. Not public until Mark says yes. **Not opened in a browser yet,** so its layout, phone width, keyboard use, and screen reader use are unchecked.
+Built December 29, 2026, and made public after Mark's yes that day. It was checked in a browser at phone and desktop width and by keyboard. Still to do: a real phone, a screen reader, and the "Copy link" button.
 
 - **Three groups, one choice in each, any mix:** tax rate (4 choices), cap (3), and benefits (2). That makes 60 mixes, counting no change. A test checks the words for every one.
 - **The result box** shows our estimate, how far it is from 2032, and "Our dates can be off by a year or more."
 - **CBO's date shows in two cases only:** today's law, and removing the cap by itself.
 - **When the split between the funds moves the date by more than a year,** the page shows both years, such as "between 2077 and 2087." The share of benefits covered uses the middle year.
 - **When a mix lasts past the data,** it says "through 2100" and that we can't say what comes after.
+- **"Raise the cap partway" is E3.1,** which covers 90 percent of pay. Mark found "90% of pay" unclear, so the choice now explains it. The 82 percent under the cap is for 2022, from CBO's [2024 option](https://www.cbo.gov/budget-options/60955).
 - **"Remove the cap" is the version without added benefits** (E2.1). Each cap choice says whether the newly taxed pay earns benefits.
 - **Links** look like `#rate=2&cap=E2.1&benefits=A1`. Old links to E2.1, E3.1, A1, and B7.5 still open. Old links to choices that are gone show today's law and say so.
 - **Dropped to keep it short:** the combined-fund dates, the 75-year gap for each change, the fund level chart, and CBO's list of changes.

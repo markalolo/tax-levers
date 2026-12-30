@@ -63,6 +63,7 @@ function showFixedParts() {
     [s.rates, "yearly money in and money out"], [s.economy, "taxed pay and interest"], [s.dollars, "the retirement fund’s dollars"],
     [s.split, "how the tax is split between the two funds"], [s.changes, "all the official changes"], [s.pair, "the one example of a rate and cap change together"],
     [f.cbo.source, "CBO’s projections and what the law says"], [f.cboRemoveCap.source, "CBO’s date if the cap is removed"],
+    [f.cboCovered.source, "the share of all pay that is under the cap"],
   ];
   $("source-list").innerHTML = list.map(([x, note]) => `<li><a href="${x.url}">${x.name}, ${x.year}</a>: ${note}</li>`).join("") + "<li>All retrieved December 29, 2026.</li>";
 

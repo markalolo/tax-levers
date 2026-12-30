@@ -68,6 +68,8 @@ out = {
         "cbo": {"source": cbo("https://www.cbo.gov/publication/62890"), "retirementRunsOut": 2032, "gapBillions2026": 243, "gapBillions2036": 600},
         # CBO's date for the retirement fund if the cap were removed without added benefits. It is a calendar year.
         "cboRemoveCap": {"source": cbo("https://www.cbo.gov/budget-options/62996"), "code": "E2.1", "retirementRunsOut": 2038},
+        # The share of covered pay under the cap in 2022, from CBO's 2024 option to raise the cap.
+        "cboCovered": {"source": {**cbo("https://www.cbo.gov/budget-options/60955"), "year": "December 2024, read in 2026"}, "year": 2022, "percentUnderCap": 82},
     },
 }
 (HERE / "social-security-page.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace('{"code"', '\n{"code"') + "\n", encoding="utf-8", newline="\n")

@@ -59,6 +59,13 @@ test("each cap choice says if the newly taxed pay earns benefits, as the officia
   }
 });
 
+test("the choice to raise the cap partway matches its sources", () => {
+  const { small } = GROUPS[1].choices.find((c) => c.code === "E3.1"), { official } = data.changes.find((c) => c.code === "E3.1"), { year, percentUnderCap } = data.facts.cboCovered;
+  assert.ok(small.includes(`In ${year}, about ${percentUnderCap}% of all workers’ pay`));
+  assert.ok(official.includes("90 percent of earnings") && official.includes("phased in 2027-2036"));
+  assert.ok(small.includes("from 2027 to 2036, until 90% is"));
+});
+
 test("the words are true for every mix", () => {
   assert.equal(everyPlan.length, 60);
   for (const picks of everyPlan) {

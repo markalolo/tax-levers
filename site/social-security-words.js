@@ -8,7 +8,7 @@ export const GROUPS = [
     { code: "3", name: "Up 3 points, to 15.4%" }, { code: "4", name: "Up 4 points, to 16.4%" },
   ] },
   { id: "cap", name: "Cap on taxed pay", about: "Pay above a yearly cap does not owe this tax today. Benefits are based on pay up to the cap.", choices: [
-    { code: "E3.1", name: "Raise the cap until it covers 90% of pay", small: "Phased in from 2027 to 2036. The newly taxed pay earns added benefits." },
+    { code: "E3.1", name: "Raise the cap partway", small: "In 2022, about 82% of all workers’ pay, added together, was under the cap. This raises the cap in steps from 2027 to 2036, until 90% is. The newly taxed pay earns added benefits." },
     { code: "E2.5", name: "Also tax pay above $250,000", small: "From 2027. The newly taxed pay earns no added benefits." },
     { code: "E2.1", name: "Remove the cap and tax all pay", small: "From 2027. The newly taxed pay earns no added benefits." },
   ] },
