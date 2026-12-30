@@ -1,5 +1,7 @@
 # Social Security payroll rate lever
 
+**Newer decision, December 29, 2026:** at Mark's request, the slider will go to 4 points, not 2. The math on this page does not change. CBO's tests cover 1 and 2 points only. See [combining.md](combining.md), "The Social Security cap, and a rate up to 4 points higher."
+
 **Where this stands:** the model is now within 2.4 percent of CBO on all four rows, but we reached that on a second try, after seeing CBO's answers. The first try's grade is **close**, and that is the fair one.
 
 - **First try, version C:** 3.6 to 7.1 percent above CBO on the 10-year totals. Mark reviewed it and kept it.

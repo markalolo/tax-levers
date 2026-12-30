@@ -105,3 +105,78 @@ Added revenue from a 1 point Social Security increase, 2027 to 2036, in billions
 # Spending changes, added December 29, 2026
 
 Spending changes from [data/spending.json](../data/spending.json) are added to the plan the way the corporate rate is: CBO's own numbers, with no range, not calculated together with the rest. Interest runs once, on taxes and spending together. The rules for what can be added are in part 3 of [spending.md](spending.md). With no spending change, nothing on this page changes. The home page counts them since step 4 of that plan.
+
+# The Social Security cap, and a rate up to 4 points higher
+
+**Asked for by Mark on December 29, 2026:** "I'd like the home page calculations to include cap changes on social security and also to accept [up] to 4% increases in the payroll tax rate." We read the second part as up to 4 percentage points, from 12.4 to 16.4 percent, as on the Social Security page.
+
+This reopens three earlier decisions: the cap was information only, the rate slider stopped at 2 points, and a rate 3 or 4 points higher was carried but not counted. "The earnings cap: information only" and "Limits on the sliders" above are kept as a record.
+
+On accuracy, Mark said: "We are building a model, it has assumptions. It's OK if the numbers aren't perfect. We try to get them to match the CBO where the scenarios line up."
+
+## Written before any comparison
+
+The math is in [engine/cap-cbo.js](../engine/cap-cbo.js). It was committed with this section, before we ran it on the two scaled choices. `engine/cap.js` failed its test twice and stays unused.
+
+### The cap: scale CBO's number
+
+This is the same idea as the corporate rate. Two sources go in:
+
+- **CBO, December 2026:** the yearly row "No cap, no added benefits," and the row beside it with added benefits. Both use the February 2026 projections, as the home page does.
+- **Social Security's actuaries, 2026:** the yearly change in income for each choice, as a share of taxed pay. We use only how big one choice is next to another.
+
+| Choice | Added tax in a year |
+|---|---|
+| `E2.1`, remove the cap | CBO's row, exactly as printed |
+| `E2.5`, also tax pay above $250,000 | CBO's row, times the actuaries' income change for E2.5, divided by theirs for E2.1 |
+| `E3.1`, raise the cap in steps until 90 percent of pay is under it | The same, with E3.1 |
+
+- **Years.** The actuaries use calendar years and CBO uses fiscal years. Each fiscal year uses the ratio for the calendar year with the same number. For E3.1, which rises each January, that puts the ratio a little ahead of CBO's year, so it may run slightly high.
+- **Added benefits.** Only E3.1 adds them. The cost is the gap between CBO's two rows, times the same ratio. This probably takes off a little too much: the cap rises in steps, so added benefits should build up later. It is shown as spending, not as less revenue.
+- **10-year totals.** CBO prints 1,893.3, and its years add to 1,893.4. For E2.1 we use the printed total. For the other two we add our years.
+- **No range,** because CBO gives none. Only E2.1 at today's rate is CBO's own number. The rest is scaled by us.
+
+### The cap with a higher rate
+
+Newly taxed pay owes the added points too. So the added tax is multiplied by 1 + points / 12.4. Benefits do not change. This is the same idea as `pairIncome` in [engine/retirement-fund.js](../engine/retirement-fund.js). The extra goes on the cap's line and has no range.
+
+**No published estimate tests this for the budget.** The page says so.
+
+### The cap and everything else
+
+- The cap amount is added. It is **not** calculated together with the income tax brackets. Taxing more pay lowers wages at the top, and CBO's number counts that at today's income tax rates.
+- Interest runs once, on everything.
+
+### The rate
+
+Version E in `engine/payroll.js` does not change. The limit goes from 2 points to 4. CBO's tests cover 1 and 2 points. Above 2, the page says this goes past what we could check, so it is a rough picture.
+
+### Does the data support this?
+
+Yes, with these limits:
+
+- **The actuaries count Social Security's income only.** CBO counts the whole budget, including income tax lost on lower wages. Scaling assumes both shrink in step.
+- **The actuaries' numbers are rounded** to 0.01 percent of taxed pay.
+- **For E3.1,** their income change may include a little income tax on the added benefits.
+
+### The check, run once
+
+Compare our E2.5 with CBO's December 2024 row "Tax earnings over $250,000," for 2028 to 2034. These are the years both cover after each one's first year.
+
+- **Measure:** the sum of our seven years, unrounded, divided by the sum of CBO's seven, less 1. Each year is shown too.
+- **Pass:** within 10 percent, counting exactly 10. **Close:** within 20 percent, counting exactly 20. **Fail:** more.
+- **It is not blind.** CBO's rows have been seen. It also mixes projections: February 2024 for CBO's row, and February 2026 for ours.
+- **The actuaries' $250,000 table was once on our held-out list** in [social-security-cap.md](social-security-cap.md). The Social Security page has used it since then. It is an input here, not a test.
+- **E3.1 has no matching CBO row,** because it phases in. It is unchecked. We show CBO's December 2024 "90 percent" row beside it as context, not graded. That row starts all at once.
+
+**On a pass or close:** use it.
+
+**On a fail:** change nothing in the math. E3.1 is not counted, and the page says so. E2.5 falls back to this, set now:
+
+| Year | Fallback for E2.5 |
+|---|---|
+| 2027 | CBO's December 2024 row: its 2025 amount / its 2026 amount × its 2027 amount |
+| 2028 to 2034 | CBO's December 2024 row, same year |
+| 2035 and 2036 | CBO's December 2026 no-cap row for that year × (December 2024 row in 2034 / December 2026 no-cap row in 2034) |
+
+To run it: `node tests/compare-cap-cbo.js`.

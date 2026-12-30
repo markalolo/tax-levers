@@ -1,5 +1,7 @@
 # Social Security earnings cap lever
 
+**Newer decision, December 29, 2026:** at Mark's request, the home page will count three cap choices by scaling CBO's number. The method and its check are in [combining.md](combining.md), "The Social Security cap." The formula on this page failed twice and is still not used. This page is its record.
+
 **Where this stands: fail, twice.** The 2026 row, which matters most, was **41 percent** above CBO on the first try and **21 percent** above on the second. The two older rows went from 11 or 12 percent high to 5 percent low. This lever is not used.
 
 - **First run:** version D, as written. Fail by our own rule. Nothing was adjusted.
