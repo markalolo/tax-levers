@@ -90,6 +90,53 @@ Mark asked for the work in [REFINEMENT-PLAN.md](../REFINEMENT-PLAN.md) to go on 
 - **The last commit on `main` before this began:** `83e6038`.
 - **Tests:** `npm test` passed before every commit.
 
+**All 21 items, R1 to R21, are done. Nothing is waiting for Mark's decision.** L1 and L2 were left alone, as he asked. No engine, data file, or pass rule changed. Merging into `main` waits for his yes.
+
+| Item | What | Commits |
+|---|---|---|
+| R1 | "Your plan and link" erases the plan | `eba367c` |
+| R2 | One menu on every page | `5852cf5` |
+| R3 | Two interest numbers on the home page | `806b709` |
+| R4 | One rule for billions and trillions | `488df04` |
+| R5 | One name for each thing | `29935af` |
+| R6 | Social Security rate steps match on both pages | `7ca0cb8` |
+| R7 | "Your plan so far" in one place | `106fd2d`, `8a76805` |
+| R8 | Two benefit choices that look alike | `5868d15` |
+| R9 | The Social Security page skips its own start | `af19075` |
+| R10 | A shorter trip to the first control | `2437eab`, `de05566` |
+| R11 | Less text before the first number | `88a5042` |
+| R12 | Show how much of the gap is closed | `fe8c858` |
+| R13 | A slimmer result box | `aeed9c9` |
+| R14 | One verdict in "How sure are we?" | `3ba2d3e` |
+| R15 | Name brackets by income | `b6883a6` |
+| R16 | Fewer examples, and one that reaches balance | `55fb25e` |
+| R17 | Keep the households in view | `b519f57` |
+| R18 | A simpler key under the balance bars | `4cd5355`, `153d9d3` |
+| R19 | A short version on "How this works" | `d00abde` |
+| R20 | Mark spending choices that raise borrowing | `66e0f0d` |
+| R21 | Small fixes | `c2c38c2` |
+
+- **R7 has two commits.** The first picked up some R8 edits by mistake, and the second takes them out. To take R7 alone, take both.
+- **R10 and R18 have later commits** that finish them. R10's second one needs R13 to R18.
+
+## Not checked, for the refinement plan
+
+- A real phone. The phone size was a 390 pixel wide window in Chromium.
+- A screen reader.
+- Browsers other than Chromium, such as Safari and Firefox.
+- The tab icon and a link preview in real use. A preview needs a public address, so it can only be seen after a merge.
+- What was checked in Chromium: every page at 390 and 1280 pixels wide, in dark colors, with no page errors, dead links within a page, or sideways scrolling. The home page was also checked with the Tab key at both sizes, and nothing that had the focus was hidden under the result box. "Copy link" was checked with the clipboard.
+
+## Out of date in PLAN.md and CLAUDE.md, for Mark to decide
+
+The plan for this work said not to edit `PLAN.md`. `CLAUDE.md` was left alone too.
+
+- **`PLAN.md`, Stage 6, point 2** says the switch goes to "billions of dollars." It now says "Dollars," and totals read in trillions.
+- **`PLAN.md`, Stage 6, point 6** describes one "How sure are we" box. It is now one line with "Details" behind it, and it shows only after something has changed.
+- **`PLAN.md`** still lists the "Copy link" button as not tried on the spending and Social Security pages. It now works in Chromium. A real phone is still to do.
+- **`PLAN.md`** does not mention this work or `REFINEMENT-PLAN.md`.
+- **`CLAUDE.md`, "Decisions already made,"** says the Social Security rate goes up to 4 points higher. That is still true, but it now moves in whole points. The rule for trillions, the share of the gap closed, and the five examples are not listed there.
+
 ## Decided without Mark, for the refinement plan
 
 - **R1, names.** The plan suggested `your-plan`, but the plan box already uses that name. The block is now `whole-plan`. Seven other names had the same problem, though nothing linked to them. They now start with `my-plan-`, and `brackets-done` is `editor-done`.
@@ -116,7 +163,7 @@ Mark asked for the work in [REFINEMENT-PLAN.md](../REFINEMENT-PLAN.md) to go on 
 - **R8, the two smaller raises.** Each choice has a line under it that says what it counts toward, what it does not, and how the other one differs. The benefits group on the Social Security page also says that neither of its choices counts in the budget.
 - **R9, where links open.** A menu link opens a page at the top. "Copy link" adds the section, so a copied link opens on the choices. The address in the browser's bar does not name a section when it is in the long form, so copying it from there opens the page at the top.
 - **R10, a shorter trip.** The button under the opening bars says "Try closing the gap." The steps drawing of the brackets moved from above the bracket rows to below them, so the first rate comes sooner. "How sure are we?" stays above the controls and gets short in R14, instead of moving below them, because it says how far to trust the result. The distance on a phone also depends on R11, R13, R14, R16, and R18, so it was measured again after those.
-- **R11, less text first.** One sentence comes before the result. The rest went into parts that open: "Why 2028?" just under the result, "More about these results" under the opening bars, and "About the projections" under the deficit chart. No words were dropped. The menu of taxes that used to be in the first paragraph is in the "Go to" row.
+- **R11, less text first.** One sentence comes before the result. The rest went into parts that open: "Why 2028?" near the result, "More about these results" under the opening bars, and "About the projections" under the deficit chart. No words were dropped. The menu of taxes that used to be in the first paragraph is in the "Go to" row.
 - **R12, the share of the gap closed.** It sits beside the headline, and its range is in the line below: "Gap closed: 1.1% to 1.8%." The plan expected 1.2% to 1.8% for that example. It was worked from rounded dollars. The unrounded low end is 1.13%, so the page says 1.1%. When borrowing rises, it says "the gap is 1.1% bigger." It shows one decimal, and never says 100% while something is still borrowed. No progress bar was added, because the striped part of the "Money in" bar already shows what is left.
 - **R13, the box.** It now holds the headline, the share of the gap closed, and one line with the ranges and today's law. The 2036 line is just under it, with its own range. The note on why 2036 is less certain is under "Why 2028, and what about 2036?" on the home page. On the spending page it stays in the list "What to know." On a 390 pixel phone the box is about 105 pixels tall, or 124 at most in the plans we tried.
 - **R14, one verdict.** One line is always shown: what our number was checked against, or that we have no official estimate. A bracket that starts above $1 million adds its warning to that line, not only to "Details." The box stays between the bars and the examples.
