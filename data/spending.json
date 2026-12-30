@@ -1,0 +1,457 @@
+{
+ "units": "billions of dollars, fiscal years",
+ "sign": "In outlays, minus means less spending. In revenues, minus means less tax. In deficit, minus means less borrowing, before interest",
+ "use": "Which row counts toward borrowing: deficit if CBO prints one, or outlays if CBO lists no change in revenues",
+ "range": null,
+ "rangeNote": "CBO gives no range for any of these.",
+ "newestProjections": {
+  "edition": "February 2026",
+  "checked": "2026-12-29",
+  "url": "https://www.cbo.gov/data/budget-economic-data"
+ },
+ "groups": [
+  {
+   "id": "socialSecurity",
+   "name": "Social Security"
+  },
+  {
+   "id": "medicare",
+   "name": "Medicare"
+  },
+  {
+   "id": "medicaid",
+   "name": "Medicaid"
+  },
+  {
+   "id": "veterans",
+   "name": "Veterans"
+  },
+  {
+   "id": "yearly",
+   "name": "Yearly spending"
+  }
+ ],
+ "changes": [
+  {
+   "id": "raises",
+   "number": 1,
+   "group": "socialSecurity",
+   "name": "Make yearly benefit raises slightly smaller",
+   "cboName": "Use an Alternative Measure of Inflation to Index Social Security and Other Mandatory Programs",
+   "starts": "January 2028",
+   "url": "https://www.cbo.gov/budget-options/62969",
+   "edition": "December 10, 2026",
+   "projections": "February 2026, updated for laws through June 10, 2026",
+   "retrieved": "2026-12-29",
+   "checkAgain": {
+    "date": null,
+    "why": "CBO plans to publish new projections early in 2027."
+   },
+   "use": "deficit",
+   "rows": {
+    "outlays": {
+     "byYear": {
+      "2027": 0.0,
+      "2028": -4.6,
+      "2029": -10.9,
+      "2030": -18.6,
+      "2031": -25.5,
+      "2032": -32.7,
+      "2033": -40.8,
+      "2034": -48.7,
+      "2035": -56.4,
+      "2036": -65.3
+     },
+     "fiveYear": -59.5,
+     "tenYear": -303.6
+    },
+    "revenues": {
+     "byYear": {
+      "2027": 0.0,
+      "2028": null,
+      "2029": null,
+      "2030": -0.2,
+      "2031": -0.2,
+      "2032": -0.3,
+      "2033": -0.3,
+      "2034": -0.3,
+      "2035": -0.4,
+      "2036": -0.6
+     },
+     "fiveYear": -0.4,
+     "tenYear": -2.3,
+     "tooSmallToPrint": [
+      "2028",
+      "2029"
+     ]
+    },
+    "deficit": {
+     "byYear": {
+      "2027": 0.0,
+      "2028": -4.5,
+      "2029": -10.9,
+      "2030": -18.4,
+      "2031": -25.3,
+      "2032": -32.5,
+      "2033": -40.5,
+      "2034": -48.4,
+      "2035": -56.0,
+      "2036": -64.7
+     },
+     "fiveYear": -59.1,
+     "tenYear": -301.2
+    }
+   }
+  },
+  {
+   "id": "base",
+   "number": 2,
+   "group": "socialSecurity",
+   "name": "Give everyone new to Social Security the same base benefit",
+   "cboName": "Establish a Uniform Social Security Benefit",
+   "starts": "January 2028",
+   "url": "https://www.cbo.gov/budget-options/62965",
+   "edition": "December 10, 2026",
+   "projections": "February 2026, updated for laws through June 10, 2026",
+   "retrieved": "2026-12-29",
+   "checkAgain": {
+    "date": null,
+    "why": "CBO plans to publish new projections early in 2027."
+   },
+   "use": "outlays",
+   "rows": {
+    "outlays": {
+     "byYear": {
+      "2027": 0.0,
+      "2028": -3.0,
+      "2029": -10.0,
+      "2030": -22.0,
+      "2031": -37.0,
+      "2032": -55.0,
+      "2033": -80.0,
+      "2034": -113.0,
+      "2035": -151.0,
+      "2036": -193.0
+     },
+     "fiveYear": -72.0,
+     "tenYear": -664.0
+    },
+    "revenues": null,
+    "deficit": null
+   },
+   "alternative": "Second: 125 percent of the federal poverty guidelines"
+  },
+  {
+   "id": "premiums",
+   "number": 3,
+   "group": "medicare",
+   "name": "Raise Medicare premiums for doctor and outpatient care",
+   "cboName": "Increase the Premiums Paid for Medicare Part B",
+   "starts": "January 2028",
+   "url": "https://www.cbo.gov/budget-options/62957",
+   "edition": "December 10, 2026",
+   "projections": "February 2026, updated for laws through June 10, 2026",
+   "retrieved": "2026-12-29",
+   "checkAgain": {
+    "date": null,
+    "why": "CBO plans to publish new projections early in 2027."
+   },
+   "use": "outlays",
+   "rows": {
+    "outlays": {
+     "byYear": {
+      "2027": 0.0,
+      "2028": -12.0,
+      "2029": -25.0,
+      "2030": -40.0,
+      "2031": -57.0,
+      "2032": -76.0,
+      "2033": -82.0,
+      "2034": -88.0,
+      "2035": -94.0,
+      "2036": -101.0
+     },
+     "fiveYear": -134.0,
+     "tenYear": -575.0
+    },
+    "revenues": null,
+    "deficit": null
+   }
+  },
+  {
+   "id": "medicaid",
+   "number": 5,
+   "group": "medicaid",
+   "name": "Pay states less for adults added to Medicaid by the Affordable Care Act",
+   "cboName": "Reduce Federal Matching Rates for Medicaid",
+   "starts": "October 2027",
+   "url": "https://www.cbo.gov/budget-options/62954",
+   "edition": "December 10, 2026",
+   "projections": "February 2026, updated for laws through June 10, 2026",
+   "retrieved": "2026-12-29",
+   "checkAgain": {
+    "date": null,
+    "why": "CBO plans to publish new projections early in 2027."
+   },
+   "use": "deficit",
+   "rows": {
+    "outlays": {
+     "byYear": {
+      "2027": 0.0,
+      "2028": -78.2,
+      "2029": -71.3,
+      "2030": -70.3,
+      "2031": -69.8,
+      "2032": -70.3,
+      "2033": -73.1,
+      "2034": -75.1,
+      "2035": -77.3,
+      "2036": -79.6
+     },
+     "fiveYear": -289.6,
+     "tenYear": -665.1
+    },
+    "revenues": {
+     "byYear": {
+      "2027": 0.0,
+      "2028": -2.4,
+      "2029": -2.3,
+      "2030": -2.3,
+      "2031": -2.3,
+      "2032": -2.3,
+      "2033": -2.4,
+      "2034": -2.5,
+      "2035": -2.6,
+      "2036": -2.7
+     },
+     "fiveYear": -9.4,
+     "tenYear": -21.9
+    },
+    "deficit": {
+     "byYear": {
+      "2027": 0.0,
+      "2028": -75.7,
+      "2029": -69.0,
+      "2030": -68.0,
+      "2031": -67.5,
+      "2032": -68.0,
+      "2033": -70.6,
+      "2034": -72.6,
+      "2035": -74.7,
+      "2036": -77.0
+     },
+     "fiveYear": -280.3,
+     "tenYear": -643.2
+    }
+   },
+   "alternative": "Third: enrollees made eligible by the Affordable Care Act"
+  },
+  {
+   "id": "veterans",
+   "number": 7,
+   "group": "veterans",
+   "name": "Limit disability pay for veterans with higher household incomes",
+   "cboName": "Introduce Means-Testing for Eligibility for VA's Disability Compensation",
+   "starts": "January 2028",
+   "url": "https://www.cbo.gov/budget-options/62968",
+   "edition": "December 10, 2026",
+   "projections": "February 2026, updated for laws through June 10, 2026",
+   "retrieved": "2026-12-29",
+   "checkAgain": {
+    "date": null,
+    "why": "CBO plans to publish new projections early in 2027."
+   },
+   "use": "outlays",
+   "rows": {
+    "outlays": {
+     "byYear": {
+      "2027": 0.0,
+      "2028": -40.0,
+      "2029": -47.0,
+      "2030": -54.0,
+      "2031": -56.0,
+      "2032": -58.0,
+      "2033": -65.0,
+      "2034": -63.0,
+      "2035": -60.0,
+      "2036": -68.0
+     },
+     "fiveYear": -197.0,
+     "tenYear": -511.0
+    },
+    "revenues": null,
+    "deficit": null
+   },
+   "note": {
+    "text": "CBO made this estimate before a new veterans’ law was signed on December 28, 2026. That law affects some of the same people. We found no published estimate of how it changes this number.",
+    "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bills-h-r-8481-and-h-r-9237-signed-into-law/",
+    "retrieved": "2026-12-29"
+   }
+  },
+  {
+   "id": "freeze",
+   "number": 8,
+   "group": "yearly",
+   "name": "Freeze all yearly spending at the 2026 amount",
+   "cboName": "Discretionary Funding Is Frozen at the 2026 Amount Provided by P.L. 119-37",
+   "starts": "After fiscal year 2026",
+   "url": "https://www.cbo.gov/publication/62105",
+   "edition": "February 11, 2026",
+   "projections": "February 2026",
+   "retrieved": "2026-12-29",
+   "checkAgain": {
+    "date": null,
+    "why": "CBO plans to publish new projections early in 2027."
+   },
+   "use": "deficit",
+   "rows": {
+    "outlays": null,
+    "revenues": null,
+    "deficit": {
+     "byYear": {
+      "2027": -13.548,
+      "2028": -65.146,
+      "2029": -107.823,
+      "2030": -147.734,
+      "2031": -192.682,
+      "2032": -238.799,
+      "2033": -286.704,
+      "2034": -333.942,
+      "2035": -381.762,
+      "2036": -433.72
+     },
+     "fiveYear": null,
+     "tenYear": null,
+     "tenYearInTrillions": -2.2
+    }
+   },
+   "table": "Table 3-8",
+   "yearlySource": "https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/budget/ten_year_budget/annual_fy_2026-02.csv"
+  },
+  {
+   "id": "grow",
+   "number": 9,
+   "group": "yearly",
+   "name": "Let all yearly spending grow as fast as the economy",
+   "cboName": "After 2026, Discretionary Funding Increases at the Growth Rate of Nominal GDP",
+   "starts": "After fiscal year 2026",
+   "url": "https://www.cbo.gov/publication/62105",
+   "edition": "February 11, 2026",
+   "projections": "February 2026",
+   "retrieved": "2026-12-29",
+   "checkAgain": {
+    "date": null,
+    "why": "CBO plans to publish new projections early in 2027."
+   },
+   "use": "deficit",
+   "rows": {
+    "outlays": null,
+    "revenues": null,
+    "deficit": {
+     "byYear": {
+      "2027": 16.574,
+      "2028": 40.004,
+      "2029": 66.63,
+      "2030": 96.38,
+      "2031": 128.448,
+      "2032": 162.008,
+      "2033": 197.817,
+      "2034": 235.469,
+      "2035": 275.353,
+      "2036": 317.079
+     },
+     "fiveYear": null,
+     "tenYear": null,
+     "tenYearInTrillions": 1.5
+    }
+   },
+   "table": "Table 3-8",
+   "yearlySource": "https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/budget/ten_year_budget/annual_fy_2026-02.csv"
+  },
+  {
+   "id": "defensecut",
+   "number": 10,
+   "group": "yearly",
+   "name": "Cut defense funding by $2 trillion over 10 years",
+   "cboName": "Reduce the Department of Defense's Annual Budget",
+   "starts": "October 2027",
+   "url": "https://www.cbo.gov/budget-options/62970",
+   "edition": "December 10, 2026",
+   "projections": "February 2026, updated for laws through June 10, 2026",
+   "retrieved": "2026-12-29",
+   "checkAgain": {
+    "date": null,
+    "why": "CBO plans to publish new projections early in 2027."
+   },
+   "use": "outlays",
+   "rows": {
+    "outlays": {
+     "byYear": {
+      "2027": 0.0,
+      "2028": -29.0,
+      "2029": -73.0,
+      "2030": -125.0,
+      "2031": -178.0,
+      "2032": -234.0,
+      "2033": -260.0,
+      "2034": -273.0,
+      "2035": -285.0,
+      "2036": -293.0
+     },
+     "fiveYear": -405.0,
+     "tenYear": -1751.0
+    },
+    "revenues": null,
+    "deficit": null
+   },
+   "note": {
+    "text": "The $2 trillion is funding. Spending falls by less over the 10 years, because funding takes time to be spent.",
+    "url": "https://www.cbo.gov/budget-options/62970",
+    "retrieved": "2026-12-29"
+   }
+  },
+  {
+   "id": "defenserequest",
+   "number": 11,
+   "group": "yearly",
+   "name": "Raise defense funding to the level requested for 2027 and after",
+   "cboName": "An Analysis of Spending Proposals in the President’s 2027 Budget",
+   "starts": "Fiscal year 2027",
+   "url": "https://www.cbo.gov/publication/62546",
+   "edition": "June 30, 2026",
+   "projections": "February 2026, updated for laws through June 10, 2026",
+   "retrieved": "2026-12-29",
+   "checkAgain": {
+    "date": "2027-03-19",
+    "why": "Short-term funding for most agencies ends then. If a full-year defense bill passes, this number is out of date."
+   },
+   "use": "outlays",
+   "rows": {
+    "outlays": {
+     "byYear": {
+      "2027": 83.0,
+      "2028": 189.0,
+      "2029": 251.0,
+      "2030": 284.0,
+      "2031": 303.0,
+      "2032": 300.0,
+      "2033": 288.0,
+      "2034": 270.0,
+      "2035": 248.0,
+      "2036": 224.0
+     },
+     "fiveYear": 1109.0,
+     "tenYear": 2439.0
+    },
+    "revenues": null,
+    "deficit": null
+   },
+   "table": "Table 1, defense row",
+   "note": {
+    "text": "This is the level the President requested in April 2026, as estimated by CBO in June 2026. It is a request, not a law. As of December 29, 2026, Congress had not passed the main 2027 defense bill. The number leaves out a separate request for one-time defense money.",
+    "url": "https://www.cbo.gov/publication/63017",
+    "retrieved": "2026-12-29"
+   }
+  }
+ ]
+}

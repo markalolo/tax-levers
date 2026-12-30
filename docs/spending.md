@@ -1,6 +1,6 @@
 # Spending changes: a plan for a new page
 
-**Where this stands:** Mark approved the plan on December 29, 2026, with the decisions below. Step 0, the check of other estimates and 2027 funding, is done. Its results are below. Nothing is built yet. Step 1 is next.
+**Where this stands:** Mark approved the plan on December 29, 2026, with the decisions below. Step 0, the check of other estimates and 2027 funding, is done. Its results are below. **Step 1, the numbers, is built.** Step 2 is next. See "What was built" at the end.
 
 ## Mark's decisions, December 29, 2026
 
@@ -474,3 +474,15 @@ Mark answered these on December 29, 2026. The answers are at the top of this pag
 - **CBO's report PDF** was viewed on screen, and only PDF pages 2 and 6 to 11. The option pages were read in full on the website, except that some long tables on Social Security were only skimmed.
 - **Whether Congress has changed the health insurance tax credit.** We did not check, because that change is not on the list.
 - **2027 funding** is now checked. See the step 0 results, which also list the pages that would not open.
+
+# What was built
+
+## Step 1, the numbers: done December 29, 2026
+
+- The nine changes are in [data/spending.json](../data/spending.json), built by [data/build_spending.py](../data/build_spending.py) from rows saved in `data/raw/cbo/`. Where each row came from is in [spending-SOURCES.md](../data/raw/cbo/spending-SOURCES.md).
+- **CBO's newest full projections are still from February 2026.** We checked its data page and its outlook page that day.
+- **Every cell was compared again with CBO's live page, by a script in the browser.** All matched. Items 8 and 9 come from the file we already had. CBO's page gives their 10-year totals only as 2.2 and 1.5 trillion, and the years add to those.
+- **Yearly numbers add to CBO's printed totals within rounding.** Three rows are off by one in the last digit: item 5's outlays, item 10, and item 11.
+- **Left blank:** revenues CBO does not list, the outlays for items 8 and 9, and two very small amounts for item 1 that CBO prints as `*`.
+- **Dates to check again:** March 19, 2027 for item 11. For the others, CBO's new projections, planned for early 2027. CBO has given no exact date, so none is stored.
+- **Seen along the way, and not used:** CBO's [August 20, 2026 post on tariffs](https://www.cbo.gov/publication/62704) says trade policy changes through July 31 add 0.9 trillion to deficits over 2027 to 2036, compared with the February projections our home page uses.
