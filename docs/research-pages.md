@@ -48,7 +48,7 @@ These are new to the project. They are context only. All were read on screen, an
 | The same report, PDF page 10 | The proposal also raises the rate on some foreign profits (GILTI) | |
 | [PwC tax summaries](https://taxsummaries.pwc.com/united-states/corporate/tax-administration), last reviewed December 17, 2026 | Calendar-year corporations pay by the 15th of April, June, September, and December | |
 
-This settles the three items that [corporate-rate.md](corporate-rate.md) and `CLAUDE.md` list as seen only in search summaries. Those notes have not been changed.
+This settles the three items that [corporate-rate.md](corporate-rate.md) and `CLAUDE.md` list as seen only in search summaries. `corporate-rate.md` is updated.
 
 ## Left out
 

@@ -40,8 +40,8 @@ All of these are for raising the rate to 28 percent, on older projections. None 
 | Group | 10-year gain, billions | Years | How we read it |
 |---|---|---|---|
 | JCT, shown by CBO | 881 | 2025 to 2034 | [CBO's page](https://www.cbo.gov/publication/60814), Table 1 |
-| Tax Foundation | 935.8 | 2025 to 2034 | Search summary only |
-| Treasury | About 1,350 | 10 years, 2025 budget | Search summary only. Also raises a tax on foreign income |
+| Tax Foundation | 935.8 | 2025 to 2034 | Opened December 30, 2026. See research-pages.md |
+| Treasury | 1,349.9 | 2025 to 2034 | Opened December 30, 2026. See research-pages.md. Also raises a tax on foreign income |
 
 As with the earnings cap, CBO and JCT are the lowest. We found no 2026 estimate from another group.
 
@@ -93,7 +93,7 @@ Even a pass would cover only increases of 1 or 2 points. It would say nothing ab
 - Credits: [IRS Publication 16, tax year 2023](https://www.irs.gov/pub/irs-pdf/p16.pdf)
 - Response: [Kennedy, Dobridge, Landefeld and Mortenson, 2024](https://conference.nber.org/conf_papers/f193670/f193670.pdf). The other study: [Coles, Patel, Seegert and Smith, 2022](https://econpapers.repec.org/RePEc:bla:joares:v:60:y:2022:i:3:p:965-1006)
 - Offset to other taxes: [Yale Budget Lab, October 2026](https://budgetlab.yale.edu/research/revenue-potential-taxes-top)
-- Payment dates: [PwC tax summaries](https://taxsummaries.pwc.com/united-states/corporate/tax-administration), seen in a search summary
+- Payment dates: [PwC tax summaries](https://taxsummaries.pwc.com/united-states/corporate/tax-administration), opened December 30, 2026
 - All retrieved December 29, 2026
 
 # Results of the first run: fail
