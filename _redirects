@@ -1,2 +1,82 @@
-# The main address opens the home page. Cloudflare reads this file and does not publish it.
-/ /site/ 302
+# The pages are in the site folder, and visitors see them without /site/ in the address.
+# Cloudflare reads this file and does not publish it. The first rule that matches is the one used.
+# 200 serves a file at the short address. 302 sends the browser on to a new address.
+# We use 302, not 301, because browsers can remember a 301, and going back to an older version could then trap a visitor in a loop.
+# When a page or a file is added to site/, add it here too. tests/publish.test.js checks this.
+
+# Pages
+/ /site/ 200
+/how-it-works /site/how-it-works 200
+/spending /site/spending 200
+/social-security /site/social-security 200
+/research/ /site/research/ 200
+/research/cbo /site/research/cbo 200
+/research/cbo-options-2026 /site/research/cbo-options-2026 200
+/research/actuaries /site/research/actuaries 200
+/research/jct /site/research/jct 200
+/research/irs-treasury /site/research/irs-treasury 200
+/research/penn-wharton /site/research/penn-wharton 200
+/research/tax-foundation /site/research/tax-foundation 200
+/research/tax-policy-center-yale /site/research/tax-policy-center-yale 200
+/research/crfb /site/research/crfb 200
+/research/medicaid-groups /site/research/medicaid-groups 200
+/research/papers /site/research/papers 200
+/research/other-sources /site/research/other-sources 200
+
+# What the pages load
+/style.css /site/style.css 200
+/icon.svg /site/icon.svg 200
+/app.js /site/app.js 200
+/how.js /site/how.js 200
+/spending.js /site/spending.js 200
+/spending-words.js /site/spending-words.js 200
+/social-security.js /site/social-security.js 200
+/social-security-words.js /site/social-security-words.js 200
+/overview.js /site/overview.js 200
+/state.js /site/state.js 200
+/link.js /site/link.js 200
+/balance.js /site/balance.js 200
+/plan-box.js /site/plan-box.js 200
+/format.js /site/format.js 200
+
+# Links between our pages end in .html, so they also work on a computer without Cloudflare
+/index.html / 302
+/how-it-works.html /how-it-works 302
+/spending.html /spending 302
+/social-security.html /social-security 302
+/research/index.html /research/ 302
+/research/cbo.html /research/cbo 302
+/research/cbo-options-2026.html /research/cbo-options-2026 302
+/research/actuaries.html /research/actuaries 302
+/research/jct.html /research/jct 302
+/research/irs-treasury.html /research/irs-treasury 302
+/research/penn-wharton.html /research/penn-wharton 302
+/research/tax-foundation.html /research/tax-foundation 302
+/research/tax-policy-center-yale.html /research/tax-policy-center-yale 302
+/research/crfb.html /research/crfb 302
+/research/medicaid-groups.html /research/medicaid-groups 302
+/research/papers.html /research/papers 302
+/research/other-sources.html /research/other-sources 302
+/index / 302
+/research/index /research/ 302
+/research /research/ 302
+
+# A slash typed at the end
+/how-it-works/ /how-it-works 302
+/spending/ /spending 302
+/social-security/ /social-security 302
+/research/cbo/ /research/cbo 302
+/research/cbo-options-2026/ /research/cbo-options-2026 302
+/research/actuaries/ /research/actuaries 302
+/research/jct/ /research/jct 302
+/research/irs-treasury/ /research/irs-treasury 302
+/research/penn-wharton/ /research/penn-wharton 302
+/research/tax-foundation/ /research/tax-foundation 302
+/research/tax-policy-center-yale/ /research/tax-policy-center-yale 302
+/research/crfb/ /research/crfb 302
+/research/medicaid-groups/ /research/medicaid-groups 302
+/research/papers/ /research/papers 302
+/research/other-sources/ /research/other-sources 302
+
+# Older links
+/site/* /:splat 302

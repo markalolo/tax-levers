@@ -65,7 +65,7 @@ Do not reopen these unless Mark asks.
 
 - GitHub runs no automatic checks. Tests only run when someone runs them.
 - `npm run compare` compares the income tax math with CBO.
-- Cloudflare publishes only the files named in `.assetsignore`. When a page loads a new file, add it there. `npm test` checks this.
+- Cloudflare publishes only the files named in `.assetsignore`. When a page loads a new file, add it there. If the file is in `site/`, add it to `_redirects` too, which gives it an address without `/site/`. `npm test` checks both.
 - To view the site, serve the repo's top folder with a local web server and open `/site/`. Opening the file directly won't load the data.
 
 ## Writing

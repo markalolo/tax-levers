@@ -227,6 +227,8 @@ Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a refere
 
 **Renamed December 30, 2026.** Mark changed the site's name from "Tax levers" to "The Federal Gap" and gave it the address thefederalgap.org. Every page has the new name at the top, in its title, and in its link preview. Research pages say "The Federal Gap research." Each page also names its thefederalgap.org address as its main one, so search engines know which address to list. A test checks that. **Do not rename the Worker or the repo.** "tax-levers" stays in `wrangler.jsonc`, and a build fails if it does not match Cloudflare. The tab icon and `assets/budget-page-mockup.html` did not change. The steps for the domain are in docs/going-live.md.
 
+**Addresses without `/site/`, December 30, 2026.** Mark asked for the home page to be at thefederalgap.org itself. `_redirects` now serves the pages at short addresses, such as thefederalgap.org/spending. The files did not move, so the docs and private files stay apart from the pages. Older links that have `/site/` in them go on to the short address, and keep the plan after the `#`. How it was tested is in docs/going-live.md.
+
 ## Next: a page about balancing Social Security by itself
 
 Asked for by Mark on December 29, 2026. The research, Mark's decisions, method, and test results are in docs/social-security-balance.md.
@@ -254,7 +256,7 @@ Asked for by Mark on December 30, 2026: a section of the site for the research, 
 
 Asked for by Mark on December 30, 2026: a review of the live site, and changes to make it easier for a first-time visitor. No math, data, or test rule changed.
 
-**All 21 items are built, and public since Mark's yes that day.** The items and Mark's answers are in `REFINEMENT-PLAN.md`. The commits, the small choices made along the way, and what was not checked are in docs/away-log.md. Two ideas were left for later: research pages that carry a plan, and addresses without `/site/`. Still to do: a real phone, a screen reader, Safari, and Firefox.
+**All 21 items are built, and public since Mark's yes that day.** The items and Mark's answers are in `REFINEMENT-PLAN.md`. The commits, the small choices made along the way, and what was not checked are in docs/away-log.md. Two ideas were left for later: research pages that carry a plan, and addresses without `/site/`, which were done later that day. Still to do: a real phone, a screen reader, Safari, and Firefox.
 
 **Ten fixes after Mark tried the site, December 30, 2026.** Mark also opened the live site in Safari on a phone, and it worked. The fixes and the choices made are at the end of [docs/away-log.md](docs/away-log.md), under "Ten fixes." Still to do: a screen reader and Firefox.
 

@@ -49,7 +49,7 @@ Cloudflare may have changed its screens since we read its instructions on Decemb
 
 **Then the site:**
 
-- The plain address should open the home page. The address will change to end in `/site/`.
+- The plain address should open the home page. The address should stay as it is, with no `/site/`.
 - "How this works" should open, and its tables should fill in.
 - Move a slider, copy the link, and open it on your phone. You should see the same settings.
 
@@ -100,7 +100,8 @@ This is already done for thefederalgap.org. The steps are here in case it has to
 
 - `wrangler.jsonc` holds the settings. There is no server code and no build step.
 - `.assetsignore` lists what becomes public. It blocks everything, then names 32 files. A test fails if that list and the pages ever disagree.
-- `_redirects` sends the main address to the home page.
+- `_redirects` serves the pages without `/site/` in the address. The files are still in the `site` folder. It also sends older addresses to the new ones: those with `/site/`, those ending in `.html`, and those with a slash at the end. A test fails if a page or file in `site/` is missing from it.
+- **How the short addresses were tested, December 30, 2026:** we ran a copy of the site in Cloudflare's own tool, `wrangler` 4.177.0, before anything went live. Every published file came back unchanged at its short address. Every older address led to the right page. Every link and file on all 17 pages loaded in Chromium. A saved plan opened from older links with the same result. No private file opened, with or without `/site` in front.
 
 ## What we could not check beforehand
 
@@ -108,7 +109,7 @@ This is already done for thefederalgap.org. The steps are here in case it has to
 - **The publish list, on Cloudflare itself.** Its documentation says the list uses the same format as Git's ignore file, but not that "allow" lines work. We read the tool's source code and it uses a standard matcher for that format. Git's own matcher gives exactly our 32 files. That is why the private files check comes right after the deploy.
 - **Which version of the tool runs.** We don't add packages, so Cloudflare picks the version. We read version 4.177.0. A later one could behave differently.
 - **The step where Cloudflare installs packages.** The site has none. The documentation does not say what happens then. We expect it to do nothing.
-- **Addresses without `.html`.** Cloudflare changes `/site/how-it-works.html` to `/site/how-it-works`. Our links should work both ways.
+- **Addresses without `.html`.** This was checked later. Both ways work.
 - **The exact words on each screen.** We took them from the documentation.
 
 ## Sources
@@ -118,5 +119,5 @@ Read December 29, 2026:
 - [Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), [build settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), and [branches](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/)
 - [Static files and the publish list](https://developers.cloudflare.com/workers/static-assets/binding/), [redirects](https://developers.cloudflare.com/workers/static-assets/redirects/), and [page addresses](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/)
 - [Rollbacks](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/rollbacks/) and [the workers.dev address](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)
-- Read December 30, 2026: [custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/), [adding a domain to Cloudflare](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/), and [what a deploy replaces](https://developers.cloudflare.com/workers/wrangler/configuration/)
+- Read December 30, 2026: [custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/), [adding a domain to Cloudflare](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/), [short addresses](https://developers.cloudflare.com/workers/static-assets/redirects/), and [what a deploy replaces](https://developers.cloudflare.com/workers/wrangler/configuration/)
 - [Source of the deploy tool](https://github.com/cloudflare/workers-sdk/tree/d60b13aa4ecf7a240ec745423cbc956915d152ed), the version we read

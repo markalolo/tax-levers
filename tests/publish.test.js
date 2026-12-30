@@ -54,6 +54,28 @@ test("every file the pages load is published, and nothing else is", () => {
   assert.deepEqual(listed(), files);
 });
 
+// The address a visitor sees for a file. Files outside site/ keep their own.
+const address = (path) => `/${path.replace(/^site\//, "").replace(/(index)?\.html$/, "")}`;
+
+test("every page and file in site/ has a short address, and older links lead to it", () => {
+  const rules = lines("_redirects"), files = listed().filter((path) => path.startsWith("site/")), pages = files.filter((path) => path.endsWith(".html"));
+  assert.deepEqual([...rules].sort(), [
+    ...files.map((path) => `${address(path)} /${path.replace(/(index)?\.html$/, "")} 200`),
+    ...pages.map((path) => `/${path.slice(5)} ${address(path)} 302`),
+    ...pages.map(address).filter((to) => !to.endsWith("/")).map((to) => `${to}/ ${to} 302`),
+    "/index / 302", "/research/index /research/ 302", "/research /research/ 302", "/site/* /:splat 302",
+  ].sort());
+  // Cloudflare says rules with a "*" come last.
+  assert.equal(rules.at(-1), "/site/* /:splat 302");
+  // Everything a page asks for, from its short address, is a published file.
+  const served = new Set(listed().map((path) => (path.startsWith("site/") ? `/${path.slice(5)}` : `/${path}`)));
+  for (const path of files) {
+    const text = read(path), here = `https://thefederalgap.org${address(path)}`;
+    const asked = path.endsWith(".html") ? [...text.matchAll(/(?:href|src)="([^"#:]+)(?:#[^"]*)?"/g)] : path.endsWith(".js") ? [...text.matchAll(/(?:from\s+|import\s*\(?\s*)"(\.[^"]+)"/g)] : [];
+    for (const [, name] of asked) assert.ok(served.has(new URL(name, here).pathname), `${path} asks for ${name}`);
+  }
+});
+
 test("every page has a tab icon and words for a link preview, and nothing from another site", () => {
   const pages = listed().filter((path) => path.endsWith(".html"));
   assert.equal(pages.length, 17);
@@ -63,8 +85,8 @@ test("every page has a tab icon and words for a link preview, and nothing from a
     assert.ok(title && words, path);
     assert.deepEqual([of(/og:title" content="(.*?)">/), of(/og:description" content="(.*?)">/)], [title, words], path);
     assert.equal(of(/<link rel="icon" href="(.*?)"/), path.includes("/research/") ? "../icon.svg" : "icon.svg", path);
-    // The page's own address, as Cloudflare serves it: no ".html", and a folder for index pages.
-    const own = `https://thefederalgap.org/${path.replace(/(index)?\.html$/, "")}`;
+    // The page's own address, as Cloudflare serves it: no "site/", no ".html", and a folder for index pages.
+    const own = `https://thefederalgap.org${address(path)}`;
     assert.deepEqual([of(/og:url" content="(.*?)">/), of(/<link rel="canonical" href="(.*?)">/)], [own, own], path);
     assert.doesNotMatch(head.replaceAll(`"${own}"`, ""), /https?:/, path);
   }
@@ -87,5 +109,4 @@ test("Cloudflare settings", () => {
   assert.deepEqual(settings.assets, { directory: "." });
   assert.equal(settings.main, undefined); // no server code
   assert.equal(settings.preview_urls, false);
-  assert.deepEqual(lines("_redirects"), ["/ /site/ 302"]);
 });
