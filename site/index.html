@@ -112,7 +112,7 @@
     <p id="balance-about"></p>
   </details>
 
-  <div class="sure" role="group" aria-labelledby="sure-title">
+  <div class="sure" id="sure-box" role="group" aria-labelledby="sure-title">
     <h3 id="sure-title">How sure are we?</h3>
     <p id="verdict"></p>
     <details id="sure-more" hidden><summary>Details</summary>
@@ -122,18 +122,22 @@
   </div>
 
   <h3 id="examples-title">Try an example</h3>
-  <p class="note">These show sizes. They are not suggestions. Each one replaces your tax changes, and your other choices stay.</p>
+  <p class="note">Each replaces your tax changes. None is advice.</p>
   <div id="examples" class="buttons" role="group" aria-labelledby="examples-title"></div>
 
   <nav aria-label="Taxes you can change" class="jump">
-    <span>Go to:</span> <a href="#editor-title">Income tax brackets</a> <a href="#payroll-title">Social Security rate</a> <a href="#cap-title">Social Security cap</a> <a href="#corporate-title">Corporate rate</a> <a class="down" href="#homes-title">Six households</a> <a href="#whole-plan">Your plan and link</a>
+    <span>Go to:</span> <a class="wide-only" href="#editor-title">Income tax brackets</a> <a href="#payroll-title">Social Security rate</a> <a href="#cap-title">Social Security cap</a> <a href="#corporate-title">Corporate rate</a> <a class="down" href="#homes-title">Six households</a> <a id="to-plan" href="#whole-plan">Your plan and link</a>
   </nav>
 
   <div class="two">
     <div>
     <section aria-labelledby="editor-title">
       <h3 id="editor-title">Your income tax brackets</h3>
-      <p>Each rate applies only to the income inside its bracket. The amounts are taxable income in 2027, after deductions, for a single person. Brackets for couples and single parents move in tandem. <span id="taxable-example"></span></p>
+      <p>Each rate applies only to the taxable income inside its bracket.</p>
+      <details><summary>What is taxable income?</summary>
+        <p>It is what is left after deductions. <span id="taxable-example"></span></p>
+        <p>The amounts here are for 2027, for a single person. Brackets for couples and single parents move in tandem.</p>
+      </details>
       <ol id="rows" class="rows"></ol>
       <form id="add" class="add" novalidate>
         <label for="add-start">Add a bracket that starts at</label>

@@ -165,7 +165,8 @@ test("one line says how sure we are, and the rest is one step away", async () =>
   const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
   const seven = todayBrackets(JSON.parse(read("data/households-2027.json")).bracketStarts.single).map((b) => `${b.rate}_${b.start}`).join("-");
   const verdict = async (hash) => { const p = await open("index.html", hash); return [p.text("verdict"), p.get("sure-more").hidden]; };
-  assert.deepEqual(await verdict(""), ["Nothing to check yet. This line will say what our number has been checked against.", true]);
+  assert.equal((await verdict(""))[1], true);
+  assert.equal((await open("index.html")).get("sure-box").hidden, true); // with no change there is nothing to check
   // With no official estimate, the line that is always shown says so.
   for (const [hash, words] of [
     ["#plan-2027-ss_13.4", /no current CBO estimate/], ["#plan-2027-ss_16.4", /CBO has no current estimate .* rough picture/], ["#plan-2027-corp_22", /no official estimate for this exact rate/],

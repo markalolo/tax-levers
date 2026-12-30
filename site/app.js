@@ -217,7 +217,7 @@ function showBalance(effect, on) {
       ${changed ? less("none", saved.middle < 0 ? "Added interest" : "Interest saved", saved.middle, saved) : ""}
       ${row(left > 0 ? "gap" : "none", "=", left > 0 ? "Borrowed" : "Left over", left)}</tbody></table>
     ${changed ? `<p class="note">The parts may not add up exactly because of rounding.${sideTax ? ` CBO expects ${wholeBillions(sideTax)} ${sideTax < 0 ? "less" : "more"} tax from the spending changes, and that is counted in them here.` : ""}</p>` : ""}`;
-  const links = [...(changedNames(on).length || on.spending ? changedNames(on) : [["brackets", NAMES.brackets]]), ...(on.spending ? [["spending", "spending changes"]] : []), ...(changedNames(on).length > 1 ? [["combining", "putting the changes together"]] : []), ["interest", "interest saved"]];
+  const links = [...changedNames(on), ...(on.spending ? [["spending", "spending changes"]] : []), ...(changedNames(on).length > 1 ? [["combining", "putting the changes together"]] : []), ...(changed ? [["interest", "interest saved"]] : [["budget", "the budget numbers"]])];
   const inParts = [{ kind: "in", v: Math.min(y.totalIn, income) }, { kind: "add", v: added.middle + sideTax }, { kind: "gap", v: left }];
   $("balance").innerHTML = `
     <p class="bar-title"><b>Money out in ${YEAR}</b> <span>${bigDollars(out)}</span></p>${bar([{ kind: "out", v: out }], scale)}
@@ -292,7 +292,7 @@ function showSure(on, effect) {
   const high = "Warning: our number runs high for a bracket that starts above $1 million.";
   $("verdict").innerHTML = `<b>${title}.</b> ${text}${sure.veryHigh ? ` <b>${high}</b>` : ""}`;
   $("sure").innerHTML = `${[...lines, ...extra].map((e) => (e.startsWith("<ul") ? e : `<p>${e}</p>`)).join("")}${sure.veryHigh ? (warning ??= veryHighWarning()) : ""}`;
-  $("sure-more").hidden = !Object.values(on).some(Boolean);
+  $("to-plan").hidden = $("sure-box").hidden = $("sure-more").hidden = !Object.values(on).some(Boolean); // with no change there is nothing to check
   return `${title}.${sure.veryHigh ? ` ${high}` : ""}`;
 }
 
