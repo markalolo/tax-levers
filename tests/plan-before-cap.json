@@ -1,0 +1,402 @@
+{
+ "today, 0 points, 21%, no spending": {
+  "in2028": "0.000000",
+  "tenYear": "0.000000",
+  "all": "a7252f2b2b504cdcf594"
+ },
+ "today, 0 points, 21%, premiums+freeze": {
+  "in2028": "78.991931",
+  "tenYear": "3159.648187",
+  "all": "e421ed4b84d91c5d6520"
+ },
+ "today, 0 points, 22.3%, no spending": {
+  "in2028": "20.662568",
+  "tenYear": "242.285006",
+  "all": "7dc03cd178190183018d"
+ },
+ "today, 0 points, 22.3%, premiums+freeze": {
+  "in2028": "99.654499",
+  "tenYear": "3401.933193",
+  "all": "28886f733d5d65e30560"
+ },
+ "today, 0.1 points, 21%, no spending": {
+  "in2028": "10.297022",
+  "tenYear": "132.145108",
+  "all": "4700f54a220133011ce1"
+ },
+ "today, 0.1 points, 21%, premiums+freeze": {
+  "in2028": "89.288953",
+  "tenYear": "3291.793295",
+  "all": "6528fe0839e7acde3689"
+ },
+ "today, 0.1 points, 22.3%, no spending": {
+  "in2028": "30.959589",
+  "tenYear": "374.430114",
+  "all": "f70f42dd84f3fa6fbb4d"
+ },
+ "today, 0.1 points, 22.3%, premiums+freeze": {
+  "in2028": "109.951521",
+  "tenYear": "3534.078301",
+  "all": "6c06739bc9be7c070bc8"
+ },
+ "today, 1 points, 21%, no spending": {
+  "in2028": "102.505521",
+  "tenYear": "1315.471946",
+  "all": "da1b8603426b4af9336d"
+ },
+ "today, 1 points, 21%, premiums+freeze": {
+  "in2028": "181.497452",
+  "tenYear": "4475.120133",
+  "all": "8cc3726c05ac9aa932ba"
+ },
+ "today, 1 points, 22.3%, no spending": {
+  "in2028": "123.168089",
+  "tenYear": "1557.756952",
+  "all": "9b6a420606e85032d1f1"
+ },
+ "today, 1 points, 22.3%, premiums+freeze": {
+  "in2028": "202.160020",
+  "tenYear": "4717.405139",
+  "all": "5ff44f4ab5528068865b"
+ },
+ "today, 1.7 points, 21%, no spending": {
+  "in2028": "173.647642",
+  "tenYear": "2228.430869",
+  "all": "f4d7e6d84ce81df9a3bc"
+ },
+ "today, 1.7 points, 21%, premiums+freeze": {
+  "in2028": "252.639573",
+  "tenYear": "5388.079056",
+  "all": "24069c2460c9783e24dd"
+ },
+ "today, 1.7 points, 22.3%, no spending": {
+  "in2028": "194.310209",
+  "tenYear": "2470.715876",
+  "all": "3437f2a4a6897165d7ad"
+ },
+ "today, 1.7 points, 22.3%, premiums+freeze": {
+  "in2028": "273.302140",
+  "tenYear": "5630.364062",
+  "all": "81c3eb29e1edfdf2627e"
+ },
+ "today, 2 points, 21%, no spending": {
+  "in2028": "203.983738",
+  "tenYear": "2617.725257",
+  "all": "fec4ca84f4261004c318"
+ },
+ "today, 2 points, 21%, premiums+freeze": {
+  "in2028": "282.975669",
+  "tenYear": "5777.373444",
+  "all": "e7acce3a06d17ab2c909"
+ },
+ "today, 2 points, 22.3%, no spending": {
+  "in2028": "224.646305",
+  "tenYear": "2860.010264",
+  "all": "ac1dde98cda49c03298d"
+ },
+ "today, 2 points, 22.3%, premiums+freeze": {
+  "in2028": "303.638236",
+  "tenYear": "6019.658450",
+  "all": "b0604ac92becb34fedee"
+ },
+ "all up 2, 0 points, 21%, no spending": {
+  "in2028": "256.730593",
+  "tenYear": "3410.234400",
+  "all": "b2691b71bd0e8e604883"
+ },
+ "all up 2, 0 points, 21%, premiums+freeze": {
+  "in2028": "335.722524",
+  "tenYear": "6569.882587",
+  "all": "29ae322b62d9f9f834a4"
+ },
+ "all up 2, 0 points, 22.3%, no spending": {
+  "in2028": "277.393160",
+  "tenYear": "3652.519406",
+  "all": "7fe6c1dbd5e2eab103a0"
+ },
+ "all up 2, 0 points, 22.3%, premiums+freeze": {
+  "in2028": "356.385091",
+  "tenYear": "6812.167593",
+  "all": "d737ec66015983197261"
+ },
+ "all up 2, 0.1 points, 21%, no spending": {
+  "in2028": "266.938734",
+  "tenYear": "3541.193415",
+  "all": "7c83efb2f3b16b79542e"
+ },
+ "all up 2, 0.1 points, 21%, premiums+freeze": {
+  "in2028": "345.930665",
+  "tenYear": "6700.841602",
+  "all": "0b4f4b37c302c22df61a"
+ },
+ "all up 2, 0.1 points, 22.3%, no spending": {
+  "in2028": "287.601301",
+  "tenYear": "3783.478421",
+  "all": "92abc2102888f4615bbe"
+ },
+ "all up 2, 0.1 points, 22.3%, premiums+freeze": {
+  "in2028": "366.593232",
+  "tenYear": "6943.126608",
+  "all": "c470ae18dfddc70500af"
+ },
+ "all up 2, 1 points, 21%, no spending": {
+  "in2028": "358.348630",
+  "tenYear": "4713.862470",
+  "all": "91424f722f36e7dd632c"
+ },
+ "all up 2, 1 points, 21%, premiums+freeze": {
+  "in2028": "437.340561",
+  "tenYear": "7873.510657",
+  "all": "103e1208dfe48ad791dd"
+ },
+ "all up 2, 1 points, 22.3%, no spending": {
+  "in2028": "379.011197",
+  "tenYear": "4956.147476",
+  "all": "8dfdb731c4fefb295b14"
+ },
+ "all up 2, 1 points, 22.3%, premiums+freeze": {
+  "in2028": "458.003129",
+  "tenYear": "8115.795663",
+  "all": "9e05ffebbd4409751e12"
+ },
+ "all up 2, 1.7 points, 21%, no spending": {
+  "in2028": "428.871205",
+  "tenYear": "5618.552434",
+  "all": "f80d1c17290accea9b11"
+ },
+ "all up 2, 1.7 points, 21%, premiums+freeze": {
+  "in2028": "507.863136",
+  "tenYear": "8778.200621",
+  "all": "aa0192d66048668f7ec1"
+ },
+ "all up 2, 1.7 points, 22.3%, no spending": {
+  "in2028": "449.533772",
+  "tenYear": "5860.837440",
+  "all": "020ee9a80006ae2798bb"
+ },
+ "all up 2, 1.7 points, 22.3%, premiums+freeze": {
+  "in2028": "528.525704",
+  "tenYear": "9020.485627",
+  "all": "ada84538871dad9e5290"
+ },
+ "all up 2, 2 points, 21%, no spending": {
+  "in2028": "458.942190",
+  "tenYear": "6004.308214",
+  "all": "c1de236119b021d78428"
+ },
+ "all up 2, 2 points, 21%, premiums+freeze": {
+  "in2028": "537.934121",
+  "tenYear": "9163.956401",
+  "all": "83ea961d51ab81462e5c"
+ },
+ "all up 2, 2 points, 22.3%, no spending": {
+  "in2028": "479.604757",
+  "tenYear": "6246.593220",
+  "all": "7e93e2d09394979eab8b"
+ },
+ "all up 2, 2 points, 22.3%, premiums+freeze": {
+  "in2028": "558.596689",
+  "tenYear": "9406.241407",
+  "all": "c095ac7dc62ff830f651"
+ },
+ "12% down 4, 37% up 20, 0 points, 21%, no spending": {
+  "in2028": "-48.528196",
+  "tenYear": "-602.088463",
+  "all": "45a214fdce140dd70a09"
+ },
+ "12% down 4, 37% up 20, 0 points, 21%, premiums+freeze": {
+  "in2028": "30.463735",
+  "tenYear": "2557.559724",
+  "all": "efd84f1341bccc86c3fe"
+ },
+ "12% down 4, 37% up 20, 0 points, 22.3%, no spending": {
+  "in2028": "-27.865628",
+  "tenYear": "-359.803457",
+  "all": "1606ac6992ed419fbc97"
+ },
+ "12% down 4, 37% up 20, 0 points, 22.3%, premiums+freeze": {
+  "in2028": "51.126303",
+  "tenYear": "2799.844730",
+  "all": "f8201c9aa6db35e28056"
+ },
+ "12% down 4, 37% up 20, 0.1 points, 21%, no spending": {
+  "in2028": "-38.380580",
+  "tenYear": "-471.923134",
+  "all": "a70e4f7010aa56241eeb"
+ },
+ "12% down 4, 37% up 20, 0.1 points, 21%, premiums+freeze": {
+  "in2028": "40.611351",
+  "tenYear": "2687.725053",
+  "all": "67f482d50cc7632b5326"
+ },
+ "12% down 4, 37% up 20, 0.1 points, 22.3%, no spending": {
+  "in2028": "-17.718013",
+  "tenYear": "-229.638127",
+  "all": "7903cc97f0e0cf91a717"
+ },
+ "12% down 4, 37% up 20, 0.1 points, 22.3%, premiums+freeze": {
+  "in2028": "61.273919",
+  "tenYear": "2930.010059",
+  "all": "a631af745b12d0940704"
+ },
+ "12% down 4, 37% up 20, 1 points, 21%, no spending": {
+  "in2028": "52.485435",
+  "tenYear": "693.613372",
+  "all": "06e984932f24a6b63ab7"
+ },
+ "12% down 4, 37% up 20, 1 points, 21%, premiums+freeze": {
+  "in2028": "131.477366",
+  "tenYear": "3853.261559",
+  "all": "be661ed02faa68b00ca6"
+ },
+ "12% down 4, 37% up 20, 1 points, 22.3%, no spending": {
+  "in2028": "73.148002",
+  "tenYear": "935.898378",
+  "all": "21a6fd9e2a769be001c8"
+ },
+ "12% down 4, 37% up 20, 1 points, 22.3%, premiums+freeze": {
+  "in2028": "152.139933",
+  "tenYear": "4095.546565",
+  "all": "ab6caffce8617af42cf7"
+ },
+ "12% down 4, 37% up 20, 1.7 points, 21%, no spending": {
+  "in2028": "122.586002",
+  "tenYear": "1592.768464",
+  "all": "876988e637024b7337b0"
+ },
+ "12% down 4, 37% up 20, 1.7 points, 21%, premiums+freeze": {
+  "in2028": "201.577933",
+  "tenYear": "4752.416651",
+  "all": "c3b4590588aec5a47529"
+ },
+ "12% down 4, 37% up 20, 1.7 points, 22.3%, no spending": {
+  "in2028": "143.248569",
+  "tenYear": "1835.053470",
+  "all": "92afb49beef5deb4e92a"
+ },
+ "12% down 4, 37% up 20, 1.7 points, 22.3%, premiums+freeze": {
+  "in2028": "222.240501",
+  "tenYear": "4994.701657",
+  "all": "6ccfdb50a5ea7408cb9f"
+ },
+ "12% down 4, 37% up 20, 2 points, 21%, no spending": {
+  "in2028": "152.476385",
+  "tenYear": "1976.155382",
+  "all": "6baf64f3eb40b9629d50"
+ },
+ "12% down 4, 37% up 20, 2 points, 21%, premiums+freeze": {
+  "in2028": "231.468316",
+  "tenYear": "5135.803569",
+  "all": "81077efa58a8f37d3e01"
+ },
+ "12% down 4, 37% up 20, 2 points, 22.3%, no spending": {
+  "in2028": "173.138952",
+  "tenYear": "2218.440389",
+  "all": "112318e39cb82e3aeee0"
+ },
+ "12% down 4, 37% up 20, 2 points, 22.3%, premiums+freeze": {
+  "in2028": "252.130883",
+  "tenYear": "5378.088575",
+  "all": "1cfeec7dccdb25b8c6bb"
+ },
+ "one 22% rate, 0 points, 21%, no spending": {
+  "in2028": "381.864460",
+  "tenYear": "4772.481482",
+  "all": "9d7766d37f7aa9a214b2"
+ },
+ "one 22% rate, 0 points, 21%, premiums+freeze": {
+  "in2028": "460.856392",
+  "tenYear": "7932.129669",
+  "all": "56e8ebb7d2210975621e"
+ },
+ "one 22% rate, 0 points, 22.3%, no spending": {
+  "in2028": "402.527028",
+  "tenYear": "5014.766488",
+  "all": "9e44c228fd1290a7ce04"
+ },
+ "one 22% rate, 0 points, 22.3%, premiums+freeze": {
+  "in2028": "481.518959",
+  "tenYear": "8174.414675",
+  "all": "10a35c1ce4c6e3002935"
+ },
+ "one 22% rate, 0.1 points, 21%, no spending": {
+  "in2028": "392.301065",
+  "tenYear": "4906.525007",
+  "all": "9299c4df0873c7c549da"
+ },
+ "one 22% rate, 0.1 points, 21%, premiums+freeze": {
+  "in2028": "471.292996",
+  "tenYear": "8066.173194",
+  "all": "3cc6360c3870b260b080"
+ },
+ "one 22% rate, 0.1 points, 22.3%, no spending": {
+  "in2028": "412.963633",
+  "tenYear": "5148.810013",
+  "all": "edcc7a1a3e2b51b19e01"
+ },
+ "one 22% rate, 0.1 points, 22.3%, premiums+freeze": {
+  "in2028": "491.955564",
+  "tenYear": "8308.458200",
+  "all": "8b7b603eeca735032f58"
+ },
+ "one 22% rate, 1 points, 21%, no spending": {
+  "in2028": "485.763544",
+  "tenYear": "6106.907571",
+  "all": "d595032e46d3f737fdad"
+ },
+ "one 22% rate, 1 points, 21%, premiums+freeze": {
+  "in2028": "564.755475",
+  "tenYear": "9266.555758",
+  "all": "78522b0d17fadf627550"
+ },
+ "one 22% rate, 1 points, 22.3%, no spending": {
+  "in2028": "506.426111",
+  "tenYear": "6349.192577",
+  "all": "a9e7ec96eb04c7250c4d"
+ },
+ "one 22% rate, 1 points, 22.3%, premiums+freeze": {
+  "in2028": "585.418042",
+  "tenYear": "9508.840764",
+  "all": "964af38cfce228ea48b9"
+ },
+ "one 22% rate, 1.7 points, 21%, no spending": {
+  "in2028": "557.878247",
+  "tenYear": "7033.095897",
+  "all": "6d27fbe8ce0550d0ae1c"
+ },
+ "one 22% rate, 1.7 points, 21%, premiums+freeze": {
+  "in2028": "636.870178",
+  "tenYear": "10192.744084",
+  "all": "291126d18f8a2b090fb3"
+ },
+ "one 22% rate, 1.7 points, 22.3%, no spending": {
+  "in2028": "578.540814",
+  "tenYear": "7275.380903",
+  "all": "4244c0c0cac84166ae53"
+ },
+ "one 22% rate, 1.7 points, 22.3%, premiums+freeze": {
+  "in2028": "657.532746",
+  "tenYear": "10435.029090",
+  "all": "def8c76fd9d528c7d156"
+ },
+ "one 22% rate, 2 points, 21%, no spending": {
+  "in2028": "588.630458",
+  "tenYear": "7428.050706",
+  "all": "595a8579743dd2ed1c80"
+ },
+ "one 22% rate, 2 points, 21%, premiums+freeze": {
+  "in2028": "667.622389",
+  "tenYear": "10587.698893",
+  "all": "251cf3861abf99915566"
+ },
+ "one 22% rate, 2 points, 22.3%, no spending": {
+  "in2028": "609.293025",
+  "tenYear": "7670.335712",
+  "all": "b57194227e14b6c6636d"
+ },
+ "one 22% rate, 2 points, 22.3%, premiums+freeze": {
+  "in2028": "688.284956",
+  "tenYear": "10829.983899",
+  "all": "bb3f73e007d5e646851a"
+ }
+}
