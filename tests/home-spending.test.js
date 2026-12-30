@@ -141,6 +141,13 @@ test("the box stays hidden with nothing to show, and flags two ways to make rais
   assert.equal(both.get("my-plan-no-spending").hidden, true);
 });
 
+test("the two interest numbers have different names, and the page says why they differ", async () => {
+  const home = await open("index.html"), split = () => home.text("decided");
+  assert.match(split(), /Net interest: \$138, 14%.*Net interest is \$970 billion here, and “Interest on the debt” above is \$1,142 billion\. This one subtracts some interest the government receives, and it is for 2025, not 2026\./);
+  home.act("years", "click", { dataset: { year: "2025" } });
+  assert.match(split(), /above is \$1,028 billion\. This one subtracts some interest the government receives\./);
+});
+
 test("words that are no longer true are gone", () => {
   for (const file of ["index.html", "app.js", "how-it-works.html"]) assert.doesNotMatch(read(`site/${file}`), /changes taxes only|does not count spending|not tested changes that big|not tested the interest|bigger than any we tested|are planned/, file);
   // The cap and rates up to 4 points higher now count.

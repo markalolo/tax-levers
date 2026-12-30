@@ -97,3 +97,4 @@ Mark asked for the work in [REFINEMENT-PLAN.md](../REFINEMENT-PLAN.md) to go on 
 - **R2, the second row.** The home, spending, and Social Security pages got an "On this page" row under the menu. "How this works" and the research pages keep the list they had.
 - **R2, one more name.** On "How this works," the section called "Balancing Social Security by itself" is now "The Social Security page." That page also got a "Skip to the text" link, which it did not have.
 - **R2, research pages.** Their menu links open the other pages at today's law, as before (D8).
+- **R3, interest.** The second number is now "Net interest," CBO's name for it in the data file (`proj_outlays_net_interest`). The note gives both amounts, says why they differ, and says when the years differ too. Both amounts were already in `data/budget.json`.

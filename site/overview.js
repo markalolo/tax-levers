@@ -58,9 +58,10 @@ export function showOverview(budget, { year, unit }) {
   // The report on actual results does not split spending this way, so this part always shows the latest year that has the split.
   const split = Object.keys(budget.years).filter((k) => budget.years[k].status === "actual").at(-1), d = budget.years[split].howDecided, all = budget.years[split].totalOut;
   const decided = [
-    { kind: "law", name: "Set by laws already in place", v: d.standingLaw }, { kind: "vote", name: "Voted on each year", v: d.yearlyVote }, { kind: "interest", name: "Interest", v: d.interest },
+    { kind: "law", name: "Set by laws already in place", v: d.standingLaw }, { kind: "vote", name: "Voted on each year", v: d.yearlyVote }, { kind: "interest", name: "Net interest", v: d.interest },
   ].map((p) => ({ ...p, text: `${unit === "thousand" ? dollars((p.v / all) * 1000) : wholeBillions(p.v)}, ${share(p.v, all)}` }));
-  $("decided").innerHTML = `${bar(decided, all)}${key(decided)}<p class="note">These are actual results for ${split}.${year === split ? "" : ` CBO’s report on ${year} does not split spending this way.`}</p>`;
+  $("decided").innerHTML = `${bar(decided, all)}${key(decided)}<p class="note">These are actual results for ${split}.${year === split ? "" : ` CBO’s report on ${year} does not split spending this way.`}</p>
+    <p class="note">Net interest is ${wholeBillions(d.interest)} here, and “Interest on the debt” above is ${wholeBillions(y.moneyOut.interest)}. This one subtracts some interest the government receives${year === split ? "" : `, and it is for ${split}, not ${year}`}.</p>`;
 
   const trillions = (v) => `$${(v / 1000).toFixed(1)} trillion`;
   $("gap-deficit").innerHTML = `<b>${trillions(y.deficit)}</b> in ${year}`;
