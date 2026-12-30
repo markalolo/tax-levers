@@ -53,13 +53,13 @@ test("the request is labeled, and the cautions are there", () => {
 
 test("picking works, one from each group, and the box goes back when it is unticked", async () => {
   const p = await open("spending.html"), start = p.text("headline");
-  assert.equal(start, "2028: borrowing $2,080 billion");
+  assert.equal(start, "2028: borrowing $2.08 trillion");
   choose(p, "raises"); choose(p, "medicaid"); choose(p, "freeze");
   assert.equal(p.place.hash, link(["raises", "medicaid", "freeze"]));
   choose(p, "base"); choose(p, "grow"); // each replaces the one before it
   assert.equal(p.place.hash, link(["base", "medicaid", "grow"]));
   assert.deepEqual(p.get("picks").inputs.filter((i) => i.checked).map((i) => i.value), ["base", "medicaid", "grow"]);
-  assert.match(p.speak(), /^2028: still borrowing \$[\d,]+ billion\. No range, because CBO gives none\. .*2036: .*Social Security benefits/);
+  assert.match(p.speak(), /^2028: still borrowing \$[\d.]+ trillion\. No range, because CBO gives none\. .*2036: .*Social Security benefits/);
   choose(p, "medicaid", false);
   p.act("picks", "change", { name: "socialSecurity", value: "", type: "radio", checked: true });
   p.act("picks", "change", { name: "yearly", value: "", type: "radio", checked: true });

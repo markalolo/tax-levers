@@ -28,12 +28,12 @@ test("3 and 4 points count on the home page, with a plain warning past 2", async
     assert.equal(home.get("payroll-exact").value, Math.round((12.4 + points) * 10) / 10);
     assert.equal(home.place.hash, `#plan-2027-ss_${(12.4 + points).toFixed(1)}`);
     assert.equal(home.text("kept"), "");
-    left.push(Number(/\$([\d,]+)/.exec(home.text("headline"))[1].replace(",", "")));
+    left.push(Number(/\$([\d.]+) trillion/.exec(home.text("headline"))[1]));
     assert.equal(/rough picture/.test(home.text("payroll-effect")), points > 2);
     assert.match(home.text("sure"), points > 2 ? /Past what we could check/ : /Our own number, with no current CBO estimate/);
     assert.equal(/A rough number/.test(home.text("my-plan-items")), points > 2);
   }
-  assert.ok(left.every((v, i) => v < (left[i - 1] ?? Number(/\$([\d,]+)/.exec(plain.text("headline"))[1].replace(",", "")))));
+  assert.ok(left.every((v, i) => v < (left[i - 1] ?? Number(/\$([\d.]+) trillion/.exec(plain.text("headline"))[1]))));
 });
 
 test("the cap counts on the home page, and moves between the pages both ways", async () => {

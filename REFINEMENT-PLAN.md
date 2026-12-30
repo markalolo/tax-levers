@@ -116,7 +116,7 @@ Status lives in this table only. Use: Not started, In progress, Waiting for Mark
 | R1 | "Your plan and link" erases the plan | A | None needed | Done |
 | R2 | One menu on every page | B | D1, settled | Done |
 | R3 | Two interest numbers on the home page | B | None needed | Done |
-| R4 | One rule for billions and trillions | B | D2, settled | Not started |
+| R4 | One rule for billions and trillions | B | D2, settled | Done |
 | R5 | One name for each thing | B | D3, settled | Not started |
 | R6 | Social Security rate steps match on both pages | B | D4, settled | Not started |
 | R7 | "Your plan so far" in one place | B | None needed | Not started |

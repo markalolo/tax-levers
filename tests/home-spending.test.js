@@ -5,24 +5,27 @@ import { readFileSync } from "node:fs";
 import { interestSaved } from "../engine/interest.js";
 import { INTEREST_CHECKED, pastInterestCheck } from "../site/state.js";
 import { planItems, without } from "../site/plan-box.js";
+import { balanceAmounts, loadBudget } from "../site/balance.js";
+import { bigDollars } from "../site/format.js";
 import { NO_CHANGE, SPENDING, readLink, writeLink } from "../site/link.js";
 import { Item, hashOf, open } from "./stand-in.js";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8"), load = (name) => JSON.parse(read(`data/${name}`));
 const spending = load("spending.json"), budget = load("budget.json"), interest = load("interest-inputs.json"), starts = load("households-2027.json").bracketStarts.single;
 const cells = (html) => [...html.matchAll(/<td>(.*?)<\/td>/g)].map((m) => m[1]).join(" | ");
-const amount = (text) => Number(/\$([\d,]+(?:\.\d)?) billion/.exec(text)[1].replace(",", ""));
+// The same math the pages run, before any rounding for the words.
+const exactly = async (hash) => (await loadBudget()).workOut(readLink(hash).plan);
 
 // Saved from the page before it counted spending.
 test("with no spending change, the results are the ones the page gave before", async () => {
   for (const [hash, headline, range, ten] of [
-    ["", "2028: borrowing $2,080 billion", "That is $255 of every $1,000 spent. Change a tax to start.", ""],
-    ["#plan-2027-ss_13.4-corp_23", "2028: still borrowing $1,945 billion", "Range (corporate has none): $1,941 billion to $1,954 billion. Now: $2,080 billion.",
+    ["", "2028: borrowing $2.08 trillion", "That is $255 of every $1,000 spent. Change a tax to start.", ""],
+    ["#plan-2027-ss_13.4-corp_23", "2028: still borrowing $1.95 trillion", "Range (corporate has none): $1.94 trillion to $1.95 trillion. Now: $2.08 trillion.",
       "+$1,099 billion | +$1,000 billion to +$1,146 billion | +$310 billion | None | +$1,409 billion | +$1,310 billion to +$1,455 billion | +$279 billion | +$260 billion to +$288 billion | +$1,688 billion | +$1,570 billion to +$1,743 billion"],
-    ["#plan-2027-corp_22.5", "2028: still borrowing $2,056 billion", "No range, because CBO gives none. Now: $2,080 billion.", "+$232 billion | None | +$47 billion | None | +$280 billion | None"],
-    ["#brackets-2027-22_0", "2028: still borrowing $1,698 billion", "Range: $1,675 billion to $1,723 billion. Now: $2,080 billion.",
+    ["#plan-2027-corp_22.5", "2028: still borrowing $2.06 trillion", "No range, because CBO gives none. Now: $2.08 trillion.", "+$232 billion | None | +$47 billion | None | +$280 billion | None"],
+    ["#brackets-2027-22_0", "2028: still borrowing $1.70 trillion", "Range: $1.67 trillion to $1.72 trillion. Now: $2.08 trillion.",
       "+$3,972 billion | +$3,689 billion to +$4,235 billion | +$801 billion | +$747 billion to +$851 billion | +$4,772 billion | +$4,436 billion to +$5,087 billion"],
-    ["#brackets-2027-10_0-70_50000", "2028: still borrowing $527 billion", "Range: $344 billion left over to borrowing $1,566 billion. Now: borrowing $2,080 billion.",
+    ["#brackets-2027-10_0-70_50000", "2028: still borrowing $527 billion", "Range: $344 billion left over to borrowing $1.57 trillion. Now: borrowing $2.08 trillion.",
       "+$17,758 billion | +$5,898 billion to +$27,701 billion | +$3,422 billion | +$1,138 billion to +$5,336 billion | +$21,180 billion | +$7,036 billion to +$33,037 billion"],
   ]) {
     const home = await open("index.html", hash);
@@ -35,10 +38,11 @@ test("with only spending, the home page shows CBO's numbers plus interest, and n
   for (const { id, name, rows, use } of spending.changes) {
     const home = await open("index.html", `#v2&spend=${id}`), less = Object.fromEntries(Object.entries(rows[use].byYear).map(([y, v]) => [y, -v]));
     const saved = interestSaved(interest.averageInterestRate, less).byYear, left = budget.years[2028].deficit - less[2028] - saved[2028];
-    assert.ok(Math.abs(amount(home.text("headline")) - left) <= 0.5, id);
+    assert.ok(Math.abs((await exactly(`#v2&spend=${id}`)).left[2028].middle - left) < 1e-6, id);
+    assert.ok(home.text("headline").endsWith(` borrowing ${bigDollars(left)}`), id);
     assert.equal(home.text("headline").includes("still"), left < budget.years[2028].deficit);
     assert.match(home.text("range"), /^No range, because CBO gives none/);
-    assert.match(home.text("later"), /^2036: (still )?borrowing about .* Today’s law: \$3,115 billion\.$/);
+    assert.match(home.text("later"), /^2036: (still )?borrowing about .* Today’s law: \$3\.12 trillion\.$/);
     assert.ok(home.text("balance").includes(name));
     assert.doesNotMatch(home.text("balance") + home.text("later-more") + home.text("ten"), /undefined|NaN|\(range/);
     assert.match(home.text("sure"), /CBO’s own numbers/);
@@ -53,8 +57,13 @@ test("a change we checked does not set off the interest warning, and a bigger on
 
 test("the bars add up: money out less money in is what is borrowed", async () => {
   for (const hash of ["", "#v2&fund=cap_E3.1", "#v2&tax=2027-ss_16.4-corp_23&spend=medicaid&fund=cap_E3.1", "#v2&spend=medicaid", "#v2&spend=raises.premiums.medicaid.veterans.freeze", "#v2&tax=2027-ss_13.4-corp_23&spend=medicaid.defenserequest"]) {
-    const home = await open("index.html", hash), [out, moneyIn] = [...home.get("balance").innerHTML.matchAll(/<span>(\$[\d,]+ billion)<\/span>/g)].map((m) => amount(m[1]));
-    assert.ok(Math.abs(out - moneyIn - amount(home.text("headline"))) <= 1.5, hash);
+    const home = await open("index.html", hash), { effect, left } = await exactly(hash), y = budget.years[2028];
+    const sideTax = readLink(hash).plan.spending.reduce((t, id) => t + (spending.changes.find((c) => c.id === id).rows.revenues?.byYear[2028] ?? 0), 0);
+    const { out, income } = balanceAmounts(effect, y, sideTax);
+    assert.ok(Math.abs(out - income - left[2028].middle) < 1e-6, hash);
+    // The page shows these amounts.
+    assert.deepEqual([...home.get("balance").innerHTML.matchAll(/<span>(\$[^<]+)<\/span>/g)].map((m) => m[1]), [out, income].map(bigDollars), hash);
+    assert.ok(home.text("headline").includes(bigDollars(left[2028].middle)), hash);
   }
   // CBO lists 2.4 billion less tax with the Medicaid change.
   assert.match((await open("index.html", "#v2&spend=medicaid")).text("balance"), /Less spending, already taken off money out: \$78 billion.*Less tax that CBO expects.*\$2\.4 billion/);
@@ -68,6 +77,19 @@ test("a range with spending says it covers taxes only", async () => {
   assert.match(both.text("later-more"), /Range \(taxes only, not corporate\) for 2036: \$/);
   assert.match((await open("index.html", "#v2&tax=2027-corp_23&spend=premiums")).text("range"), /^No range/);
   assert.match(both.text("ten"), /ranges for the totals cover taxes only/);
+});
+
+test("totals read in trillions from $1,000 billion up, and no amount in the results is written two ways", async () => {
+  assert.deepEqual([999.4, 999.6, 2079.658, -1366.9, 4.5].map(bigDollars), ["$999 billion", "$1.00 trillion", "$2.08 trillion", "$1.37 trillion", "$4.5 billion"]);
+  for (const hash of ["", "#v2&tax=2027-ss_13.4-corp_23&spend=medicaid"]) {
+    const home = await open("index.html", hash);
+    home.act("units", "click", { dataset: { unit: "billions" } });
+    // The year's deficit, the debt, and the results.
+    for (const id of ["headline", "range", "later", "later-more", "my-plan-summary", "gap-deficit", "gap-debt", "in-title", "out-title"]) assert.doesNotMatch(home.text(id), /\$\d,\d{3} billion/, `${id} ${hash}`);
+    assert.ok(home.text("big-bars").includes(home.text("gap-deficit").split(" in ")[0]));
+  }
+  // A change too small to move two decimals does not get the same number twice as a range.
+  assert.match((await open("index.html", "#plan-2027-ss_12.5")).text("range"), /^Range: \$2\.07 trillion at both ends, after rounding\./);
 });
 
 test("what the site says about the interest check matches the check", () => {
@@ -127,7 +149,7 @@ test("the box shows the same numbers on every page, and its buttons work there",
     assert.equal(Item.focused, { "index.html": "levers", "social-security.html": "changes", "how-it-works.html": "how-title" }[page]);
   }
   assert.equal(seen.size, 1);
-  assert.match([...seen][0], /^Taxes: 2 changes\. Spending: 2 changes\. Social Security benefits: 1 choice\. 2028 borrowing: about \$1,\d{3} billion\.$/);
+  assert.match([...seen][0], /^Taxes: 2 changes\. Spending: 2 changes\. Social Security benefits: 1 choice\. 2028 borrowing: about \$1\.\d\d trillion\.$/);
 });
 
 test("the box stays hidden with nothing to show, and flags two ways to make raises smaller", async () => {

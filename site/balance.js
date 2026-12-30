@@ -2,7 +2,7 @@
 // It loads the same files and runs the same math as the home page, so both give the same answer.
 import { fitCurves } from "../engine/brackets.js";
 import { RESULT_YEARS, borrowingLeft, planEffect } from "../engine/plan.js";
-import { dollars, wholeBillions } from "./format.js";
+import { bigDollars, dollars, wholeBillions } from "./format.js";
 import { changedLevers, payrollPoints, todayBrackets } from "./state.js";
 
 const load = async (name) => {
@@ -45,18 +45,20 @@ export const rangeName = (on) => {
   if (on.spending) return `Range (taxes only${without.length ? `, not ${without.join(" or ")}` : ""})`;
   return without.length ? `Range (${without.join(" and ")} ${without.length > 1 ? "have" : "has"} none)` : "Range";
 };
-const gapWords = (v) => (v > 0 ? `borrowing ${wholeBillions(v)}` : `${wholeBillions(v)} left over`);
-const ends = ({ low, high }) => (low > 0 ? `${wholeBillions(low)} to ${wholeBillions(high)}` : `${gapWords(low)} to ${gapWords(high)}`);
+const gapWords = (v) => (v > 0 ? `borrowing ${bigDollars(v)}` : `${bigDollars(v)} left over`);
+// Two ends that read the same after rounding are said once.
+const ends = ({ low, high }) => (gapWords(low) === gapWords(high) ? `${low > 0 ? bigDollars(low) : gapWords(low)} at both ends, after rounding`
+  : low > 0 ? `${bigDollars(low)} to ${bigDollars(high)}` : `${gapWords(low)} to ${gapWords(high)}`);
 
 // year: the balance year in data/budget.json. start: what to say before anything has changed.
 export function resultWords(left, on, year, start) {
   const { middle, today, low } = left[NOW], changed = Object.values(on).some(Boolean);
-  const headline = !changed ? `${NOW}: borrowing ${wholeBillions(middle)}`
-    : middle <= 0 ? `${NOW}: balanced, with ${wholeBillions(middle)} left over`
-    : `${NOW}: ${middle > today ? "borrowing" : "still borrowing"} ${wholeBillions(middle)}`;
+  const headline = !changed ? `${NOW}: borrowing ${bigDollars(middle)}`
+    : middle <= 0 ? `${NOW}: balanced, with ${bigDollars(middle)} left over`
+    : `${NOW}: ${middle > today ? "borrowing" : "still borrowing"} ${bigDollars(middle)}`;
   const range = !changed ? `That is ${dollars((middle / year.totalOut) * 1000)} of every $1,000 spent. ${start}`
-    : noRange(on) ? `No range, because CBO gives none. Now: ${wholeBillions(today)}.`
-    : `${rangeName(on)}: ${ends(left[NOW])}. Now: ${low > 0 ? "" : "borrowing "}${wholeBillions(today)}.`;
+    : noRange(on) ? `No range, because CBO gives none. Now: ${bigDollars(today)}.`
+    : `${rangeName(on)}: ${ends(left[NOW])}. Now: ${low > 0 ? "" : "borrowing "}${bigDollars(today)}.`;
   const later = laterWords(left, changed);
   return { headline, range, later, spoken: `${headline}. ${range} ${later.replace(/([^.])$/, "$1.")}` };
 }
@@ -66,10 +68,18 @@ export function laterNote(left, on) {
 }
 
 function laterWords(left, changed) {
-  const { middle, today } = left[LATER], about = `about ${wholeBillions(middle)}`;
-  if (!changed) return `${LATER}: borrowing ${wholeBillions(today)}`;
-  return `${LATER}: ${middle <= 0 ? `${about} left over` : `${middle > today ? "" : "still "}borrowing ${about}`}. Today’s law: ${wholeBillions(today)}.`;
+  const { middle, today } = left[LATER], about = `about ${bigDollars(middle)}`;
+  if (!changed) return `${LATER}: borrowing ${bigDollars(today)}`;
+  return `${LATER}: ${middle <= 0 ? `${about} left over` : `${middle > today ? "" : "still "}borrowing ${about}`}. Today’s law: ${bigDollars(today)}.`;
 }
+
+// The two bars for the balance year, with a plan's changes in them. year: that year in data/budget.json.
+// sideTax: tax effects CBO lists with a spending change. Money out less money in is what is borrowed.
+export function balanceAmounts(effect, year, sideTax = 0) {
+  const at = (part) => effect[part].byYear[NOW].middle, spendingCut = at("spending") - sideTax, benefits = 0 - at("capBenefits");
+  return { spendingCut, benefits, out: year.totalOut - at("interest") - spendingCut + benefits, income: year.totalIn + at("revenue") + sideTax };
+}
+
 // CBO prints some rows in whole billions. Those get no decimal, so they do not look more exact than they are.
 export const cboAmount = (change, v) => (Object.values(change.rows[change.use].byYear).every(Number.isInteger) ? `$${Math.abs(v)} billion` : wholeBillions(v));
 // A line for each spending change, before interest. effect is from planEffect.

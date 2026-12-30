@@ -11,10 +11,10 @@ import {
   todayBrackets, todayPlan, withChanges,
 } from "./state.js";
 import { NO_CHANGE, carryPlan, droppedWords, isPlanLink, readLink, writeLink } from "./link.js";
-import { ADDING, laterNote, noRange, resultWords, spendingLines } from "./balance.js";
+import { ADDING, balanceAmounts, laterNote, noRange, resultWords, spendingLines } from "./balance.js";
 import { planBox } from "./plan-box.js";
 import { GROUPS } from "./social-security-words.js";
-import { dollars, exact, percent, points, signedDollars, signedWhole, wholeBillions } from "./format.js";
+import { bigDollars, dollars, exact, percent, points, signedDollars, signedWhole, wholeBillions } from "./format.js";
 
 const $ = (id) => document.getElementById(id);
 const load = async (name) => {
@@ -170,8 +170,8 @@ const taxSide = (ids, year) => ids.reduce((t, id) => t + (spending.changes.find(
 function showBalance(effect, on) {
   const changed = Object.values(on).some(Boolean), bare = noRange(on);
   const y = budget.years[YEAR];
-  const ids = kept.spending, sideTax = taxSide(ids, YEAR), spendingCut = effect.spending.byYear[YEAR].middle - sideTax;
-  const added = effect.revenue.byYear[YEAR], saved = effect.interest.byYear[YEAR], benefits = 0 - effect.capBenefits.byYear[YEAR].middle;
+  const ids = kept.spending, sideTax = taxSide(ids, YEAR);
+  const added = effect.revenue.byYear[YEAR], saved = effect.interest.byYear[YEAR];
   const years = borrowingLeft(deficits, effect), left = years[YEAR].middle, words = resultWords(years, on, y, "Change a tax to start.");
   const rangeOf = (r) => (bare ? "" : `</b> <b class="light">(range ${spread(r)})`);
   $("headline").textContent = words.headline;
@@ -179,20 +179,20 @@ function showBalance(effect, on) {
   $("later").textContent = words.later;
   $("later-more").textContent = laterNote(years, on);
 
-  const out = y.totalOut - saved.middle - spendingCut + benefits, income = y.totalIn + added.middle + sideTax, scale = Math.max(out, income, y.totalOut);
+  const { out, income, spendingCut, benefits } = balanceAmounts(effect, y, sideTax), scale = Math.max(out, income, y.totalOut);
   const more = added.middle >= 0, less = saved.middle >= 0;
   const inParts = [{ kind: "in", v: Math.min(y.totalIn, income) }, { kind: "add", v: added.middle + sideTax }, { kind: "gap", v: left }];
   $("balance").innerHTML = `
-    <p class="bar-title"><b>Money out in ${YEAR}</b> <span>${wholeBillions(out)}</span></p>${bar([{ kind: "out", v: out }], scale)}
-    <p class="bar-title"><b>Money in</b> <span>${wholeBillions(income)}</span></p>${bar(inParts, scale)}
+    <p class="bar-title"><b>Money out in ${YEAR}</b> <span>${bigDollars(out)}</span></p>${bar([{ kind: "out", v: out }], scale)}
+    <p class="bar-title"><b>Money in</b> <span>${bigDollars(income)}</span></p>${bar(inParts, scale)}
     ${key([
-      { kind: "in", name: "Collected under today’s law", text: wholeBillions(y.totalIn) },
+      { kind: "in", name: "Collected under today’s law", text: bigDollars(y.totalIn) },
       { kind: "add", name: more ? "Added revenue" : "Lost revenue", text: changedNames(on).length ? `${wholeBillions(added.middle)}${rangeOf(added)}` : "$0" },
       { kind: "out", name: less ? "Interest saved, already taken off money out" : "Added interest, already in money out", text: changed ? `${wholeBillions(saved.middle)}${rangeOf(saved)}` : "$0" },
       ...(benefits ? [{ kind: "none", name: "Added Social Security benefits from the cap change, already in money out", text: wholeBillions(benefits) }] : []),
       ...(on.spending ? [{ kind: "none", name: spendingCut >= 0 ? "Less spending, already taken off money out" : "More spending, already in money out", text: wholeBillions(spendingCut) }] : []),
       ...(sideTax ? [{ kind: "none", name: `${sideTax < 0 ? "Less" : "More"} tax that CBO expects from the spending changes, already in money in`, text: wholeBillions(sideTax) }] : []),
-      left > 0 ? { kind: "gap", name: "Borrowed", text: wholeBillions(left) } : { kind: "none", name: "Left over", text: wholeBillions(left) },
+      left > 0 ? { kind: "gap", name: "Borrowed", text: bigDollars(left) } : { kind: "none", name: "Left over", text: bigDollars(left) },
     ])}
     ${changedNames(on).length > 1 ? `<p>Added revenue is made up of: ${changedNames(on).map(([id, name]) => `${name} <b>${signedWhole(effect[id].byYear[YEAR].middle)}</b>`).join(", ")}.${addedParts(on).length ? ` The ${addedNames(on)} added, not calculated together with the others.` : ""}${on.cap && on.payroll ? " The cap amount includes your higher rate on the newly taxed pay." : ""}</p>` : ""}
     ${on.spending ? `<div class="counted"><h3>Spending changes in this balance</h3><ul class="bullets">${spendingLines(effect, spending).map((line) => `<li>${line}</li>`).join("")}</ul>
@@ -285,11 +285,11 @@ function showTenYears(effect, match, on) {
   $("ten").innerHTML = changed ? `<div class="scroll"><table>
       <thead><tr><th scope="col">Compared with today’s law</th><th scope="col">Estimate</th><th scope="col">Range</th></tr></thead>
       <tbody>${several ? changedNames(on).map(([id, name]) => row(upper(name) + (sources[id] ?? ""), effect[id].tenYear, false, id in sources)).join("") : ""}${taxes ? row((revenue.tenYear.middle < 0 ? "Lost revenue" : "Added revenue") + (several ? ", all changes" : alone ? sources[addedParts(on)[0]] : ""), revenue.tenYear) : ""}${effect.capBenefits.tenYear.middle ? row("Added Social Security benefits (minus means more borrowing)", effect.capBenefits.tenYear, false, true) : ""}${on.spending ? row("Spending changes, CBO’s numbers (plus means less borrowing)", effect.spending.tenYear, false, true) : ""}${row(saved.tenYear.middle < 0 ? "Interest saved (minus means added interest)" : "Interest saved", saved.tenYear)}${row("Together: how much less is borrowed", both.tenYear, true)}</tbody></table></div>
-      <p>CBO projects deficits adding up to ${wholeBillions(base)} over these years. With your changes, they would add up to about <b>${wholeBillions(base - both.tenYear.middle)}</b>${base - both.tenYear.middle < 0 ? " in surplus" : ""}.</p>
+      <p>CBO projects deficits adding up to ${bigDollars(base)} over these years. With your changes, they would add up to about <b>${bigDollars(base - both.tenYear.middle)}</b>${base - both.tenYear.middle < 0 ? " in surplus" : ""}.</p>
       ${on.spending ? `<p>CBO gives no range for spending changes, so ${bare ? "there is none here" : "the ranges for the totals cover taxes only"}.</p>` : ""}
       ${fixed ? `<p>${bare ? `CBO gives no range for ${fixed}, so there is none here.` : `The ranges for the totals cover the other tax changes only. CBO gives no range for ${fixed}, so we add fixed amounts.`}</p>` : ""}
       <p class="note">We compared our interest math with CBO’s calculator on changes of up to $900 billion a year. The 10-year totals came within 2 percent. Ending all borrowing would take bigger changes, and we have not checked those. The ranges cover how people and employers respond to taxes. They do not cover interest rates changing. ${how("interest", "interest saved")}</p>`
-    : `<p>CBO projects deficits adding up to <b>${wholeBillions(base)}</b> over these years. Make a change to see how that moves.</p>`;
+    : `<p>CBO projects deficits adding up to <b>${bigDollars(base)}</b> over these years. Make a change to see how that moves.</p>`;
 
   $("cbo").innerHTML = !taxes ? "" : match ? `<h4>Compared with CBO</h4>
     <table><caption>Added revenue, billions of dollars. Interest is not included.</caption>

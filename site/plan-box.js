@@ -5,7 +5,7 @@ import { NOW, loadBudget } from "./balance.js";
 import { NO_CHANGE } from "./link.js";
 import { pickedNames } from "./social-security-words.js";
 import { isToday, payrollPoints } from "./state.js";
-import { wholeBillions } from "./format.js";
+import { bigDollars } from "./format.js";
 
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
@@ -26,7 +26,7 @@ export function planSummary(items, left) {
   const number = (part) => items.filter((i) => i.part === part).length;
   const parts = [["tax", "Taxes", "change"], ["spending", "Spending", "change"], ["fund", "Social Security benefits", "choice"]].filter(([part]) => number(part));
   const { middle } = left[NOW];
-  return `${parts.map(([part, name, one]) => `${name}: ${count(number(part), one)}.`).join(" ")} ${NOW}${middle <= 0 ? `: about ${wholeBillions(middle)} left over.` : ` borrowing: about ${wholeBillions(middle)}.`}`;
+  return `${parts.map(([part, name, one]) => `${name}: ${count(number(part), one)}.`).join(" ")} ${NOW}${middle <= 0 ? `: about ${bigDollars(middle)} left over.` : ` borrowing: about ${bigDollars(middle)}.`}`;
 }
 
 // element: an empty <div>. change(plan): puts a new plan on the page, which then calls show again.

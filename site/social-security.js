@@ -1,6 +1,6 @@
 // The Social Security page. Its numbers come from data/social-security-page.json, and the dates from engine/retirement-fund.js.
 import { TODAY_PAYROLL } from "../engine/plan.js";
-import { exact } from "./format.js";
+import { exact, inTrillions } from "./format.js";
 import { NO_CHANGE, carryPlan, droppedWords, isPlanLink, readLink, writeLink } from "./link.js";
 import { planBox } from "./plan-box.js";
 import { GROUPS, NONE, betweenWords, describe, gapText, isPlanHash, isToday, pickedNames, planLink, prepare, readPlan, workOut } from "./social-security-words.js";
@@ -54,7 +54,7 @@ function moneyChart(id, now, was) {
 
 function showFixedParts() {
   const { dollars, facts: f, sources: s } = data, runsOut = f.trustees.retirementRunsOut, most = Math.max(...dollars.map((d) => d.left));
-  $("fund-chart").innerHTML = dollars.map((d) => `<div><span>${(d.left / 1000).toFixed(1)}T</span><i style="height:${((d.left / most) * 140).toFixed(0)}px"></i><span>’${String(d.year).slice(2)}</span></div>`).join("")
+  $("fund-chart").innerHTML = dollars.map((d) => `<div><span>${inTrillions(d.left)}</span><i style="height:${((d.left / most) * 140).toFixed(0)}px"></i><span>’${String(d.year).slice(2)}</span></div>`).join("")
     + `<div><span>Runs out</span><span>’${String(runsOut).slice(2)}</span></div>`;
   $("fund-table").innerHTML = `<table><caption>The retirement fund, billions of dollars, calendar years. ${dollars[0].year} is actual. It is projected to run out in ${runsOut}.</caption>
     <thead><tr><th scope="col">Year</th><th scope="col">Money in</th><th scope="col">Interest</th><th scope="col">Money out</th><th scope="col">Left at year end</th></tr></thead>

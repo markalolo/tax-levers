@@ -98,3 +98,9 @@ Mark asked for the work in [REFINEMENT-PLAN.md](../REFINEMENT-PLAN.md) to go on 
 - **R2, one more name.** On "How this works," the section called "Balancing Social Security by itself" is now "The Social Security page." That page also got a "Skip to the text" link, which it did not have.
 - **R2, research pages.** Their menu links open the other pages at today's law, as before (D8).
 - **R3, interest.** The second number is now "Net interest," CBO's name for it in the data file (`proj_outlays_net_interest`). The note gives both amounts, says why they differ, and says when the years differ too. Both amounts were already in `data/budget.json`.
+- **R4, what counts as a total.** All the money in or out for a year, a year's deficit, what is still borrowed, the debt, and deficits added up over 10 years. These read in trillions from $1,000 billion up. Amounts for one kind of tax or spending, the size of one change (even over 10 years), and table cells stay in billions. The rule is written in `site/format.js`.
+- **R4, the opening switch.** "Billions of dollars" is now "Dollars," because totals there read in trillions. The plan says to leave the opening section alone, but Mark's rule could not hold on one page without this.
+- **R4, small changes.** With two decimals, both ends of a small range can read the same. The page then says, for example, "$2.07 trillion at both ends, after rounding."
+- **R4, charts.** The deficit chart and the retirement fund chart now show two decimals and no "T," to match the text. The note above each says the bars are in trillions.
+- **R4, left alone.** Numbers on "How this works" and the research pages stay as their sources print them.
+- **R4, tests.** Words are now too rounded to check the math. So those tests compare the unrounded amounts with the engine, which is stricter than before, and then check that the page shows them.
