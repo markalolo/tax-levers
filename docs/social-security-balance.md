@@ -862,7 +862,7 @@ Each test was run once on December 29, 2026, with the math and rules from commit
 
 - **The 1.58 is not printed as a sum.** It is the cap change alone (0.69) plus the actuaries' printed "incremental effect" of the rate change with only the cap change in place (0.89).
 - **The whole test rests on this one pair,** from 2010. Its rate rises in steps over many years. We said before the run that the 75-year version comes out a little low in that case, and it did.
-- **The extra is small here,** and rounding could move theirs by about 0.01 or more. Straight adding gives 1.52. It would have failed this test, because it leaves out all of the 0.06.
+- **The extra is small here,** and rounding could move theirs by about 0.01 or more. Straight adding gives 1.52. It would have graded "close," not a pass, because it leaves out all of the 0.06.
 - **It does not test our largest choices.** With 4 more points and no cap, the extra is many times larger.
 
 ### R4: more than 2 years apart, so we stop
@@ -875,7 +875,7 @@ Each test was run once on December 29, 2026, with the math and rules from commit
 
 **What we found when we looked afterward,** changing nothing:
 
-- **Most of the cap gap is likely CBO's projections, not our math.** The actuaries and CBO disagree in the same way on both funds together, where we use no math of our own. Without added benefits, the actuaries' official date moves from 2034 to 2058, or 24 years. CBO's moves from 2033 to 2049, or 16. We have not proved that this explains all of our gap.
+- **CBO's different projections likely explain a good part of the cap gap.** The actuaries and CBO disagree in the same way on both funds together, where we use no math of our own. Without added benefits, the actuaries' official date moves from 2034 to 2058, or 24 years. CBO's moves from 2033 to 2049, or 16. We have not proved that this explains all of our gap.
 - **The slower price index is a near miss.** Our fund ends 2032 with 20 billion left, under 1 percent of the year's cost. Our math runs about 12 billion high by 2031, so the date could easily be 2032.
 - **For readers, this matters.** CBO and our math would give very different dates for the same change. The page would have to show both.
 
