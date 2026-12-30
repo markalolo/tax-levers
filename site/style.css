@@ -116,7 +116,9 @@ h4 { font-size: 17px; margin: 24px 0 6px; }
 .rows { list-style: none; margin: 0; padding: 0; }
 .rows li { display: grid; grid-template-columns: minmax(0, 1fr) 150px 96px; gap: 4px 20px; align-items: center; border-top: 1px solid var(--rule); padding: 12px 0; }
 .rate-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.rate-top > span { flex: none; white-space: nowrap; }
 .rows label, .rows .label { font-weight: 600; }
+.rows .rate label { padding-block: 6px; }
 .rows small { display: block; font-size: 14px; color: var(--soft); }
 .rows li > button { align-self: center; padding-inline: 10px; }
 .rows .fixed { display: block; padding: 8px 0; }

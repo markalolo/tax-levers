@@ -45,28 +45,42 @@ function buildRows() {
   $("rows").innerHTML = brackets.map((_, i) => `
     <li>
       <div class="rate">
-        <div class="rate-top"><label for="rate-${i}">Rate for bracket ${i + 1}</label>
-          <span><input type="text" inputmode="decimal" autocomplete="off" id="exact-${i}" data-exact="${i}" aria-label="Type the rate for bracket ${i + 1}, in percent" aria-describedby="error-${i}"> %</span></div>
+        <div class="rate-top"><label for="rate-${i}" id="name-${i}"></label>
+          <span><input type="text" inputmode="decimal" autocomplete="off" id="exact-${i}" data-exact="${i}" aria-describedby="error-${i}"> %</span></div>
         <input type="range" id="rate-${i}" data-rate="${i}" min="0" max="70" step="0.5" aria-describedby="was-${i}">
         <small id="was-${i}"></small>
       </div>
       <div class="start">
         ${i === 0 ? `<span class="label">Starts at</span><span class="fixed">$0</span>`
-          : `<label for="start-${i}">Starts at<span class="hidden"> for bracket ${i + 1}, single</span></label>
+          : `<label for="start-${i}">Starts at<span class="hidden" id="start-name-${i}"></span></label>
              <input type="text" inputmode="numeric" autocomplete="off" id="start-${i}" data-start="${i}" aria-describedby="couple-${i} error-${i}">
              <small id="couple-${i}"></small>`}
       </div>
-      ${i === 0 ? "" : `<button type="button" data-remove="${i}">Remove<span class="hidden"> bracket ${i + 1}</span></button>`}
+      ${i === 0 ? "" : `<button type="button" data-remove="${i}">Remove<span class="hidden" id="remove-name-${i}"></span></button>`}
       <p class="error" id="error-${i}" role="alert"></p>
     </li>`).join("");
 }
+
+// The income a bracket covers. The words change when a start moves.
+function incomeWords(i) {
+  const from = brackets[i].start, to = brackets[i + 1]?.start;
+  if (i === 0) return to ? `Income up to ${dollars(to)}` : "All taxable income";
+  return to ? `Income from ${dollars(from)} to ${dollars(to)}` : `Income over ${dollars(from)}`;
+}
+const inside = (i) => incomeWords(i).replace(/^./, (first) => first.toLowerCase());
 
 function showRows() {
   const today = todayBrackets(starts), joint = bracketsForStatus(law, brackets, "joint");
   brackets.forEach(({ rate, start }, i) => {
     const slider = $(`rate-${i}`), was = rateAt(today, start);
     slider.value = rate;
-    slider.setAttribute("aria-valuetext", `${rate} percent on income over ${dollars(start)}`);
+    slider.setAttribute("aria-valuetext", `${rate} percent`);
+    $(`name-${i}`).innerHTML = `<span class="hidden">Rate on: </span>${incomeWords(i)}`;
+    $(`exact-${i}`).setAttribute("aria-label", `Type the rate on ${inside(i)}, in percent`);
+    if (i > 0) {
+      $(`start-name-${i}`).textContent = `, for a single person, for the rate on ${inside(i)}`;
+      $(`remove-name-${i}`).textContent = ` the rate on ${inside(i)}`;
+    }
     slider.style.setProperty("--to", `${(rate / 70) * 100}%`);
     $(`exact-${i}`).value = rate;
     $(`was-${i}`).textContent = `Today’s rate at this income: ${was}%${rate === was ? "" : `. Yours is ${points(Math.round(Math.abs(rate - was) * 10) / 10)} ${rate > was ? "higher" : "lower"}.`}`;
@@ -101,6 +115,12 @@ function showSteps() {
 }
 
 // ---- The two rate sliders and the Social Security cap ----
+
+// One household from data/households-2027.json, worked out from its wages and its standard deduction.
+function showTaxableExample() {
+  const h = law.households[0], deduction = law.standardDeduction[h.status];
+  $("taxable-example").textContent = `For example, take someone who is single and earns ${dollars(h.wages)} in wages. After a standard deduction of ${dollars(deduction)}, the taxable income is ${dollars(h.wages - deduction)}.`;
+}
 
 const SLIDERS = { payroll: "payrollRate", corporate: "corporateRate" };
 
@@ -435,7 +455,7 @@ function listen() {
       const i = Number(start), moved = moveStart(brackets, i, readDollars(e.target.value));
       if (!moved) {
         const { low, high } = startLimits(brackets, i);
-        return showError(i, `Type an amount from ${dollars(low)} to ${dollars(high)}, so it stays between its neighbors.`, e.target);
+        return showError(i, `Type an amount from ${dollars(low)} to ${dollars(high)}, so it stays between the brackets on each side.`, e.target);
       }
       brackets = moved;
       update();
@@ -462,7 +482,7 @@ function listen() {
     brackets = added;
     update({ rebuild: true });
     const i = brackets.findIndex((b) => b.start === start);
-    $("editor-done").textContent = `Added bracket ${i + 1}, starting at ${dollars(start)}. Now set its rate.`;
+    $("editor-done").textContent = `Added a bracket. It covers ${inside(i)}. Now set its rate.`;
     $(`rate-${i}`).focus();
   });
   $("all-up").addEventListener("click", () => { brackets = shiftRates(brackets, 1); update(); });
@@ -512,6 +532,7 @@ try {
   showPlan = planBox($("my-plan-box"), { change: usePlan, after: "levers", link: linkToCopy, taxes: true });
   setPlan(todayPlan(starts));
   buildCap();
+  showTaxableExample();
   $("years").innerHTML = Object.keys(budget.actuals.years).reverse().map((y) => `<button type="button" data-year="${y}" aria-pressed="${y === view.year}">${y}, actual</button>`).join("");
   $("examples").innerHTML = examples().map(([name], i) => `<button type="button" data-i="${i}">${name}</button>`).join("");
   showOverview(budget, view);

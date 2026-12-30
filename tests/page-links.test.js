@@ -178,6 +178,18 @@ test("one line says how sure we are, and the rest is one step away", async () =>
   for (const words of ["3.6 to 7.1 percent too high", "weaker proof than a first try", "goes beyond what we could check", "could fall outside our range", "with no added benefits", "so this is a rough check", "so we could not check it", "probably a little too much", "no published budget estimate that tests that mix", "has not passed a test of our own", "not calculated together with them", "today’s Social Security rate"]) assert.ok(html.includes(words), words);
 });
 
+test("each bracket is named by its income, and the names follow the starts", async () => {
+  const law = JSON.parse(readFileSync(new URL("../data/households-2027.json", import.meta.url), "utf8")), money = (n) => `$${n.toLocaleString("en-US")}`;
+  const home = await open("index.html"), starts = law.bracketStarts.single, names = (n) => Array.from({ length: n }, (_, i) => home.text(`name-${i}`));
+  assert.deepEqual(names(7), starts.map((start, i) => `Rate on: Income ${i === 0 ? `up to ${money(starts[1])}` : i === 6 ? `over ${money(start)}` : `from ${money(start)} to ${money(starts[i + 1])}`}`));
+  home.act("rows", "change", { dataset: { start: "1" }, value: "$20,000" });
+  assert.deepEqual(names(2), ["Rate on: Income up to $20,000", `Rate on: Income from $20,000 to ${money(starts[2])}`]);
+  // The worked example comes from the data.
+  const [h] = law.households;
+  assert.ok(home.text("taxable-example").endsWith(`the taxable income is ${money(h.wages - law.standardDeduction[h.status])}.`));
+  assert.equal((await open("index.html", "#brackets-2027-22_0")).text("name-0"), "Rate on: All taxable income");
+});
+
 test("no part of a page has a name that looks like a share link", async () => {
   // A link to such a part would be read as a plan we can't open, and the visitor's plan would be lost.
   for (const page of ["index.html", "spending.html", "social-security.html", "how-it-works.html"]) {
