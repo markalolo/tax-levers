@@ -26,7 +26,7 @@ These rules matter more than speed.
 - Each CBO options report says which projections it used on its Notes page (PDF page 2). Check every time. The 2024 tax options used February 2024, not June.
 - Look up other groups' estimates before building a lever, not after. For the earnings cap they were spread widely, with CBO the lowest.
 - We don't have CBO's February 2024 corporate projections. With them, the 2024 corporate rate row could become a test.
-- In `docs/corporate-rate.md`, the Tax Foundation and Treasury figures and the payment dates were seen only in search summaries. Open the originals before using them on the site.
+- Do not put a figure on the site that was seen only in a search summary. Open the original first. The Tax Foundation and Treasury corporate rate figures were opened on December 30, 2026. See `docs/research-pages.md`.
 
 ## Decisions already made
 
