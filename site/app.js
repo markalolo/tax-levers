@@ -195,33 +195,39 @@ function showBalance(effect, on) {
   const ids = kept.spending, sideTax = taxSide(ids, YEAR);
   const added = effect.revenue.byYear[YEAR], saved = effect.interest.byYear[YEAR];
   const years = borrowingLeft(deficits, effect), left = years[YEAR].middle, words = resultWords(years, on, y, "Change a tax to start.");
-  const rangeOf = (r) => (bare ? "" : `</b> <b class="light">(range ${spread(r)})`);
   $("headline").textContent = words.headline;
   $("closed").textContent = words.closed;
   $("range").textContent = words.range;
   $("later").textContent = words.later;
   $("later-more").textContent = laterNote(years, on);
 
-  const { out, income, spendingCut, benefits } = balanceAmounts(effect, y, sideTax), scale = Math.max(out, income, y.totalOut);
-  const more = added.middle >= 0, less = saved.middle >= 0;
+  const { out, income, benefits } = balanceAmounts(effect, y, sideTax), scale = Math.max(out, income, y.totalOut);
+  // Money out, less what is collected and what the plan changes, is what is borrowed. A change that raises borrowing is added.
+  const billions = (v) => wholeBillions(v).replace(/^\$| billion$/g, ""), changes = effect.spending.byYear[YEAR].middle;
+  // The sign in front covers the whole row, so a range is plain sizes, small to large. A range that crosses zero keeps its own signs.
+  const ends = ({ from, to }) => (from * to < 0 ? spread({ from, to }) : [from, to].sort((a, b) => Math.abs(a) - Math.abs(b)).map(billions).join(" to "));
+  const row = (kind, sign, name, v, r) => `<tr${sign === "=" ? ' class="change"' : ""}><th scope="row"><span class="sign">${{ "": "", "−": '<span class="hidden">minus </span><span aria-hidden="true">−</span>', "+": '<span class="hidden">plus </span><span aria-hidden="true">+</span>', "=": '<span class="hidden">equals </span><span aria-hidden="true">=</span>' }[sign]}</span><i class="${kind}" aria-hidden="true"></i>${name}${r && !bare ? `<small>Range: ${ends(r)}</small>` : ""}</th><td>${billions(v)}</td></tr>`;
+  const less = (kind, name, v, r) => row(kind, v < 0 ? "+" : "−", name, v, r);
+  const sum = `<table class="sum"><caption>What is ${left > 0 ? "borrowed" : "left over"} in ${YEAR}, in billions of dollars</caption><tbody>
+      ${row("out", "", "Money out under today’s law", y.totalOut)}
+      ${less("in", "Collected under today’s law", y.totalIn)}
+      ${changedNames(on).length ? less(added.middle < 0 ? "none" : "add", "Your tax changes", added.middle, added) : ""}
+      ${on.spending ? less("none", "Your spending changes", changes) : ""}
+      ${benefits ? less("none", "Added Social Security benefits", -benefits) : ""}
+      ${changed ? less("none", saved.middle < 0 ? "Added interest" : "Interest saved", saved.middle, saved) : ""}
+      ${row(left > 0 ? "gap" : "none", "=", left > 0 ? "Borrowed" : "Left over", left)}</tbody></table>
+    ${changed ? `<p class="note">The parts may not add up exactly because of rounding.${sideTax ? ` CBO expects ${wholeBillions(sideTax)} ${sideTax < 0 ? "less" : "more"} tax from the spending changes, and that is counted in them here.` : ""}</p>` : ""}`;
+  const links = [...(changedNames(on).length || on.spending ? changedNames(on) : [["brackets", NAMES.brackets]]), ...(on.spending ? [["spending", "spending changes"]] : []), ...(changedNames(on).length > 1 ? [["combining", "putting the changes together"]] : []), ["interest", "interest saved"]];
   const inParts = [{ kind: "in", v: Math.min(y.totalIn, income) }, { kind: "add", v: added.middle + sideTax }, { kind: "gap", v: left }];
   $("balance").innerHTML = `
     <p class="bar-title"><b>Money out in ${YEAR}</b> <span>${bigDollars(out)}</span></p>${bar([{ kind: "out", v: out }], scale)}
     <p class="bar-title"><b>Money in</b> <span>${bigDollars(income)}</span></p>${bar(inParts, scale)}
-    ${key([
-      { kind: "in", name: "Collected under today’s law", text: bigDollars(y.totalIn) },
-      { kind: "add", name: more ? "Added revenue" : "Lost revenue", text: changedNames(on).length ? `${wholeBillions(added.middle)}${rangeOf(added)}` : "$0" },
-      { kind: "out", name: less ? "Interest saved, already taken off money out" : "Added interest, already in money out", text: changed ? `${wholeBillions(saved.middle)}${rangeOf(saved)}` : "$0" },
-      ...(benefits ? [{ kind: "none", name: "Added Social Security benefits from the cap change, already in money out", text: wholeBillions(benefits) }] : []),
-      ...(on.spending ? [{ kind: "none", name: spendingCut >= 0 ? "Less spending, already taken off money out" : "More spending, already in money out", text: wholeBillions(spendingCut) }] : []),
-      ...(sideTax ? [{ kind: "none", name: `${sideTax < 0 ? "Less" : "More"} tax that CBO expects from the spending changes, already in money in`, text: wholeBillions(sideTax) }] : []),
-      left > 0 ? { kind: "gap", name: "Borrowed", text: bigDollars(left) } : { kind: "none", name: "Left over", text: bigDollars(left) },
-    ])}
+    ${sum}
     ${changedNames(on).length > 1 ? `<p>Added revenue is made up of: ${changedNames(on).map(([id, name]) => `${name} <b>${signedWhole(effect[id].byYear[YEAR].middle)}</b>`).join(", ")}. <a href="#sure-more">How far to trust the total</a></p>` : ""}
     ${on.spending ? `<div class="counted"><h3>Spending changes in this balance</h3><ul class="bullets">${spendingLines(effect, spending).map((line) => `<li>${line}</li>`).join("")}</ul>
       <p class="note">These are CBO’s own numbers, before interest. Adding them is a rough guide. <a href="#sure-more">Why</a>. <a href="spending.html">Change these on the spending page</a></p></div>` : ""}
-    <p class="note">Money out and money in under today’s law are CBO’s February 2026 projections. CBO’s ${YEAR} spending includes about ${wholeBillions(y.paymentsMovedByCalendar)} of payments that move into that year because of the calendar.</p>
-    <p class="note">${[...(changedNames(on).length || on.spending ? changedNames(on) : [["brackets", NAMES.brackets]]), ...(on.spending ? [["spending", "spending changes"]] : [])].map(([id, name]) => `${how(id, name)}<br>`).join("")}${changedNames(on).length > 1 ? `${how("combining", "putting the changes together")}<br>` : ""}${how("interest", "interest saved")}</p>`;
+    <p class="note">How we got this: ${links.map(([id, name]) => `<a href="how-it-works.html#${id}">${name}</a>`).join(", ")}</p>`;
+  $("balance-about").textContent = `Money out and money in under today’s law are CBO’s February 2026 projections. CBO’s ${YEAR} spending includes about ${wholeBillions(y.paymentsMovedByCalendar)} of payments that move into that year because of the calendar.`;
   return words.spoken;
 }
 

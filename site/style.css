@@ -57,7 +57,17 @@ main > section + section { border-top: 1px solid var(--rule); }
 .key { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 10px 0 14px; padding: 0; }
 .key li::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; }
 .key .none::before { display: none; }
-.light { font-weight: 400; color: var(--soft); }
+/* The sum under the balance bars. The squares match the bars. */
+.sum { max-width: 620px; margin: 12px 0; }
+.sum :is(th, td) { padding: 5px 0; line-height: 1.35; }
+.sum small { padding-left: 42px; }
+.sum .sign { display: inline-block; width: 18px; }
+.sum i { display: inline-block; width: 14px; height: 14px; margin-right: 10px; border-radius: 3px; vertical-align: -1px; }
+.sum .in { background: var(--in); }
+.sum .add { background: var(--add); }
+.sum .out { background: var(--out); }
+.sum .gap { background: repeating-linear-gradient(45deg, var(--gap) 0 6px, color-mix(in srgb, var(--gap) 62%, var(--bg)) 6px 10px); }
+.sum .change :is(th, td) { border-top: 2px solid var(--soft); }
 .amounts { list-style: none; margin: 0 0 28px; padding: 0; }
 .amounts li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 40px; align-items: center; border-top: 1px solid var(--rule); padding: 10px 0 14px; }
 .amounts .bar { height: 14px; }

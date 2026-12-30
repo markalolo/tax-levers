@@ -66,8 +66,18 @@ test("the bars add up: money out less money in is what is borrowed", async () =>
     assert.deepEqual([...home.get("balance").innerHTML.matchAll(/<span>(\$[^<]+)<\/span>/g)].map((m) => m[1]), [out, income].map(bigDollars), hash);
     assert.ok(home.text("headline").includes(bigDollars(left[2028].middle)), hash);
   }
+  // The sum under the bars: money out, less or plus each row, is what is borrowed. Each row is rounded, so it can be off by a little.
+  for (const hash of ["", "#v2&spend=grow", "#v2&spend=defenserequest", "#v2&tax=2027-8_0-10_12800-20_52025-22_109125", "#v2&tax=2027-ss_16.4-corp_23&spend=medicaid&fund=cap_E3.1", "#v2&tax=2027-28_0-30_12800-40_52025-42_109125-50_208325-53_264550-55_661375"]) {
+    const home = await open("index.html", hash), table = /<table class="sum">.*?<\/table>/s.exec(home.get("balance").innerHTML)[0], { left } = await exactly(hash);
+    const rows = [...table.matchAll(/<tr.*?<\/tr>/gs)].map(([row]) => [/>(minus|plus|equals) </.exec(row)?.[1] ?? "plus", Number(/<td>([\d,.]+)<\/td>/.exec(row)[1].replaceAll(",", ""))]);
+    const [sign, total] = rows.pop();
+    assert.equal(sign, "equals");
+    assert.ok(Math.abs(rows.reduce((t, [s, v]) => t + (s === "minus" ? -v : v), 0) - left[2028].middle) <= rows.length / 2, hash);
+    assert.ok(Math.abs(total - Math.abs(left[2028].middle)) <= 0.5);
+    assert.match(table, left[2028].middle > 0 ? /Borrowed/ : /Left over/);
+  }
   // CBO lists 2.4 billion less tax with the Medicaid change.
-  assert.match((await open("index.html", "#v2&spend=medicaid")).text("balance"), /Less spending, already taken off money out: \$78 billion.*Less tax that CBO expects.*\$2\.4 billion/);
+  assert.match((await open("index.html", "#v2&spend=medicaid")).text("balance"), /Your spending changes 76 .*CBO expects \$2\.4 billion less tax from the spending changes, and that is counted in them here/);
 });
 
 test("a range with spending says it covers taxes only", async () => {
