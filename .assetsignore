@@ -22,6 +22,22 @@
 !/site/plan-box.js
 !/site/format.js
 
+!/site/research/
+/site/research/*
+!/site/research/index.html
+!/site/research/cbo.html
+!/site/research/cbo-options-2026.html
+!/site/research/actuaries.html
+!/site/research/jct.html
+!/site/research/irs-treasury.html
+!/site/research/penn-wharton.html
+!/site/research/tax-foundation.html
+!/site/research/tax-policy-center-yale.html
+!/site/research/crfb.html
+!/site/research/medicaid-groups.html
+!/site/research/papers.html
+!/site/research/other-sources.html
+
 !/engine/
 /engine/*
 !/engine/engine.js

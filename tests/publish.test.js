@@ -10,7 +10,7 @@ const lines = (path) => read(path).split(/\r?\n/).filter((line) => line && !line
 
 // Starts at the pages and follows every link, script, import, and data file.
 function loadedByPages() {
-  const found = new Set(), waiting = ["site/index.html", "site/how-it-works.html", "site/spending.html", "site/social-security.html"];
+  const found = new Set(), waiting = ["site/index.html", "site/how-it-works.html", "site/spending.html", "site/social-security.html", "site/research/index.html"];
   while (waiting.length) {
     const path = waiting.pop();
     if (found.has(path)) continue;
@@ -34,14 +34,14 @@ test("the publish list has a shape that can only allow, never leak", () => {
   assert.equal(first, "/*");
   let folder = null, blockedAgain = true;
   for (const line of rest) {
-    if (/^!\/[\w-]+\/$/.test(line)) {
+    if (/^!\/(?:[\w-]+|site\/research)\/$/.test(line)) {
       assert.ok(blockedAgain, `${folder} was opened and not blocked again`);
       folder = line.slice(1);
       blockedAgain = false;
     } else if (line === `${folder}*`) blockedAgain = true;
     else {
       assert.ok(blockedAgain && line.startsWith(`!${folder}`), line);
-      assert.match(line, /^!\/[\w-]+\/[\w.-]+\.(html|css|js|json)$/);
+      assert.match(line, /^!\/(?:[\w-]+|site\/research)\/[\w.-]+\.(html|css|js|json)$/);
     }
   }
   assert.ok(blockedAgain);
