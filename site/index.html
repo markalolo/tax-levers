@@ -102,7 +102,7 @@
   <div id="examples" class="buttons" role="group" aria-labelledby="examples-title"></div>
 
   <nav aria-label="Taxes you can change" class="jump">
-    <span>Go to:</span> <a href="#editor-title">Income tax brackets</a> <a href="#payroll-title">Social Security rate</a> <a href="#cap-title">Social Security cap</a> <a href="#corporate-title">Corporate rate</a> <a href="#plan-end">Your plan and link</a>
+    <span>Go to:</span> <a href="#editor-title">Income tax brackets</a> <a href="#payroll-title">Social Security rate</a> <a href="#cap-title">Social Security cap</a> <a href="#corporate-title">Corporate rate</a> <a href="#whole-plan">Your plan and link</a>
   </nav>
 
   <div class="two">
@@ -123,7 +123,7 @@
         <button type="button" id="all-up">Raise every bracket 1 point</button>
         <button type="button" id="all-down">Lower every bracket 1 point</button>
       </div>
-      <p id="brackets-done" class="done" role="status"></p>
+      <p id="editor-done" class="done" role="status"></p>
     </section>
 
     <section aria-labelledby="payroll-title" class="lever">
@@ -168,8 +168,8 @@
       </details>
     </section>
 
-    <div id="plan-end">
-    <div id="plan-box" hidden></div>
+    <div id="whole-plan">
+    <div id="my-plan-box" hidden></div>
     <div class="buttons">
       <button type="button" id="reset">Reset the taxes to today’s law</button>
       <button type="button" id="share">Copy link to these settings</button>

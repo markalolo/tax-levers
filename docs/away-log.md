@@ -81,3 +81,15 @@ The session that built this could not open a browser, because the preview server
 6. **Click "Copy link" once.** Our test browser blocked copying, so we saw only the backup, which shows the link to copy by hand.
 7. **Try the new sliders on a phone** (Social Security and corporate), and open a copied link there.
 8. **Done: the site is online.** Every push to `main` is now public, so Claude waits for your yes before each one.
+
+# Refinement plan work, December 30, 2026
+
+Mark asked for the work in [REFINEMENT-PLAN.md](../REFINEMENT-PLAN.md) to go on while he was away, under its own rules. Nothing here is on `main` or public.
+
+- **Branch:** `claude/jolly-hopper-zyrt01`. The session set this name, so `claude/refinement` was not used.
+- **The last commit on `main` before this began:** `83e6038`.
+- **Tests:** `npm test` passed before every commit.
+
+## Decided without Mark, for the refinement plan
+
+- **R1, names.** The plan suggested `your-plan`, but the plan box already uses that name. The block is now `whole-plan`. Seven other names had the same problem, though nothing linked to them. They now start with `my-plan-`, and `brackets-done` is `editor-done`.

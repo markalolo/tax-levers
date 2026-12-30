@@ -343,7 +343,7 @@ function update({ rebuild = false } = {}) {
   const settings = linkFor(plan());
   examples().forEach(([, p], i) => $("examples").children[i].setAttribute("aria-pressed", p.cap === rates.cap && linkFor(p) === settings));
   $("problem").hidden = true;
-  $("done").textContent = $("brackets-done").textContent = $("add-error").textContent = "";
+  $("done").textContent = $("editor-done").textContent = $("add-error").textContent = "";
   $("add-start").removeAttribute("aria-invalid");
   clearTimeout(speak);
   speak = setTimeout(() => ($("live").textContent = `${words} How sure are we? ${title}.`), 700);
@@ -428,7 +428,7 @@ function listen() {
     const gone = brackets[i];
     brackets = removeBracket(brackets, i);
     update({ rebuild: true });
-    $("brackets-done").textContent = `Removed the ${gone.rate}% bracket that started at ${dollars(gone.start)}. That income now pays ${brackets[i - 1].rate}%.`;
+    $("editor-done").textContent = `Removed the ${gone.rate}% bracket that started at ${dollars(gone.start)}. That income now pays ${brackets[i - 1].rate}%.`;
     ($("rows").querySelector(`[data-remove="${Math.min(i, brackets.length - 1)}"]`) ?? $("rate-0")).focus();
   });
   $("add").addEventListener("submit", (e) => {
@@ -443,7 +443,7 @@ function listen() {
     brackets = added;
     update({ rebuild: true });
     const i = brackets.findIndex((b) => b.start === start);
-    $("brackets-done").textContent = `Added bracket ${i + 1}, starting at ${dollars(start)}. Now set its rate.`;
+    $("editor-done").textContent = `Added bracket ${i + 1}, starting at ${dollars(start)}. Now set its rate.`;
     $(`rate-${i}`).focus();
   });
   $("all-up").addEventListener("click", () => { brackets = shiftRates(brackets, 1); update(); });
@@ -486,7 +486,7 @@ try {
   starts = law.bracketStarts.single;
   fit = fitCurves(inputs);
   deficits = Object.fromEntries(Object.entries(budget.years).map(([year, y]) => [year, y.deficit]));
-  showPlan = planBox($("plan-box"), { change: usePlan, after: "levers" });
+  showPlan = planBox($("my-plan-box"), { change: usePlan, after: "levers" });
   setPlan(todayPlan(starts));
   buildCap();
   $("years").innerHTML = Object.keys(budget.actuals.years).reverse().map((y) => `<button type="button" data-year="${y}" aria-pressed="${y === view.year}">${y}, actual</button>`).join("");

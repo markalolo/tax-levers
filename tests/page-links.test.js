@@ -2,7 +2,9 @@
 // It checks behavior only. How the pages look has to be checked in a browser.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { hashOf, open } from "./stand-in.js";
+import { isPlanLink } from "../site/link.js";
+import { isSettingsHash } from "../site/state.js";
+import { Item, hashOf, open } from "./stand-in.js";
 
 const EVERYTHING = "#v2&tax=2027-ss_13.4-corp_23-10_0-39.6_1000000&spend=premiums.freeze&fund=cap_E2.1-benefits_A1";
 
@@ -29,7 +31,7 @@ test("3 and 4 points count on the home page, with a plain warning past 2", async
     left.push(Number(/\$([\d,]+)/.exec(home.text("headline"))[1].replace(",", "")));
     assert.equal(/rough picture/.test(home.text("payroll-effect")), points > 2);
     assert.match(home.text("sure"), points > 2 ? /Past what we could check/ : /Our own number, with no current CBO estimate/);
-    assert.equal(/A rough number/.test(home.text("plan-items")), points > 2);
+    assert.equal(/A rough number/.test(home.text("my-plan-items")), points > 2);
   }
   assert.ok(left.every((v, i) => v < (left[i - 1] ?? Number(/\$([\d,]+)/.exec(plain.text("headline"))[1].replace(",", "")))));
 });
@@ -38,11 +40,11 @@ test("the cap counts on the home page, and moves between the pages both ways", a
   for (const [code, name, sure] of [["E2.1", "Remove the cap and tax all pay", /CBO’s own number/], ["E2.5", "Also tax pay above $250,000", /12 percent higher/], ["E3.1", "Raise the cap partway", /not checked/]]) {
     const ss = await open("social-security.html", `#cap=${code}`), home = await open("index.html", hashOf(ss.linkTo("index.html")));
     assert.deepEqual(home.get("cap").inputs.filter((i) => i.checked).map((i) => i.value), [code]);
-    assert.ok(home.text("cap").includes(name) && home.text("plan-items").includes(name));
+    assert.ok(home.text("cap").includes(name) && home.text("my-plan-items").includes(name));
     assert.match(home.text("headline"), /still borrowing/);
     assert.match(home.text("range"), /^No range, because CBO gives none/);
     assert.match(home.text("sure"), sure);
-    assert.doesNotMatch(home.text("plan-items") + home.text("kept"), /[Nn]ot counted|not in this balance/);
+    assert.doesNotMatch(home.text("my-plan-items") + home.text("kept"), /[Nn]ot counted|not in this balance/);
     assert.doesNotMatch(["balance", "sure", "ten", "cbo", "year-table", "homes", "cap", "cap-effect"].map((id) => home.text(id)).join(" "), /undefined|NaN|null/);
     assert.equal(home.place.hash, `#v2&fund=cap_${code}`);
     home.act("cap", "change", { value: "" });
@@ -119,6 +121,18 @@ test("a link to a section of the page does not lose the plan", async () => {
   const plain = await open("social-security.html");
   plain.goTo("#method");
   assert.equal(plain.place.hash, "#method");
+});
+
+test("no part of a page has a name that looks like a share link", async () => {
+  // A link to such a part would be read as a plan we can't open, and the visitor's plan would be lost.
+  for (const page of ["index.html", "spending.html", "social-security.html", "how-it-works.html"]) {
+    await open(page, EVERYTHING);
+    assert.ok(Item.made.size > 10, page);
+    for (const id of Item.made) assert.ok(!isSettingsHash(`#${id}`) && !isPlanLink(`#${id}`), `${page}: ${id}`);
+  }
+  const home = await open("index.html", "#plan-2027-ss_13.4"), before = home.text("headline");
+  home.goTo("#whole-plan");
+  assert.deepEqual([home.text("headline"), home.place.hash, home.get("problem").hidden], [before, "#plan-2027-ss_13.4", true]);
 });
 
 test("every old link still opens, and bad links do no harm", async () => {

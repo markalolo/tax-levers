@@ -178,7 +178,7 @@ try {
   model = prepare(data);
   before = flows(workOut(model, NONE));
   showFixedParts();
-  showPlan = planBox($("plan-box"), { change: (plan) => { usePlan(plan); changed(); }, after: "changes", open: false });
+  showPlan = planBox($("my-plan-box"), { change: (plan) => { usePlan(plan); changed(); }, after: "changes", open: false });
   update();
   $("picks").addEventListener("change", (e) => pick({ ...picks, [e.target.name]: e.target.value }, e.target.name === "rate"));
   $("picks").addEventListener("submit", (e) => e.preventDefault());

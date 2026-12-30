@@ -110,19 +110,19 @@ test("the plan box lists every choice, and Remove takes away only that one", () 
 
 const PLAN = "#v2&tax=2027-ss_13.4-corp_23&spend=premiums.freeze&fund=benefits_A1";
 const settle = () => new Promise((done) => setTimeout(done, 60));
-const press = (page, i) => page.act("plan-items", "click", { closest: () => ({ dataset: { removeChoice: String(i) } }) });
+const press = (page, i) => page.act("my-plan-items", "click", { closest: () => ({ dataset: { removeChoice: String(i) } }) });
 test("the box shows the same numbers on every page, and its buttons work there", async () => {
   const seen = new Set();
   for (const page of ["index.html", "social-security.html", "how-it-works.html"]) {
     const p = await open(page, PLAN);
     await settle();
-    assert.equal(p.get("plan-box").hidden, false, page);
-    seen.add(p.text("plan-summary"));
+    assert.equal(p.get("my-plan-box").hidden, false, page);
+    seen.add(p.text("my-plan-summary"));
     press(p, 2); // the Medicare premium
     assert.equal(p.place.hash, PLAN.replace("premiums.", ""), page);
-    assert.equal(p.get("plan-items").children.length, 4);
-    p.act("plan-over", "click", {});
-    assert.equal(p.get("plan-box").hidden, true);
+    assert.equal(p.get("my-plan-items").children.length, 4);
+    p.act("my-plan-over", "click", {});
+    assert.equal(p.get("my-plan-box").hidden, true);
     assert.ok(!p.place.hash.includes("v2"), page);
     assert.equal(Item.focused, { "index.html": "levers", "social-security.html": "changes", "how-it-works.html": "how-title" }[page]);
   }
@@ -134,11 +134,11 @@ test("the box stays hidden with nothing to show, and flags two ways to make rais
   for (const [page, hash] of [["index.html", ""], ["how-it-works.html", "#interest"], ["social-security.html", "#rate=2&benefits=A1"]]) {
     const p = await open(page, hash);
     await settle();
-    assert.equal(p.get("plan-box").hidden, true, page);
+    assert.equal(p.get("my-plan-box").hidden, true, page);
   }
   const both = await open("index.html", "#v2&spend=raises&fund=benefits_A1");
-  assert.match(both.text("plan-notes"), /two ways to make yearly raises smaller.*Only the one from the spending page is counted/);
-  assert.equal(both.get("plan-no-spending").hidden, true);
+  assert.match(both.text("my-plan-notes"), /two ways to make yearly raises smaller.*Only the one from the spending page is counted/);
+  assert.equal(both.get("my-plan-no-spending").hidden, true);
 });
 
 test("words that are no longer true are gone", () => {

@@ -63,14 +63,14 @@ test("picking works, one from each group, and the box goes back when it is untic
   choose(p, "medicaid", false);
   p.act("picks", "change", { name: "socialSecurity", value: "", type: "radio", checked: true });
   p.act("picks", "change", { name: "yearly", value: "", type: "radio", checked: true });
-  assert.deepEqual([p.text("headline"), p.place.hash, p.get("plan-box").hidden, p.get("mix").hidden], [start, "", true, true]);
+  assert.deepEqual([p.text("headline"), p.place.hash, p.get("my-plan-box").hidden, p.get("mix").hidden], [start, "", true, true]);
 });
 
 test("Remove in the plan box unticks the choice", async () => {
   const p = await open("spending.html", link(["premiums", "defensecut"]));
-  p.act("plan-items", "click", { closest: () => ({ dataset: { removeChoice: "1" } }) });
+  p.act("my-plan-items", "click", { closest: () => ({ dataset: { removeChoice: "1" } }) });
   assert.deepEqual(p.get("picks").inputs.filter((i) => i.checked).map((i) => i.value), ["", "premiums", ""]); // both round groups go back to "No change"
-  p.act("plan-over", "click", {});
+  p.act("my-plan-over", "click", {});
   assert.deepEqual([p.place.hash, Item.focused], ["", "changes"]);
 });
 
@@ -78,7 +78,7 @@ test("the home page and the spending page always give the same result", async ()
   const tax = (rest) => `#v2&tax=2027-${rest}`;
   for (const hash of ["", link(["veterans"]), link(["defenserequest"]), tax("ss_13.4-corp_23&spend=premiums.freeze"), tax("corp_22"), tax("ss_15.4&spend=medicaid"), tax("10_0-70_50000&spend=base.freeze"), tax("ss_14.4-20_0-60_100000&spend=freeze"), "#v2&fund=cap_E2.1", "#v2&spend=base&fund=cap_E3.1", tax("ss_15.4&fund=cap_E2.5"), tax("ss_16.4-corp_23-20_0-60_100000&spend=freeze&fund=cap_E2.1-benefits_A1")]) {
     const home = await open("index.html", hash), page = await open("spending.html", hash);
-    for (const id of ["headline", "later", "later-more", "plan-summary"]) assert.equal(page.text(id), home.text(id), `${id} ${hash}`);
+    for (const id of ["headline", "later", "later-more", "my-plan-summary"]) assert.equal(page.text(id), home.text(id), `${id} ${hash}`);
     if (hash) assert.equal(page.text("range"), home.text("range"), hash);
   }
 });
