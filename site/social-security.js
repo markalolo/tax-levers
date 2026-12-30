@@ -9,7 +9,7 @@ const $ = (id) => document.getElementById(id);
 const load = async (name) => (await fetch(new URL(`../data/${name}`, import.meta.url))).json();
 let data, model, before, picks = { ...NONE }, speak, showPlan;
 let others = NO_CHANGE; // the parts of the plan this page keeps but does not use, such as the brackets
-let between = null; // a tax rate from the home page that is not one of the choices here, such as 13.9
+let between = null; // a tax rate from an older link that is not one of the choices here, such as 13.9
 
 // ---- The chart ----
 
@@ -90,7 +90,7 @@ function yearTable(result) {
 
 function update() {
   const result = workOut(model, picks), today = isToday(picks) && !between;
-  const words = between ? betweenWords(between) : describe(data, picks, result), names = [...(between ? [`Tax rate: ${between}%, set on the home page`] : []), ...pickedNames(picks)];
+  const words = between ? betweenWords(between) : describe(data, picks, result), names = [...(between ? [`Tax rate: ${between}%, from an older link`] : []), ...pickedNames(picks)];
   $("headline").textContent = words.headline;
   $("result-more").textContent = words.more;
   $("result-cbo").innerHTML = words.official ? `<a href="${words.official.url}">${words.official.text}</a>` : "";

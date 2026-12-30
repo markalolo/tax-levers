@@ -6,7 +6,7 @@ import { CHECKED_PAYROLL_POINTS, TODAY_PAYROLL, borrowingLeft, planEffect, worke
 import { bracketsForStatus, householdTax, householdTaxWithBrackets } from "../engine/household.js";
 import { bar, key, showGapYears, showOverview } from "./overview.js";
 import {
-  LEVERS, MAX_BRACKETS, MAX_START, WARN_ABOVE, addBracket, changedLevers, confidence, findCboMatch, isSettingsHash, moveStart,
+  LEVERS, MAX_BRACKETS, MAX_START, PAYROLL_RATES, WARN_ABOVE, addBracket, changedLevers, confidence, findCboMatch, isSettingsHash, moveStart, nearestPayrollRate,
   pastInterestCheck, payrollPoints, planFromHash, planLevel, planToHash, rateAt, readDollars, readLever, removeBracket, setRate, shiftRates, startLimits,
   todayBrackets, todayPlan, withChanges,
 } from "./state.js";
@@ -109,11 +109,13 @@ function showSliders(effect) {
     const { today, max } = LEVERS[name], rate = rates[name], up = Math.round((rate - today) * 10) / 10, slider = $(id);
     slider.min = today;
     slider.max = max;
+    // A rate between whole points, from an older link, still shows where it is.
+    if (id === "payroll") slider.step = PAYROLL_RATES.includes(rate) ? 1 : 0.1;
     slider.value = rate;
     slider.style.setProperty("--to", `${((rate - today) / (max - today)) * 100}%`);
     slider.setAttribute("aria-valuetext", `${rate} percent`);
     $(`${id}-exact`).value = rate;
-    $(`${id}-was`).textContent = `Today’s rate: ${today}%. ${up ? `Yours is ${points(up)} higher.` : `You can raise it to ${max}%.`}`;
+    $(`${id}-was`).textContent = `Today’s rate: ${today}%. ${up ? `Yours is ${points(up)} higher.` : `You can raise it to ${max}%${id === "payroll" ? ", in whole points" : ""}.`}`;
     showLeverError(id, "");
     const r = effect[id].byYear[YEAR];
     $(`${id}-effect`).innerHTML = !up ? "" : id === "payroll"
@@ -450,10 +452,14 @@ function listen() {
   $("all-up").addEventListener("click", () => { brackets = shiftRates(brackets, 1); update(); });
   $("all-down").addEventListener("click", () => { brackets = shiftRates(brackets, -1); update(); });
   for (const [id, name] of Object.entries(SLIDERS)) {
-    $(id).addEventListener("input", (e) => { setRateOf(name, readLever(name, Number(e.target.value)) ?? rates[name]); });
+    $(id).addEventListener("input", (e) => { 
+      const rate = readLever(name, Number(e.target.value)) ?? rates[name];
+      setRateOf(name, id === "payroll" ? nearestPayrollRate(rate) : rate);
+     });
     $(`${id}-exact`).addEventListener("change", (e) => {
       const text = e.target.value.replace("%", "").trim(), rate = readLever(name, text === "" ? NaN : Number(text));
       if (rate === null) return showLeverError(id, `Type a rate from ${LEVERS[name].today} to ${LEVERS[name].max}.`);
+      if (id === "payroll" && !PAYROLL_RATES.includes(rate)) return showLeverError(id, `Type ${PAYROLL_RATES.slice(0, -1).join(", ")}, or ${PAYROLL_RATES.at(-1)}.`);
       setRateOf(name, rate);
     });
   }

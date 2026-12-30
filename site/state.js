@@ -94,6 +94,10 @@ export function readLever(name, rate) {
   const { today, max } = LEVERS[name];
   return Number.isFinite(rate) && tenth(rate) >= today && tenth(rate) <= max ? tenth(rate) : null;
 }
+// The Social Security rate moves in whole points, the rates the Social Security page has dates for.
+// Older links can hold a rate in between. This gives the nearest whole one.
+export const PAYROLL_RATES = Array.from({ length: MAX_PAYROLL_POINTS + 1 }, (_, i) => tenth(TODAY_PAYROLL + i));
+export const nearestPayrollRate = (rate) => PAYROLL_RATES[Math.max(0, Math.min(MAX_PAYROLL_POINTS, Math.round(tenth(rate - TODAY_PAYROLL))))];
 export const payrollPoints = (plan) => tenth(plan.payrollRate - TODAY_PAYROLL);
 
 // Which levers differ from today's law.

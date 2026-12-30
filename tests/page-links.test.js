@@ -84,6 +84,18 @@ test("a rate between the choices shows no date, and keeps through other picks", 
   assert.deepEqual([ss.get("numbers").hidden, ss.place.hash], [false, "#cap=E2.1"]);
 });
 
+test("the home page takes whole points, and an older link in tenths still opens", async () => {
+  const home = await open("index.html", "#plan-2027-ss_13.9"), slide = (value) => home.act("payroll", "input", { value });
+  assert.deepEqual([home.get("payroll-exact").value, home.get("payroll").value, home.get("payroll").step, home.place.hash], [13.9, 13.9, 0.1, "#plan-2027-ss_13.9"]);
+  slide("14"); // one key press to the right
+  assert.deepEqual([home.get("payroll-exact").value, home.get("payroll").step, home.place.hash], [14.4, 1, "#plan-2027-ss_14.4"]);
+  home.act("payroll-exact", "change", { value: "13.8", setAttribute() {} });
+  assert.match(home.text("payroll-error"), /^Type 12\.4, 13\.4, 14\.4, 15\.4, or 16\.4\.$/);
+  assert.equal(home.place.hash, "#plan-2027-ss_14.4");
+  home.act("payroll-exact", "change", { value: "15.4%" });
+  assert.equal(home.place.hash, "#plan-2027-ss_15.4");
+});
+
 test("each page keeps the parts it does not own", async () => {
   const home = await open("index.html", EVERYTHING);
   assert.match(home.text("kept"), /^Your benefit choice.*not in this balance/);

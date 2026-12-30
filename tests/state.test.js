@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   MAX_BRACKETS, MAX_START, addBracket, confidence, findCboMatch, fromHash, isSettingsHash, isToday, moveStart, rateAt,
-  changedLevers, payrollPoints, planFromHash, planLevel, planToHash, readLever, todayPlan,
+  PAYROLL_RATES, changedLevers, nearestPayrollRate, payrollPoints, planFromHash, planLevel, planToHash, readLever, todayPlan,
   readDollars, removeBracket, setRate, shiftRates, startLimits, toHash, todayBrackets, withChanges,
 } from "../site/state.js";
 
@@ -151,6 +151,11 @@ test("typed rates stay inside the limits, in tenths", () => {
   assert.equal(payrollPoints(plan({ payrollRate: 14.4 })), 2);
   assert.equal(payrollPoints(plan({ payrollRate: 12.7 })), 0.3);
   assert.equal(payrollPoints(plan({ payrollRate: 16.4 })), 4);
+});
+
+test("the Social Security rate moves in whole points, the ones the Social Security page has", () => {
+  assert.deepEqual(PAYROLL_RATES, [12.4, 13.4, 14.4, 15.4, 16.4]);
+  assert.deepEqual([12.4, 12.8, 13.8, 13.9, 14, 16.4, 20].map(nearestPayrollRate), [12.4, 12.4, 13.4, 14.4, 14.4, 16.4, 16.4]);
 });
 
 test("how sure are we, with every lever", () => {

@@ -61,10 +61,10 @@ export function workOut(model, picks) {
 
 // ---- The words ----
 
-// For a tax rate set on the home page that is not one of the choices here. The checks on our dates did not cover it.
+// For a tax rate from an older link that is not one of the choices here. The checks on our dates did not cover it.
 export const betweenWords = (rate) => ({
   headline: `Tax rate: ${rate}%. We have no date for this rate`,
-  more: "You set this rate on the home page. We checked our dates only for the rates listed here. Pick one of them, or no change, to see a date.",
+  more: "It came from an older link. Rates now move in whole points, and we checked our dates only for the rates listed here. Pick one of them, or no change, to see a date.",
   official: null, notes: [],
 });
 

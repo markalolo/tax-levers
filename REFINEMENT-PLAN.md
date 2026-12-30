@@ -118,7 +118,7 @@ Status lives in this table only. Use: Not started, In progress, Waiting for Mark
 | R3 | Two interest numbers on the home page | B | None needed | Done |
 | R4 | One rule for billions and trillions | B | D2, settled | Done |
 | R5 | One name for each thing | B | D3, settled | Done |
-| R6 | Social Security rate steps match on both pages | B | D4, settled | Not started |
+| R6 | Social Security rate steps match on both pages | B | D4, settled | Done |
 | R7 | "Your plan so far" in one place | B | None needed | Not started |
 | R8 | Two benefit choices that look alike | B | None needed | Not started |
 | R9 | The Social Security page skips its own start | B | None needed | Not started |
