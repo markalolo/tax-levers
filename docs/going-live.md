@@ -1,8 +1,10 @@
 # Putting the site online
 
-**Where this stands:** online since December 29, 2026, at https://tax-levers.mark-db1.workers.dev. Mark deployed it from commit `b4ea915`.
+**Where this stands:** online at https://thefederalgap.org. The first address, https://tax-levers.mark-db1.workers.dev, still works too. Mark first deployed the site on December 29, 2026, from commit `b4ea915`.
 
-**What we checked on the live site:** the deploy log listed our 32 files and no others. We asked the site for every file in the repo, plus several private ones such as `.git/config`. Only those 32 came back. The main address opens the home page, both pages load with no errors at phone width, and a shared link opened with the right settings. The tool version was 4.177.0, the one we had read. **Not checked:** a real phone, a screen reader, or "Copy link."
+**What we checked on thefederalgap.org, December 30, 2026:** the plain address goes to the home page, all 17 pages open, and `PLAN.md`, `CLAUDE.md`, `docs/away-log.md`, `.git/config`, `data/build_data.py`, and `wrangler.jsonc` do not. **Not checked:** the address with `www` in front.
+
+**What we checked on the first address, December 29, 2026:** the deploy log listed our 32 files and no others. We asked the site for every file in the repo, plus several private ones such as `.git/config`. Only those 32 came back. The main address opens the home page, both pages load with no errors at phone width, and a shared link opened with the right settings. The tool version was 4.177.0, the one we had read. **Not checked:** a real phone, a screen reader, or "Copy link."
 
 The steps below are kept in case it has to be done again.
 
@@ -53,10 +55,40 @@ Cloudflare may have changed its screens since we read its instructions on Decemb
 
 **Then turn off previews.** Open the project, then **Settings**, **Build**, **Branch control**. Uncheck **Enable Preview Builds** if it is checked.
 
+## Attach a custom domain
+
+This is already done for thefederalgap.org. The steps are here in case it has to be done again. They come from Cloudflare's instructions, read December 30, 2026. We did not watch it being done.
+
+**First, the domain must be in the same Cloudflare account as the site.**
+
+- **Bought from Cloudflare:** nothing to do. Go to the next part.
+- **Bought somewhere else:**
+  1. In Cloudflare, go to **Domains** and select **Onboard a domain**. Type `thefederalgap.org`, select **Continue**, and choose a plan.
+  2. Review the DNS records it finds. If the domain is used for email, make sure the email records are there.
+  3. Cloudflare shows two nameserver names. Keep that page open.
+  4. Sign in where you bought the domain. **If DNSSEC is on, turn it off first.** Changing nameservers while it is on can make the domain stop working.
+  5. Remove the old nameservers and add Cloudflare's two. Copy them exactly.
+  6. Wait until Cloudflare shows the domain as **Active**. This can take up to 24 hours.
+
+**Then attach it to the site.**
+
+1. Go to **Workers & Pages** and select `tax-levers`.
+2. Go to **Settings**, **Domains & Routes**, **Add**, **Custom Domain**.
+3. Type `thefederalgap.org` and select **Add Custom Domain**. Cloudflare makes the DNS record and the security certificate for you.
+4. Open https://thefederalgap.org. You should see the home page. Then do the private files check above on this address too.
+
+**If Cloudflare refuses the domain,** look in its DNS records for a CNAME record with the same name. A custom domain can't be added while one is there. Ask before deleting it.
+
+**The `www` address is separate.** `www.thefederalgap.org` works only if it is added too. Cloudflare allows more than one custom domain, or a redirect from `www` to the main address.
+
+**After the next push, open both addresses.** The domain is not named in `wrangler.jsonc`. Cloudflare's instructions say a deploy can replace address settings made in the dashboard, and they don't say what happens when that file names none. If thefederalgap.org stops working after a push, attach it again with the steps above and tell Claude.
+
+**Keep the project's name `tax-levers`.** The name visitors see is on the pages. The project's name has to match `wrangler.jsonc`.
+
 ## Undo it
 
 - **Go back to an earlier version:** open the project, then **Deployments**. Select the three dots beside the older version, then **Rollback**. The next push to `main` replaces it again.
-- **Take the site down:** open the project, then **Settings**, **Domains & Routes**. Select **Disable** beside the `workers.dev` address. **Also disconnect GitHub, or the next push turns the address back on:** **Settings**, **Builds**, **Disconnect**.
+- **Take the site down:** open the project, then **Settings**, **Domains & Routes**. Select **Disable** beside the `workers.dev` address, and remove `thefederalgap.org` from the same list. Both addresses show the site until you do. **Also disconnect GitHub, or the next push turns the address back on:** **Settings**, **Builds**, **Disconnect**.
 - **Remove Cloudflare's access to the repo:** on GitHub, open your settings, then **Applications**, and find **Cloudflare Workers & Pages**.
 
 ## If the build fails
@@ -86,4 +118,5 @@ Read December 29, 2026:
 - [Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), [build settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), and [branches](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/)
 - [Static files and the publish list](https://developers.cloudflare.com/workers/static-assets/binding/), [redirects](https://developers.cloudflare.com/workers/static-assets/redirects/), and [page addresses](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/)
 - [Rollbacks](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/rollbacks/) and [the workers.dev address](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)
+- Read December 30, 2026: [custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/), [adding a domain to Cloudflare](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/), and [what a deploy replaces](https://developers.cloudflare.com/workers/wrangler/configuration/)
 - [Source of the deploy tool](https://github.com/cloudflare/workers-sdk/tree/d60b13aa4ecf7a240ec745423cbc956915d152ed), the version we read

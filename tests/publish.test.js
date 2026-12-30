@@ -63,7 +63,10 @@ test("every page has a tab icon and words for a link preview, and nothing from a
     assert.ok(title && words, path);
     assert.deepEqual([of(/og:title" content="(.*?)">/), of(/og:description" content="(.*?)">/)], [title, words], path);
     assert.equal(of(/<link rel="icon" href="(.*?)"/), path.includes("/research/") ? "../icon.svg" : "icon.svg", path);
-    assert.doesNotMatch(head, /https?:/, path);
+    // The page's own address, as Cloudflare serves it: no ".html", and a folder for index pages.
+    const own = `https://thefederalgap.org/${path.replace(/(index)?\.html$/, "")}`;
+    assert.deepEqual([of(/og:url" content="(.*?)">/), of(/<link rel="canonical" href="(.*?)">/)], [own, own], path);
+    assert.doesNotMatch(head.replaceAll(`"${own}"`, ""), /https?:/, path);
   }
   assert.doesNotMatch(read("site/icon.svg").replace("http://www.w3.org/2000/svg", ""), /https?:|<script|href/);
 });

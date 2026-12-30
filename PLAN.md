@@ -1,6 +1,6 @@
 # Tax Policy Simulator: Build Plan
 
-Working name: `tax-levers`. Rename any time.
+The site's name is **The Federal Gap**, and its address is https://thefederalgap.org. Mark chose both on December 30, 2026. `tax-levers` was the working name. The GitHub repo and the Cloudflare Worker keep it.
 
 ## Goal
 
@@ -223,7 +223,9 @@ Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a refere
 2. Use the free Cloudflare address first. Buy a domain only if the site earns one.
 3. Each approved change goes live automatically.
 
-**Online since December 29, 2026, at https://tax-levers.mark-db1.workers.dev.** Mark deployed it. Not tried on a real phone yet, and the address has not been shared. Every push to `main` now goes public, so show Mark the result and wait for a yes before each push. The settings are in `wrangler.jsonc`, `_redirects`, and `.assetsignore`, which lists every file that becomes public. When a page starts loading a new file, add it there. `npm test` fails if the list and the pages don't match. Mark's steps are in docs/going-live.md.
+**Online at https://thefederalgap.org.** It first went online on December 29, 2026, at https://tax-levers.mark-db1.workers.dev, and that address still works. Mark deployed it. The address has not been shared. Every push to `main` now goes public, so show Mark the result and wait for a yes before each push. The settings are in `wrangler.jsonc`, `_redirects`, and `.assetsignore`, which lists every file that becomes public. When a page starts loading a new file, add it there. `npm test` fails if the list and the pages don't match. Mark's steps are in docs/going-live.md.
+
+**Renamed December 30, 2026.** Mark changed the site's name from "Tax levers" to "The Federal Gap" and gave it the address thefederalgap.org. Every page has the new name at the top, in its title, and in its link preview. Research pages say "The Federal Gap research." Each page also names its thefederalgap.org address as its main one, so search engines know which address to list. A test checks that. **Do not rename the Worker or the repo.** "tax-levers" stays in `wrangler.jsonc`, and a build fails if it does not match Cloudflare. The tab icon and `assets/budget-page-mockup.html` did not change. The steps for the domain are in docs/going-live.md.
 
 ## Next: a page about balancing Social Security by itself
 
