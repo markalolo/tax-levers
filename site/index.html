@@ -113,8 +113,11 @@
 
   <div class="sure" role="group" aria-labelledby="sure-title">
     <h3 id="sure-title">How sure are we?</h3>
-    <div id="sure"></div>
-    <p class="note"><a href="how-it-works.html#tests">How we tested this</a></p>
+    <p id="verdict"></p>
+    <details id="sure-more" hidden><summary>Details</summary>
+      <div id="sure"></div>
+      <p class="note"><a href="how-it-works.html#tests">How we tested this</a></p>
+    </details>
   </div>
 
   <h3 id="examples-title">Try an example</h3>
@@ -155,9 +158,9 @@
       <p class="small" id="payroll-was"></p>
       <p class="error" id="payroll-error" role="alert"></p>
       <p id="payroll-effect"></p>
-      <details><summary>How far to trust this number</summary>
+      <details id="payroll-trust"><summary>How far to trust this number</summary>
         <p>CBO has no current estimate for raising this rate, so the number is ours. We tested our math on CBO’s 2018 and 2020 estimates for 1 and 2 points. Our first try came out 3.6 to 7.1 percent too high. Then we improved the math, knowing CBO’s answers. The second try came within 2.4 percent, which is weaker proof than a first try.</p>
-        <p>CBO’s estimates stop at 2 points. The slider goes to 4. Past 2, our number goes beyond what we could check, so treat it as a rough picture. <a href="how-it-works.html#payroll">How we got this: the Social Security rate</a></p>
+        <p>CBO’s estimates stop at 2 points. The slider goes to 4. Past 2, our number goes beyond what we could check, so treat it as a rough picture. The real result could fall outside our range. <a href="how-it-works.html#payroll">How we got this: the Social Security rate</a></p>
       </details>
     </section>
 
@@ -167,9 +170,14 @@
       <div id="cap" class="picks" role="radiogroup" aria-labelledby="cap-title" aria-describedby="cap-about"></div>
       <p class="small">The amounts beside each choice are at today’s Social Security rate, before interest.</p>
       <p id="cap-effect"></p>
-      <details><summary>How far to trust these numbers</summary>
-        <p>Removing the cap is CBO’s own estimate. We scale the other two from it, using yearly tables from Social Security’s actuaries. We checked “Also tax pay above $250,000” against an older CBO estimate, and ours is 12 percent higher. We found nothing to check “Raise the cap partway” against. CBO gives no range, so we have none to show.</p>
-        <p>The cap amount is added to your other changes. If you raise the Social Security rate too, the newly taxed pay owes the higher rate, and we add that. We found no published budget estimate that tests that mix. <a href="how-it-works.html#cap">How we got this: the Social Security cap</a></p>
+      <details id="cap-trust"><summary>How far to trust these numbers</summary>
+        <p>CBO gives no range for the cap, so we have none to show.</p>
+        <ul class="bullets">
+          <li><b>Remove the cap.</b> This is CBO’s own estimate for taxing all pay, with no added benefits.</li>
+          <li><b>Also tax pay above $250,000.</b> We scale CBO’s estimate for removing the cap, using yearly tables from Social Security’s actuaries. We compared it once with CBO’s 2024 estimate for this change. Over 2028 to 2034, ours is 12 percent higher. The two rest on different projections, so this is a rough check.</li>
+          <li><b>Raise the cap partway.</b> We scale it the same way. We found no CBO estimate for a cap that rises in steps, so we could not check it. We take off the cost of added benefits, probably a little too much.</li>
+        </ul>
+        <p>The cap amount is added to your other changes. CBO estimated the cap at today’s Social Security rate. If you raise the rate too, the newly taxed pay owes the added points, and we add that. We found no published budget estimate that tests that mix. <a href="how-it-works.html#cap">How we got this: the Social Security cap</a></p>
       </details>
     </section>
 
@@ -182,7 +190,7 @@
       <p class="small" id="corporate-was"></p>
       <p class="error" id="corporate-error" role="alert"></p>
       <p id="corporate-effect"></p>
-      <details><summary>How far to trust this number</summary>
+      <details id="corporate-trust"><summary>How far to trust this number</summary>
         <p>At 23% this is CBO’s own number. Between 21% and 23% we scale it, so 22% gives half. The scaling has not passed a test of our own. CBO gives no range, so we have none to show.</p>
         <p>It is added to your other changes. It is not calculated together with them. The slider covers only what CBO’s estimate covers. <a href="how-it-works.html#corporate">How we got this: the corporate rate</a></p>
       </details>

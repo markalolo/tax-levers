@@ -2,8 +2,9 @@
 // It checks behavior only. How the pages look has to be checked in a browser.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { isPlanLink } from "../site/link.js";
-import { isSettingsHash } from "../site/state.js";
+import { isSettingsHash, todayBrackets } from "../site/state.js";
 import { Item, hashOf, open } from "./stand-in.js";
 
 const EVERYTHING = "#v2&tax=2027-ss_13.4-corp_23-10_0-39.6_1000000&spend=premiums.freeze&fund=cap_E2.1-benefits_A1";
@@ -30,7 +31,7 @@ test("3 and 4 points count on the home page, with a plain warning past 2", async
     assert.equal(home.text("kept"), "");
     left.push(Number(/\$([\d.]+) trillion/.exec(home.text("headline"))[1]));
     assert.equal(/rough picture/.test(home.text("payroll-effect")), points > 2);
-    assert.match(home.text("sure"), points > 2 ? /Past what we could check/ : /Our own number, with no current CBO estimate/);
+    assert.match(home.text("verdict"), points > 2 ? /Past what we could check/ : /Our own number, with no current CBO estimate/);
     assert.equal(/A rough number/.test(home.text("my-plan-items")), points > 2);
   }
   assert.ok(left.every((v, i) => v < (left[i - 1] ?? Number(/\$([\d.]+) trillion/.exec(plain.text("headline"))[1]))));
@@ -43,7 +44,7 @@ test("the cap counts on the home page, and moves between the pages both ways", a
     assert.ok(home.text("cap").includes(name) && home.text("my-plan-items").includes(name));
     assert.match(home.text("headline"), /still borrowing/);
     assert.match(home.text("range"), /^No range, because CBO gives none/);
-    assert.match(home.text("sure"), sure);
+    assert.match(home.text("verdict"), sure);
     assert.doesNotMatch(home.text("my-plan-items") + home.text("kept"), /[Nn]ot counted|not in this balance/);
     assert.doesNotMatch(["balance", "sure", "ten", "cbo", "year-table", "homes", "cap", "cap-effect"].map((id) => home.text(id)).join(" "), /undefined|NaN|null/);
     assert.equal(home.place.hash, `#v2&fund=cap_${code}`);
@@ -156,6 +157,25 @@ test("a menu link opens a page at the top, and a copied link opens on the choice
   // Short links from this page alone still open on the choices.
   assert.equal((await open("social-security.html", "#rate=2")).scrolledTo, "changes");
   assert.equal((await open("index.html", "#plan-2027-ss_13.4")).scrolledTo, "levers");
+});
+
+test("one line says how sure we are, and the rest is one step away", async () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  const seven = todayBrackets(JSON.parse(read("data/households-2027.json")).bracketStarts.single).map((b) => `${b.rate}_${b.start}`).join("-");
+  const verdict = async (hash) => { const p = await open("index.html", hash); return [p.text("verdict"), p.get("sure-more").hidden]; };
+  assert.deepEqual(await verdict(""), ["Nothing to check yet. This line will say what our number has been checked against.", true]);
+  // With no official estimate, the line that is always shown says so.
+  for (const [hash, words] of [
+    ["#plan-2027-ss_13.4", /no current CBO estimate/], ["#plan-2027-ss_16.4", /CBO has no current estimate .* rough picture/], ["#plan-2027-corp_22", /no official estimate for this exact rate/],
+    ["#v2&fund=cap_E3.1", /no official estimate for this change/], ["#v2&tax=2027-ss_13.4&fund=cap_E2.1", /no official estimate for these changes made together/], ["#v2&spend=freeze.medicaid", /no official estimate for these changes made together/],
+    [`#brackets-2027-${seven.replace("22_", "30_")}`, /no official estimate for this change, so treat it as a rough picture/], ["#brackets-2027-22_0", /no official estimate for this change/],
+    [`#brackets-2027-${seven}-39.6_1500000`, /no official estimate for this change\. Warning: our number runs high/],
+  ]) { const [text, hidden] = await verdict(hash); assert.match(text, words, hash); assert.equal(hidden, false); }
+  // Each link to a part that opens has one, and the cautions kept there are all on the page.
+  const html = read("site/index.html"), app = read("site/app.js");
+  for (const [, id] of (html + app).matchAll(/href="#([a-z]+-(?:trust|more))"/g)) assert.ok(html.includes(`<details id="${id}"`), id);
+  for (const id of ["payroll", "cap", "corporate"]) assert.ok(html.includes(`<details id="${id}-trust"`));
+  for (const words of ["3.6 to 7.1 percent too high", "weaker proof than a first try", "goes beyond what we could check", "could fall outside our range", "with no added benefits", "so this is a rough check", "so we could not check it", "probably a little too much", "no published budget estimate that tests that mix", "has not passed a test of our own", "not calculated together with them", "today’s Social Security rate"]) assert.ok(html.includes(words), words);
 });
 
 test("no part of a page has a name that looks like a share link", async () => {

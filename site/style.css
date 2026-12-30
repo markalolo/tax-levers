@@ -82,9 +82,8 @@ main > section + section { border-top: 1px solid var(--rule); }
 .later { max-width: none; margin-bottom: 16px; }
 .sure { border: 1px solid var(--soft); border-radius: 6px; padding: 14px 18px 4px; margin: 20px 0; }
 .sure h3 { margin-top: 0; }
-#levers :is(h3, #whole-plan) { scroll-margin-top: 145px; }
+#levers :is(h3, details, #whole-plan) { scroll-margin-top: 145px; }
 .sure p { max-width: 80ch; }
-.level { font-size: 19px; }
 .plan { border: 1px solid var(--soft); border-radius: 6px; padding: 14px 18px 4px; margin: 16px 0; }
 .plan p { margin-bottom: 4px; }
 .plan summary { padding-block: 8px; }

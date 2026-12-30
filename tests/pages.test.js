@@ -44,7 +44,7 @@ test("what the pages say about the Social Security tests is true", () => {
   const first = misses({ selfEmployment: false, healthResponse: 0 }), second = misses({});
   assert.equal(`${Math.min(...first).toFixed(1)} to ${Math.max(...first).toFixed(1)}`, "3.6 to 7.1");
   assert.equal(Math.max(...second.map(Math.abs)).toFixed(1), "2.4");
-  for (const page of [home, app, how]) assert.ok(page.includes("3.6 to 7.1 percent") && page.includes("within 2.4 percent"));
+  for (const page of [home, how]) assert.ok(page.includes("3.6 to 7.1 percent") && page.includes("within 2.4 percent"));
 });
 
 test("the numbers in the corporate and cap sections match the data", () => {
@@ -63,7 +63,7 @@ test("what the pages say about the cap check is true", () => {
   const sum = (row) => [2028, 2029, 2030, 2031, 2032, 2033, 2034].reduce((t, y) => t + row[y], 0), miss = (sum(ours) / sum(theirs) - 1) * 100;
   assert.equal(miss.toFixed(1), "12.0");
   assert.ok(how.includes("came out 12.0 percent higher, so it is close, not a pass"));
-  for (const page of [home, app]) assert.ok(page.includes("ours is 12 percent higher"));
+  assert.ok(home.includes("ours is 12 percent higher") && app.includes("Ours is 12 percent higher"));
   assert.equal(Math.round(100 / 12.4), 8); // "about 8 percent" for 1 point
   assert.ok(how.includes("or about 8 percent"));
 });

@@ -46,7 +46,7 @@ test("with only spending, the home page shows CBO's numbers plus interest, and n
     assert.match(home.text("later"), /^2036: (still )?borrowing about .* Today’s law: \$3\.12 trillion\.$/);
     assert.ok(home.text("balance").includes(name));
     assert.doesNotMatch(home.text("balance") + home.text("later-more") + home.text("ten"), /undefined|NaN|\(range/);
-    assert.match(home.text("sure"), /CBO’s own numbers/);
+    assert.match(home.text("verdict"), /^CBO’s own numbers\. CBO gives no range/);
     assert.equal(home.place.hash, `#v2&spend=${id}`);
   }
 });
@@ -79,7 +79,7 @@ test("a range with spending says it covers taxes only", async () => {
   assert.match(both.text("sure"), /The range is partial\. .*leaves out the corporate rate and spending changes, because CBO gives no range for those\./);
   for (const hash of ["", "#plan-2027-ss_13.4", "#plan-2027-corp_23"]) assert.doesNotMatch((await open("index.html", hash)).text("sure"), /range is partial/, hash);
   assert.match((await open("index.html", "#v2&tax=2027-corp_23&spend=premiums")).text("range"), /^No range/);
-  assert.match(both.text("ten"), /ranges for the totals cover taxes only/);
+  assert.match(both.text("ten"), /ranges for the totals are partial\. What they leave out/);
 });
 
 test("totals read in trillions from $1,000 billion up, and no amount in the results is written two ways", async () => {

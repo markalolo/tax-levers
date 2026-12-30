@@ -126,7 +126,7 @@ Status lives in this table only. Use: Not started, In progress, Waiting for Mark
 | R11 | Less text before the first number | C | None needed | Done |
 | R12 | Show how much of the gap is closed | C | D5, settled | Done |
 | R13 | A slimmer result box | C | D5, settled | Done |
-| R14 | One verdict in "How sure are we?" | C | D6, settled | Not started |
+| R14 | One verdict in "How sure are we?" | C | D6, settled | Done |
 | R15 | Name brackets by income | C | None needed | Not started |
 | R16 | Fewer examples, and one that reaches balance | C | D7, settled | Not started |
 | R17 | Keep the households in view | C | None needed | Not started |
