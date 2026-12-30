@@ -222,6 +222,8 @@ summary { cursor: pointer; padding: 10px 0; }
 .picks details ul { margin-top: 0; }
 .picks label + .note { margin: 6px 12px 12px; }
 .picks small { display: block; font-size: 14px; opacity: .85; }
+/* Marks a spending choice that raises borrowing. */
+.tag { display: inline-block; padding: 0 8px; border: 1px solid; border-radius: 4px; font-weight: 600; }
 .result a { color: inherit; }
 #answer h2 { margin-top: 24px; }
 /* On one column, the charts sit below all the choices. */

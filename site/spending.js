@@ -4,7 +4,7 @@ import { NOW, laterNote, loadBudget, resultWords } from "./balance.js";
 import { wholeBillions } from "./format.js";
 import { NO_CHANGE, SPENDING, carryPlan, droppedWords, isPlanLink, readLink, writeLink } from "./link.js";
 import { planBox, steady } from "./plan-box.js";
-import { GROUP_NOTES, WORDS, amountWords, labelWords, mixNotes, moreWords } from "./spending-words.js";
+import { GROUP_NOTES, WORDS, amountWords, amountIn, labelWords, mixNotes, moreWords } from "./spending-words.js";
 
 const $ = (id) => document.getElementById(id);
 let budget, showPlan, speak, plan = NO_CHANGE; // the whole plan, with the parts from the other pages
@@ -19,7 +19,7 @@ function buildPicks() {
       ${kind === "radio" ? `<label><input type="radio" name="${g.id}" value="" checked> <span>No change</span></label>` : ""}
       ${mine.map((c) => {
         const label = labelWords(c);
-        return `<label><input type="${kind}" name="${g.id}" value="${c.id}"> <span>${c.name}<small>${amountWords(c)}</small><small>Who it affects: ${WORDS[c.id].who}</small>${label ? `<small><b>${label}</b></small>` : ""}</span></label>${WORDS[c.id].counts ? `<p class="note">${WORDS[c.id].counts}</p>` : ""}
+        return `<label><input type="${kind}" name="${g.id}" value="${c.id}"> <span>${c.name}<small>${amountIn(c, NOW) > 0 ? '<span class="tag">More borrowing</span> ' : ""}${amountWords(c)}</small><small>Who it affects: ${WORDS[c.id].who}</small>${label ? `<small><b>${label}</b></small>` : ""}</span></label>${WORDS[c.id].counts ? `<p class="note">${WORDS[c.id].counts}</p>` : ""}
         <details><summary>More<span class="hidden"> about: ${c.name}</span></summary><ul class="bullets">${moreWords(c).map((m) => `<li>${m}</li>`).join("")}</ul></details>`;
       }).join("")}</fieldset>`;
   }).join("");

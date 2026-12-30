@@ -129,3 +129,4 @@ Mark asked for the work in [REFINEMENT-PLAN.md](../REFINEMENT-PLAN.md) to go on 
 - **R10, measured again after R18.** At first, on a 390 by 844 pixel screen, the first rate was about 2,770 pixels below the top of the section, or more than three screens. It is now about 1,310, or a little over one and a half. To get there, "How sure are we?" and "Your plan and link" show only after something has changed, the definition of taxable income is in a part that opens, and the example buttons sit two to a row on a phone. With a plan already set, the plan box and "How sure are we?" make it longer again.
 - **R15, moved.** The worked example of taxable income is in that part, "What is taxable income?"
 - **R19, the short version.** Seven short sentences in two paragraphs, all from what the page already says.
+- **R20, the mark.** The two spending choices that raise borrowing have a small outlined tag, "More borrowing," before the amount. The other seven have no tag.
