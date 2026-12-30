@@ -112,6 +112,13 @@ export function planLevel(plan, starts, cboRows) {
   return confidence(plan.brackets, starts, cboRows).level;
 }
 
+// The largest changes we compared with CBO's own interest math, in billions of dollars. See "How this works".
+// saved and added are interest over 10 years. inOneYear is less borrowing before interest. A test checks these.
+export const INTEREST_CHECKED = { saved: 1590, added: 203, inOneYear: 900 };
+// less: how much less is borrowed each year before interest. interest: what it saves over 10 years.
+export const pastInterestCheck = (less, interest) =>
+  interest > INTEREST_CHECKED.saved || interest < -INTEREST_CHECKED.added || Math.max(...less) > INTEREST_CHECKED.inOneYear;
+
 // ---- Share links ----
 
 // Link format: #brackets-2027-10_0-12_12800-39.6_1000000

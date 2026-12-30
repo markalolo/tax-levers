@@ -104,4 +104,4 @@ Added revenue from a 1 point Social Security increase, 2027 to 2036, in billions
 
 # Spending changes, added December 29, 2026
 
-Spending changes from [data/spending.json](../data/spending.json) are added to the plan the way the corporate rate is: CBO's own numbers, with no range, not calculated together with the rest. Interest runs once, on taxes and spending together. The rules for what can be added are in part 3 of [spending.md](spending.md). With no spending change, nothing on this page changes.
+Spending changes from [data/spending.json](../data/spending.json) are added to the plan the way the corporate rate is: CBO's own numbers, with no range, not calculated together with the rest. Interest runs once, on taxes and spending together. The rules for what can be added are in part 3 of [spending.md](spending.md). With no spending change, nothing on this page changes. The home page counts them since step 4 of that plan.

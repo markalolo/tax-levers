@@ -2,11 +2,12 @@
 import { TODAY_PAYROLL } from "../engine/plan.js";
 import { exact } from "./format.js";
 import { NO_CHANGE, carryPlan, droppedWords, isPlanLink, readLink, writeLink } from "./link.js";
+import { planBox } from "./plan-box.js";
 import { GROUPS, NONE, betweenWords, describe, gapText, isPlanHash, isToday, pickedNames, planLink, prepare, readPlan, workOut } from "./social-security-words.js";
 
 const $ = (id) => document.getElementById(id);
 const load = async (name) => (await fetch(new URL(`../data/${name}`, import.meta.url))).json();
-let data, model, before, picks = { ...NONE }, speak;
+let data, model, before, picks = { ...NONE }, speak, showPlan;
 let others = NO_CHANGE; // the parts of the plan this page keeps but does not use, such as the brackets
 let between = null; // a tax rate from the home page that is not one of the choices here, such as 13.9
 
@@ -103,6 +104,8 @@ function update() {
   for (const input of $("picks").querySelectorAll("input")) input.checked = input.value === picks[input.name] && !(between && input.name === "rate");
   $("reset").disabled = today;
   $("done").textContent = "";
+  // The box shows only when there are choices from another page. This page already lists its own.
+  showPlan(between || writeLink(others) ? wholePlan() : null);
   carryPlan(wholePlan());
   return words;
 }
@@ -115,6 +118,9 @@ function showNumbers(words, result, today) {
 function pick(next, setsRate) {
   picks = next;
   if (setsRate) between = null;
+  changed();
+}
+function changed() {
   const words = update();
   $("problem").hidden = true;
   clearTimeout(speak);
@@ -147,13 +153,18 @@ function openLink() {
   $(found ? "changes" : "problem").scrollIntoView();
   return true;
 }
-// A link in the form all the pages share.
-function openSharedLink() {
-  const { plan, at, dropped } = readLink(location.hash), up = String(Math.round((plan.payrollRate - TODAY_PAYROLL) * 10) / 10);
+// Puts a plan in the shared form on this page.
+function usePlan(plan) {
+  const up = String(Math.round((plan.payrollRate - TODAY_PAYROLL) * 10) / 10);
   const listed = up === "0" || GROUPS[0].choices.some((c) => c.code === up);
   picks = { rate: listed && up !== "0" ? up : "", cap: plan.cap, benefits: plan.benefits };
   between = listed ? null : plan.payrollRate;
   others = { ...plan, payrollRate: TODAY_PAYROLL, cap: "", benefits: "" };
+}
+// A link in the form all the pages share.
+function openSharedLink() {
+  const { plan, at, dropped } = readLink(location.hash);
+  usePlan(plan);
   update();
   $("problem").textContent = droppedWords(dropped);
   $("problem").hidden = !dropped.length;
@@ -167,6 +178,7 @@ try {
   model = prepare(data);
   before = flows(workOut(model, NONE));
   showFixedParts();
+  showPlan = planBox($("plan-box"), { change: (plan) => { usePlan(plan); changed(); }, after: "changes", open: false });
   update();
   $("picks").addEventListener("change", (e) => pick({ ...picks, [e.target.name]: e.target.value }, e.target.name === "rate"));
   $("picks").addEventListener("submit", (e) => e.preventDefault());

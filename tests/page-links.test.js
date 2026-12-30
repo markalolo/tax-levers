@@ -2,64 +2,8 @@
 // It checks behavior only. How the pages look has to be checked in a browser.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { hashOf, open } from "./stand-in.js";
 
-const site = new URL("../site/", import.meta.url), plainText = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-class Item {
-  constructor(id = "", more = {}) { Object.assign(this, { id, dataset: {}, attributes: {}, listeners: {}, hidden: false, value: "", style: { setProperty() {} }, html: "", ...more }); }
-  get innerHTML() { return this.html; }
-  set innerHTML(html) {
-    this.html = html;
-    this.inputs = [...html.matchAll(/<input type="radio" name="(\w+)" value="([^"]*)"/g)].map(([, name, value]) => new Item("", { name, value }));
-    this.children = [...html.matchAll(this.id === "rows" ? /<li\b/g : /<button\b/g)].map(() => new Item());
-  }
-  get textContent() { return plainText(this.html); }
-  set textContent(text) { this.html = String(text); }
-  get children() { return this.kids ?? []; }
-  set children(kids) { this.kids = kids; }
-  setAttribute(name, value) { this.attributes[name] = String(value); }
-  getAttribute(name) { return this.attributes[name] ?? null; }
-  removeAttribute(name) { delete this.attributes[name]; }
-  addEventListener(kind, run) { this.listeners[kind] = run; }
-  querySelectorAll() { return this.inputs ?? []; }
-  querySelector() { return this.part ??= new Item(); }
-  focus() {}
-  scrollIntoView() { Item.scrolledTo = this.id; }
-}
-
-let visits = 0;
-// Opens a page at a link. Returns ways to look at it and use it.
-async function open(page, hash = "") {
-  const script = { "index.html": "app.js", "social-security.html": "social-security.js", "how-it-works.html": "how.js" }[page];
-  const html = readFileSync(new URL(page, site), "utf8"), items = new Map(), heard = {}, errors = [];
-  const ids = new Set([...html.matchAll(/ id="([\w-]+)"/g)].map((m) => m[1]));
-  const get = (id) => {
-    // Parts the scripts make themselves, such as rate-0, are not in the file.
-    if (!ids.has(id) && !/^(rate|exact|start|was|couple|error)-\d+$/.test(id)) return null;
-    return items.get(id) ?? items.set(id, new Item(id)).get(id);
-  };
-  const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => new Item("", { attributes: { href: m[1] } }));
-  const place = { hash, get href() { return `https://example.test/site/${page}${this.hash}`; } };
-  Item.scrolledTo = null;
-  Object.assign(globalThis, {
-    document: { getElementById: get, querySelectorAll: (q) => (q === "a[href]" ? links : []), querySelector: () => new Item() },
-    location: place, history: { replaceState: (a, b, url) => { place.hash = url.includes("#") ? url.slice(url.indexOf("#")) : ""; } },
-    addEventListener: (kind, run) => { heard[kind] = run; },
-    fetch: async (url) => { const path = fileURLToPath(new URL(url.pathname, "file://")); return { ok: existsSync(path), json: async () => JSON.parse(readFileSync(path, "utf8")) }; },
-  });
-  const log = console.error;
-  console.error = (e) => errors.push(e);
-  try { await import(`${new URL(script, site)}?visit=${++visits}`); } finally { console.error = log; }
-  assert.deepEqual(errors, [], `${page}${hash}`);
-  return {
-    get, place, text: (id) => get(id).textContent, scrolledTo: Item.scrolledTo,
-    goTo: (to) => { place.hash = to; heard.hashchange(); },
-    linkTo: (to) => links.find((a) => (a.dataset.to ?? a.getAttribute("href")) === to).getAttribute("href"),
-    act: (id, kind, target) => get(id).listeners[kind]({ target, preventDefault() {} }),
-  };
-}
-const hashOf = (link) => link.slice(link.indexOf("#"));
 const EVERYTHING = "#v2&tax=2027-ss_13.4-corp_23-10_0-39.6_1000000&spend=premiums.freeze&fund=cap_E2.1-benefits_A1";
 
 test("the Social Security rate goes from the home page to the Social Security page and back", async () => {
@@ -106,7 +50,7 @@ test("a rate between the choices shows no date, and keeps through other picks", 
 
 test("each page keeps the parts it does not own", async () => {
   const home = await open("index.html", EVERYTHING);
-  assert.match(home.text("kept"), /cap and benefit choices.*not in this balance.*2 spending changes.*does not count/);
+  assert.match(home.text("kept"), /cap and benefit choices.*not in this balance/);
   home.act("corporate", "input", { value: "22" });
   assert.equal(home.place.hash, EVERYTHING.replace("corp_23", "corp_22"));
   home.act("reset", "click", {});

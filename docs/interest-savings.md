@@ -104,4 +104,4 @@ Interest saved over 2027 to 2036, in billions:
 - **The same pattern as before.** We start a little low and end a little high. In 2036 we are about 3 to 4 percent high.
 - **This is a partly blind pass,** for the reasons above.
 - **It covers up to about 1,600 billion of interest over 10 years.** It does not show that interest rates would stay the same after changes that big. CBO's calculator leaves that out too, because it uses the rates in its projections.
-- **The site still says we have not tested changes that big.** We left those words alone, because this check was not meant to change the home page. They can be updated in step 4 of [spending.md](spending.md).
+- **The site still says we have not tested changes that big.** We left those words alone, because this check was not meant to change the home page. **Updated later that day,** in step 4 of [spending.md](spending.md): the site now says what this check covered, and that ending all borrowing takes bigger changes than it did.

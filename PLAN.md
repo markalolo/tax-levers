@@ -194,7 +194,7 @@ Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a refere
 5. **Say deficit, not debt.** Closing the yearly gap stops new borrowing. It does not pay off what is already owed.
 6. **How sure are we:** one box that changes with the settings: checked against CBO, near what CBO has tested, beyond the CBO estimates we use, or no CBO estimate. For a bracket that starts above $1 million, it shows the warning in docs/bracket-editor.md.
 7. **Households beside the editor,** so people see the cost along with the revenue.
-8. **Say that this version changes taxes only** and that spending levers are planned.
+8. **Say that this version changes taxes only** and that spending levers are planned. **Replaced December 29, 2026:** the balance counts spending changes too.
 9. **A "How we got this" link beside each result,** pointing to sections of "How this works" for now and to research pages later.
 10. **Share links must hold any set of brackets.** Old rate links should still open.
 
@@ -225,7 +225,7 @@ Asked for by Mark on December 29, 2026. The research, Mark's decisions, method, 
 
 ## Next: a spending page that works with the home page
 
-Asked for by Mark on December 29, 2026. **Mark approved the plan that day. Steps 1 to 3 are built: the numbers, the adding, and the links. The page itself is not.** It will be its own page with nine changes, using CBO's numbers, and the home page will count taxes and spending together. This replaces the earlier plan to change taxes only. Mark's decisions and the build steps are in docs/spending.md. Step 0, other groups' estimates and 2027 funding, was done that day. The interest math was also checked against CBO's own calculator, on amounts as large as 900 billion a year, and came within 2 percent. That check was only partly blind. Step 4, counting spending on the home page, is next. Before that, look at the new messages from step 3 in a browser. Check the defense increase again after March 19, 2027, when short-term funding ends.
+Asked for by Mark on December 29, 2026. **Mark approved the plan that day. Steps 1 to 3 are built: the numbers, the adding, and the links. The page itself is not.** It will be its own page with nine changes, using CBO's numbers, and the home page will count taxes and spending together. This replaces the earlier plan to change taxes only. Mark's decisions and the build steps are in docs/spending.md. Step 0, other groups' estimates and 2027 funding, was done that day. The interest math was also checked against CBO's own calculator, on amounts as large as 900 billion a year, and came within 2 percent. That check was only partly blind. Step 4, counting spending on the home page, is built and not public yet. Step 5, the spending page, is next. Nothing since step 3 has been looked at in a browser. Check the defense increase again after March 19, 2027, when short-term funding ends.
 
 ## Not in this version
 

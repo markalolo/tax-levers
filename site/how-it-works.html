@@ -9,12 +9,13 @@
 </head>
 <body>
 <header class="band how">
-  <h1>How this works</h1>
+  <h1 id="how-title" tabindex="-1">How this works</h1>
   <p>Where the numbers come from, how we tested them, and what they leave out.</p>
   <nav aria-label="On this site"><a href="index.html">Back to the home page</a> <a href="social-security.html">Balancing Social Security by itself</a></nav>
 </header>
 <main>
 <article class="band">
+  <div id="plan-box" hidden></div>
   <nav aria-label="On this page"><ul>
     <li><a href="#budget">The budget numbers</a></li>
     <li><a href="#brackets">Added revenue from the brackets</a></li>
@@ -23,6 +24,7 @@
     <li><a href="#corporate">The corporate rate</a></li>
     <li><a href="#cap">The Social Security cap</a></li>
     <li><a href="#social-security">Balancing Social Security by itself</a></li>
+    <li><a href="#spending">Spending changes</a></li>
     <li><a href="#combining">Putting the changes together</a></li>
     <li><a href="#interest">Interest saved</a></li>
     <li><a href="#tests">How we tested it</a></li>
@@ -39,6 +41,7 @@
     <li><b>Per $1,000 spent</b> means each amount, divided by that year’s total spending, times 1,000.</li>
     <li><b>Medicare</b> is shown after premiums and other payments into the program. <b>Everything else</b> is CBO’s total less the other rows.</li>
     <li><b>The debt</b> is what the government owes to the public at the end of the year. It leaves out what one part of the government owes another.</li>
+    <li><b>2036 is shown too,</b> because many spending changes build up slowly. It is the last year CBO projects, and it is less certain than 2028.</li>
     <li><b>2028 is the balance year.</b> It is the first full year after a change that starts in January 2027. CBO’s 2028 spending includes about <span id="moved">some</span> of payments that move into that year because of the calendar. We leave them in, so the 2028 gap is that much larger.</li>
   </ul>
 
@@ -113,6 +116,24 @@
   </ul>
   <p>Its <a href="social-security.html#method">method, limits, and sources</a> are on the page itself.</p>
 
+  <h2 id="spending">Spending changes</h2>
+  <p><b>Each number is CBO’s own.</b> We do not scale them, and we have no math of our own for any single change.</p>
+  <ol>
+    <li><b>Take CBO’s number for each year.</b> We use its change in the deficit where it prints one. Where it lists no change in taxes, we use its change in spending.</li>
+    <li><b>Add them up,</b> along with the tax changes.</li>
+    <li><b>Work out interest once,</b> on taxes and spending together. See <a href="#interest">interest saved</a>.</li>
+  </ol>
+  <p><b>There is no range,</b> because CBO gives none. Any range on this site covers taxes only. CBO says that options can overlap or affect each other, so the true total could be higher or lower than the sum. No one has published by how much.</p>
+  <p><b>Some changes cannot be picked together.</b> They change the same money, so only one can be picked from Social Security and one from yearly spending.</p>
+  <p>What adding them leaves out:</p>
+  <ul>
+    <li>Medicaid pays the Medicare premium for some people, so those two changes affect each other.</li>
+    <li>Smaller yearly raises also change veterans’ payments and some health spending.</li>
+    <li>CBO’s Medicaid number includes a little lost tax, worked out at today’s tax rates, not yours.</li>
+    <li>People pay income tax on some Social Security benefits. Lower benefits should mean a little less of that tax. CBO’s numbers do not mention it, so the savings may be a little high.</li>
+    <li>Most of CBO’s estimates count laws through June 10, 2026. Its updated projection of 2028 spending is about 15 billion higher than the February one we start from. We leave our starting point alone.</li>
+  </ul>
+
   <h2 id="combining">Putting the changes together</h2>
   <p><b>No published estimate exists to test this part.</b> We have looked and found none for these changes made together.</p>
   <p><b>The brackets and the Social Security rate are calculated together.</b> A higher Social Security rate lowers wages, and lower wages mean less income tax. How much less depends on your brackets. So we work out how your brackets change the average tax rate on a next dollar of income, move CBO’s rate by the same proportion, and use that in the Social Security math. With only one of the two changed, the result is exactly what that part gives alone.</p>
@@ -122,8 +143,8 @@
   <p>We leave out that people may respond more strongly when two taxes rise at once. Only the low end of the Social Security range counts some of that.</p>
 
   <h2 id="interest">Interest saved</h2>
-  <p>When the deficit is smaller, the government borrows less and later pays less interest. When it is larger, it pays more. For each year, we take the borrowing avoided so far, add half of that year’s added revenue from every change, and multiply by CBO’s projected average interest rate on the debt. The interest saved also lowers later borrowing.</p>
-  <p>We work this out separately for each revenue estimate, from the lowest to the highest. So the range covers how people respond to taxes. <b>It does not cover interest rates turning out different from CBO’s projection.</b> Much less borrowing could also lower interest rates. We leave that out.</p>
+  <p>When the deficit is smaller, the government borrows less and later pays less interest. When it is larger, it pays more. For each year, we take the borrowing avoided so far, add half of that year’s change from taxes and spending together, and multiply by CBO’s projected average interest rate on the debt. The interest saved also lowers later borrowing.</p>
+  <p>We work this out separately for each revenue estimate, from the lowest to the highest. So the range covers how people respond to taxes. Spending changes have no range. <b>It does not cover interest rates turning out different from CBO’s projection.</b> Much less borrowing could also lower interest rates. We leave that out.</p>
 
   <h2 id="tests">How we tested it</h2>
   <p>We compared our 10-year totals with published estimates. A test is “blind” if we set the method and the pass rule before seeing the answer.</p>
@@ -174,7 +195,18 @@
   <h3>Interest, against CBO</h3>
   <p>CBO publishes scenarios that show how a change in spending would change interest. We fed in the change and compared our interest with CBO’s. The rule was to be within 10 percent on each blind row.</p>
   <div id="interest-tests" class="scroll wide" tabindex="0" role="region" aria-label="Interest compared with CBO"><p>Loading the comparison.</p></div>
-  <p>We run about 2 percent high each time. The largest scenario is about 300 billion dollars of interest. Balancing the budget would save far more than that. <b>We have not tested changes that big.</b></p>
+  <p>We run about 2 percent high each time. The largest of these scenarios is about 300 billion dollars of interest.</p>
+  <p><b>A second check covered bigger changes.</b> We put three made-up plans into <a href="https://www.cbo.gov/publication/61912">CBO’s interest calculator</a>, each with up to 900 billion a year less borrowing. The rule was the same. We knew our math had run a little high before, so this check was only partly blind.</p>
+  <div class="scroll wide" tabindex="0" role="region" aria-label="Interest compared with CBO’s calculator"><table>
+    <caption>Interest saved, 2027 to 2036, billions of dollars</caption>
+    <thead><tr><th scope="col">Less borrowing each year</th><th scope="col">Ours</th><th scope="col">CBO’s calculator</th><th scope="col">Difference</th></tr></thead>
+    <tbody id="calculator">
+      <tr><th scope="row">250 billion</th><td>537.0</td><td>530</td><td>+1.3%</td></tr>
+      <tr><th scope="row">750 billion</th><td>1,610.9</td><td>1,590</td><td>+1.3%</td></tr>
+      <tr><th scope="row">Rising from 100 to 900 billion</th><td>745.6</td><td>733</td><td>+1.7%</td></tr>
+    </tbody>
+  </table></div>
+  <p>By 2036 we ran 3 to 4 percent high. Ending all borrowing in 2028 would take changes bigger than these, and <b>we have not checked those.</b> For added borrowing, the largest change we checked is CBO’s scenario where spending grows with the economy. Both CBO and we keep interest rates the same. Changes this big could move them.</p>
 
   <h2 id="households">The sample households</h2>
   <p>These use the 2027 brackets, standard deductions, and credits from the IRS, with your brackets in place of today’s. The 2027 Social Security cap comes from the Social Security Administration. Each household has only wages, takes the standard deduction, and is under 65. Children are under 17. We hold income the same before and after. We count the child tax credit and the earned income credit. We do not count Medicare tax, state taxes, or the newer deductions for things like tips, overtime, and car loans.</p>
@@ -182,7 +214,7 @@
 
   <h2 id="limits">What this leaves out</h2>
   <ul>
-    <li>Spending changes. This version changes taxes only.</li>
+    <li>Spending changes other than the nine from CBO, and any doubt about those nine.</li>
     <li>The mix of people and the spread of income inside each bracket are from 2023, before the 2025 tax law. CBO’s income projections include that law.</li>
     <li>Effects on the size of the whole economy.</li>
     <li>The alternative minimum tax, capital gains, and how credits change what the government collects.</li>

@@ -1,6 +1,6 @@
 # Spending changes: a plan for a new page
 
-**Where this stands:** Mark approved the plan on December 29, 2026, with the decisions below. Step 0, the check of other estimates and 2027 funding, is done. Its results are below. **Steps 1, 2, and 3 are built:** the numbers, the adding, and the links. The interest check passed. **Step 4, the home page, is next.** The new on-page messages have not been looked at in a browser yet. See "What was built" at the end.
+**Where this stands:** Mark approved the plan on December 29, 2026, with the decisions below. Step 0, the check of other estimates and 2027 funding, is done. Its results are below. **Steps 1, 2, and 3 are built:** the numbers, the adding, and the links. The interest check passed. **Step 4, the home page, is built too, and not public yet.** Step 5, the spending page, is next. Nothing from steps 3 and 4 has been looked at in a browser yet. See "What was built" at the end.
 
 ## Mark's decisions, December 29, 2026
 
@@ -426,7 +426,7 @@ Show Mark each step. Push only after a yes.
 | 1. The numbers. **Done December 29, 2026** | A data file with every year for the nine changes, with link, edition, projections, retrieval date, and the date to check again. A note on item 7 about the December 28 law | Every number compared again with CBO's page. Yearly numbers add to CBO's total within rounding. Items 8 and 9 match the raw file |
 | 2. The adding. **Done December 29, 2026** | Spending added to `engine/plan.js`, with the pick-one rules | With no spending change, today's results stay exactly the same. With only spending, the result equals CBO's numbers plus `engine/interest.js`. Blocked pairs are refused |
 | 3. Links. **Built December 29, 2026.** Still to do: look at it in a browser | The shared format, used by the two pages we have now. The Social Security rate moves between them | Every old link still opens. Each page keeps the parts it does not own. 3 and 4 points are carried but not counted. Bad links do no harm |
-| 4. The home page | Spending lines, the 2036 line, the plan box, and new words | Bars add up. No range when only spending changes. Phone, keyboard, and screen reader |
+| 4. The home page. **Built December 29, 2026.** Still to do: look at it in a browser | Spending lines, the 2036 line, the plan box, and new words | Bars add up. No range when only spending changes. Phone, keyboard, and screen reader |
 | 5. The spending page | The new page and a new part of "How this works" | The same checks, plus every group and "Remove" button. Files listed in `.assetsignore` |
 | 6. Try it | Mark on a phone, then a friend without help | Can the friend say why spending changes look small in 2028? |
 
@@ -489,7 +489,7 @@ Mark answered these on December 29, 2026. The answers are at the top of this pag
 
 ## Step 2, the adding: done December 29, 2026
 
-- Spending is in [engine/plan.js](../engine/plan.js), with tests in [tests/spending.test.js](../tests/spending.test.js). No page uses it yet.
+- Spending is in [engine/plan.js](../engine/plan.js), with tests in [tests/spending.test.js](../tests/spending.test.js). The home page uses it since step 4.
 - **With no spending change, every result is exactly the same as before.** We saved 63 mixes of tax settings before the change and compared them after. They matched to the last digit.
 - **With only spending, the result is CBO's numbers plus the interest math.** Tested for all 120 mixes the rules allow.
 - **Interest runs once,** on taxes and spending together. Spending has no range, so any range covers the taxes only.
@@ -515,9 +515,19 @@ It was run once, after the method was committed. We came within 2 percent of CBO
 |---|---|---|
 | Home page, under the result | The rate is more than 2 points higher | It is not in this balance. A button offers to count 2 points |
 | Home page, same place | There are cap or benefit choices | They are kept, but not in this balance |
-| Home page, same place | The link has spending changes | This page does not count spending changes yet. **Step 4 must replace this** |
+| Home page, same place | The link has spending changes | Step 3 said they were not counted yet. **Step 4 replaced this:** they are counted |
 | Home page, "Reset" | Other choices are kept | The taxes are back to today's law. Your other choices are kept |
 | Social Security page | The rate is one we have not checked there, such as 13.9 | It shows the rate and no date, and hides the charts |
 | Both | Part of a link can't be used | We could not use everything in that link. It names what was left out: the tax changes, a spending change, or a Social Security cap or benefit choice |
 
 **What was checked, and how.** [tests/page-links.test.js](../tests/page-links.test.js) runs the real page scripts against a stand-in for the browser. It checks that plans move between pages, old links open, and bad links do no harm. **Not checked:** how the messages look on a phone or a computer, the keyboard, and a screen reader. The browser needed an approval that nobody was there to give.
+
+## Step 4, the home page: built December 29, 2026
+
+- **Spending counts in the 2028 result,** through `engine/plan.js`. Interest runs once, on taxes and spending together. With no spending change, the headline, range, and 10-year numbers are the ones the page gave before. A test compares them with results saved before the change.
+- **2036 is one line under the 2028 result.** A note below says it is less certain, rests on CBO's February 2026 projections and on the changes staying in place, and that our interest math ran 3 to 4 percent high by then.
+- **Each spending change is listed with its 2028 and 2036 amounts.** When CBO lists a tax effect, it moves money in. In 2028 that is only the Medicaid change. The bars use CBO's printed net number, so they add up.
+- **No range when only spending or the corporate rate has changed.** With other taxes, the range says "taxes only."
+- **"Your plan so far"** is one shared box in [site/plan-box.js](../site/plan-box.js). On the home page it is below the taxes, next to "Copy link," so it does not push the sliders around while someone moves them. On the Social Security page it shows only when there are choices from another page, because that page already lists its own. "How this works" has it too.
+- **The interest warning now follows the calculator check.** It shows when a plan saves more than 1,590 of interest, lowers borrowing by more than 900 in one year, or adds more than 203 of interest. The last is lower because the calculator check covered only less borrowing.
+- **Tests:** [tests/home-spending.test.js](../tests/home-spending.test.js).

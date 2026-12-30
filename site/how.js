@@ -7,13 +7,20 @@ import { olderLaw } from "../engine/older-law.js";
 import { estimatePayroll, estimatePayrollWithRange } from "../engine/payroll.js";
 import { exact, percent, wholeBillions } from "./format.js";
 
+import { planBox } from "./plan-box.js";
 import { NO_CHANGE, carryPlan, isPlanLink, readLink, writeLink } from "./link.js";
 
 // The plan passes through this page. Links to a section keep working, and the plan goes back in the address bar.
 let plan = null;
+const showPlan = planBox(document.getElementById("plan-box"), { change: usePlan, after: "how-title", level: 2, open: false });
+function usePlan(next, at = "") {
+  carryPlan(plan = next);
+  showPlan(plan);
+  try { history.replaceState(null, "", location.href.split("#")[0] + writeLink(plan, at)); } catch { /* the links on the page still carry it */ }
+}
 function openLink() {
   const shared = isPlanLink(location.hash), { plan: found, at } = shared ? readLink(location.hash) : { at: location.hash.slice(1) };
-  if (shared) carryPlan(plan = found);
+  if (shared) usePlan(found, at);
   else if (plan) try { history.replaceState(null, "", writeLink(plan, at)); } catch { /* the links on the page still carry it */ }
   if (at) document.getElementById(at)?.scrollIntoView();
 }
@@ -114,4 +121,5 @@ const list = [
 $("source-list").innerHTML = list.map(([url, title, note]) => `<li><a href="${url}">${title}</a>: ${note}</li>`).join("") + "<li>All retrieved December 29, 2026.</li>";
 // The tables above push the page down, so go back to the part the link asked for.
 carryPlan(plan ?? NO_CHANGE);
+if (plan) await showPlan(plan);
 openLink();
