@@ -101,3 +101,7 @@ Added revenue from a 1 point Social Security increase, 2027 to 2036, in billions
 - **For small changes the choices hardly matter:** under 6 billion out of about 1,090.
 - **For one flat rate, even the direction depends on the choice.** Counting by income, a flat 22 percent lowers the average rate. Counting each person once, it raises it. The gap is about 62 billion, or 6 percent. The page's range does not include this.
 - In 2027 our average is 25.1 percent by income and 16.1 percent by person. CBO's is 18.5, between the two.
+
+# Spending changes, added December 29, 2026
+
+Spending changes from [data/spending.json](../data/spending.json) are added to the plan the way the corporate rate is: CBO's own numbers, with no range, not calculated together with the rest. Interest runs once, on taxes and spending together. The rules for what can be added are in part 3 of [spending.md](spending.md). With no spending change, nothing on this page changes.

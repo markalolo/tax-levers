@@ -1,6 +1,6 @@
 # Spending changes: a plan for a new page
 
-**Where this stands:** Mark approved the plan on December 29, 2026, with the decisions below. Step 0, the check of other estimates and 2027 funding, is done. Its results are below. **Step 1, the numbers, is built.** Step 2 is next. See "What was built" at the end.
+**Where this stands:** Mark approved the plan on December 29, 2026, with the decisions below. Step 0, the check of other estimates and 2027 funding, is done. Its results are below. **Steps 1 and 2, the numbers and the adding, are built.** Step 3 is next. See "What was built" at the end.
 
 ## Mark's decisions, December 29, 2026
 
@@ -486,3 +486,13 @@ Mark answered these on December 29, 2026. The answers are at the top of this pag
 - **Left blank:** revenues CBO does not list, the outlays for items 8 and 9, and two very small amounts for item 1 that CBO prints as `*`.
 - **Dates to check again:** March 19, 2027 for item 11. For the others, CBO's new projections, planned for early 2027. CBO has given no exact date, so none is stored.
 - **Seen along the way, and not used:** CBO's [August 20, 2026 post on tariffs](https://www.cbo.gov/publication/62704) says trade policy changes through July 31 add 0.9 trillion to deficits over 2027 to 2036, compared with the February projections our home page uses.
+
+## Step 2, the adding: done December 29, 2026
+
+- Spending is in [engine/plan.js](../engine/plan.js), with tests in [tests/spending.test.js](../tests/spending.test.js). No page uses it yet.
+- **With no spending change, every result is exactly the same as before.** We saved 63 mixes of tax settings before the change and compared them after. They matched to the last digit.
+- **With only spending, the result is CBO's numbers plus the interest math.** Tested for all 120 mixes the rules allow.
+- **Interest runs once,** on taxes and spending together. Spending has no range, so any range covers the taxes only.
+- **Pairs in one group are refused.** So is a name we do not have.
+- `borrowingLeft` gives what is still borrowed in 2028 and 2036.
+- 10-year totals use CBO's printed total where there is one, as the corporate rate does.

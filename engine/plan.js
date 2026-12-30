@@ -1,4 +1,4 @@
-// Puts every lever together: brackets, the Social Security rate, the corporate rate, and interest.
+// Puts every lever together: brackets, the Social Security rate, the corporate rate, spending, and interest.
 // The method is in docs/combining.md. No page code and no file loading in here.
 // Money is in billions of dollars, fiscal years.
 import { RATES } from "./engine.js";
@@ -8,6 +8,7 @@ import { interestSaved } from "./interest.js";
 import { SOCIAL_SECURITY_RATE, estimatePayroll } from "./payroll.js";
 
 export const MAX_PAYROLL_POINTS = 2; // the largest increase CBO's tests cover
+export const RESULT_YEARS = [2028, 2036]; // the balance year, and the last year of CBO's projections
 export const TODAY_PAYROLL = SOCIAL_SECURITY_RATE * 100; // percent, employers and employees together
 
 const sum = (byYear) => Object.values(byYear).reduce((t, v) => t + v, 0);
@@ -54,14 +55,45 @@ export function payrollRuns(baseline, points) {
   return [{}, { response: 0.15 }, { flatOffset: 0.1 }].map((options) => estimatePayroll(baseline, points, options).byYear);
 }
 
-// data: { inputs, payroll, corporate, averageRate, singleStarts }
+// How much less is borrowed, before interest, with the spending changes picked. Below zero means more.
+// These are CBO's own numbers added up, with no range, because CBO gives none.
+// spending: data/spending.json. ids: the changes picked, such as ["premiums", "freeze"].
+// Changes in one group overlap, so only one from each group is allowed.
+export function spendingEffect(spending, ids) {
+  const picked = ids.map((id) => {
+    const change = spending?.changes.find((c) => c.id === id);
+    if (!change) throw new RangeError(`There is no spending change called ${id}`);
+    return change;
+  });
+  if (new Set(picked.map((c) => c.group)).size < picked.length) throw new RangeError("Pick only one spending change from each group");
+  const items = Object.fromEntries(picked.map(({ id, use, rows }) => {
+    const byYear = Object.fromEntries(Object.entries(rows[use].byYear).map(([year, amount]) => {
+      if (!Number.isFinite(amount)) throw new Error(`No CBO number for ${id} in ${year}`);
+      return [year, 0 - amount];
+    }));
+    // CBO's printed 10-year total can differ from the sum of its years by rounding.
+    return [id, { byYear, tenYear: rows[use].tenYear === null ? sum(byYear) : 0 - rows[use].tenYear }];
+  }));
+  return { items, total: (year) => Object.values(items).reduce((t, item) => t + item.byYear[year], 0), tenYear: Object.values(items).reduce((t, item) => t + item.tenYear, 0) };
+}
+
+// What is still borrowed in 2028 and 2036, against CBO's projected deficits. Below zero means money left over.
+// The ends cover the taxes only. If only spending or the corporate rate has changed, they equal the middle.
+export const borrowingLeft = (deficits, effect) => Object.fromEntries(RESULT_YEARS.map((year) => {
+  const { middle, from, to } = effect.both.byYear[year];
+  return [year, { today: deficits[year], middle: deficits[year] - middle, low: deficits[year] - to, high: deficits[year] - from }];
+}));
+
+// data: { inputs, payroll, corporate, averageRate, singleStarts, spending }
 //   payroll: the "Current" edition in data/payroll-baselines.json
 //   corporate: the December 2026 edition in data/cbo-tests-corporate.json
-// plan: { brackets, payrollPoints, corporateRate }
-// Returns brackets, payroll, corporate, revenue (all three), interest, and both (revenue and interest).
-// Each has byYear[year] and tenYear, as { middle, from, to }. Corporate has no range, so its ends are its middle.
+//   spending: data/spending.json, needed only when a spending change is picked
+// plan: { brackets, payrollPoints, corporateRate, spending }
+// Returns brackets, payroll, corporate, revenue (all three), spending, interest, and both (revenue, spending, and interest).
+// Each has byYear[year] and tenYear, as { middle, from, to }, and more than zero means less borrowing.
+// Corporate and spending have no range, so their ends are their middle.
 export function planEffect(data, plan, { fit = fitCurves(data.inputs), weight } = {}) {
-  const { inputs, singleStarts } = data, { brackets, payrollPoints = 0, corporateRate = CURRENT_RATE } = plan;
+  const { inputs, singleStarts } = data, { brackets, payrollPoints = 0, corporateRate = CURRENT_RATE, spending: ids = [] } = plan;
   const bracketRuns = ["middle", "less", "more"].map((end) => {
     const { byYear } = estimateBrackets(inputs, singleStarts, brackets, { fit, response: withLowEnd(end) });
     return Object.fromEntries(Object.entries(byYear).map(([year, part]) => [year, part.total]));
@@ -71,11 +103,16 @@ export function planEffect(data, plan, { fit = fitCurves(data.inputs), weight } 
   const years = Object.keys(bracketRuns[0]);
   // CBO's printed 10-year total differs from the sum of its years by rounding.
   const rounding = corporate.tenYear - sum(corporate.byYear);
+  const { items, total, tenYear: spendingTotal } = spendingEffect(data.spending, ids);
+  const spending = Object.fromEntries(years.map((y) => [y, total(y)]));
+  const spendingRounding = spendingTotal - sum(spending);
 
   const pairs = bracketRuns.flatMap((b) => payroll.map((p) => {
     const revenue = Object.fromEntries(years.map((y) => [y, b[y] + p[y] + corporate.byYear[y]]));
-    const interest = interestSaved(data.averageRate, revenue).byYear;
-    return { revenue, interest, both: Object.fromEntries(years.map((y) => [y, revenue[y] + interest[y]])) };
+    // Interest runs once, on taxes and spending together.
+    const before = Object.fromEntries(years.map((y) => [y, revenue[y] + spending[y]]));
+    const interest = interestSaved(data.averageRate, before).byYear;
+    return { revenue, interest, both: Object.fromEntries(years.map((y) => [y, before[y] + interest[y]])) };
   }));
   const collect = (runs, extra = 0) => ({
     byYear: Object.fromEntries(years.map((y) => [y, spread(runs[0][y], runs.map((r) => r[y]))])),
@@ -86,8 +123,9 @@ export function planEffect(data, plan, { fit = fitCurves(data.inputs), weight } 
     payroll: collect(payroll),
     corporate: collect([corporate.byYear], rounding),
     revenue: collect(pairs.map((p) => p.revenue), rounding),
+    spending: { ...collect([spending], spendingRounding), items },
     interest: collect(pairs.map((p) => p.interest)),
-    both: collect(pairs.map((p) => p.both), rounding),
+    both: collect(pairs.map((p) => p.both), rounding + spendingRounding),
   };
 }
 
