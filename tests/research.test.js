@@ -125,3 +125,10 @@ test("the actuaries' letters and changes match the saved ones", () => {
     assert.equal(Number(row.match(/<td>([^<]*)<\/td>/)[1].replace("−", "-")), Number(saved.find(([c]) => c === code)[1]), code);
   }
 });
+
+test("the menu on every main page links to the research", () => {
+  for (const page of ["index", "spending", "social-security", "how-it-works"]) {
+    const html = readFileSync(new URL(`site/${page}.html`, root), "utf8"), [menu] = html.match(/<nav aria-label="On this site">[\s\S]*?<\/nav>/);
+    assert.ok(links(menu).some((l) => l.to === "research/index.html" && l.words === "Research"), page);
+  }
+});
