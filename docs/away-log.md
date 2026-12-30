@@ -113,3 +113,4 @@ Mark asked for the work in [REFINEMENT-PLAN.md](../REFINEMENT-PLAN.md) to go on 
 - **R7, nothing moves under your finger.** `docs/spending.md` kept the box low so it would not push controls around. Now the page scrolls by the same amount when anything above a control changes size. We checked this in Chromium with the mouse and the keyboard, but not on a phone.
 - **R7, a way back.** "Your plan and link" stays in the "Go to" row, and there is another link to the box after the last tax control.
 - **R7, a note in the docs.** `docs/spending.md` and `docs/social-security-balance.md` say what was replaced.
+- **R8, the two smaller raises.** Each choice has a line under it that says what it counts toward, what it does not, and how the other one differs. The benefits group on the Social Security page also says that neither of its choices counts in the budget.

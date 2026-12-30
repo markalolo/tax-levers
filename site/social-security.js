@@ -72,8 +72,8 @@ function showFixedParts() {
   ];
   $("source-list").innerHTML = list.map(([x, note]) => `<li><a href="${x.url}">${x.name}, ${x.year}</a>: ${note}</li>`).join("") + "<li>All retrieved December 29, 2026.</li>";
 
-  const choice = (g, code, name, small) => `<label><input type="radio" name="${g.id}" value="${code}"${code ? "" : " checked"}> <span>${name}${small ? `<small>${small}</small>` : ""}</span></label>`;
-  $("picks").innerHTML = GROUPS.map((g) => `<fieldset aria-describedby="about-${g.id}"><legend>${g.name}</legend><p class="note" id="about-${g.id}">${g.about}</p>${choice(g, "", "No change")}${g.choices.map((c) => choice(g, c.code, c.name, c.small)).join("")}</fieldset>`).join("");
+  const choice = (g, code, name, small, counts) => `<label><input type="radio" name="${g.id}" value="${code}"${code ? "" : " checked"}> <span>${name}${small ? `<small>${small}</small>` : ""}</span></label>${counts ? `<p class="note">${counts}</p>` : ""}`;
+  $("picks").innerHTML = GROUPS.map((g) => `<fieldset aria-describedby="about-${g.id}"><legend>${g.name}</legend><p class="note" id="about-${g.id}">${g.about}</p>${choice(g, "", "No change")}${g.choices.map((c) => choice(g, c.code, c.name, c.small, c.counts)).join("")}</fieldset>`).join("");
 }
 
 // ---- Picking changes ----

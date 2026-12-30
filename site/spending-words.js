@@ -4,9 +4,10 @@ import { LATER, NOW, cboAmount } from "./balance.js";
 
 const CBO = "https://www.cbo.gov/budget-options";
 const AGENCIES = "Defense, schools, transport, research, veterans’ health care, and other agencies.";
-// who: one plain line on who is affected. more: what else to know, shown under "More."
+// who: one plain line on who is affected. counts: what it counts toward, when another page has a choice that looks like it. more: what else to know, shown under "More."
 export const WORDS = {
   raises: { who: "People who get Social Security, federal or military retirement, or veterans’ payments. Also some health and food programs.",
+    counts: "This counts in the budget here and on the home page. It does not move the retirement fund’s date on the <a href=\"social-security.html\">Social Security page</a>. That page has a different choice, which makes each raise 1 point smaller.",
     more: ["Raises would follow a different measure of prices. It has grown about 0.25 points a year more slowly."] },
   base: { who: "People who first qualify in 2028 or later, retired or disabled. CBO says about one-quarter of them would get more in 2028, and about three-quarters less.",
     more: ["The base benefit is 125% of the poverty guideline, about $1,755 a month in 2028. It is still lower for people who claim early and higher for people who wait."] },
