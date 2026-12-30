@@ -225,11 +225,11 @@ Asked for by Mark on December 29, 2026. The research, Mark's decisions, method, 
 
 ## Next: a spending page that works with the home page
 
-Asked for by Mark on December 29, 2026. **This is a plan only. Nothing is built, and Mark has not decided anything in it yet.** The recommended changes, how the pages would share choices, the build steps, the earlier decisions it would reopen, and five questions for Mark are in docs/spending.md.
+Asked for by Mark on December 29, 2026. **Mark approved the plan that day. Nothing is built yet.** It will be its own page with nine changes, using CBO's numbers, and the home page will count taxes and spending together. This replaces the earlier plan to change taxes only. Mark's decisions and the build steps are in docs/spending.md. Step 0, other groups' estimates, comes first.
 
 ## Not in this version
 
-Capital gains, wealth tax, tariffs, state taxes, spending changes, economic growth effects, accounts, and ads.
+Capital gains, wealth tax, tariffs, state taxes, economic growth effects, accounts, and ads.
 
 ## Suggested folders
 

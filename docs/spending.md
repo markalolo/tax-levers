@@ -1,6 +1,19 @@
 # Spending changes: a plan for a new page
 
-**Where this stands: a plan only.** Nothing is built and the live site has not changed. Mark has not decided anything here yet. The questions are at the end.
+**Where this stands:** Mark approved the plan on December 29, 2026, with the decisions below. Nothing is built yet. Build step 0 comes first.
+
+## Mark's decisions, December 29, 2026
+
+Mark chose "Use your picks." Where the rest of this page differs, these win.
+
+1. **Nine changes, not 12.** Items 1, 2, 3, 5, 7, 8, 9, 10, and 11. Dropped: item 4 (hospital payments), item 6 (the second Medicaid change), and item 12 (school, road, and transit grants).
+2. **The defense increase is in,** and the page says it comes from the President's 2027 request. First check whether Congress has passed 2027 funding.
+3. **The home page also shows 2036,** as one line under the 2028 result.
+4. **A Social Security rate 3 or 4 points higher is not counted on the home page.** The page says so and offers to count 2.
+5. **Choices travel in the link only.** Nothing is saved on the visitor's device.
+6. **Spending changes show no range,** because CBO gives none. The page says so.
+
+These settle the earlier decisions listed under "Decisions this plan would reopen." With item 6 gone, Medicaid has one choice. With item 12 gone, "Choose by part" has only defense.
 
 All CBO pages were read in a browser on December 29, 2026. No page showed a CAPTCHA. No file was downloaded. Amounts are billions of dollars in federal fiscal years.
 

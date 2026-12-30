@@ -69,7 +69,7 @@ This covers the site, the docs, and messages to Mark.
 - Neutral wording. Say "raises" or "lowers," never "fair" or "unfair."
 - Say "deficit" for one year's gap and "debt" for the total owed.
 - Show a range with every estimate, and say plainly when no official estimate exists.
-- Exception: CBO gives no range for the corporate rate slider. Say so on the page. Do not make one up.
+- Exceptions: CBO gives no range for the corporate rate slider or for spending changes. Say so on the page. Do not make one up.
 
 ## Git
 
