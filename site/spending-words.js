@@ -1,5 +1,5 @@
 // The words on the spending page. The numbers, CBO's names, dates, and notes come from data/spending.json. No page code in here.
-import { wholeBillions } from "./format.js";
+import { bigDollars } from "./format.js";
 import { LATER, NOW, cboAmount } from "./balance.js";
 
 const CBO = "https://www.cbo.gov/budget-options";
@@ -35,7 +35,7 @@ const row = (change) => change.rows[change.use];
 export const amountIn = (change, year) => row(change).byYear[year];
 export const tenYears = (change) => row(change).tenYear ?? Object.values(row(change).byYear).reduce((t, v) => t + v, 0);
 const moves = (v) => `${v < 0 ? "Lowers" : "Raises"} borrowing by`;
-export const amountWords = (change) => `${moves(amountIn(change, NOW))} <b>${cboAmount(change, amountIn(change, NOW))}</b> in ${NOW} and <b>${cboAmount(change, amountIn(change, LATER))}</b> in ${LATER}.`;
+export const amountWords = (change) => `${amountIn(change, NOW) > 0 ? '<span class="tag">Raises borrowing</span> by' : moves(amountIn(change, NOW))} <b>${cboAmount(change, amountIn(change, NOW))}</b> in ${NOW} and <b>${cboAmount(change, amountIn(change, LATER))}</b> in ${LATER}.`;
 // A label for a number that could go out of date on a known day.
 export const labelWords = (change) => (WORDS[change.id].label ? `${WORDS[change.id].label} We will check this number again after ${day(change.checkAgain.date)}, or sooner if Congress decides.` : "");
 
@@ -43,7 +43,7 @@ export const moreWords = (change) => [
   ...WORDS[change.id].more,
   ...(change.note ? [`${change.note.text} <a href="${change.note.url}">Source for this note</a>`] : []),
   `<b>Starts:</b> ${change.starts}.`,
-  `<b>Over 10 years, 2027 to 2036:</b> ${moves(tenYears(change)).toLowerCase()} ${wholeBillions(tenYears(change))}.`,
+  `<b>Over 10 years, 2027 to 2036:</b> ${moves(tenYears(change)).toLowerCase()} ${bigDollars(tenYears(change))}.`,
   `<b>CBO’s name for it:</b> <a href="${change.url}">${change.cboName}</a>${change.table ? `, ${change.table}` : ""}.${change.alternative ? ` CBO lists more than one version. We use this one. ${change.alternative}.` : ""}`,
   `<b>Published:</b> ${change.edition}. It uses CBO’s projections from ${change.projections}.`,
 ];

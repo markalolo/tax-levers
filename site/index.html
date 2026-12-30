@@ -41,7 +41,7 @@
   <div class="choices">
     <div role="group" aria-label="Show amounts as" class="buttons" id="units">
       <button type="button" data-unit="thousand" aria-pressed="true">Per $1,000 spent</button>
-      <button type="button" data-unit="billions" aria-pressed="false">Dollars</button>
+      <button type="button" data-unit="billions" aria-pressed="false">Total dollars</button>
     </div>
     <div role="group" aria-label="Year" class="buttons" id="years"></div>
   </div>
@@ -108,7 +108,10 @@
   <div id="kept"></div>
 
   <div id="balance"></div>
-  <details><summary>Why 2028, and what about 2036?</summary>
+  <details id="sum-box" open><summary>How this adds up</summary><div id="sum"></div></details>
+  <p id="balance-how" class="note"></p>
+  <details><summary>More about this balance, and why 2028</summary>
+    <div id="balance-parts"></div>
     <p>2028 is the first full year after a change that starts in January 2027.</p>
     <p>This balance counts your tax changes and your spending changes together. Most spending changes start later, in October 2027 or January 2028. Many build up over several years, so 2028 shows only part of their effect.</p>
     <p>Social Security also has its own trust funds. <a href="social-security.html">See how long the retirement fund can pay full benefits, and what would keep it going longer</a>.</p>
@@ -125,9 +128,10 @@
     </details>
   </div>
 
-  <h3 id="examples-title">Try an example</h3>
+  <details id="examples-box" open><summary><h3 id="examples-title">Try an example</h3></summary>
   <p class="note">Each replaces your tax changes. None is advice.</p>
   <div id="examples" class="buttons" role="group" aria-labelledby="examples-title"></div>
+  </details>
 
   <nav aria-label="Taxes you can change" class="jump">
     <span>Go to:</span> <a class="wide-only" href="#editor-title">Income tax brackets</a> <a href="#payroll-title">Social Security rate</a> <a href="#cap-title">Social Security cap</a> <a href="#corporate-title">Corporate rate</a> <a class="down" href="#homes-title">Six households</a> <a id="to-plan" href="#whole-plan">Your plan and link</a>
@@ -138,11 +142,11 @@
     <section aria-labelledby="editor-title">
       <h3 id="editor-title">Your income tax brackets</h3>
       <p>Each rate applies only to the taxable income inside its bracket.</p>
+      <ol id="rows" class="rows"></ol>
       <details><summary>What is taxable income?</summary>
         <p>It is what is left after deductions. <span id="taxable-example"></span></p>
         <p>The amounts here are for 2027, for a single person. Brackets for couples and single parents move in tandem.</p>
       </details>
-      <ol id="rows" class="rows"></ol>
       <form id="add" class="add" novalidate>
         <label for="add-start">Add a bracket that starts at</label>
         <input id="add-start" type="text" inputmode="numeric" autocomplete="off" value="$1,000,000" aria-describedby="add-help add-error">
@@ -223,14 +227,14 @@
       </details>
       <p class="note"><a href="how-it-works.html#households">How we got this: the households</a></p>
     </section>
-  </div>
 
-  <section aria-labelledby="ten-title" class="ten">
-    <h3 id="ten-title">Over 10 years, 2027 to 2036</h3>
-    <div id="ten"></div>
-    <div id="cbo"></div>
-    <details><summary>See the yearly numbers</summary><div class="scroll" id="year-table" tabindex="0" role="region" aria-label="Yearly numbers"></div></details>
-  </section>
+    <section aria-labelledby="ten-title" class="ten">
+      <h3 id="ten-title">Over 10 years, 2027 to 2036</h3>
+      <div id="ten"></div>
+      <div id="cbo"></div>
+      <details><summary>See the yearly numbers</summary><div class="scroll" id="year-table" tabindex="0" role="region" aria-label="Yearly numbers"></div></details>
+    </section>
+  </div>
 </section>
 </main>
 

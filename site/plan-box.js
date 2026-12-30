@@ -22,11 +22,11 @@ export function planItems(plan, starts, spending) {
 }
 export const without = (plan, { id, part }) => (part === "spending" ? { ...plan, spending: plan.spending.filter((s) => s !== id) } : { ...plan, [id]: NO_CHANGE[id] });
 
-export function planSummary(items, left) {
+export function planSummary(items, left, result = false) {
   const number = (part) => items.filter((i) => i.part === part).length;
   const parts = [["tax", "Taxes", "change"], ["spending", "Spending", "change"], ["fund", "Social Security benefits", "choice"]].filter(([part]) => number(part));
-  const { middle } = left[NOW];
-  return `${parts.map(([part, name, one]) => `${name}: ${count(number(part), one)}.`).join(" ")} ${NOW}${middle <= 0 ? `: about ${bigDollars(middle)} left over.` : ` borrowing: about ${bigDollars(middle)}.`}`;
+  const { middle } = left[NOW], counts = parts.map(([part, name, one]) => `${name}: ${count(number(part), one)}.`).join(" ");
+  return result ? counts : `${counts} ${NOW}${middle <= 0 ? `: about ${bigDollars(middle)} left over.` : ` borrowing: about ${bigDollars(middle)}.`}`;
 }
 
 // Keeps what the visitor just used in the same place on the screen when something above it grows or shrinks.
@@ -43,16 +43,16 @@ export function steady(run) {
 // element: an empty <div>, just under the result. change(plan): puts a new plan on the page, which then calls show again.
 // after: the id of what gets the keyboard focus when the box goes away. link(): the address "Copy link" copies.
 // taxes: true on the home page, for a "Reset the taxes" button and a line that says when there are no spending changes.
+// result: true where the page already shows what is still borrowed, so the box does not repeat it.
 // The page also needs a line with the id "done," outside the box, for short messages.
 // Returns show(plan). With no change, the box is hidden.
-export function planBox(element, { change, after, link, level = 3, taxes = false }) {
+export function planBox(element, { change, after, link, level = 3, taxes = false, result = false }) {
   let items = [], plan = null, turn = 0, known;
   element.innerHTML = `<section class="plan" aria-labelledby="my-plan"><h${level} id="my-plan" tabindex="-1">Your plan so far</h${level}>
-    <p id="my-plan-summary"></p>
-    ${taxes ? '<p id="my-plan-no-spending">Spending changes: none yet. <a href="spending.html">Change the spending</a></p>' : ""}
+    <p><span id="my-plan-summary"></span>${taxes ? ' <span id="my-plan-no-spending">Spending: none yet. <a href="spending.html">Change the spending</a></span>' : ""}</p>
     <details><summary>See or remove your choices</summary><ul id="my-plan-items"></ul><p class="note">“Start over” clears your choices on the home page, the spending page, and the Social Security page.</p></details>
     <p id="my-plan-notes" class="note"></p>
-    <div class="buttons"><button type="button" id="share">Copy link to your plan</button>${taxes ? '<button type="button" id="reset">Reset the taxes</button>' : ""}<button type="button" id="my-plan-over">Start over</button></div></section>`;
+    <div class="buttons"><button type="button" id="share">Copy link<span class="long"> to your plan</span></button>${taxes ? '<button type="button" id="reset">Reset the taxes</button>' : ""}<button type="button" id="my-plan-over">Start over</button></div></section>`;
   element.hidden = true;
   const $ = (id) => document.getElementById(id), focus = (next) => (next ?? $(element.hidden ? after : "my-plan"))?.focus();
 
@@ -88,7 +88,7 @@ export function planBox(element, { change, after, link, level = 3, taxes = false
       items = planItems(next, budget.starts, budget.spending);
       element.hidden = !items.length;
       if (!items.length) return;
-      $("my-plan-summary").textContent = planSummary(items, budget.left ?? budget.workOut(next).left);
+      $("my-plan-summary").textContent = planSummary(items, budget.left ?? budget.workOut(next).left, result);
       $("my-plan-items").innerHTML = items.map((item, i) => `<li><span>${item.name}${item.note ? `<small>${item.note}</small>` : ""}</span><button type="button" data-remove-choice="${i}">Remove<span class="hidden"> ${item.name}</span></button></li>`).join("");
       if (taxes) {
         $("my-plan-no-spending").hidden = next.spending.length > 0;

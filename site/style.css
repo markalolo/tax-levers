@@ -58,7 +58,7 @@ main > section + section { border-top: 1px solid var(--rule); }
 .key li::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; }
 .key .none::before { display: none; }
 /* The sum under the balance bars. The squares match the bars. */
-.sum { max-width: 620px; margin: 12px 0; }
+.sum { max-width: 620px; margin: 0 0 12px; }
 .sum :is(th, td) { padding: 5px 0; line-height: 1.35; }
 .sum small { padding-left: 42px; }
 .sum .sign { display: inline-block; width: 18px; }
@@ -93,6 +93,7 @@ main > section + section { border-top: 1px solid var(--rule); }
 .later { max-width: none; margin-bottom: 16px; }
 .sure { border: 1px solid var(--soft); border-radius: 6px; padding: 14px 18px 4px; margin: 20px 0; }
 .sure h3 { margin-top: 0; }
+summary :is(h3) { display: inline; }
 #levers :is(h3, details, #whole-plan) { scroll-margin-top: 145px; }
 .sure p { max-width: 80ch; }
 .plan { border: 1px solid var(--soft); border-radius: 6px; padding: 14px 18px 4px; margin: 16px 0; }
@@ -103,17 +104,25 @@ main > section + section { border-top: 1px solid var(--rule); }
 .plan ul { list-style: none; margin: 0; padding: 0; }
 .plan li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; border-top: 1px solid var(--rule); padding: 8px 0; }
 .plan small { display: block; font-size: 14px; color: var(--soft); }
-#mix h2 { font-size: 19px; }
+#mix h2, #know h2 { font-size: 19px; }
 .counted h3 { margin-top: 12px; }
 .warning { border-left: 4px solid var(--gap); padding-left: 14px; margin: 16px 0; }
 .warning table { max-width: 560px; margin-bottom: 12px; }
 .ten { margin-top: 36px; }
 .ten table { max-width: 860px; }
+#ten td:nth-child(2) { white-space: nowrap; }
 .ten .scroll { margin-bottom: 16px; }
 h4 { font-size: 17px; margin: 24px 0 6px; }
 
-#steps { margin-top: 20px; }
+/* The drawing of the brackets sits at the bottom of the screen while any part of the bracket editor is in view. */
+#steps { margin-top: 20px; background: var(--bg); border-top: 1px solid var(--rule); padding-top: 8px; }
+@media (min-height: 600px) {
+  #steps { position: sticky; bottom: 0; z-index: 4; }
+  #rows :is(input, button), #add :is(input, button), #all-up, #all-down { scroll-margin-bottom: 170px; }
+}
 .steps { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 4px 8px; font-size: 14px; color: var(--soft); }
+#steps svg { height: 90px; }
+#steps .lines { margin: 2px 0 6px; }
 .steps svg { width: 100%; height: 200px; border-bottom: 1px solid var(--soft); }
 .steps path { fill: none; vector-effect: non-scaling-stroke; }
 .steps .fill { fill: var(--in); fill-opacity: .16; }
@@ -158,9 +167,12 @@ form.add p { grid-column: 1 / -1; margin: 0; }
 .homes tbody th small { font-weight: 400; }
 .homes td b { white-space: nowrap; }
 .homes .extra td { border-top: 0; padding-top: 0; }
-.two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; margin-top: 28px; }
-/* The households stay in view beside the controls. If they are taller than the screen, they scroll on their own. */
-@media (min-width: 961px) and (min-height: 600px) { .beside { position: sticky; top: 112px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; } }
+.two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0 48px; margin-top: 28px; }
+.two > .beside { grid-column: 2; grid-row: 1 / span 2; }
+.two > .ten { grid-column: 1; }
+/* This column stays in view beside the choices. If it is taller than the space, it scrolls on its own.
+   The space left below is the height of the footer, so the column never slides up under the result box. */
+@media (min-width: 961px) and (min-height: 600px) { .beside { position: sticky; top: 112px; align-self: start; max-height: calc(100vh - 276px); overflow-y: auto; } }
 .beside:focus-visible { outline: 3px solid var(--gap); }
 input[type=range] { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; touch-action: pan-y;
   --track: linear-gradient(90deg, var(--in) var(--to, 0%), var(--rule) var(--to, 0%)) center / 100% 8px no-repeat; }
@@ -224,7 +236,7 @@ summary { cursor: pointer; padding: 10px 0; }
 .picks label + .note { margin: 6px 12px 12px; }
 .picks small { display: block; font-size: 14px; opacity: .85; }
 /* Marks a spending choice that raises borrowing. */
-.tag { display: inline-block; padding: 0 8px; border: 1px solid; border-radius: 4px; font-weight: 600; }
+.tag { display: inline-block; padding: 0 6px; border: 1px solid; border-radius: 4px; font-weight: 600; }
 .result a { color: inherit; }
 #answer h2 { margin-top: 24px; }
 /* On one column, the charts sit below all the choices. */
@@ -253,6 +265,7 @@ article h3 + .note { margin-top: 0; }
 
 @media (max-width: 960px) {
   .two { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .two > :is(.beside, .ten) { grid-column: 1; grid-row: auto; }
   .down { display: block; }
   .jump .down { display: inline-block; }
 }
@@ -266,7 +279,20 @@ article h3 + .note { margin-top: 0; }
   .headline { font-size: 21px; }
   .closed { font-size: 16px; }
   .range { font-size: 14px; line-height: 1.35; }
+  .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .bar { height: 26px; }
+  .later { font-size: 15px; margin-bottom: 10px; }
+  .plan { padding: 10px 12px 2px; margin: 10px 0; }
+  .plan summary { padding-block: 6px; }
+  .plan .buttons { gap: 8px; margin: 4px 0 8px; }
+  .plan .buttons button { font-size: 15px; padding: 8px 10px; }
+  .sure { border-width: 1px 0; border-radius: 0; padding: 10px 0 0; margin: 10px 0; }
+  .sure h3, #verdict { display: inline; }
+  .sum { margin: 0 0 8px; }
+  #balance-how, .jump { margin-block: 4px; }
+  #steps svg { height: 60px; }
+  #levers summary { padding-block: 8px; }
+  .sum small { display: inline; padding-left: 8px; }
   .jump { font-size: 15px; gap: 0 10px; margin-top: 8px; }
   .jump .wide-only { display: none; }
   .jump a { padding-block: 8px; }

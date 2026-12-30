@@ -14,7 +14,7 @@ import { NO_CHANGE, carryPlan, droppedWords, isPlanLink, readLink, writeLink } f
 import { ADDING, balanceAmounts, laterNote, noRange, resultWords, spendingLines, unranged } from "./balance.js";
 import { planBox, steady } from "./plan-box.js";
 import { GROUPS } from "./social-security-words.js";
-import { bigDollars, dollars, exact, list, percent, points, signedDollars, signedWhole, wholeBillions } from "./format.js";
+import { bigDollars, dollars, exact, inBillions, list, percent, points, signedDollars, signedWhole } from "./format.js";
 
 const $ = (id) => document.getElementById(id);
 const load = async (name) => {
@@ -139,8 +139,8 @@ function showSliders(effect) {
     showLeverError(id, "");
     const r = effect[id].byYear[YEAR];
     $(`${id}-effect`).innerHTML = !up ? "" : id === "payroll"
-      ? `Lowers borrowing by <b>${wholeBillions(r.middle)}</b> in ${YEAR}, before interest (range ${wholeBillions(r.from)} to ${wholeBillions(r.to)}). Our own estimate.${up > CHECKED_PAYROLL_POINTS ? ` <b>This is a rough picture.</b> It goes past the ${CHECKED_PAYROLL_POINTS} points we could check.` : ""}`
-      : `Lowers borrowing by <b>${wholeBillions(r.middle)}</b> in ${YEAR}, before interest. ${rate === max ? "CBO’s own number." : "Scaled from CBO’s number."} CBO gives no range.`;
+      ? `Lowers borrowing by <b>${bigDollars(r.middle)}</b> in ${YEAR}, before interest (range ${bigDollars(r.from)} to ${bigDollars(r.to)}). Our own estimate.${up > CHECKED_PAYROLL_POINTS ? ` <b>This is a rough picture.</b> It goes past the ${CHECKED_PAYROLL_POINTS} points we could check.` : ""}`
+      : `Lowers borrowing by <b>${bigDollars(r.middle)}</b> in ${YEAR}, before interest. ${rate === max ? "CBO’s own number." : "Scaled from CBO’s number."} CBO gives no range.`;
   }
 }
 
@@ -159,7 +159,7 @@ function showLeverError(id, words) {
 function buildCap() {
   document.querySelector("[data-cap]").textContent = $("cap-now").textContent = dollars(law.socialSecurityCap);
   const amounts = (code) => {
-    const { tax, benefits } = scaleCap(cap, capChanges, code), [now, later] = [YEAR, 2036].map((y) => wholeBillions(tax.byYear[y] - benefits.byYear[y]));
+    const { tax, benefits } = scaleCap(cap, capChanges, code), [now, later] = [YEAR, 2036].map((y) => bigDollars(tax.byYear[y] - benefits.byYear[y]));
     return `Lowers borrowing by <b>${now}</b> in ${YEAR} and <b>${later}</b> in 2036${CAP_CHOICES[code] ? ", after paying the added benefits" : ""}.`;
   };
   const choice = (code, name, small = "") => `<label><input type="radio" name="cap" value="${code}"${code ? "" : " checked"}> <span>${name}${small}</span></label>`;
@@ -172,8 +172,8 @@ function showCap(effect) {
   for (const input of $("cap").querySelectorAll("input")) input.checked = input.value === rates.cap;
   const added = effect.cap.byYear[YEAR].middle, cost = -effect.capBenefits.byYear[YEAR].middle, up = payrollPoints(rates);
   const extra = added - added / (1 + up / TODAY_PAYROLL);
-  $("cap-effect").innerHTML = !rates.cap ? "" : `Lowers borrowing by <b>${wholeBillions(added - cost)}</b> in ${YEAR}, before interest.${cost ? ` That is ${wholeBillions(added)} of added revenue, less ${wholeBillions(cost)} for added benefits.` : ""} ${capIsCbos() ? "CBO’s own number." : "Scaled from CBO’s number."} CBO gives no range.${
-    up ? ` This includes ${wholeBillions(extra)} because the newly taxed pay owes your higher rate too.` : ""}`;
+  $("cap-effect").innerHTML = !rates.cap ? "" : `Lowers borrowing by <b>${bigDollars(added - cost)}</b> in ${YEAR}, before interest.${cost ? ` That is ${bigDollars(added)} of added revenue, less ${bigDollars(cost)} for added benefits.` : ""} ${capIsCbos() ? "CBO’s own number." : "Scaled from CBO’s number."} CBO gives no range.${
+    up ? ` This includes ${bigDollars(extra)} because the newly taxed pay owes your higher rate too.` : ""}`;
 }
 
 // ---- Results ----
@@ -203,7 +203,7 @@ function showBalance(effect, on) {
 
   const { out, income, benefits } = balanceAmounts(effect, y, sideTax), scale = Math.max(out, income, y.totalOut);
   // Money out, less what is collected and what the plan changes, is what is borrowed. A change that raises borrowing is added.
-  const billions = (v) => wholeBillions(v).replace(/^\$| billion$/g, ""), changes = effect.spending.byYear[YEAR].middle;
+  const billions = inBillions, changes = effect.spending.byYear[YEAR].middle;
   // The sign in front covers the whole row, so a range is plain sizes, small to large. A range that crosses zero keeps its own signs.
   const ends = ({ from, to }) => (from * to < 0 ? spread({ from, to }) : [from, to].sort((a, b) => Math.abs(a) - Math.abs(b)).map(billions).join(" to "));
   const row = (kind, sign, name, v, r) => `<tr${sign === "=" ? ' class="change"' : ""}><th scope="row"><span class="sign">${{ "": "", "−": '<span class="hidden">minus </span><span aria-hidden="true">−</span>', "+": '<span class="hidden">plus </span><span aria-hidden="true">+</span>', "=": '<span class="hidden">equals </span><span aria-hidden="true">=</span>' }[sign]}</span><i class="${kind}" aria-hidden="true"></i>${name}${r && !bare ? `<small>Range: ${ends(r)}</small>` : ""}</th><td>${billions(v)}</td></tr>`;
@@ -215,19 +215,20 @@ function showBalance(effect, on) {
       ${on.spending ? less("none", "Your spending changes", changes) : ""}
       ${benefits ? less("none", "Added Social Security benefits", -benefits) : ""}
       ${changed ? less("none", saved.middle < 0 ? "Added interest" : "Interest saved", saved.middle, saved) : ""}
-      ${row(left > 0 ? "gap" : "none", "=", left > 0 ? "Borrowed" : "Left over", left)}</tbody></table>
-    ${changed ? `<p class="note">The parts may not add up exactly because of rounding.${sideTax ? ` CBO expects ${wholeBillions(sideTax)} ${sideTax < 0 ? "less" : "more"} tax from the spending changes, and that is counted in them here.` : ""}</p>` : ""}`;
+      ${row(left > 0 ? "gap" : "none", "=", left > 0 ? "Borrowed" : "Left over", left)}</tbody></table>`;
   const links = [...changedNames(on), ...(on.spending ? [["spending", "spending changes"]] : []), ...(changedNames(on).length > 1 ? [["combining", "putting the changes together"]] : []), ...(changed ? [["interest", "interest saved"]] : [["budget", "the budget numbers"]])];
   const inParts = [{ kind: "in", v: Math.min(y.totalIn, income) }, { kind: "add", v: added.middle + sideTax }, { kind: "gap", v: left }];
   $("balance").innerHTML = `
     <p class="bar-title"><b>Money out in ${YEAR}</b> <span>${bigDollars(out)}</span></p>${bar([{ kind: "out", v: out }], scale)}
-    <p class="bar-title"><b>Money in</b> <span>${bigDollars(income)}</span></p>${bar(inParts, scale)}
-    ${sum}
+    <p class="bar-title"><b>Money in</b> <span>${bigDollars(income)}</span></p>${bar(inParts, scale)}`;
+  $("sum").innerHTML = sum;
+  $("balance-how").innerHTML = `How we got this: ${links.map(([id, name]) => `<a href="how-it-works.html#${id}">${name}</a>`).join(", ")}`;
+  $("balance-parts").innerHTML = `
+    ${changed ? `<p class="note">The parts may not add up exactly because of rounding.${sideTax ? ` CBO expects ${bigDollars(sideTax)} ${sideTax < 0 ? "less" : "more"} tax from the spending changes, and that is counted in them here.` : ""}</p>` : ""}
     ${changedNames(on).length > 1 ? `<p>Your tax changes are made up of: ${changedNames(on).map(([id, name]) => `${name} <b>${signedWhole(effect[id].byYear[YEAR].middle)}</b>`).join(", ")}. <a href="#sure-more">How far to trust the total</a></p>` : ""}
     ${on.spending ? `<div class="counted"><h3>Spending changes in this balance</h3><ul class="bullets">${spendingLines(effect, spending).map((line) => `<li>${line}</li>`).join("")}</ul>
-      <p class="note">These are CBO’s own numbers, before interest. ${kept.spending.length > 1 || changedNames(on).length ? 'Adding them is a rough guide. <a href="#sure-more">See why</a>. ' : ""}<a href="spending.html">Change these on the spending page</a></p></div>` : ""}
-    <p class="note">How we got this: ${links.map(([id, name]) => `<a href="how-it-works.html#${id}">${name}</a>`).join(", ")}</p>`;
-  $("balance-about").textContent = `Money out and money in under today’s law are CBO’s February 2026 projections. CBO’s ${YEAR} spending includes about ${wholeBillions(y.paymentsMovedByCalendar)} of payments that move into that year because of the calendar.`;
+      <p class="note">These are CBO’s own numbers, before interest. ${kept.spending.length > 1 || changedNames(on).length ? 'Adding them is a rough guide. <a href="#sure-more">See why</a>. ' : ""}<a href="spending.html">Change these on the spending page</a></p></div>` : ""}`;
+  $("balance-about").textContent = `Money out and money in under today’s law are CBO’s February 2026 projections. CBO’s ${YEAR} spending includes about ${bigDollars(y.paymentsMovedByCalendar)} of payments that move into that year because of the calendar.`;
   return words.spoken;
 }
 
@@ -369,8 +370,20 @@ const examples = () => [
 ].map(([name, changes, note = ""]) => [name, { ...todayPlan(starts), ...changes }, note]);
 const linkFor = (p) => planToHash(p, starts, law.taxYear); // the short form, which has no room for the cap
 
+// Once there is a plan, the parts above the controls fold, so the controls come sooner. A visitor can open them again.
+// The examples stay open while they are being used. The sum folds only on a phone. With no change, both are open.
+let planned = null;
+function fold(changed, example) {
+  if (!changed) $("examples-box").open = $("sum-box").open = true;
+  else {
+    if (!example) $("examples-box").open = false;
+    if (!planned && globalThis.matchMedia?.("(max-width: 560px)").matches) $("sum-box").open = false;
+  }
+  planned = changed;
+}
+
 const update = (options) => steady(() => show(options));
-function show({ rebuild = false } = {}) {
+function show({ rebuild = false, example = false } = {}) {
   if (rebuild || $("rows").children.length !== brackets.length) buildRows();
   const on = { ...changedLevers(plan(), starts), spending: kept.spending.length > 0 };
   const effect = planEffect({ inputs, payroll, corporate, averageRate: interest.averageInterestRate, singleStarts: starts, spending, cap, capChanges },
@@ -380,6 +393,7 @@ function show({ rebuild = false } = {}) {
   showSteps();
   showSliders(effect);
   showCap(effect);
+  fold(Object.values(on).some(Boolean), example);
   const words = [showBalance(effect, on), showKept()].filter(Boolean).join(" ");
   const title = showSure(on, effect);
   showHomes();
@@ -449,7 +463,7 @@ function listen() {
   $("years").addEventListener("click", (e) => pick("years", "year", e.target.dataset.year));
   $("examples").addEventListener("click", (e) => {
     const example = examples()[(e.target.closest?.("[data-i]") ?? e.target).dataset.i];
-    if (example) { setPlan(example[1]); update({ rebuild: true }); }
+    if (example) { setPlan(example[1]); update({ rebuild: true, example: true }); }
   });
   $("rows").addEventListener("input", (e) => {
     const i = e.target.dataset.rate;
@@ -540,7 +554,7 @@ try {
   starts = law.bracketStarts.single;
   fit = fitCurves(inputs);
   deficits = Object.fromEntries(Object.entries(budget.years).map(([year, y]) => [year, y.deficit]));
-  showPlan = planBox($("my-plan-box"), { change: usePlan, after: "levers", link: linkToCopy, taxes: true });
+  showPlan = planBox($("my-plan-box"), { change: usePlan, after: "levers", link: linkToCopy, taxes: true, result: true });
   setPlan(todayPlan(starts));
   buildCap();
   showTaxableExample();

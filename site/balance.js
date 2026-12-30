@@ -2,7 +2,7 @@
 // It loads the same files and runs the same math as the home page, so both give the same answer.
 import { fitCurves } from "../engine/brackets.js";
 import { RESULT_YEARS, borrowingLeft, planEffect } from "../engine/plan.js";
-import { bigDollars, dollars, wholeBillions } from "./format.js";
+import { bigDollars, dollars } from "./format.js";
 import { changedLevers, payrollPoints, todayBrackets } from "./state.js";
 
 const load = async (name) => {
@@ -96,7 +96,7 @@ export function balanceAmounts(effect, year, sideTax = 0) {
 }
 
 // CBO prints some rows in whole billions. Those get no decimal, so they do not look more exact than they are.
-export const cboAmount = (change, v) => (Object.values(change.rows[change.use].byYear).every(Number.isInteger) ? `$${Math.abs(v)} billion` : wholeBillions(v));
+export const cboAmount = (change, v) => (Object.values(change.rows[change.use].byYear).every(Number.isInteger) ? `$${Math.abs(v)} billion` : bigDollars(v));
 // A line for each spending change, before interest. effect is from planEffect.
 export const spendingLines = (effect, spending) => Object.entries(effect.spending.items).map(([id, item]) => {
   const change = spending.changes.find((c) => c.id === id), [now, later] = [NOW, LATER].map((y) => item.byYear[y]);

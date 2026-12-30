@@ -43,7 +43,7 @@ Do not reopen these unless Mark asks.
 - Couples' brackets move in tandem with single ones.
 - Spending has its own page with nine changes, using CBO's numbers with no range. The home page counts taxes and spending together. See `docs/spending.md`.
 - Levers are put together by `engine/plan.js`. The corporate number is added, with no range. See `docs/combining.md`.
-- Totals of $1,000 billion or more read in trillions with two decimals. Parts, single changes, and table cells stay in billions. The rule is in `site/format.js`.
+- Any amount of $1,000 billion or more reads in trillions with two decimals, whether it is a total or a part. Only tables whose caption says "billions of dollars" stay in billions. The rule is in `site/format.js`.
 - The result shows the share of the 2028 gap closed, with its range. It comes from the same amounts as the result, not a new estimate.
 - "How sure are we?" is one line, with the rest behind "Details." Keep each caution in one place and link to it.
 - The home page has five examples. The one that reaches balance raises all seven income tax rates by 18 points. If the numbers change, a test checks that this is still the smallest equal rise that works. See `docs/combining.md`.

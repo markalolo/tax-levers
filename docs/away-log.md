@@ -180,3 +180,18 @@ The plan for this work said not to edit `PLAN.md`. `CLAUDE.md` was left alone to
 - **R19, the short version.** Seven short sentences in two paragraphs, all from what the page already says.
 - **R20, the mark.** The two spending choices that raise borrowing have a small outlined tag, "More borrowing," before the amount. The other seven have no tag.
 - **R21, small fixes.** The tab icon is a drawing of the two bars, in `site/icon.svg`, now in `.assetsignore`. Link previews use each page's own title and description. There is no preview picture and nothing that tracks visitors. "How this works" had no description, so it got one.
+
+## Ten fixes, December 30, 2026
+
+Mark tried the site and listed ten things to fix. Where these differ from the notes above, these are current.
+
+1. **Net interest note.** It now follows the switch. Per $1,000, it says $138 and $154, the same as the bars.
+2. **Spending page, right column.** "What to know before adding these up" moved there from below the choices. It stays in view and scrolls by itself. On a phone it still comes after the choices.
+3. **Trillions.** Any amount of $1,000 billion or more now reads in trillions, whether it is a total or a part. Tables whose caption says "billions of dollars" stay in billions, so their columns line up. This replaces the R4 note on what counts as a total. The tests compare the same saved amounts, written the new way.
+4. **A shorter trip on a phone.** With a plan, at 390 by 844 pixels, the first slider is about 1,290 pixels below the section heading, or about one and a half screens. It was about 1,900. With a plan, "Try an example" folds. On a phone, the sum under the bars folds too, under "How this adds up." The list of what your changes are made of, and the note on rounding, moved into "More about this balance, and why 2028." "What is taxable income?" moved below the bracket rows. On the home page, the plan box no longer repeats what is borrowed, because the result just above says it.
+5. **Bracket drawing.** It is shorter, and it stays at the bottom of the screen while the bracket rows are in view. On a window less than 600 pixels tall it stays below the rows instead.
+6. **Households heading.** It no longer slides under the result box. The 10-year section now sits beside the households, and the households panel is a little shorter, so it scrolls by itself more often.
+7. **Research menu.** All 12 source pages now mark "Research." They use `aria-current="true"`, because the page is inside Research but is not the Research page itself.
+8. **"Billions of dollars" on "How this works."** No change. Those words are table captions, and those tables are in billions. No text there names the button.
+9. **The switch** says "Total dollars."
+10. **The tag.** "Raises borrowing" is now the tag itself, followed by "by" and the amount. This replaces the R20 note.

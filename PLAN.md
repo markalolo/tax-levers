@@ -203,7 +203,7 @@ The Social Security and corporate levers were added later the same day. See Stag
 Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a reference, not site code.
 
 1. **Order:** the big picture, money in, money out, the gap, then the bracket editor.
-2. **Main scale:** per $1,000 spent, with a switch to billions of dollars. **Changed December 30, 2026:** the switch now says "Dollars." Totals of $1,000 billion or more read in trillions. Parts, single changes, and table cells stay in billions. The rule is in `site/format.js`.
+2. **Main scale:** per $1,000 spent, with a switch to billions of dollars. **Changed December 30, 2026:** the switch now says "Total dollars." Any amount of $1,000 billion or more reads in trillions. Only tables whose caption says "billions of dollars" stay in billions. The rule is in `site/format.js`.
 3. **Actual results for finished years.** Use CBO's summary for fiscal year 2026: https://www.cbo.gov/publication/61986. The February 2026 projection for that year missed by 139 billion on the deficit and 245 billion on tariffs. Update every projection when CBO's next baseline comes out. **Done December 29, 2026.** The page shows actual results for 2026 and 2025, both from that report so they can be compared, and actual debt from the Treasury. The report does not split spending into standing law and yearly votes, so that part shows 2025. The tax math still uses the February 2026 projections, kept apart in `data/budget.json`.
 4. **One balance year:** 2028, the first full year after a January 2027 change.
 5. **Say deficit, not debt.** Closing the yearly gap stops new borrowing. It does not pay off what is already owed.
@@ -253,6 +253,8 @@ Asked for by Mark on December 30, 2026: a section of the site for the research, 
 Asked for by Mark on December 30, 2026: a review of the live site, and changes to make it easier for a first-time visitor. No math, data, or test rule changed.
 
 **All 21 items are built, and public since Mark's yes that day.** The items and Mark's answers are in `REFINEMENT-PLAN.md`. The commits, the small choices made along the way, and what was not checked are in docs/away-log.md. Two ideas were left for later: research pages that carry a plan, and addresses without `/site/`. Still to do: a real phone, a screen reader, Safari, and Firefox.
+
+**Ten fixes after Mark tried the site, December 30, 2026.** Mark also opened the live site in Safari on a phone, and it worked. The fixes and the choices made are at the end of [docs/away-log.md](docs/away-log.md), under "Ten fixes." Still to do: a screen reader and Firefox.
 
 ## Not in this version
 

@@ -136,6 +136,8 @@ test("every page has the same menu, the site's name, and the same footer", () =>
     assert.match(header, /<p class="brand">Tax levers<\/p>\s*<nav aria-label="On this site">/, file);
     assert.deepEqual(menu.map((l) => l.words), Object.keys(goesTo), file);
     // The page you are on is marked, and its link goes to the top. The rest go to the right page.
+    // A source page is inside Research, so the menu marks that link too.
+    assert.equal(header.includes('<a href="index.html" aria-current="true">Research</a>'), !current[file], file);
     assert.deepEqual([...header.matchAll(/<a href="#top" aria-current="page">([^<]+)</g)].map((m) => m[1]), current[file] ? [current[file]] : [], file);
     for (const { to, words } of menu.filter((l) => l.to !== "#top")) assert.equal(new URL(to, new URL(file, folder)).href, new URL(`site/${goesTo[words]}`, root).href, `${file}: ${words}`);
     const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];

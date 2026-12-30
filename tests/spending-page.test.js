@@ -17,7 +17,7 @@ test("every change is on the page once, with its amounts, who it affects, and CB
   assert.deepEqual([...html.matchAll(/<input[^>]* value="(\w+)"/g)].map((m) => m[1]), Object.keys(SPENDING));
   assert.deepEqual(Object.keys(WORDS), Object.keys(SPENDING));
   for (const c of data.changes) {
-    assert.ok(html.includes(c.name) && html.includes(`<small>${["grow", "defenserequest"].includes(c.id) ? '<span class="tag">More borrowing</span> ' : ""}${amountWords(c)}`) && html.includes(`<a href="${c.url}">${c.cboName}</a>`) && html.includes(c.starts), c.id);
+    assert.ok(html.includes(c.name) && html.includes(`<small>${amountWords(c)}`) && amountWords(c).startsWith('<span class="tag">Raises borrowing</span> by') === ["grow", "defenserequest"].includes(c.id) && html.includes(`<a href="${c.url}">${c.cboName}</a>`) && html.includes(c.starts), c.id);
     if (c.note) assert.ok(html.includes(c.note.text), c.id);
   }
   // Groups with more than one choice use round buttons, so only one can be picked.
@@ -26,6 +26,7 @@ test("every change is on the page once, with its amounts, who it affects, and CB
     assert.ok(kinds.every((k) => k === (many ? "radio" : "checkbox")), g.id);
   }
   assert.equal(html.match(/<legend>/g).length, 5);
+  assert.doesNotMatch(plain(html), /\$\d,\d{3} billion/);
 });
 
 test("the amounts are CBO's, in plain words", () => {

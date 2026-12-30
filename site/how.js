@@ -6,7 +6,7 @@ import { scaleCap } from "../engine/cap-cbo.js";
 import { interestSaved } from "../engine/interest.js";
 import { olderLaw } from "../engine/older-law.js";
 import { estimatePayroll, estimatePayrollWithRange } from "../engine/payroll.js";
-import { exact, percent, wholeBillions } from "./format.js";
+import { bigDollars, exact, percent } from "./format.js";
 
 import { planBox } from "./plan-box.js";
 import { GROUPS } from "./social-security-words.js";
@@ -36,7 +36,7 @@ const [inputs, cbo, law, older, baseline, budget, interest, brackets, yearly, pa
     "budget.json", "interest-inputs.json", "bracket-tests.json", "bracket-starts.json",
     "payroll-baselines.json", "cbo-tests-payroll.json", "payroll-assumptions.json", "payroll-benefit-shift.json", "cbo-tests-corporate.json", "cbo-tests-cap.json", "spending.json", "social-security-page.json"].map(load));
 
-$("moved").textContent = wholeBillions(budget.years[2028].paymentsMovedByCalendar);
+$("moved").textContent = bigDollars(budget.years[2028].paymentsMovedByCalendar);
 
 // Rates, against CBO
 const groups = [
