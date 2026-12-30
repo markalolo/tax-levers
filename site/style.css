@@ -139,17 +139,19 @@ form.add p { grid-column: 1 / -1; margin: 0; }
 .lever .small { font-size: 14px; color: var(--soft); margin: 0; }
 .lever .error { margin: 4px 0; }
 .lever [id$=effect] { margin: 10px 0 4px; }
-.homes { list-style: none; margin: 0; padding: 0; }
-.homes li { border-top: 1px solid var(--rule); padding: 10px 0; }
-.homes p { margin: 0 0 4px; }
-.homes dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; font-variant-numeric: tabular-nums; }
-.homes dt { font-size: 14px; color: var(--soft); }
-.homes dd { margin: 0; }
-.homes .extra { margin: 6px 0 0; font-size: 15px; }
-
+.homes { font-size: 15px; }
+.homes :is(th, td) { padding: 5px 0 5px 8px; line-height: 1.3; }
+.homes th:first-child { width: 42%; }
+.homes :is(th:first-child, td:first-child) { padding-left: 0; }
+.homes tbody th { font-weight: 600; }
+.homes tbody th small { font-weight: 400; }
+.homes td b { white-space: nowrap; }
+.homes .extra td { border-top: 0; padding-top: 0; }
 .two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; margin-top: 28px; }
-/* Only where all six households fit on the screen. */
-@media (min-width: 961px) and (min-height: 960px) { .beside { position: sticky; top: 130px; align-self: start; } }
+/* The households stay in view beside the controls. If they are taller than the screen, they scroll on their own. */
+@media (min-width: 961px) and (min-height: 600px) { .beside { position: sticky; top: 130px; align-self: start; max-height: calc(100vh - 140px); overflow-y: auto; } }
+.beside h3 { margin-top: 0; }
+.beside:focus-visible { outline: 3px solid var(--gap); }
 input[type=range] { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; touch-action: pan-y;
   --track: linear-gradient(90deg, var(--in) var(--to, 0%), var(--rule) var(--to, 0%)) center / 100% 8px no-repeat; }
 input[type=range]::-webkit-slider-runnable-track { height: 18px; background: var(--track); }
@@ -239,6 +241,7 @@ article h3 + .note { margin-top: 0; }
 @media (max-width: 960px) {
   .two { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .down { display: block; }
+  .jump .down { display: inline-block; }
 }
 @media (max-width: 560px) {
   /* The menu fits in two rows on a phone. */

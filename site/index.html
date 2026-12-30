@@ -125,7 +125,7 @@
   <div id="examples" class="buttons" role="group" aria-labelledby="examples-title"></div>
 
   <nav aria-label="Taxes you can change" class="jump">
-    <span>Go to:</span> <a href="#editor-title">Income tax brackets</a> <a href="#payroll-title">Social Security rate</a> <a href="#cap-title">Social Security cap</a> <a href="#corporate-title">Corporate rate</a> <a href="#whole-plan">Your plan and link</a>
+    <span>Go to:</span> <a href="#editor-title">Income tax brackets</a> <a href="#payroll-title">Social Security rate</a> <a href="#cap-title">Social Security cap</a> <a href="#corporate-title">Corporate rate</a> <a class="down" href="#homes-title">Six households</a> <a href="#whole-plan">Your plan and link</a>
   </nav>
 
   <div class="two">
@@ -146,6 +146,7 @@
         <button type="button" id="all-down">Lower every bracket 1 point</button>
       </div>
       <p id="editor-done" class="done" role="status"></p>
+      <p class="down"><a href="#homes-title">See what six sample households pay</a></p>
       <div id="steps"></div>
     </section>
 
@@ -199,11 +200,19 @@
     <p><a href="#whole-plan">Go to your plan and its link</a></p>
     </div>
 
-    <section aria-labelledby="homes-title" class="beside">
+    <section aria-labelledby="homes-title" class="beside" id="households" tabindex="0">
       <h3 id="homes-title">What six sample households pay</h3>
-      <p>Federal income tax for 2027, after the child tax credit and the earned income credit. If you change the Social Security rate or cap, the workers’ half is on its own line. These are examples, not real people.</p>
-      <ul id="homes" class="homes"></ul>
-      <p class="note">Below zero means the household gets a payment. We hold income the same before and after, so these amounts have no range. They leave out employers’ half of a Social Security increase. The revenue estimates count that half as coming out of pay. They also leave out the corporate rate and all spending changes. We have no tested way to split those among people. <a href="how-it-works.html#households">How we got this: the households</a></p>
+      <p class="note">Federal income tax for 2027. Below zero means the household gets a payment.</p>
+      <table class="homes">
+        <thead><tr><th scope="col">Household</th><th scope="col">Now</th><th scope="col">After</th><th scope="col">Difference</th></tr></thead>
+        <tbody id="homes"></tbody>
+      </table>
+      <p id="homes-more" class="note"></p>
+      <details><summary>What these amounts count</summary>
+        <p>These are examples, not real people. The tax is after the child tax credit and the earned income credit. If you change the Social Security rate or cap, the workers’ half is on its own line.</p>
+        <p>We hold income the same before and after, so these amounts have no range. They leave out employers’ half of a Social Security increase. The revenue estimates count that half as coming out of pay. They also leave out the corporate rate and all spending changes. We have no tested way to split those among people.</p>
+      </details>
+      <p class="note"><a href="how-it-works.html#households">How we got this: the households</a></p>
     </section>
   </div>
 

@@ -68,8 +68,10 @@ test("households show a cap change only where we can work it out", async () => {
   const all = await open("index.html", "#v2&fund=cap_E2.1"), steps = await open("index.html", "#v2&fund=cap_E3.1");
   assert.match(all.text("homes"), /\$8,227/);
   assert.match(all.text("homes"), /\$38,155 to \+\$50,077/);
-  assert.equal(steps.text("homes").match(/that part is not shown/g).length, 3); // the three with pay above today's cap
-  assert.doesNotMatch((await open("index.html")).text("homes"), /Workers’ half/);
+  assert.equal(steps.text("homes").match(/and maybe more from the cap/g).length, 3); // the three with pay above today's cap
+  assert.match(steps.text("homes-more"), /that part is not shown/);
+  assert.doesNotMatch(all.text("homes") + all.text("homes-more"), /more from the cap|not shown/);
+  assert.doesNotMatch((await open("index.html")).text("homes"), /workers’ half/);
 });
 
 test("a rate between the choices shows no date, and keeps through other picks", async () => {

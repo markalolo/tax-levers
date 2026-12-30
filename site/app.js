@@ -290,20 +290,24 @@ function showSure(on, effect) {
   return `${title}.${sure.veryHigh ? ` ${high}` : ""}`;
 }
 
-function showWorkersShare(h, incomeTax) {
+// The workers' half of a Social Security change, as a line under a household. The words that fit every household are in the note below the table.
+function workersLine(h, incomeTax) {
   const up = payrollPoints(rates);
   if (!up && !rates.cap) return "";
   const { from, to, capLeftOut } = workersShare(h, up, law.socialSecurityCap, rates.cap), split = Math.round(from) !== Math.round(to);
   const amounts = (plus) => (split ? `${signedDollars(from + plus)} to ${signedDollars(to + plus)}` : signedDollars(from + plus));
-  return `<p class="extra">Workers’ half of Social Security: <b>${amounts(0)}</b>${split ? ", depending on how the couple’s pay is split" : ""}.${capLeftOut ? " The cap change could add to this. We don’t have the new cap for 2027, so that part is not shown." : ""}${Math.round(incomeTax) ? ` With the income tax: <b>${amounts(incomeTax)}</b>.` : ""}</p>`;
+  return `<tr class="extra"><td colspan="4">Social Security, workers’ half: <b>${amounts(0)}</b>${capLeftOut ? ", and maybe more from the cap" : ""}.${Math.round(incomeTax) ? ` Both: <b>${amounts(incomeTax)}</b>.` : ""}</td></tr>`;
 }
 
 function showHomes() {
   $("homes").innerHTML = law.households.map((h) => {
     const before = householdTax(law, h), after = householdTaxWithBrackets(law, h, brackets);
-    return `<li><p><b>${h.name}</b>, ${dollars(h.wages)} in wages</p>
-      <dl><div><dt>Now</dt><dd>${dollars(before)}</dd></div><div><dt>After</dt><dd>${dollars(after)}</dd></div><div><dt>Difference</dt><dd><b>${signedDollars(after - before)}</b></dd></div></dl>${showWorkersShare(h, after - before)}</li>`;
+    return `<tr><th scope="row">${h.name}<small>${dollars(h.wages)} in wages</small></th><td>${dollars(before)}</td><td>${dollars(after)}</td><td><b>${signedDollars(after - before)}</b></td></tr>${workersLine(h, after - before)}`;
   }).join("");
+  $("homes-more").textContent = [
+    payrollPoints(rates) || rates.cap ? "“Both” is the income tax and the workers’ half together. Two amounts mean it depends on how a couple’s pay is split." : "",
+    rates.cap && CAP_CHOICES[rates.cap] ? "Raising the cap partway could add more for pay above today’s cap. We don’t have the new cap for 2027, so that part is not shown." : "",
+  ].filter(Boolean).join(" ");
 }
 
 const REASON = "Small gaps are expected. The official estimate uses detailed tax returns, and we use published totals. We also looked at this CBO estimate when we set how strongly people respond, so a close match here is not independent proof.";

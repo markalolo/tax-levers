@@ -129,7 +129,7 @@ Status lives in this table only. Use: Not started, In progress, Waiting for Mark
 | R14 | One verdict in "How sure are we?" | C | D6, settled | Done |
 | R15 | Name brackets by income | C | None needed | Done |
 | R16 | Fewer examples, and one that reaches balance | C | D7, settled | Done |
-| R17 | Keep the households in view | C | None needed | Not started |
+| R17 | Keep the households in view | C | None needed | Done |
 | R18 | A simpler key under the balance bars | C | None needed | Not started |
 | R19 | A short version on "How this works" | D | None needed | Not started |
 | R20 | Mark spending choices that raise borrowing | D | None needed | Not started |
