@@ -224,6 +224,10 @@ Asked for by Mark on December 29, 2026. The research, Mark's decisions, method, 
 - **Not on the page:** CBO's yearly numbers, because its workbook is not saved.
 - **To update it:** save the new Trustees and actuaries' tables, then run `python -I data/build_social_security_page.py`. The facts typed at the end of that script and the words on the page have to be checked by hand.
 
+## Next: a spending page that works with the home page
+
+Asked for by Mark on December 29, 2026. **This is a plan only. Nothing is built, and Mark has not decided anything in it yet.** The recommended changes, how the pages would share choices, the build steps, the earlier decisions it would reopen, and five questions for Mark are in docs/spending.md.
+
 ## Not in this version
 
 Capital gains, wealth tax, tariffs, state taxes, spending changes, economic growth effects, accounts, and ads.
