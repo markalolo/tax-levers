@@ -1,6 +1,6 @@
 // The words on the spending page. The numbers, CBO's names, dates, and notes come from data/spending.json. No page code in here.
 import { wholeBillions } from "./format.js";
-import { LATER, NOW } from "./balance.js";
+import { LATER, NOW, cboAmount } from "./balance.js";
 
 const CBO = "https://www.cbo.gov/budget-options";
 const AGENCIES = "Defense, schools, transport, research, veterans’ health care, and other agencies.";
@@ -34,7 +34,7 @@ const row = (change) => change.rows[change.use];
 export const amountIn = (change, year) => row(change).byYear[year];
 export const tenYears = (change) => row(change).tenYear ?? Object.values(row(change).byYear).reduce((t, v) => t + v, 0);
 const moves = (v) => `${v < 0 ? "Lowers" : "Raises"} borrowing by`;
-export const amountWords = (change) => `${moves(amountIn(change, NOW))} <b>${wholeBillions(amountIn(change, NOW))}</b> in ${NOW} and <b>${wholeBillions(amountIn(change, LATER))}</b> in ${LATER}.`;
+export const amountWords = (change) => `${moves(amountIn(change, NOW))} <b>${cboAmount(change, amountIn(change, NOW))}</b> in ${NOW} and <b>${cboAmount(change, amountIn(change, LATER))}</b> in ${LATER}.`;
 // A label for a number that could go out of date on a known day.
 export const labelWords = (change) => (WORDS[change.id].label ? `${WORDS[change.id].label} We will check this number again after ${day(change.checkAgain.date)}, or sooner if Congress decides.` : "");
 

@@ -46,6 +46,11 @@ test("with only spending, the home page shows CBO's numbers plus interest, and n
   }
 });
 
+test("a change we checked does not set off the interest warning, and a bigger one does", async () => {
+  for (const id of ["grow", "freeze"]) assert.doesNotMatch((await open("index.html", `#v2&spend=${id}`)).text("sure"), /bigger changes than any we checked/, id);
+  assert.match((await open("index.html", "#v2&spend=defenserequest")).text("sure"), /added interest here comes from bigger changes than any we checked/);
+});
+
 test("the bars add up: money out less money in is what is borrowed", async () => {
   for (const hash of ["", "#v2&spend=medicaid", "#v2&spend=raises.premiums.medicaid.veterans.freeze", "#v2&tax=2027-ss_13.4-corp_23&spend=medicaid.defenserequest"]) {
     const home = await open("index.html", hash), [out, moneyIn] = [...home.get("balance").innerHTML.matchAll(/<span>(\$[\d,]+ billion)<\/span>/g)].map((m) => amount(m[1]));
@@ -67,18 +72,29 @@ test("a range with spending says it covers taxes only", async () => {
 
 test("what the site says about the interest check matches the check", () => {
   const rows = read("data/raw/cbo/61912-calculator-results.csv").trim().split(/\r?\n/).slice(1).map((line) => -Number(line.split(",").at(-1)));
-  assert.equal(INTEREST_CHECKED.saved, Math.max(...rows));
-  const added = Object.values(interest.scenarios).map((s) => Object.entries(s.debtService).reduce((t, [y, v]) => t + (y >= 2027 ? v : 0), 0));
-  assert.equal(INTEREST_CHECKED.added, Math.round(Math.max(...added)));
   const plans = [Array(10).fill(250), Array(10).fill(750), [100, 189, 278, 367, 456, 544, 633, 722, 811, 900]];
   assert.equal(INTEREST_CHECKED.inOneYear, Math.max(...plans.flat()));
+  // None of the seven changes we checked sets off the warning, and the limits are no wider than they need to be.
+  const scenarios = Object.values(interest.scenarios).map((s) => Object.entries(s.changeInPrimaryDeficit).filter(([y]) => y >= 2027).map(([, v]) => -v));
+  const totals = [...plans, ...scenarios].map((list) => {
+    const ours = interestSaved(interest.averageInterestRate, Object.fromEntries(list.map((v, i) => [2027 + i, v]))).total;
+    assert.equal(pastInterestCheck(list, ours), false, String(ours));
+    return ours;
+  });
+  assert.deepEqual([INTEREST_CHECKED.saved, INTEREST_CHECKED.added], [Math.ceil(Math.max(...totals)), Math.ceil(-Math.min(...totals))]);
+  // "3 to 4 percent high" by 2036, as both pages say.
+  const last = read("data/raw/cbo/61912-calculator-results.csv").trim().split(/\r?\n/).slice(1).map((line) => -Number(line.split(",")[12]));
+  plans.forEach((plan, i) => {
+    const high = Math.round((interestSaved(interest.averageInterestRate, Object.fromEntries(plan.map((v, k) => [2027 + k, v]))).byYear[2036] / last[i] - 1) * 100);
+    assert.ok(high >= 3 && high <= 4, String(high));
+  });
   const how = read("site/how-it-works.html"), table = cells(/<tbody id="calculator">(.*?)<\/tbody>/s.exec(how)[1]).split(" | ");
   const by = (list) => Object.fromEntries(list.map((v, i) => [2027 + i, v]));
   assert.deepEqual(table, plans.flatMap((plan, i) => {
     const ours = interestSaved(interest.averageInterestRate, by(plan)).total;
     return [ours.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), rows[i].toLocaleString("en-US"), `+${((ours / rows[i] - 1) * 100).toFixed(1)}%`];
   }));
-  assert.ok(!pastInterestCheck([900], 1590) && pastInterestCheck([901], 10) && pastInterestCheck([1], 1591) && pastInterestCheck([-1], -204) && !pastInterestCheck([-1], -203));
+  assert.ok(pastInterestCheck([901], 10) && pastInterestCheck([1], 1612) && pastInterestCheck([-1], -208));
 });
 
 test("the plan box lists every choice, and Remove takes away only that one", () => {

@@ -529,7 +529,7 @@ It was run once, after the method was committed. We came within 2 percent of CBO
 - **Each spending change is listed with its 2028 and 2036 amounts.** When CBO lists a tax effect, it moves money in. In 2028 that is only the Medicaid change. The bars use CBO's printed net number, so they add up.
 - **No range when only spending or the corporate rate has changed.** With other taxes, the range says "taxes only."
 - **"Your plan so far"** is one shared box in [site/plan-box.js](../site/plan-box.js). On the home page it is below the taxes, next to "Copy link," so it does not push the sliders around while someone moves them. On the Social Security page it shows only when there are choices from another page, because that page already lists its own. "How this works" has it too.
-- **The interest warning now follows the calculator check.** It shows when a plan saves more than 1,590 of interest, lowers borrowing by more than 900 in one year, or adds more than 203 of interest. The last is lower because the calculator check covered only less borrowing.
+- **The interest warning now follows the calculator check.** It shows when a plan saves more than 1,611 of interest, lowers borrowing by more than 900 in one year, or adds more than 207 of interest. Those are our own totals for the largest changes we compared with CBO. The last is lower because the calculator check covered only less borrowing.
 - **Tests:** [tests/home-spending.test.js](../tests/home-spending.test.js).
 
 ## Step 5, the spending page: built December 29, 2026
@@ -540,7 +540,7 @@ It was run once, after the method was committed. We came within 2 percent of CBO
 - **Item 11 carries a label that is always in view:** the President's request, not law, to be checked again after March 19, 2027. The note about the December 28 veterans' law is under "More" on item 7. The KFF sentence is under "More" on item 5.
 - **Overlap cautions show only when they apply,** under "About your choices": premiums with Medicaid, smaller raises with the health or veterans changes, Medicaid with new brackets, and income tax on Social Security benefits.
 - **CBO's 2032 date** for the retirement fund was read again that day on both Social Security option pages. It does not change with either one.
-- **Different from the layout in part 7:** "Your plan so far" sits below the choices on a phone, not above them. Above, it would grow as someone picks and move the choice they just tapped. On a computer it is on the right, as planned. It holds the "Remove the spending changes" button.
+- **Different from the layout in part 7:** "Your plan so far" sits below the choices on a phone, not above them. Above, it would grow as someone picks and move the choice they just tapped. On a computer it is on the right, as planned. **Mark has not seen this difference yet.** It holds the "Remove the spending changes" button.
 - **"How this works"** has a spending section with the method, what the sum leaves out, how the nine were picked, and that we looked for other groups' estimates.
 - **Every page** links to it and carries the plan to it.
 - **Tests:** [tests/spending-page.test.js](../tests/spending-page.test.js), which use the stand-in browser in `tests/stand-in.js`.

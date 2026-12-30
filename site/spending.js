@@ -72,7 +72,7 @@ function openLink() {
 try {
   budget = await loadBudget();
   buildPicks();
-  showPlan = planBox($("plan-box"), { change, after: "changes" });
+  showPlan = planBox($("plan-box"), { change, after: "changes", level: 2 });
   update();
   $("picks").addEventListener("change", (e) => pick(e.target));
   $("picks").addEventListener("submit", (e) => e.preventDefault());

@@ -34,6 +34,10 @@ test("the amounts are CBO's, in plain words", () => {
   assert.deepEqual(Object.keys(SPENDING).map((id) => Math.round(tenYears(of(id)))), [-301, -664, -575, -643, -511, -2202, 1536, -1751, 2439]);
 });
 
+test("rows CBO gives in whole billions get no decimal", () => {
+  assert.equal(plain(amountWords(of("base"))), "Lowers borrowing by $3 billion in 2028 and $193 billion in 2036.");
+});
+
 test("the request is labeled, and the cautions are there", () => {
   assert.match(labelWords(of("defenserequest")), /^This is the President’s request, not law\. We will check this number again after March 19, 2027/);
   for (const c of data.changes) if (c.id !== "defenserequest") assert.equal(labelWords(c), "");

@@ -65,9 +65,12 @@ function laterWords(left, changed) {
   if (!changed) return `${LATER}: borrowing ${wholeBillions(today)}`;
   return `${LATER}: ${middle <= 0 ? `${about} left over` : `${middle > today ? "" : "still "}borrowing ${about}`}. Today’s law: ${wholeBillions(today)}.`;
 }
-const less = (v) => `${wholeBillions(v)} ${v >= 0 ? "less" : "more"} borrowing`;
+// CBO prints some rows in whole billions. Those get no decimal, so they do not look more exact than they are.
+export const cboAmount = (change, v) => (Object.values(change.rows[change.use].byYear).every(Number.isInteger) ? `$${Math.abs(v)} billion` : wholeBillions(v));
 // A line for each spending change, before interest. effect is from planEffect.
-export const spendingLines = (effect, spending) => Object.entries(effect.spending.items).map(([id, item]) =>
-  `${spending.changes.find((c) => c.id === id).name}: <b>${less(item.byYear[NOW])}</b> in ${NOW}, and ${less(item.byYear[LATER])} in ${LATER}.`);
+export const spendingLines = (effect, spending) => Object.entries(effect.spending.items).map(([id, item]) => {
+  const change = spending.changes.find((c) => c.id === id), less = (v) => `${cboAmount(change, v)} ${v >= 0 ? "less" : "more"} borrowing`;
+  return `${change.name}: <b>${less(item.byYear[NOW])}</b> in ${NOW}, and ${less(item.byYear[LATER])} in ${LATER}.`;
+});
 export const ADDING = "CBO made each estimate by itself. Adding them is a rough guide. The true total could be higher or lower, and no one has published by how much.";
 export { NOW, LATER };
