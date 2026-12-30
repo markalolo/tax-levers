@@ -122,7 +122,7 @@ Status lives in this table only. Use: Not started, In progress, Waiting for Mark
 | R7 | "Your plan so far" in one place | B | None needed | Done |
 | R8 | Two benefit choices that look alike | B | None needed | Done |
 | R9 | The Social Security page skips its own start | B | None needed | Done |
-| R10 | A shorter trip to the first control | C | None needed | Not started |
+| R10 | A shorter trip to the first control | C | None needed | Done |
 | R11 | Less text before the first number | C | None needed | Not started |
 | R12 | Show how much of the gap is closed | C | D5, settled | Not started |
 | R13 | A slimmer result box | C | D5, settled | Not started |
