@@ -33,6 +33,7 @@ function update() {
 function show() {
   const { effect, left, on } = budget.workOut(plan), words = resultWords(left, on, budget.budget.years[NOW], "Pick a change to start.");
   $("headline").textContent = words.headline;
+  $("closed").textContent = words.closed;
   $("range").textContent = words.range;
   $("later").textContent = words.later;
   $("later-more").textContent = laterNote(left, on);

@@ -48,17 +48,34 @@ const gapWords = (v) => (v > 0 ? `borrowing ${bigDollars(v)}` : `${bigDollars(v)
 const ends = ({ low, high }) => (gapWords(low) === gapWords(high) ? `${low > 0 ? bigDollars(low) : gapWords(low)} at both ends, after rounding`
   : low > 0 ? `${bigDollars(low)} to ${bigDollars(high)}` : `${gapWords(low)} to ${gapWords(high)}`);
 
+// How much of the balance year's gap a plan closes: what is no longer borrowed, as a share of what today's law would borrow.
+// It uses the same low, middle, and high amounts as the result, so it is not a new estimate. Below zero, the gap grows.
+export const gapClosed = ({ today, low, middle, high }) => ({ least: (today - high) / today, middle: (today - middle) / today, most: (today - low) / today });
+// Never rounds up to 100% while something is still borrowed.
+const percentOf = (share) => `${Math.min(Math.abs(share) * 100, 99.9).toFixed(1)}%`;
+const grows = (share) => share < 0 && percentOf(share) !== "0.0%";
+export function closedWords(share) {
+  return share >= 1 ? "the whole gap closed" : grows(share) ? `the gap is ${percentOf(share)} bigger` : `${percentOf(share)} of the gap closed`;
+}
+export function closedRange({ least, most }) {
+  const one = (share) => (share >= 1 ? "all of it" : percentOf(share));
+  if (grows(least) && !grows(most) && percentOf(most) !== "0.0%") return `Gap: ${percentOf(least)} bigger to ${one(most)} closed.`;
+  const [from, to] = grows(least) ? [most, least] : [least, most];
+  return `Gap ${grows(least) ? "added" : "closed"}: ${one(from) === one(to) ? one(from) : `${one(from)} to ${one(to)}`}.`;
+}
+
 // year: the balance year in data/budget.json. start: what to say before anything has changed.
 export function resultWords(left, on, year, start) {
+  const share = gapClosed(left[NOW]);
   const { middle, today, low } = left[NOW], changed = Object.values(on).some(Boolean);
   const headline = !changed ? `${NOW}: borrowing ${bigDollars(middle)}`
     : middle <= 0 ? `${NOW}: balanced, with ${bigDollars(middle)} left over`
     : `${NOW}: ${middle > today ? "borrowing" : "still borrowing"} ${bigDollars(middle)}`;
   const range = !changed ? `That is ${dollars((middle / year.totalOut) * 1000)} of every $1,000 spent. ${start}`
     : noRange(on) ? `No range, because CBO gives none. Today’s law: ${bigDollars(today)}.`
-    : `${rangeName(on)}: ${ends(left[NOW])}. Today’s law: ${low > 0 ? "" : "borrowing "}${bigDollars(today)}.`;
-  const later = laterWords(left, changed);
-  return { headline, range, later, spoken: `${headline}. ${range} ${later.replace(/([^.])$/, "$1.")}` };
+    : `${rangeName(on)}: ${ends(left[NOW])}. ${closedRange(share)} Today’s law: ${low > 0 ? "" : "borrowing "}${bigDollars(today)}.`;
+  const later = laterWords(left, changed), closed = changed ? closedWords(share.middle) : "";
+  return { headline, closed, range, later, spoken: `${headline}${closed && `, ${closed}`}. ${range} ${later.replace(/([^.])$/, "$1.")}` };
 }
 export function laterNote(left, on) {
   const changed = Object.values(on).some(Boolean);

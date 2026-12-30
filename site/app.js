@@ -177,6 +177,7 @@ function showBalance(effect, on) {
   const years = borrowingLeft(deficits, effect), left = years[YEAR].middle, words = resultWords(years, on, y, "Change a tax to start.");
   const rangeOf = (r) => (bare ? "" : `</b> <b class="light">(range ${spread(r)})`);
   $("headline").textContent = words.headline;
+  $("closed").textContent = words.closed;
   $("range").textContent = words.range;
   $("later").textContent = words.later;
   $("later-more").textContent = laterNote(years, on);

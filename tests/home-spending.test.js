@@ -3,9 +3,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { interestSaved } from "../engine/interest.js";
-import { INTEREST_CHECKED, pastInterestCheck } from "../site/state.js";
+import { INTEREST_CHECKED, pastInterestCheck, todayBrackets } from "../site/state.js";
 import { planItems, without } from "../site/plan-box.js";
-import { balanceAmounts, loadBudget } from "../site/balance.js";
+import { balanceAmounts, closedRange, closedWords, gapClosed, loadBudget } from "../site/balance.js";
 import { bigDollars } from "../site/format.js";
 import { NO_CHANGE, SPENDING, readLink, writeLink } from "../site/link.js";
 import { Item, hashOf, open } from "./stand-in.js";
@@ -29,7 +29,8 @@ test("with no spending change, the results are the ones the page gave before", a
       "+$17,758 billion | +$5,898 billion to +$27,701 billion | +$3,422 billion | +$1,138 billion to +$5,336 billion | +$21,180 billion | +$7,036 billion to +$33,037 billion"],
   ]) {
     const home = await open("index.html", hash);
-    assert.deepEqual([home.text("headline"), home.text("range"), cells(home.get("ten").innerHTML)], [headline, range, ten], hash);
+    // The share of the gap closed was added to the words later.
+    assert.deepEqual([home.text("headline"), home.text("range").replace(/Gap (closed|added): .* (?=Today)/, ""), cells(home.get("ten").innerHTML)], [headline, range, ten], hash);
     assert.doesNotMatch(home.text("balance") + home.text("sure") + home.text("ten"), /[Ss]pending changes/);
   }
 });
@@ -92,6 +93,27 @@ test("totals read in trillions from $1,000 billion up, and no amount in the resu
   }
   // A change too small to move two decimals does not get the same number twice as a range.
   assert.match((await open("index.html", "#plan-2027-ss_12.5")).text("range"), /^Range: \$2\.07 trillion at both ends, after rounding\./);
+});
+
+test("the share of the gap closed comes from the amounts in the result", async () => {
+  // The top two rates up 2 points. The low end is 1.13 percent before rounding.
+  const home = await open("index.html", writeLink({ ...NO_CHANGE, brackets: todayBrackets(starts).map((b, i) => (i < 5 ? b : { ...b, rate: b.rate + 2 })) }));
+  assert.equal(home.text("closed"), "1.5% of the gap closed");
+  assert.match(home.text("range"), /^Range: \$2\.04 trillion to \$2\.06 trillion\. Gap closed: 1\.1% to 1\.8%\. Today’s law: \$2\.08 trillion\.$/);
+  assert.match(home.speak(), /^2028: still borrowing \$2\.05 trillion, 1\.5% of the gap closed\. Range: /);
+  assert.equal((await open("index.html")).text("closed"), "");
+  for (const hash of ["#v2&tax=2027-ss_13.4", "#v2&spend=freeze", "#v2&spend=grow", "#v2&tax=2027-ss_16.4-corp_23&spend=raises.freeze&fund=cap_E2.1"]) {
+    const page = await open("index.html", hash), { left } = await exactly(hash), { today, middle } = left[2028];
+    assert.equal(page.text("closed"), middle > today ? `the gap is ${((middle / today - 1) * 100).toFixed(1)}% bigger` : `${((1 - middle / today) * 100).toFixed(1)}% of the gap closed`, hash);
+    assert.equal((await open("spending.html", hash)).text("closed"), page.text("closed"));
+  }
+  const of = (low, middle, high) => { const share = gapClosed({ today: 1000, low, middle, high }); return [closedWords(share.middle), closedRange(share)]; };
+  assert.deepEqual(of(-200, -50, 100), ["the whole gap closed", "Gap closed: 90.0% to all of it."]);
+  assert.deepEqual(of(-200, -50, -10), ["the whole gap closed", "Gap closed: all of it."]);
+  assert.deepEqual(of(0.1, 0.2, 0.3), ["99.9% of the gap closed", "Gap closed: 99.9%."]);
+  assert.deepEqual(of(1010, 1020, 1030), ["the gap is 2.0% bigger", "Gap added: 1.0% to 3.0%."]);
+  assert.deepEqual(of(990, 1005, 1020), ["the gap is 0.5% bigger", "Gap: 2.0% bigger to 1.0% closed."]);
+  assert.deepEqual(of(1000, 1000, 1000), ["0.0% of the gap closed", "Gap closed: 0.0%."]);
 });
 
 test("what the site says about the interest check matches the check", () => {

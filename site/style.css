@@ -73,6 +73,8 @@ main > section + section { border-top: 1px solid var(--rule); }
 
 .result { position: sticky; top: 0; z-index: 5; background: var(--field); color: #fff; padding: 14px 18px; border-radius: 6px; margin: 20px 0; }
 .headline { font: 600 clamp(24px, 4vw, 40px)/1.1 var(--serif); margin: 0 0 4px; max-width: none; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; margin: 0; max-width: none; }
+.closed { font-weight: 600; font-size: 19px; }
 .range { margin: 0; max-width: none; }
 #levers { scroll-margin-top: 0; }
 /* Leave room for the sticky result when the keyboard moves up the page. */
@@ -241,6 +243,7 @@ article h3 + .note { margin-top: 0; }
   .band > h2 { font-size: 27px; }
   .result { padding: 8px 12px; margin-inline: -8px; }
   .headline { font-size: 21px; }
+  .closed { font-size: 16px; }
   .range { font-size: 14px; line-height: 1.35; }
   .amounts li { grid-template-columns: minmax(0, 1fr); }
   .rows li { grid-template-columns: minmax(0, 1fr) auto; }
