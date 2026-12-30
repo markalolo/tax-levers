@@ -7,6 +7,19 @@ import { olderLaw } from "../engine/older-law.js";
 import { estimatePayroll, estimatePayrollWithRange } from "../engine/payroll.js";
 import { exact, percent, wholeBillions } from "./format.js";
 
+import { NO_CHANGE, carryPlan, isPlanLink, readLink, writeLink } from "./link.js";
+
+// The plan passes through this page. Links to a section keep working, and the plan goes back in the address bar.
+let plan = null;
+function openLink() {
+  const shared = isPlanLink(location.hash), { plan: found, at } = shared ? readLink(location.hash) : { at: location.hash.slice(1) };
+  if (shared) carryPlan(plan = found);
+  else if (plan) try { history.replaceState(null, "", writeLink(plan, at)); } catch { /* the links on the page still carry it */ }
+  if (at) document.getElementById(at)?.scrollIntoView();
+}
+openLink();
+addEventListener("hashchange", openLink);
+
 const $ = (id) => document.getElementById(id);
 const load = async (name) => (await fetch(new URL(`../data/${name}`, import.meta.url))).json();
 const [inputs, cbo, law, older, baseline, budget, interest, brackets, yearly, payroll, payrollTests, assumptions, benefits, corporate, cap] = await Promise.all(
@@ -100,4 +113,5 @@ const list = [
 ];
 $("source-list").innerHTML = list.map(([url, title, note]) => `<li><a href="${url}">${title}</a>: ${note}</li>`).join("") + "<li>All retrieved December 29, 2026.</li>";
 // The tables above push the page down, so go back to the part the link asked for.
-if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+carryPlan(plan ?? NO_CHANGE);
+openLink();

@@ -1,10 +1,14 @@
 // The Social Security page. Its numbers come from data/social-security-page.json, and the dates from engine/retirement-fund.js.
+import { TODAY_PAYROLL } from "../engine/plan.js";
 import { exact } from "./format.js";
-import { GROUPS, NONE, describe, gapText, isPlanHash, isToday, pickedNames, planLink, prepare, readPlan, workOut } from "./social-security-words.js";
+import { NO_CHANGE, carryPlan, isPlanLink, readLink, writeLink } from "./link.js";
+import { GROUPS, NONE, betweenWords, describe, gapText, isPlanHash, isToday, pickedNames, planLink, prepare, readPlan, workOut } from "./social-security-words.js";
 
 const $ = (id) => document.getElementById(id);
 const load = async (name) => (await fetch(new URL(`../data/${name}`, import.meta.url))).json();
 let data, model, before, picks = { ...NONE }, speak;
+let others = NO_CHANGE; // the parts of the plan this page keeps but does not use, such as the brackets
+let between = null; // a tax rate from the home page that is not one of the choices here, such as 13.9
 
 // ---- The chart ----
 
@@ -84,40 +88,77 @@ function yearTable(result) {
 }
 
 function update() {
-  const result = workOut(model, picks), words = describe(data, picks, result), today = isToday(picks), names = pickedNames(picks);
+  const result = workOut(model, picks), today = isToday(picks) && !between;
+  const words = between ? betweenWords(between) : describe(data, picks, result), names = [...(between ? [`Tax rate: ${between}%, set on the home page`] : []), ...pickedNames(picks)];
   $("headline").textContent = words.headline;
   $("result-more").textContent = words.more;
   $("result-cbo").innerHTML = words.official ? `<a href="${words.official.url}">${words.official.text}</a>` : "";
   $("picked").innerHTML = (today ? ["Today’s law, no change"] : names).map((n) => `<li>${n}</li>`).join("");
   $("notes").innerHTML = words.notes.map((n) => `<li>${n}</li>`).join("");
   $("notes").hidden = !words.notes.length;
+  // With a rate we have not checked, there is no date and there are no charts.
+  $("numbers").hidden = Boolean(between);
+  if (between) $("measures").innerHTML = "";
+  else showNumbers(words, result, today);
+  for (const input of $("picks").querySelectorAll("input")) input.checked = input.value === picks[input.name] && !(between && input.name === "rate");
+  $("reset").disabled = today;
+  $("done").textContent = "";
+  carryPlan(wholePlan());
+  return words;
+}
+function showNumbers(words, result, today) {
   const row = (name, value) => `<div><dt>${name}</dt><dd><b>${value}</b></dd></div>`;
   $("measures").innerHTML = (words.payable === null ? "" : row(`Share of benefits the money coming in would cover, ${words.payableWhen}`, `About ${words.payable}%`)) + row(`Gap in ${data.lastYear}`, gapText(words.gap));
   moneyChart("change-chart", flows(result), today ? null : before);
   $("change-table").innerHTML = yearTable(result);
-  for (const input of $("picks").querySelectorAll("input")) input.checked = input.value === picks[input.name];
-  $("reset").disabled = today;
-  $("done").textContent = "";
-  return words;
 }
-function pick(next) {
+function pick(next, setsRate) {
   picks = next;
+  if (setsRate) between = null;
   const words = update();
   $("problem").hidden = true;
   clearTimeout(speak);
   speak = setTimeout(() => ($("live").textContent = [words.headline, words.more, words.official?.text, ...words.notes].filter(Boolean).map((t) => t.replace(/\.$/, "")).join(". ")), 700);
+  keepLink();
+}
+
+// ---- The link in the address bar ----
+
+const wholePlan = () => ({
+  ...others, cap: picks.cap, benefits: picks.benefits,
+  payrollRate: between ?? Math.round((TODAY_PAYROLL + Number(picks.rate)) * 10) / 10,
+});
+// With only this page's own choices, the link keeps its short form.
+const link = () => location.href.split("#")[0] + (between || writeLink(others) ? writeLink(wholePlan()) : planLink(picks));
+function keepLink() {
   try { history.replaceState(null, "", link()); } catch { /* the link button still works */ }
 }
-const link = () => location.href.split("#")[0] + planLink(picks);
 
 function openLink() {
+  if (isPlanLink(location.hash)) return openSharedLink();
   if (!isPlanHash(location.hash)) return false;
   const found = readPlan(location.hash);
   picks = found ?? { ...NONE };
+  others = NO_CHANGE;
+  between = null;
   update();
   $("problem").textContent = found ? "" : "This page no longer has a choice in that link, or the link is not complete. It shows today’s law instead.";
   $("problem").hidden = Boolean(found);
   $(found ? "changes" : "problem").scrollIntoView();
+  return true;
+}
+// A link in the form all the pages share.
+function openSharedLink() {
+  const { plan, at, dropped } = readLink(location.hash), up = String(Math.round((plan.payrollRate - TODAY_PAYROLL) * 10) / 10);
+  const listed = up === "0" || GROUPS[0].choices.some((c) => c.code === up);
+  picks = { rate: listed && up !== "0" ? up : "", cap: plan.cap, benefits: plan.benefits };
+  between = listed ? null : plan.payrollRate;
+  others = { ...plan, payrollRate: TODAY_PAYROLL, cap: "", benefits: "" };
+  update();
+  $("problem").textContent = dropped ? "Part of that link could not be read, or has a choice we no longer offer. We left that part out." : "";
+  $("problem").hidden = !dropped;
+  (dropped ? $("problem") : document.getElementById(at) ?? $("changes")).scrollIntoView();
+  if (dropped) keepLink();
   return true;
 }
 
@@ -127,10 +168,10 @@ try {
   before = flows(workOut(model, NONE));
   showFixedParts();
   update();
-  $("picks").addEventListener("change", (e) => pick({ ...picks, [e.target.name]: e.target.value }));
+  $("picks").addEventListener("change", (e) => pick({ ...picks, [e.target.name]: e.target.value }, e.target.name === "rate"));
   $("picks").addEventListener("submit", (e) => e.preventDefault());
   $("reset").addEventListener("click", () => {
-    pick({ ...NONE });
+    pick({ ...NONE }, true);
     $("picks").querySelector("input").focus();
     $("done").textContent = "Back to today’s law.";
   });
@@ -144,7 +185,8 @@ try {
     $("detail-title").scrollIntoView();
     $("detail-title").focus({ preventScroll: true });
   });
-  addEventListener("hashchange", openLink);
+  // Links to a part of the page keep working, and the choices go back in the address bar.
+  addEventListener("hashchange", () => { if (!openLink() && (!isToday(picks) || between || writeLink(others))) keepLink(); });
   // The charts push the page down, so go back to the part the link asked for.
   if (!openLink() && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 } catch (error) {

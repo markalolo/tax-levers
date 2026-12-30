@@ -60,6 +60,13 @@ export function workOut(model, picks) {
 
 // ---- The words ----
 
+// For a tax rate set on the home page that is not one of the choices here. The checks on our dates did not cover it.
+export const betweenWords = (rate) => ({
+  headline: `Tax rate: ${rate}%. We have no date for this rate`,
+  more: "You set this rate on the home page. We checked our dates only for the rates listed here. Pick one of them, or no change, to see a date.",
+  official: null, notes: [],
+});
+
 const years = (n) => `${n} ${n === 1 ? "year" : "years"}`;
 export const gapText = (gap) => `$${Math.abs(gap).toFixed(2)} ${gap < 0 ? "short" : "extra"} for each $100 of taxed pay`;
 

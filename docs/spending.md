@@ -1,6 +1,6 @@
 # Spending changes: a plan for a new page
 
-**Where this stands:** Mark approved the plan on December 29, 2026, with the decisions below. Step 0, the check of other estimates and 2027 funding, is done. Its results are below. **Steps 1 and 2, the numbers and the adding, are built.** Step 3 is next. See "What was built" at the end.
+**Where this stands:** Mark approved the plan on December 29, 2026, with the decisions below. Step 0, the check of other estimates and 2027 funding, is done. Its results are below. **Steps 1, 2, and 3 are built:** the numbers, the adding, and the links. The interest check passed. **Step 4, the home page, is next.** The new on-page messages have not been looked at in a browser yet. See "What was built" at the end.
 
 ## Mark's decisions, December 29, 2026
 
@@ -423,14 +423,14 @@ Show Mark each step. Push only after a yes.
 | Step | What gets built | What gets checked |
 |---|---|---|
 | 0. Other estimates. **Done December 29, 2026** | A list of what other groups say about the nine, and a check of 2027 funding | Results are in "Step 0 results" above. Nothing stops step 1 |
-| 1. The numbers | A data file with every year for the nine changes, with link, edition, projections, retrieval date, and the date to check again. A note on item 7 about the December 28 law | Every number compared again with CBO's page. Yearly numbers add to CBO's total within rounding. Items 8 and 9 match the raw file |
-| 2. The adding | Spending added to `engine/plan.js`, with the pick-one rules | With no spending change, today's results stay exactly the same. With only spending, the result equals CBO's numbers plus `engine/interest.js`. Blocked pairs are refused |
-| 3. Links | The shared format, used by the two pages we have now. The Social Security rate moves between them | Every old link still opens. Each page keeps the parts it does not own. 3 and 4 points are carried but not counted. Bad links do no harm |
+| 1. The numbers. **Done December 29, 2026** | A data file with every year for the nine changes, with link, edition, projections, retrieval date, and the date to check again. A note on item 7 about the December 28 law | Every number compared again with CBO's page. Yearly numbers add to CBO's total within rounding. Items 8 and 9 match the raw file |
+| 2. The adding. **Done December 29, 2026** | Spending added to `engine/plan.js`, with the pick-one rules | With no spending change, today's results stay exactly the same. With only spending, the result equals CBO's numbers plus `engine/interest.js`. Blocked pairs are refused |
+| 3. Links. **Built December 29, 2026.** Still to do: look at it in a browser | The shared format, used by the two pages we have now. The Social Security rate moves between them | Every old link still opens. Each page keeps the parts it does not own. 3 and 4 points are carried but not counted. Bad links do no harm |
 | 4. The home page | Spending lines, the 2036 line, the plan box, and new words | Bars add up. No range when only spending changes. Phone, keyboard, and screen reader |
 | 5. The spending page | The new page and a new part of "How this works" | The same checks, plus every group and "Remove" button. Files listed in `.assetsignore` |
 | 6. Try it | Mark on a phone, then a friend without help | Can the friend say why spending changes look small in 2028? |
 
-The interest check in part 2 can run at any time. Commit its method first.
+The interest check in part 2 is done. It passed.
 
 **Timing:** new CBO projections are due early in 2027. Steps 2 and 3 do not depend on them. If they are out before step 1, check with Mark whether to update the home page first.
 
@@ -500,3 +500,24 @@ Mark answered these on December 29, 2026. The answers are at the top of this pag
 ## The interest check in part 2: passed December 29, 2026
 
 It was run once, after the method was committed. We came within 2 percent of CBO's calculator on all three plans. The check was partly blind. The details are in [interest-savings.md](interest-savings.md). No file was downloaded.
+
+## Step 3, the links: built December 29, 2026
+
+- The shared link is in [site/link.js](../site/link.js). It looks like `#v2&tax=2027-ss_13.4-corp_23&spend=premiums.medicaid&fund=cap_E2.1-benefits_A1`. A link can also end in `&at=` and a section name, so "How this works" can open at the right place and still carry the plan.
+- **Every link between the three pages carries the plan.** Short links stay short when a page has only its own choices.
+- **The Social Security rate is stored once** and moves both ways. The most a link may hold is 16.4 percent. The most the balance counts is still 14.4.
+- **What a link can't use is dropped, and the rest is kept.** The page says so. If a link has two spending changes from one group, neither is kept, because we can't tell which was meant.
+- **Words for the spending changes in links:** `raises`, `base`, `premiums`, `medicaid`, `veterans`, `freeze`, `grow`, `defensecut`, `defenserequest`. Do not change these later, or shared links will break.
+
+**Messages added to the pages.** Each one shows only when it is needed.
+
+| Where | When | What it says |
+|---|---|---|
+| Home page, under the result | The rate is more than 2 points higher | It is not in this balance. A button offers to count 2 points |
+| Home page, same place | There are cap or benefit choices | They are kept, but not in this balance |
+| Home page, same place | The link has spending changes | This page does not count spending changes yet. **Step 4 must replace this** |
+| Home page, "Reset" | Other choices are kept | The taxes are back to today's law. Your other choices are kept |
+| Social Security page | The rate is one we have not checked there, such as 13.9 | It shows the rate and no date, and hides the charts |
+| Both | Part of a link can't be used | We left that part out |
+
+**What was checked, and how.** [tests/page-links.test.js](../tests/page-links.test.js) runs the real page scripts against a stand-in for the browser. It checks that plans move between pages, old links open, and bad links do no harm. **Not checked:** how the messages look on a phone or a computer, the keyboard, and a screen reader. The browser needed an approval that nobody was there to give.

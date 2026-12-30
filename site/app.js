@@ -9,6 +9,7 @@ import {
   payrollPoints, planFromHash, planLevel, planToHash, rateAt, readDollars, readLever, removeBracket, setRate, shiftRates, startLimits,
   todayBrackets, todayPlan, withChanges,
 } from "./state.js";
+import { NO_CHANGE, carryPlan, isPlanLink, readLink, writeLink } from "./link.js";
 import { dollars, exact, percent, points, signedDollars, signedWhole, wholeBillions } from "./format.js";
 
 const $ = (id) => document.getElementById(id);
@@ -23,7 +24,13 @@ let inputs, cbo, law, budget, interest, groups, yearStarts, older, payroll, corp
 let brackets = [];
 let rates = {}; // { payrollRate, corporateRate }
 const plan = () => ({ brackets, ...rates });
-const setPlan = (p) => ({ brackets, ...rates } = p);
+// Choices this page keeps in the link but does not count: spending, the other Social Security choices,
+// and a Social Security rate above what our budget math covers (highRate).
+let kept = { spending: [], cap: "", benefits: "", highRate: null };
+const setPlan = (p) => {
+  ({ brackets, ...rates } = p);
+  kept = { ...kept, highRate: null };
+};
 const view = { year: "2026", unit: "thousand" };
 let speak;
 
@@ -113,6 +120,15 @@ function showSliders(effect) {
       ? `Added revenue in ${YEAR}: <b>${wholeBillions(r.middle)}</b> (range ${wholeBillions(r.from)} to ${wholeBillions(r.to)}). Our own estimate.`
       : `Added revenue in ${YEAR}: <b>${wholeBillions(r.middle)}</b>. ${rate === max ? "CBO’s own number." : "Scaled from CBO’s number."} CBO gives no range.`;
   }
+}
+
+function showKept() {
+  const { spending, cap: capChoice, benefits, highRate } = kept, others = [capChoice, benefits].filter(Boolean).length, lines = [];
+  if (highRate) lines.push(`You raised the Social Security rate by ${points(Math.round((highRate - LEVERS.payrollRate.today) * 10) / 10)}. Our budget math stops at 2, the most CBO’s estimates cover, so it is not in this balance. <button type="button" id="count-two">Count 2 points</button>`);
+  if (others) lines.push(`Your cap and benefit choices from the Social Security page are kept, but they are not in this balance.`);
+  if (spending.length) lines.push(`Your link has ${spending.length} spending ${spending.length === 1 ? "change" : "changes"}. This page does not count spending changes yet.`);
+  $("kept").innerHTML = lines.map((line) => `<p>${line}</p>`).join("");
+  return $("kept").textContent.replace("Count 2 points", "").trim();
 }
 
 function showLeverError(id, words) {
@@ -294,35 +310,55 @@ function update({ rebuild = false } = {}) {
   showRows();
   showSteps();
   showSliders(effect);
-  const words = showBalance(effect, on);
+  const words = [showBalance(effect, on), showKept()].filter(Boolean).join(" ");
   const title = showSure(on, effect);
   showHomes();
   showTenYears(effect, match, on);
   const settings = linkFor(plan());
-  examples().forEach(([, p], i) => $("examples").children[i].setAttribute("aria-pressed", linkFor(p) === settings));
+  examples().forEach(([, p], i) => $("examples").children[i].setAttribute("aria-pressed", !kept.highRate && linkFor(p) === settings));
   $("problem").hidden = true;
   $("done").textContent = $("brackets-done").textContent = $("add-error").textContent = "";
   $("add-start").removeAttribute("aria-invalid");
   clearTimeout(speak);
   speak = setTimeout(() => ($("live").textContent = `${words} How sure are we? ${title}.`), 700);
+  carryPlan(wholePlan());
   keepLink();
 }
 
 // ---- The link in the address bar ----
 
-const settingsLink = () => location.href.split("#")[0] + linkFor(plan());
+const wholePlan = () => ({
+  ...NO_CHANGE, ...kept, brackets: linkFor({ ...todayPlan(starts), brackets }) ? brackets : null,
+  payrollRate: kept.highRate ?? rates.payrollRate, corporateRate: rates.corporateRate,
+});
+// With only taxes this page can count, the link keeps its short form.
+const settingsLink = () => location.href.split("#")[0] + (Object.values(kept).some((v) => v?.length || v > 0) ? writeLink(wholePlan()) : linkFor(plan()));
 function keepLink() {
   if (settingsLink() === location.href) return;
   try { history.replaceState(null, "", settingsLink()); } catch { /* the link button still works */ }
 }
 function openLink() {
+  if (isPlanLink(location.hash)) return openSharedLink();
   if (!isSettingsHash(location.hash)) return false;
   const found = planFromHash(location.hash, starts);
+  kept = { spending: [], cap: "", benefits: "", highRate: null };
   setPlan(found ?? todayPlan(starts));
   update({ rebuild: true });
   $("problem").textContent = found ? "" : "We could not read the settings in that link, so this page shows today’s law.";
   $("problem").hidden = Boolean(found);
   $(found ? "levers" : "problem").scrollIntoView();
+  return true;
+}
+
+// A link in the form all the pages share.
+function openSharedLink() {
+  const { plan: found, at, dropped } = readLink(location.hash), high = found.payrollRate > LEVERS.payrollRate.max;
+  setPlan({ brackets: found.brackets ?? todayBrackets(starts), corporateRate: found.corporateRate, payrollRate: high ? LEVERS.payrollRate.today : found.payrollRate });
+  kept = { spending: found.spending, cap: found.cap, benefits: found.benefits, highRate: high ? found.payrollRate : null };
+  update({ rebuild: true });
+  $("problem").textContent = dropped ? "Part of that link could not be read, or has a choice we no longer offer. We left that part out." : "";
+  $("problem").hidden = !dropped;
+  (dropped ? $("problem") : document.getElementById(at) ?? $("levers")).scrollIntoView();
   return true;
 }
 
@@ -383,21 +419,32 @@ function listen() {
   $("all-up").addEventListener("click", () => { brackets = shiftRates(brackets, 1); update(); });
   $("all-down").addEventListener("click", () => { brackets = shiftRates(brackets, -1); update(); });
   for (const [id, name] of Object.entries(SLIDERS)) {
-    $(id).addEventListener("input", (e) => { rates = { ...rates, [name]: readLever(name, Number(e.target.value)) ?? rates[name] }; update(); });
+    $(id).addEventListener("input", (e) => { setRateOf(name, readLever(name, Number(e.target.value)) ?? rates[name]); });
     $(`${id}-exact`).addEventListener("change", (e) => {
       const text = e.target.value.replace("%", "").trim(), rate = readLever(name, text === "" ? NaN : Number(text));
       if (rate === null) return showLeverError(id, `Type a rate from ${LEVERS[name].today} to ${LEVERS[name].max}.`);
-      rates = { ...rates, [name]: rate };
-      update();
+      setRateOf(name, rate);
     });
   }
-  $("reset").addEventListener("click", () => { setPlan(todayPlan(starts)); update({ rebuild: true }); $("done").textContent = "Back to today’s law."; });
+  $("reset").addEventListener("click", () => { setPlan(todayPlan(starts)); update({ rebuild: true }); $("done").textContent = $("kept").textContent ? "The taxes are back to today’s law. Your other choices are kept." : "Back to today’s law."; });
+  $("kept").addEventListener("click", (e) => {
+    if (e.target.id !== "count-two") return;
+    setRateOf("payrollRate", LEVERS.payrollRate.max);
+    $("levers").focus({ preventScroll: true }); // the button is gone now
+  });
   $("share").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(settingsLink()); $("done").textContent = "Link copied."; }
     catch { $("done").textContent = `Copy this link: ${settingsLink()}`; }
   });
   // Links to a part of the page keep working, and the settings go back in the address bar.
   addEventListener("hashchange", () => { if (!openLink()) keepLink(); });
+}
+
+// Setting the Social Security rate here replaces a higher one from the Social Security page.
+function setRateOf(name, rate) {
+  rates = { ...rates, [name]: rate };
+  if (name === "payrollRate") kept = { ...kept, highRate: null };
+  update();
 }
 
 function pick(group, name, value) {

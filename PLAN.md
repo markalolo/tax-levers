@@ -225,7 +225,7 @@ Asked for by Mark on December 29, 2026. The research, Mark's decisions, method, 
 
 ## Next: a spending page that works with the home page
 
-Asked for by Mark on December 29, 2026. **Mark approved the plan that day. Nothing is built yet.** It will be its own page with nine changes, using CBO's numbers, and the home page will count taxes and spending together. This replaces the earlier plan to change taxes only. Mark's decisions and the build steps are in docs/spending.md. Step 0, other groups' estimates and 2027 funding, was done that day. Nothing it found stops step 1, the data file, which is next. Check the defense increase again after March 19, 2027, when short-term funding ends.
+Asked for by Mark on December 29, 2026. **Mark approved the plan that day. Steps 1 to 3 are built: the numbers, the adding, and the links. The page itself is not.** It will be its own page with nine changes, using CBO's numbers, and the home page will count taxes and spending together. This replaces the earlier plan to change taxes only. Mark's decisions and the build steps are in docs/spending.md. Step 0, other groups' estimates and 2027 funding, was done that day. The interest math was also checked against CBO's own calculator, on amounts as large as 900 billion a year, and came within 2 percent. Step 4, counting spending on the home page, is next. Before that, look at the new messages from step 3 in a browser. Check the defense increase again after March 19, 2027, when short-term funding ends.
 
 ## Not in this version
 
