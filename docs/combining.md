@@ -180,3 +180,38 @@ Compare our E2.5 with CBO's December 2024 row "Tax earnings over $250,000," for 
 | 2035 and 2036 | CBO's December 2026 no-cap row for that year × (December 2024 row in 2034 / December 2026 no-cap row in 2034) |
 
 To run it: `node tests/compare-cap-cbo.js`.
+
+## Result: close, so we use it
+
+Run once, after the method, math, and rule were committed (`ad4d5ba`). Nothing was adjusted. To repeat it: `node tests/compare-cap-cbo.js`.
+
+**Also tax pay above $250,000 (E2.5), graded.** Billions of dollars:
+
+| Year | Ours | CBO, December 2024 | Difference |
+|---|---|---|---|
+| 2028 | 151.8 | 136.7 | +11.0% |
+| 2029 | 161.8 | 143.7 | +12.6% |
+| 2030 | 171.2 | 152.5 | +12.3% |
+| 2031 | 181.2 | 161.7 | +12.1% |
+| 2032 | 192.5 | 171.5 | +12.2% |
+| 2033 | 205.1 | 181.5 | +13.0% |
+| 2034 | 212.6 | 192.0 | +10.7% |
+| **Sum** | **1,276.1** | **1,139.6** | **+12.0%** |
+
+- More than 10 percent and less than 20, so by the rule it is **close**. It is not a pass. The fallback is not needed.
+- We are higher in every year, by about the same share.
+- The two use different projections, two years apart. That may explain some of the gap. We have not shown how much.
+
+**Raise the cap in steps (E3.1), not graded.** Ours after added benefits, next to CBO's December 2024 "90 percent" row, which does it all at once:
+
+| Year | Ours | CBO, December 2024 | Difference |
+|---|---|---|---|
+| 2028 | 20.9 | 75.3 | -72.3% |
+| 2029 | 31.8 | 77.0 | -58.8% |
+| 2030 | 41.4 | 78.9 | -47.6% |
+| 2031 | 51.1 | 80.2 | -36.2% |
+| 2032 | 59.8 | 81.4 | -26.5% |
+| 2033 | 68.0 | 82.5 | -17.6% |
+| 2034 | 75.6 | 83.6 | -9.6% |
+
+Ours starts far lower and climbs toward CBO's, as a change made in steps should. That is context, not a test. **E3.1 is unchecked.**
