@@ -135,6 +135,29 @@ test("a link to a section of the page does not lose the plan", async () => {
   assert.equal(plain.place.hash, "#method");
 });
 
+test("a menu link opens a page at the top, and a copied link opens on the choices", async () => {
+  const places = { "index.html": "levers", "spending.html": "changes", "social-security.html": "changes" };
+  // The test browser can't copy, so the page shows the link instead.
+  const copied = async (page, hash) => {
+    const p = await open(page, hash);
+    await new Promise((done) => setTimeout(done, 60));
+    await p.get("share").listeners.click();
+    return p.text("done").replace("Copy this link: https://example.test/site/", "");
+  };
+  for (const plan of [EVERYTHING, "#v2&tax=2027-ss_13.4", "#v2&spend=freeze"]) for (const [page, section] of Object.entries(places)) {
+    for (const from of [...Object.keys(places), "how-it-works.html"].filter((p) => p !== page)) assert.equal((await open(page, hashOf((await open(from, plan)).linkTo(page)))).scrolledTo, null, `${from} to ${page} ${plan}`);
+    const link = await copied(page, plan), [to, hash] = [link.slice(0, link.indexOf("#")), hashOf(link)];
+    assert.equal(to, page);
+    const opened = await open(page, hash);
+    assert.deepEqual([opened.scrolledTo, opened.text("headline")], [section, (await open(page, plan)).text("headline")], link);
+  }
+  const how = await copied("how-it-works.html", EVERYTHING);
+  assert.equal(how, `index.html${EVERYTHING}&at=levers`);
+  // Short links from this page alone still open on the choices.
+  assert.equal((await open("social-security.html", "#rate=2")).scrolledTo, "changes");
+  assert.equal((await open("index.html", "#plan-2027-ss_13.4")).scrolledTo, "levers");
+});
+
 test("no part of a page has a name that looks like a share link", async () => {
   // A link to such a part would be read as a plan we can't open, and the visitor's plan would be lost.
   for (const page of ["index.html", "spending.html", "social-security.html", "how-it-works.html"]) {

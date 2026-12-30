@@ -137,8 +137,8 @@ const wholePlan = () => ({
   ...others, cap: picks.cap, benefits: picks.benefits,
   payrollRate: between ?? Math.round((TODAY_PAYROLL + Number(picks.rate)) * 10) / 10,
 });
-// With only this page's own choices, the link keeps its short form.
-const link = () => location.href.split("#")[0] + (between || writeLink(others) ? writeLink(wholePlan()) : planLink(picks));
+// With only this page's own choices, the link keeps its short form, which always opens on the choices.
+const link = (at) => location.href.split("#")[0] + (between || writeLink(others) ? writeLink(wholePlan(), at) : planLink(picks));
 function keepLink() {
   try { history.replaceState(null, "", link()); } catch { /* the link button still works */ }
 }
@@ -171,7 +171,8 @@ function openSharedLink() {
   update();
   $("problem").textContent = droppedWords(dropped);
   $("problem").hidden = !dropped.length;
-  (dropped.length ? $("problem") : document.getElementById(at) ?? $("changes")).scrollIntoView();
+  // A menu link carries the plan but names no section, so the page opens at the top.
+  (dropped.length ? $("problem") : document.getElementById(at))?.scrollIntoView();
   if (dropped.length) keepLink();
   return true;
 }
@@ -181,7 +182,7 @@ try {
   model = prepare(data);
   before = flows(workOut(model, NONE));
   showFixedParts();
-  showPlan = planBox($("my-plan-box"), { change: (plan) => { usePlan(plan); changed(); }, after: "changes", link });
+  showPlan = planBox($("my-plan-box"), { change: (plan) => { usePlan(plan); changed(); }, after: "changes", link: () => link("changes") });
   update();
   $("picks").addEventListener("change", (e) => pick({ ...picks, [e.target.name]: e.target.value }, e.target.name === "rate"));
   $("picks").addEventListener("submit", (e) => e.preventDefault());

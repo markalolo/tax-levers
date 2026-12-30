@@ -363,6 +363,11 @@ const wholePlan = () => ({
 });
 // With only the brackets and the two rates changed, the link keeps its short form.
 const settingsLink = () => location.href.split("#")[0] + (rates.cap || kept.benefits || kept.spending.length ? writeLink(wholePlan()) : linkFor(plan()));
+// "Copy link" opens on the choices. The short form always does.
+const linkToCopy = () => {
+  const short = !(rates.cap || kept.benefits || kept.spending.length) && linkFor(plan());
+  return location.href.split("#")[0] + (short || writeLink(wholePlan(), "levers"));
+};
 function keepLink() {
   if (settingsLink() === location.href) return;
   try { history.replaceState(null, "", settingsLink()); } catch { /* the link button still works */ }
@@ -392,7 +397,8 @@ function openSharedLink() {
   usePlan(found);
   $("problem").textContent = droppedWords(dropped);
   $("problem").hidden = !dropped.length;
-  (dropped.length ? $("problem") : document.getElementById(at) ?? $("levers")).scrollIntoView();
+  // A menu link carries the plan but names no section, so the page opens at the top.
+  (dropped.length ? $("problem") : document.getElementById(at))?.scrollIntoView();
   return true;
 }
 
@@ -489,7 +495,7 @@ try {
   starts = law.bracketStarts.single;
   fit = fitCurves(inputs);
   deficits = Object.fromEntries(Object.entries(budget.years).map(([year, y]) => [year, y.deficit]));
-  showPlan = planBox($("my-plan-box"), { change: usePlan, after: "levers", link: settingsLink, taxes: true });
+  showPlan = planBox($("my-plan-box"), { change: usePlan, after: "levers", link: linkToCopy, taxes: true });
   setPlan(todayPlan(starts));
   buildCap();
   $("years").innerHTML = Object.keys(budget.actuals.years).reverse().map((y) => `<button type="button" data-year="${y}" aria-pressed="${y === view.year}">${y}, actual</button>`).join("");

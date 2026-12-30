@@ -46,7 +46,7 @@ function show() {
   return [words.spoken, ...notes].join(" ");
 }
 
-const link = () => location.href.split("#")[0] + writeLink(plan);
+const link = (at) => location.href.split("#")[0] + writeLink(plan, at);
 function keepLink() {
   try { history.replaceState(null, "", link()); } catch { /* the link button still works */ }
 }
@@ -70,7 +70,8 @@ function openLink() {
   update();
   $("problem").textContent = droppedWords(dropped);
   $("problem").hidden = !dropped.length;
-  (dropped.length ? $("problem") : document.getElementById(at) ?? $("changes")).scrollIntoView();
+  // A menu link carries the plan but names no section, so the page opens at the top.
+  (dropped.length ? $("problem") : document.getElementById(at))?.scrollIntoView();
   if (dropped.length) keepLink();
   return true;
 }
@@ -78,7 +79,7 @@ function openLink() {
 try {
   budget = await loadBudget();
   buildPicks();
-  showPlan = planBox($("my-plan-box"), { change, after: "changes", level: 2, link });
+  showPlan = planBox($("my-plan-box"), { change, after: "changes", level: 2, link: () => link("changes") });
   update();
   $("picks").addEventListener("change", (e) => pick(e.target));
   $("picks").addEventListener("submit", (e) => e.preventDefault());
