@@ -185,7 +185,11 @@ summary { cursor: pointer; padding: 10px 0; }
 .picks label:has(:focus-visible) { outline: 3px solid var(--gap); outline-offset: 3px; }
 .picks input { width: 20px; height: 20px; margin: 0; accent-color: var(--in); }
 .picks input:focus-visible { outline: none; }
+#changes h1 { font-size: 32px; }
 #changes :is(input, button, a, summary, h3) { scroll-margin-top: 190px; }
+.picks summary { padding: 10px 12px; }
+.picks details { border-bottom: 1px solid var(--rule); }
+.picks details ul { margin-top: 0; }
 .picks small { display: block; font-size: 14px; opacity: .85; }
 .result a { color: inherit; }
 #answer h2 { margin-top: 24px; }

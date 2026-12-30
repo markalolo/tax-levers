@@ -10,7 +10,7 @@ import {
   todayBrackets, todayPlan, withChanges,
 } from "./state.js";
 import { NO_CHANGE, carryPlan, droppedWords, isPlanLink, readLink, writeLink } from "./link.js";
-import { ADDING, LATER, laterWords, spendingLines } from "./balance.js";
+import { ADDING, laterNote, noRange, resultWords, spendingLines } from "./balance.js";
 import { planBox } from "./plan-box.js";
 import { dollars, exact, percent, points, signedDollars, signedWhole, wholeBillions } from "./format.js";
 
@@ -156,11 +156,7 @@ function showCap() {
 const NAMES = { brackets: "income tax brackets", payroll: "Social Security rate", corporate: "corporate rate" };
 const changedNames = (on) => Object.entries(NAMES).filter(([id]) => on[id]);
 const upper = (words) => words[0].toUpperCase() + words.slice(1);
-const gapWords = (v) => (v > 0 ? `borrowing ${wholeBillions(v)}` : `${wholeBillions(v)} left over`);
 
-// The corporate rate and spending have no range. Without another change, there is no range to show.
-const noRange = (on) => (on.corporate || on.spending) && !on.brackets && !on.payroll;
-const rangeName = (on) => (on.spending ? `Range (taxes only${on.corporate ? ", not corporate" : ""})` : on.corporate ? "Range (corporate has none)" : "Range");
 // Tax effects CBO lists with a spending change, such as a little less tax from the Medicaid change.
 const taxSide = (ids, year) => ids.reduce((t, id) => t + (spending.changes.find((c) => c.id === id).rows.revenues?.byYear[year] ?? 0), 0);
 
@@ -168,21 +164,13 @@ function showBalance(effect, on) {
   const changed = Object.values(on).some(Boolean), bare = noRange(on);
   const y = budget.years[YEAR];
   const ids = kept.spending, sideTax = taxSide(ids, YEAR), spendingCut = effect.spending.byYear[YEAR].middle - sideTax;
-  const added = effect.revenue.byYear[YEAR], saved = effect.interest.byYear[YEAR], both = effect.both.byYear[YEAR];
-  const left = y.deficit - both.middle, low = y.deficit - both.to, high = y.deficit - both.from;
-  const headline = !changed ? `${YEAR}: borrowing ${wholeBillions(left)}`
-    : left <= 0 ? `${YEAR}: balanced, with ${wholeBillions(left)} left over`
-    : `${YEAR}: ${left > y.deficit ? "borrowing" : "still borrowing"} ${wholeBillions(left)}`;
+  const added = effect.revenue.byYear[YEAR], saved = effect.interest.byYear[YEAR];
+  const years = borrowingLeft(deficits, effect), left = years[YEAR].middle, words = resultWords(years, on, y, "Change a tax to start.");
   const rangeOf = (r) => (bare ? "" : `</b> <b class="light">(range ${spread(r)})`);
-  const range = !changed ? `That is ${dollars((left / y.totalOut) * 1000)} of every $1,000 spent. Change a tax to start.`
-    : bare ? `No range, because CBO gives none. Now: ${wholeBillions(y.deficit)}.`
-    : low > 0 ? `${rangeName(on)}: ${wholeBillions(low)} to ${wholeBillions(high)}. Now: ${wholeBillions(y.deficit)}.`
-    : `${rangeName(on)}: ${gapWords(low)} to ${gapWords(high)}. Now: borrowing ${wholeBillions(y.deficit)}.`;
-  $("headline").textContent = headline;
-  $("range").textContent = range;
-  const years = borrowingLeft(deficits, effect), later = laterWords(years, changed), far = years[LATER];
-  $("later").textContent = later;
-  $("later-more").textContent = `${LATER} is less certain than ${YEAR}. It rests on projections CBO made in February 2026${changed ? ", and on every change staying in place until then" : ""}.${!changed || bare ? "" : ` ${rangeName(on)} for ${LATER}: ${far.low > 0 ? `${wholeBillions(far.low)} to ${wholeBillions(far.high)}` : `${gapWords(far.low)} to ${gapWords(far.high)}`}.`}${changed ? " Our interest math ran 3 to 4 percent high by then when we checked it." : ""}`;
+  $("headline").textContent = words.headline;
+  $("range").textContent = words.range;
+  $("later").textContent = words.later;
+  $("later-more").textContent = laterNote(years, on);
 
   const out = y.totalOut - saved.middle - spendingCut, income = y.totalIn + added.middle + sideTax, scale = Math.max(out, income, y.totalOut);
   const more = added.middle >= 0, less = saved.middle >= 0;
@@ -200,10 +188,10 @@ function showBalance(effect, on) {
     ])}
     ${changedNames(on).length > 1 ? `<p>Added revenue is made up of: ${changedNames(on).map(([id, name]) => `${name} <b>${signedWhole(effect[id].byYear[YEAR].middle)}</b>`).join(", ")}.${on.corporate ? " The corporate amount is added, not calculated together with the others." : ""}</p>` : ""}
     ${on.spending ? `<div class="counted"><h3>Spending changes in this balance</h3><ul class="bullets">${spendingLines(effect, spending).map((line) => `<li>${line}</li>`).join("")}</ul>
-      <p class="note">These are CBO’s own numbers, before interest. CBO gives no range for them, so any range here covers taxes only. ${ADDING} <a href="#your-plan">See or remove your choices</a></p></div>` : ""}
+      <p class="note">These are CBO’s own numbers, before interest. CBO gives no range for them, so any range here covers taxes only. ${ADDING} <a href="spending.html">Change these on the spending page</a></p></div>` : ""}
     <p class="note">Money out and money in under today’s law are CBO’s February 2026 projections. CBO’s ${YEAR} spending includes about ${wholeBillions(y.paymentsMovedByCalendar)} of payments that move into that year because of the calendar.</p>
     <p class="note">${[...(changedNames(on).length || on.spending ? changedNames(on) : [["brackets", NAMES.brackets]]), ...(on.spending ? [["spending", "spending changes"]] : [])].map(([id, name]) => `${how(id, name)}<br>`).join("")}${changedNames(on).length > 1 ? `${how("combining", "putting the changes together")}<br>` : ""}${how("interest", "interest saved")}</p>`;
-  return `${headline}. ${range} ${later.replace(/([^.])$/, "$1.")}`;
+  return words.spoken;
 }
 
 function veryHighWarning() {

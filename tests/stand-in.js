@@ -10,7 +10,7 @@ export class Item {
   set innerHTML(html) {
     this.html = html;
     for (const [, id] of html.matchAll(/ id="([\w-]+)"/g)) Item.made?.add(id);
-    this.inputs = [...html.matchAll(/<input type="radio" name="(\w+)" value="([^"]*)"/g)].map(([, name, value]) => new Item("", { name, value }));
+    this.inputs = [...html.matchAll(/<input type="(radio|checkbox)" name="(\w+)" value="([^"]*)"/g)].map(([, type, name, value]) => new Item("", { type, name, value }));
     this.children = [...html.matchAll(this.id === "rows" ? /<li\b/g : /<button\b/g)].map(() => new Item());
   }
   get textContent() { return plainText(this.html); }
@@ -34,7 +34,7 @@ let speech;
 globalThis.setTimeout = (run, ms, ...rest) => (ms === 700 ? ((speech = run), 0) : wait(run, ms, ...rest));
 // Opens a page at a link. Returns ways to look at it and use it.
 export async function open(page, hash = "") {
-  const script = { "index.html": "app.js", "social-security.html": "social-security.js", "how-it-works.html": "how.js" }[page];
+  const script = { "index.html": "app.js", "spending.html": "spending.js", "social-security.html": "social-security.js", "how-it-works.html": "how.js" }[page];
   const html = readFileSync(new URL(page, site), "utf8"), items = new Map(), heard = {}, errors = [];
   const ids = new Set([...html.matchAll(/ id="([\w-]+)"/g)].map((m) => m[1]));
   Item.made = ids; // parts the scripts add count too

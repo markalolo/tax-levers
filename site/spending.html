@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change the spending: Tax levers</title>
+<meta name="description" content="Pick changes to federal spending and see how much the government would still borrow, using estimates from the Congressional Budget Office.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="spending.js"></script>
+</head>
+<body>
+<a class="skip" href="#changes">Skip to the changes</a>
+<header class="band">
+  <p class="brand">Tax levers</p>
+  <nav aria-label="On this site">
+    <a href="index.html">Home page</a>
+    <a href="index.html#levers">Change the taxes</a>
+    <a href="spending.html" aria-current="page">Change the spending</a>
+    <a href="social-security.html">Social Security</a>
+    <a href="how-it-works.html">How this works</a>
+  </nav>
+</header>
+
+<main>
+<p id="problem" class="band caution" role="alert" hidden></p>
+
+<section class="band" id="changes" aria-labelledby="changes-title" tabindex="-1">
+  <h1 id="changes-title">Change the spending</h1>
+  <p class="lead">Pick changes and see how much the government would still borrow. Each number is an estimate from the Congressional Budget Office (CBO).</p>
+  <p>The result counts your tax changes too.</p>
+
+  <div class="result" role="group" aria-label="Result for 2028 and 2036">
+    <p id="headline" class="headline">Loading</p>
+    <p id="range" class="range">&nbsp;</p>
+    <p id="later" class="range">&nbsp;</p>
+  </div>
+  <p id="live" class="hidden" role="status"></p>
+
+  <div class="two">
+    <form id="picks" class="picks" aria-label="Pick spending changes"><p>Loading the changes.</p></form>
+
+    <div class="beside">
+      <div id="plan-box" hidden></div>
+      <div id="mix" hidden>
+        <h3>About your choices</h3>
+        <ul id="mix-notes" class="bullets"></ul>
+      </div>
+      <p><a href="index.html#levers">See the whole balance, and change the taxes</a></p>
+      <div class="buttons"><button type="button" id="share">Copy link to your plan</button></div>
+      <p id="done" class="done" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="know" aria-labelledby="know-title" tabindex="-1">
+  <h2 id="know-title">What to know before adding these up</h2>
+  <ul class="bullets">
+    <li><b>The sum is a rough guide.</b> CBO made each estimate by itself. The true total could be higher or lower, and no one has published by how much.</li>
+    <li><b>There is no range.</b> CBO gives none for spending changes. If you see a range, it covers your tax changes only.</li>
+    <li><b>Many changes build up slowly.</b> Some reach only new beneficiaries, or grow a little each year. So 2028 shows only part of their effect.</li>
+    <li id="later-more"></li>
+    <li><b>Most of these lower spending.</b> That is because CBO’s list is made to show ways to lower the deficit. It is not a view on what should happen.</li>
+    <li><b>Interest is added.</b> The amount beside each change leaves out interest. The result at the top includes it.</li>
+    <li><b>The numbers will change.</b> CBO plans to publish new projections early in 2027. We will check these against them then.</li>
+  </ul>
+  <p class="note"><a href="how-it-works.html#spending">How we got this: spending changes</a></p>
+</section>
+</main>
+
+<footer class="band">
+  <p>This is a teaching tool. It is not an official score, tax advice, or an argument for any policy. <a href="how-it-works.html">Sources, method, and limits</a></p>
+</footer>
+<noscript><p class="band">This page does its math in your browser, so it needs JavaScript turned on.</p></noscript>
+</body>
+</html>

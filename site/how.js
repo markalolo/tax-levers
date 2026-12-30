@@ -29,10 +29,10 @@ addEventListener("hashchange", openLink);
 
 const $ = (id) => document.getElementById(id);
 const load = async (name) => (await fetch(new URL(`../data/${name}`, import.meta.url))).json();
-const [inputs, cbo, law, older, baseline, budget, interest, brackets, yearly, payroll, payrollTests, assumptions, benefits, corporate, cap] = await Promise.all(
+const [inputs, cbo, law, older, baseline, budget, interest, brackets, yearly, payroll, payrollTests, assumptions, benefits, corporate, cap, spending] = await Promise.all(
   ["inputs.json", "cbo-tests.json", "households-2027.json", "cbo-tests-older.json", "older-baseline-2024.json",
     "budget.json", "interest-inputs.json", "bracket-tests.json", "bracket-starts.json",
-    "payroll-baselines.json", "cbo-tests-payroll.json", "payroll-assumptions.json", "payroll-benefit-shift.json", "cbo-tests-corporate.json", "cbo-tests-cap.json"].map(load));
+    "payroll-baselines.json", "cbo-tests-payroll.json", "payroll-assumptions.json", "payroll-benefit-shift.json", "cbo-tests-corporate.json", "cbo-tests-cap.json", "spending.json"].map(load));
 
 $("moved").textContent = wholeBillions(budget.years[2028].paymentsMovedByCalendar);
 
@@ -88,6 +88,7 @@ $("interest-tests").innerHTML = `<table>
 
 const s = inputs.sources, h = law.sources, current = payroll.editions.Current.sources;
 const newest = (file) => file.editions.find((e) => e.edition === "December 2026");
+const spendingPages = { "https://www.cbo.gov/publication/62105": "The Budget and Economic Outlook, Table 3-8", "https://www.cbo.gov/publication/62546": "An Analysis of Spending Proposals in the President’s 2027 Budget" };
 const list = [
   [budget.source.url, "CBO 10-year budget projections", "money in, money out, deficits, debt, and average interest rates, February 2026"],
   [budget.actuals.source.url, "CBO, Monthly Budget Review: Summary for Fiscal Year 2026", "actual results for 2025 and 2026, November 2026"],
@@ -113,6 +114,11 @@ const list = [
   [corporate.largerChange.url, "CBO, a 28% corporate rate", "2024, estimated by the staff of the Joint Committee on Taxation"],
   [corporate.editions.find((e) => e.edition === "December 2024").url, "CBO, the corporate rate", "December 2024"],
   [newest(cap).url, "CBO, the Social Security cap", "December 2026"],
+  // Items from the same page are listed once.
+  ...[...new Map(spending.changes.map((c) => [c.url, c])).values()].map((c) => [c.url, `CBO, ${c.table ? spendingPages[c.url] : c.cboName}`, `spending changes, ${c.edition}`]),
+  ["https://www.cbo.gov/publication/61912", "CBO, interest calculator", "the second interest check, February 2026 projections"],
+  ["https://www.cbo.gov/publication/62704", "CBO, Updated Budgetary Projections of Tariffs", "trade policy changes since February, August 20, 2026. Not in our numbers"],
+  ["https://www.kff.org/medicaid/eliminating-the-medicaid-expansion-federal-match-rate-state-by-state-estimates/", "KFF, on the Medicaid match rate", "why the savings depend on what states do, February 2025"],
   [h.socialSecurityCap.url, h.socialSecurityCap.title, "the 2027 cap"],
   [h.irs.url, h.irs.title, "2027 brackets, deductions, and credits"],
   [h.irsChildCredit.url, h.irsChildCredit.title, h.irsChildCredit.covers],

@@ -2,8 +2,8 @@
 // It loads the same files and runs the same math as the home page, so both give the same answer.
 import { fitCurves } from "../engine/brackets.js";
 import { RESULT_YEARS, borrowingLeft, planEffect } from "../engine/plan.js";
-import { wholeBillions } from "./format.js";
-import { LEVERS, payrollPoints, todayBrackets } from "./state.js";
+import { dollars, wholeBillions } from "./format.js";
+import { LEVERS, changedLevers, payrollPoints, todayBrackets } from "./state.js";
 
 const load = async (name) => {
   const reply = await fetch(new URL(`../data/${name}`, import.meta.url));
@@ -26,19 +26,41 @@ async function start() {
   };
   // plan: as in link.js. A Social Security rate above what our budget math covers is left out, as on the home page.
   const workOut = (plan) => {
-    const effect = planEffect(data, {
-      brackets: plan.brackets ?? todayBrackets(starts), corporateRate: plan.corporateRate, spending: plan.spending,
-      payrollPoints: plan.payrollRate > LEVERS.payrollRate.max ? 0 : payrollPoints(plan),
-    }, { fit });
-    return { effect, left: borrowingLeft(deficits, effect) };
+    const { today, max } = LEVERS.payrollRate, counted = { ...plan, brackets: plan.brackets ?? todayBrackets(starts), payrollRate: plan.payrollRate > max ? today : plan.payrollRate };
+    const effect = planEffect(data, { ...counted, payrollPoints: payrollPoints(counted) }, { fit });
+    return { effect, left: borrowingLeft(deficits, effect), on: { ...changedLevers(counted, starts), spending: plan.spending.length > 0 } };
   };
   return { budget, spending, starts, workOut };
 }
 
-// ---- Words both pages use ----
-
 const [NOW, LATER] = RESULT_YEARS;
-export function laterWords(left, changed) {
+
+// ---- Words both pages use. on: what has changed, as { brackets, payroll, corporate, spending } ----
+
+// The corporate rate and spending have no range. Without another change, there is no range to show.
+export const noRange = (on) => (on.corporate || on.spending) && !on.brackets && !on.payroll;
+export const rangeName = (on) => (on.spending ? `Range (taxes only${on.corporate ? ", not corporate" : ""})` : on.corporate ? "Range (corporate has none)" : "Range");
+const gapWords = (v) => (v > 0 ? `borrowing ${wholeBillions(v)}` : `${wholeBillions(v)} left over`);
+const ends = ({ low, high }) => (low > 0 ? `${wholeBillions(low)} to ${wholeBillions(high)}` : `${gapWords(low)} to ${gapWords(high)}`);
+
+// year: the balance year in data/budget.json. start: what to say before anything has changed.
+export function resultWords(left, on, year, start) {
+  const { middle, today, low } = left[NOW], changed = Object.values(on).some(Boolean);
+  const headline = !changed ? `${NOW}: borrowing ${wholeBillions(middle)}`
+    : middle <= 0 ? `${NOW}: balanced, with ${wholeBillions(middle)} left over`
+    : `${NOW}: ${middle > today ? "borrowing" : "still borrowing"} ${wholeBillions(middle)}`;
+  const range = !changed ? `That is ${dollars((middle / year.totalOut) * 1000)} of every $1,000 spent. ${start}`
+    : noRange(on) ? `No range, because CBO gives none. Now: ${wholeBillions(today)}.`
+    : `${rangeName(on)}: ${ends(left[NOW])}. Now: ${low > 0 ? "" : "borrowing "}${wholeBillions(today)}.`;
+  const later = laterWords(left, changed);
+  return { headline, range, later, spoken: `${headline}. ${range} ${later.replace(/([^.])$/, "$1.")}` };
+}
+export function laterNote(left, on) {
+  const changed = Object.values(on).some(Boolean);
+  return `${LATER} is less certain than ${NOW}. It rests on projections CBO made in February 2026${changed ? ", and on every change staying in place until then" : ""}.${!changed || noRange(on) ? "" : ` ${rangeName(on)} for ${LATER}: ${ends(left[LATER])}.`}${changed ? " Our interest math ran 3 to 4 percent high by then when we checked it." : ""}`;
+}
+
+function laterWords(left, changed) {
   const { middle, today } = left[LATER], about = `about ${wholeBillions(middle)}`;
   if (!changed) return `${LATER}: borrowing ${wholeBillions(today)}`;
   return `${LATER}: ${middle <= 0 ? `${about} left over` : `${middle > today ? "" : "still "}borrowing ${about}`}. Today’s law: ${wholeBillions(today)}.`;

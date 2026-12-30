@@ -10,7 +10,7 @@ const lines = (path) => read(path).split(/\r?\n/).filter((line) => line && !line
 
 // Starts at the pages and follows every link, script, import, and data file.
 function loadedByPages() {
-  const found = new Set(), waiting = ["site/index.html", "site/how-it-works.html", "site/social-security.html"];
+  const found = new Set(), waiting = ["site/index.html", "site/how-it-works.html", "site/spending.html", "site/social-security.html"];
   while (waiting.length) {
     const path = waiting.pop();
     if (found.has(path)) continue;

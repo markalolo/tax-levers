@@ -1,6 +1,6 @@
 # Spending changes: a plan for a new page
 
-**Where this stands:** Mark approved the plan on December 29, 2026, with the decisions below. Step 0, the check of other estimates and 2027 funding, is done. Its results are below. **Steps 1, 2, and 3 are built:** the numbers, the adding, and the links. The interest check passed. **Step 4, the home page, is built too, and not public yet.** Step 5, the spending page, is next. Nothing from steps 3 and 4 has been looked at in a browser yet. See "What was built" at the end.
+**Where this stands:** Mark approved the plan on December 29, 2026, with the decisions below. Step 0, the check of other estimates and 2027 funding, is done. Its results are below. **Steps 1, 2, and 3 are built:** the numbers, the adding, and the links. The interest check passed. **Steps 4 and 5, the home page and the spending page, are built too, and not public yet.** Nothing from steps 3 to 5 has been looked at in a browser yet, so do that first. Then Mark sees it. Then step 6, trying it on a phone. See "What was built" at the end.
 
 ## Mark's decisions, December 29, 2026
 
@@ -427,7 +427,7 @@ Show Mark each step. Push only after a yes.
 | 2. The adding. **Done December 29, 2026** | Spending added to `engine/plan.js`, with the pick-one rules | With no spending change, today's results stay exactly the same. With only spending, the result equals CBO's numbers plus `engine/interest.js`. Blocked pairs are refused |
 | 3. Links. **Built December 29, 2026.** Still to do: look at it in a browser | The shared format, used by the two pages we have now. The Social Security rate moves between them | Every old link still opens. Each page keeps the parts it does not own. 3 and 4 points are carried but not counted. Bad links do no harm |
 | 4. The home page. **Built December 29, 2026.** Still to do: look at it in a browser | Spending lines, the 2036 line, the plan box, and new words | Bars add up. No range when only spending changes. Phone, keyboard, and screen reader |
-| 5. The spending page | The new page and a new part of "How this works" | The same checks, plus every group and "Remove" button. Files listed in `.assetsignore` |
+| 5. The spending page. **Built December 29, 2026.** Still to do: look at it in a browser | The new page and a new part of "How this works" | The same checks, plus every group and "Remove" button. Files listed in `.assetsignore` |
 | 6. Try it | Mark on a phone, then a friend without help | Can the friend say why spending changes look small in 2028? |
 
 The interest check in part 2 is done. It passed.
@@ -531,3 +531,18 @@ It was run once, after the method was committed. We came within 2 percent of CBO
 - **"Your plan so far"** is one shared box in [site/plan-box.js](../site/plan-box.js). On the home page it is below the taxes, next to "Copy link," so it does not push the sliders around while someone moves them. On the Social Security page it shows only when there are choices from another page, because that page already lists its own. "How this works" has it too.
 - **The interest warning now follows the calculator check.** It shows when a plan saves more than 1,590 of interest, lowers borrowing by more than 900 in one year, or adds more than 203 of interest. The last is lower because the calculator check covered only less borrowing.
 - **Tests:** [tests/home-spending.test.js](../tests/home-spending.test.js).
+
+## Step 5, the spending page: built December 29, 2026
+
+- **The page is [site/spending.html](../site/spending.html).** Its words are in `site/spending-words.js`. Its numbers come from `data/spending.json`. It uses the same math as the home page, through `site/balance.js`, and a test checks that both pages always give the same result.
+- **Each choice shows** a plain name, its 2028 and 2036 amounts, and who it affects. The start date, the 10-year amount, CBO's name and link, and cautions are under "More."
+- **Social Security and yearly spending use round buttons,** so only one can be picked. The others use a single box.
+- **Item 11 carries a label that is always in view:** the President's request, not law, to be checked again after March 19, 2027. The note about the December 28 veterans' law is under "More" on item 7. The KFF sentence is under "More" on item 5.
+- **Overlap cautions show only when they apply,** under "About your choices": premiums with Medicaid, smaller raises with the health or veterans changes, Medicaid with new brackets, and income tax on Social Security benefits.
+- **CBO's 2032 date** for the retirement fund was read again that day on both Social Security option pages. It does not change with either one.
+- **Different from the layout in part 7:** "Your plan so far" sits below the choices on a phone, not above them. Above, it would grow as someone picks and move the choice they just tapped. On a computer it is on the right, as planned. It holds the "Remove the spending changes" button.
+- **"How this works"** has a spending section with the method, what the sum leaves out, how the nine were picked, and that we looked for other groups' estimates.
+- **Every page** links to it and carries the plan to it.
+- **Tests:** [tests/spending-page.test.js](../tests/spending-page.test.js), which use the stand-in browser in `tests/stand-in.js`.
+
+**Not checked for steps 4 and 5:** how the pages look at 375 pixels or at computer width, sideways scrolling, errors in a real browser, using them by keyboard, and a screen reader. The local preview needed an approval that nobody was there to give. The stand-in tests cover behavior only.

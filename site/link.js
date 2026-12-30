@@ -79,7 +79,7 @@ export function writeLink(plan, at = "") {
 export function carryPlan(plan) {
   for (const a of document.querySelectorAll("a[href]")) {
     a.dataset.to ??= a.getAttribute("href");
-    const [, page, at] = /^(index\.html|social-security\.html|how-it-works\.html)(?:#([\w-]+))?$/.exec(a.dataset.to) ?? [];
+    const [, page, at] = /^(index\.html|spending\.html|social-security\.html|how-it-works\.html)(?:#([\w-]+))?$/.exec(a.dataset.to) ?? [];
     if (page) a.setAttribute("href", page + writeLink(plan, at));
   }
 }

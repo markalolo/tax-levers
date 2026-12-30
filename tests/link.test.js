@@ -107,7 +107,7 @@ test("the page shows no date for a rate we have not checked", () => {
 });
 
 test("nothing is saved on the visitor's device, and no plan goes to the server", () => {
-  for (const file of ["app", "how", "social-security", "link", "state", "social-security-words"]) {
+  for (const file of ["app", "how", "social-security", "link", "state", "social-security-words", "spending", "spending-words", "plan-box", "balance"]) {
     const text = read(`site/${file}.js`);
     assert.doesNotMatch(text, /localStorage|sessionStorage|indexedDB|document\.cookie|location\.search/, file);
   }
