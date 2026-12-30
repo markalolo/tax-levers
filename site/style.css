@@ -212,6 +212,7 @@ article li { margin-bottom: 8px; }
 article .wide { max-width: 860px; }
 /* The research pages */
 cite { font-style: normal; }
+.text :is(th, td) { text-align: left; }
 .about { margin: 0 0 12px; }
 .about dt { font-weight: 600; }
 .about dd { margin: 0 0 8px; }

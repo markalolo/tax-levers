@@ -61,8 +61,8 @@ test("the pages work with a keyboard and a screen reader, as far as the HTML sho
     assert.equal((html.match(/<h1/g) ?? []).length, 1, file);
     assert.match(html, /<html lang="en">/);
     assert.match(html, /class="skip" href="#text"/);
-    assert.equal((html.match(/<table>/g) ?? []).length, (html.match(/<div class="scroll wide" tabindex="0" role="region" aria-label="[^"]+"><table>\s*<caption>/g) ?? []).length, `${file}: a table is not in a labeled scroll box`);
-    for (const [table] of html.matchAll(/<table>[\s\S]*?<\/table>/g)) {
+    assert.equal((html.match(/<table[ >]/g) ?? []).length, (html.match(/<div class="scroll wide" tabindex="0" role="region" aria-label="[^"]+"><table(?: class="text")?>\s*<caption>/g) ?? []).length, `${file}: a table is not in a labeled scroll box`);
+    for (const [table] of html.matchAll(/<table[ >][\s\S]*?<\/table>/g)) {
       const columns = table.match(/<th scope="col">/g).length;
       for (const [row] of table.split("<tbody>")[1].matchAll(/<tr>[\s\S]*?<\/tr>/g)) assert.equal(row.match(/<th scope="row">|<td>/g).length, columns, `${file}: ${strip(row)}`);
     }
