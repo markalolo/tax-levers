@@ -681,14 +681,14 @@ At most one from each of three groups. Everything starts from official yearly ta
 | | Tax pay above $250,000 | E2.5, not saved yet |
 | | Remove it, without added benefits | E2.1 |
 | **Benefits** | Each yearly raise 1 point smaller | A1 |
-| | 10 percent lower for everyone from 2027 | B7.5, turned around and doubled |
-| | Full retirement age to 69, then up slowly | C1.4 |
 | | 5 percent higher for everyone from 2027 | B7.5 |
+| **Benefits, left out unless Mark adds them** | 10 percent lower for everyone from 2027 | B7.5, turned around and doubled |
+| | Full retirement age to 69, then up slowly | C1.4 |
 
 - **One benefit choice at a time.** That removes the worst overlap we found, which is two or three benefit cuts together.
-- **Why these four.** The fund runs out in about five years, so only changes that reach people already getting benefits can do much by then. On the actuaries' lists of benefit and yearly raise changes, the large cuts apply only to people newly eligible. The two that reach current retirees soon are the smaller yearly raises (A1), and A9, which gives no raise above an income limit and is hard to explain.
-- **"10 percent lower for everyone" is not on the official lists we read.** We made it from the official 5 percent increase. Mark should decide whether to include it.
-- **The retirement age change may not move the date by itself.** It is here because it matters when other changes keep the fund going for decades.
+- **Why these.** The fund runs out in about five years, so only changes that reach people already getting benefits can do much by then. On the actuaries' lists of benefit and yearly raise changes, the large cuts apply only to people newly eligible. The two that reach current retirees soon are the smaller yearly raises (A1), and A9, which gives no raise above an income limit and is hard to explain.
+- **"10 percent lower for everyone" is not on the official lists we read.** We made it from the official 5 percent increase. No official number tests it, and it goes past the size of the official table. The reason to trust it is simple: 10 percent of the same benefits is twice 5 percent. Mark decides.
+- **The retirement age change is out because we can't defend its split.** We don't know how much cost would move to disability. It also may not move the date by itself. It would matter more when other changes keep the fund going for decades. Mark decides.
 - **Left out:** the 0.1-point rate steps, the slower price index, the index for older people, and formula changes for new retirees.
 - **Removing the cap with added benefits (E2.2)** also works in the math. The page can show it instead of E2.1, or beside it.
 
@@ -714,7 +714,7 @@ Take the tax on benefits off both the money in and the money out, then divide. I
 
 | Part of a change | Retirement fund's share | Low | High | Why, and how wrong it could be |
 |---|---|---|---|---|
-| **Rate and cap income** | 10.6 / 12.4, or 85.5 percent | same | same | This is the split in today's law. The official text for E1.10 uses it. It is wrong only if a law split the money another way |
+| **Rate and cap income** | 10.6 / 12.4, or 85.5 percent | same | same | This is the split in today's law. It matches section 3: 1,166.5 of the 1,364.6 billion in 2026. The 10.6 still needs its own source link. The official text for E1.10 uses it. It is wrong only if a law split the money another way |
 | **Benefits that change for everyone:** A1, B7.5, and benefits that follow pay | The fund's share of that year's cost, about 90 percent | 85.5 | 100 | A 5 percent change is 5 percent in both funds. For A1 the true share is likely a little higher, because smaller raises add up most for the oldest people |
 | **Retirement age:** C1.4 | 100 percent | 100 | 120 | People would stay on disability benefits longer. That adds cost there and saves more here than the total shows. The 120 is our guess, with no source |
 
@@ -775,7 +775,10 @@ Run with `node tests/compare-retirement.js 1`, up to `5`. Each is run once and r
 - **R3 looks at the extra by itself** because straight adding can pass a loose test. With 1 more point, the extra is only about 6 percent of the total.
 - **R3 grades only caps without added benefits.** With them, the cap's printed effect hides how much new pay is taxed. Others are listed but not graded.
 - **If no official pair can be found,** R3 says "NOT TESTED" and the pair stays off. Mark decides what to do then.
-- **R4 cannot prove or disprove our math.** CBO uses its own projections. It gives removing the cap 3.0 percent of taxed pay, and the actuaries give 2.55. That alone could move the date by a year or so. It can only catch a large mistake.
+- **R4 cannot prove or disprove our math.** CBO uses its own projections. It gives removing the cap 3.0 percent of taxed pay, and the actuaries give 2.55. Its yearly gap also grows faster: over 600 billion in 2036 for both funds, against about 460 by the Trustees' numbers. So the two could be more than 2 years apart even if our math is right. We stop and look anyway.
+- **R3 uses 75-year effects,** because letters print those, while the page's math works year by year. For changes that start at once and stay level, the two agree closely. If both changes rise over time, the 75-year version comes out a little low.
+- **R2 grades a rate schedule even if it goes above 4.6 points.** The page never does.
+- **R5 also shows each benefit choice** with the rate up 4 points, and with the cap removed. The split can matter more when the fund lasts longer. This part is reported, not graded.
 - **For combinations on the page:** if the low and high dates are more than 1 year apart, show both years, not one.
 
 ### Does test 3 still cover what the page needs?
@@ -817,11 +820,13 @@ All go in `data/raw/ssa/retirement/`. No commas inside a cell. Use `-` where not
 
 Also save E2.5's official description in `descriptions.csv`, with the same columns as the one in `provisions/`. We need to know if it adds benefits.
 
+Also needed: a link to an official page that gives the 10.6 and 1.8 percent split for 2027 and later. Put it in `SOURCES.md`.
+
 ### Test tables, open only after this commit
 
 **4. The yearly tables for E1.8 and E1.9,** as `run<NNN>.csv`, in the same format.
 
-**5. `test-runs.csv`,** two rows, E1.8 and E1.9, with the same columns as `input-runs.csv`. If the official description changes anything besides the payroll tax rate on pay already taxed, put `no` and `not_only_rate`, and do not save its yearly table. Add both descriptions to `descriptions.csv`.
+**5. `test-runs.csv`,** two rows, E1.8 and E1.9, with the same columns as `input-runs.csv`. If the official description changes anything besides the payroll tax rate on pay already taxed, put `no` and `not_only_rate`, put `-` for `runs_out` and `effect_75`, and do not save its yearly table. Add both descriptions to `descriptions.csv`.
 
 **6. `rate-steps.csv`,** the points added to the 12.4 percent rate, from the official descriptions. First line, exactly:
 

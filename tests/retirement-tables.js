@@ -43,10 +43,14 @@ export function readRuns(text, codes) {
   for (const r of rows) {
     need(/^\d{3}$/.test(r.run) && r.url.endsWith(`table_run${r.run}.html`) && DATE.test(r.retrieved), `${r.code}: check the run, link, and date`);
     need(r.usable === "yes" ? r.reason === "-" : r.usable === "no" && r.reason === "not_only_rate", `${r.code}: check usable and reason`);
+    if (r.usable === "no") {
+      need(r.runs_out === "-" && r.effect_75 === "-", `${r.code}: an unusable row has "-" for runs_out and effect_75`);
+      continue;
+    }
     need(/^(20\d\d|2100|N\/A)$/.test(r.runs_out), `${r.code}: check runs_out`);
     number(r.effect_75);
   }
-  return rows.map((r) => ({ ...r, runsOut: r.runs_out === "N/A" ? null : Number(r.runs_out) }));
+  return rows.map((r) => ({ ...r, runsOut: ["N/A", "-"].includes(r.runs_out) ? null : Number(r.runs_out) }));
 }
 
 // Added points for each year. Each row is a straight line from its first year to its last. Other years are zero.

@@ -23,12 +23,13 @@ const which = process.argv[2];
 
 if (which === "1") {
   const { law, published } = retirement(), result = retirementFund(law);
-  const facts = { runsOutIn: 2032, pays: 78, pays2100: 62 };
+  const said = JSON.parse(read("social-security-page.json")).facts.trustees;
+  const facts = { runsOutIn: said.retirementRunsOut, pays: said.retirementPays, pays2100: said.retirementPays2100 };
   const { rows, shares, pass } = gradeRetirementToday(result, published, facts);
   console.log("Test R1: the retirement fund under today's law, billions, at the end of each year.\nyear     ours   Trustees   miss, percent of the year's cost");
   for (const r of rows) console.log(`${r.year}  ${r.ours?.toFixed(1).padStart(7)}  ${r.reserves.toFixed(1).padStart(7)}  ${r.miss.toFixed(2).padStart(6)}  ${r.ok ? "" : "OVER 1 PERCENT"}`);
   console.log(`Interest, ours and theirs: ${published.map((p) => `${p.year} ${result.byYear[p.year]?.interest.toFixed(1)}/${p.interest.toFixed(1)}`).join(", ")}`);
-  console.log(`Runs out in: ours ${say(result.runsOutIn)}, Trustees 2032\nShare of benefits payable: ${shares.map(([a, b]) => `ours ${a.toFixed(1)}, Trustees ${b}`).join("; ")}`);
+  console.log(`Runs out in: ours ${say(result.runsOutIn)}, Trustees ${facts.runsOutIn}\nShare of benefits payable: ${shares.map(([a, b]) => `ours ${a.toFixed(1)}, Trustees ${b}`).join("; ")}`);
   finish(pass ? "PASS" : "MISS");
 } else if (which === "2") {
   // Read and check every file before showing any result.
@@ -53,6 +54,7 @@ if (which === "1") {
 } else if (which === "4") {
   const { law } = retirement(), today = retirementFund(law).runsOutIn;
   console.log(`Test R4: years the retirement fund lasts past today's date. Not graded. Ours for today's law: ${say(today)}\nchange                          ours   CBO`);
+  // CBO, December 2026: https://www.cbo.gov/budget-options/62996 (cap) and https://www.cbo.gov/budget-options/62969 (price index).
   let far = false;
   for (const [name, picks, cbo] of [["Remove the cap", { cap: official("removeCap") }, 6], ["Remove it, added benefits", { cap: official("removeCapCredit") }, 5],
     ["Slower price index", { benefit: { change: official("slowerIndex"), kind: "everyone" } }, 0]]) {
@@ -77,6 +79,13 @@ if (which === "1") {
   for (const [name, picks] of Object.entries(singles)) {
     const r = runOutRange(law, picks);
     console.log(`${name.padEnd(30)} ${say(r.middle).padEnd(7)} ${say(r.first).padEnd(6)} ${say(r.last)}${r.spread > 1 ? "   MORE THAN 1 YEAR: leave this choice out" : ""}`);
+  }
+  console.log("\nBenefit choices with a change that makes the fund last longer. Reported only.");
+  for (const [name, picks] of Object.entries(singles).filter(([, p]) => p.benefit)) {
+    for (const other of ["Rate up 4", "Cap: remove"]) {
+      const r = runOutRange(law, { ...singles[other], ...picks });
+      console.log(`${`${name}, ${other}`.padEnd(40)} ${say(r.middle).padEnd(7)} ${say(r.first).padEnd(6)} ${say(r.last)}`);
+    }
   }
 } else {
   console.error("Say which test to run: 1, 2, 3, 4, or 5.");

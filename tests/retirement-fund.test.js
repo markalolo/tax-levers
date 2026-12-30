@@ -90,6 +90,8 @@ test("extra tables and rate steps are read, and a bad copy is refused", () => {
   const text = [RUNS_HEADER, row("E1.8", "111"), row("E1.9", "222")].join("\n");
   assert.equal(readRuns(text, ["E1.8", "E1.9"])[0].runsOut, 2035);
   assert.throws(() => readRuns(text, ["E2.5"]), /E2\.5/);
+  assert.equal(readRuns(text.replace("222,2035,1.00", "222,-,-").replace(/yes,-$/, "no,not_only_rate"), ["E1.8", "E1.9"])[1].usable, "no");
+  assert.throws(() => readRuns(text.replace(/yes,-$/, "no,not_only_rate"), ["E1.8", "E1.9"]), /unusable/);
   assert.throws(() => readRuns(text.replace("run111.html", "run112.html"), ["E1.8", "E1.9"]), /E1\.8/);
   const steps = [STEPS_HEADER, "X,2028,2030,0.1,0.3", "X,2031,2100,0.3,0.3"].join("\n");
   const points = readSteps(steps, "X", 2026, 2100);
