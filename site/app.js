@@ -223,9 +223,9 @@ function showBalance(effect, on) {
     <p class="bar-title"><b>Money out in ${YEAR}</b> <span>${bigDollars(out)}</span></p>${bar([{ kind: "out", v: out }], scale)}
     <p class="bar-title"><b>Money in</b> <span>${bigDollars(income)}</span></p>${bar(inParts, scale)}
     ${sum}
-    ${changedNames(on).length > 1 ? `<p>Added revenue is made up of: ${changedNames(on).map(([id, name]) => `${name} <b>${signedWhole(effect[id].byYear[YEAR].middle)}</b>`).join(", ")}. <a href="#sure-more">How far to trust the total</a></p>` : ""}
+    ${changedNames(on).length > 1 ? `<p>Your tax changes are made up of: ${changedNames(on).map(([id, name]) => `${name} <b>${signedWhole(effect[id].byYear[YEAR].middle)}</b>`).join(", ")}. <a href="#sure-more">How far to trust the total</a></p>` : ""}
     ${on.spending ? `<div class="counted"><h3>Spending changes in this balance</h3><ul class="bullets">${spendingLines(effect, spending).map((line) => `<li>${line}</li>`).join("")}</ul>
-      <p class="note">These are CBO’s own numbers, before interest. Adding them is a rough guide. <a href="#sure-more">Why</a>. <a href="spending.html">Change these on the spending page</a></p></div>` : ""}
+      <p class="note">These are CBO’s own numbers, before interest. ${kept.spending.length > 1 || changedNames(on).length ? 'Adding them is a rough guide. <a href="#sure-more">See why</a>. ' : ""}<a href="spending.html">Change these on the spending page</a></p></div>` : ""}
     <p class="note">How we got this: ${links.map(([id, name]) => `<a href="how-it-works.html#${id}">${name}</a>`).join(", ")}</p>`;
   $("balance-about").textContent = `Money out and money in under today’s law are CBO’s February 2026 projections. CBO’s ${YEAR} spending includes about ${wholeBillions(y.paymentsMovedByCalendar)} of payments that move into that year because of the calendar.`;
   return words.spoken;
