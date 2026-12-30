@@ -17,7 +17,7 @@ export const LETTERS = {
 };
 export const LETTERS_HEADER = "letter,date,trustees_report,url,retrieved,usable,reason";
 export const EFFECTS_HEADER = "letter,plan,kind,group,label,effect_75,runs_out,page";
-export const REASONS = ["not_found", "not_alone", "stacked", "no_total", "other_unit", "zero_total"];
+export const REASONS = ["not_found", "not_alone", "stacked", "no_total", "other_unit", "one_change", "zero_total"];
 const LEAST_USABLE = 4, LEAST_MIXED = 2;
 
 // Checks everything and returns the plans to grade. Error messages never give a result.

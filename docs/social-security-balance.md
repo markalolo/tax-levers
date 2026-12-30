@@ -338,6 +338,15 @@ Written before any letter was opened. The sizes are our own rough figures from t
 | **Cap with added benefits, and any other benefit cut** | Slightly too small | Same reason | Small |
 | **Tax rate and any benefit change** | About right | They work on different sides of the fund | Small |
 
+How we got the sizes, using the actuaries' 75-year numbers:
+
+- **Tax rate and cap:** removing the cap adds 2.48 at a 12.4 percent rate. At 4.6 more points, that is 2.48 / 12.4 x 4.6, or about 0.9.
+- **Three benefit cuts:** today's cost is about 18.1. The cuts take 1.48, 1.15, and 2.14 off it, or 4.77 in all. That is 8.2, 6.4, and 11.8 percent. Taken one after another, they come to 4.38. The difference is 0.39, about 9 percent of what the true effect would be.
+- **B7.5 with A1:** benefits rise by about 4.9 percent of cost, and A1's 2.14 cut applies to that too: about 0.1.
+- **E2.2 with B3.8:** we assume the added benefits fall under the formula's top step, which B3.8 lowers from 15 to 5 percent by 2066. That is two thirds of 0.58, or 0.39. The true size is smaller, because the cut is phased in.
+
+What follows from this:
+
 - **Tax rate and cap stay apart, even if test 3 passes.** A letter's total mixes many changes, so it cannot show that this one pair works. It would take an official estimate that shows a rate change alone, a cap change alone, and just those two together, with its own rule set first.
 - **The other pairs are not blocked.** Our rough misses are under 10 percent, though three benefit cuts and opposite changes come close. If test 3 passes, the page should say that adding can overstate cuts that overlap.
 - **Misses can cancel.** In a plan with both kinds of pairs, one may hide the other. A pass on such a letter says less than it seems to.
@@ -348,7 +357,7 @@ Written before any letter was opened. The sizes are our own rough figures from t
 |---|---|---|---|
 | **1. Today's law** | The fund at each year end, 2026 to 2033, and the run-out year | Every year within 1 percent of that year's cost, and 2034 exactly | **No.** The numbers are in this page. |
 | **2. One change at a time** | The run-out year and the January level, for all 14 | Same run-out year on all 14, or no run-out where they show none. January level within 5 points, or within 5 percent of theirs if that is larger, in every year | **Yes for 13,** if their yearly tables stay unopened until this is committed. **No for E1.1.** |
-| **3. Adding changes** | Actuaries' letters that show each change alone and all together | Our sum within 10 percent of their combined 75-year effect, on every letter | **Yes,** if the letters stay unopened until then |
+| **3. Adding changes** | Actuaries' letters that show each change alone and all together | Our sum within 10 percent of their combined 75-year effect, on every letter | **Mostly,** if the letters stay unopened until then. See "What is not blind" under "Test 3: the letters" |
 
 - **Years compared in test 2:** 2026 through 2100, or through the run-out year if there is one. The January level that year still counts, because the fund has money in January. If the two run-out years differ, we compare through the earlier one.
 - **Test 1 has only pass or miss.** On a miss, stop. Do not adjust.
@@ -469,8 +478,12 @@ If not, record the first reason that applies, and no numbers:
 | `no_total` | No combined effect, or the letter itself says its total is only the sum and leaves out overlap |
 | `not_alone` | Some changes in the plan have no effect of their own |
 | `stacked` | Each change is measured on top of the ones before it, so the lines always add up |
+| `one_change` | The plan has only one change, so there is nothing to add |
 | `zero_total` | The combined effect is exactly 0.00, so a percent cannot be worked out |
 
+- **If a letter does not mention overlap,** it is usable as long as it presents the total as the effect of the whole plan. Do not compare the total with the lines to decide.
+- **If a letter has several plans,** leave out any plan with only one change or a total of exactly 0.00, and say so in `SOURCES.md`. The reasons above apply only if no plan is left.
+- **If a letter fits none of these rules,** or a true copy still fails the script's checks, stop before running the test. Change nothing, and report it to Mark.
 - **No replacements.** An unusable letter is dropped, and the reason goes in the results.
 - **At least four letters must be usable, with at least two of the three mixed plans.** Otherwise the test does not count as a pass. The script says "NOT ENOUGH LETTERS," and we stop.
 - **A link that does not open is not a reason to drop a letter.** Try it in Mark's Chrome first.
