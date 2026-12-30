@@ -485,7 +485,7 @@ Mark answered these on December 29, 2026. The answers are at the top of this pag
 - **Yearly numbers add to CBO's printed totals within rounding.** Three rows are off by one in the last digit: item 5's outlays, item 10, and item 11.
 - **Left blank:** revenues CBO does not list, the outlays for items 8 and 9, and two very small amounts for item 1 that CBO prints as `*`.
 - **Dates to check again:** March 19, 2027 for item 11. For the others, CBO's new projections, planned for early 2027. CBO has given no exact date, so none is stored.
-- **Seen along the way, and not used:** CBO's [August 20, 2026 post on tariffs](https://www.cbo.gov/publication/62704) says trade policy changes through July 31 add 0.9 trillion to deficits over 2027 to 2036, compared with the February projections our home page uses. We read only the summary on CBO's list, not the post.
+- **Tariffs, now on the home page:** CBO's [August 20, 2026 post](https://www.cbo.gov/publication/62704) says trade policy changes through July 31 make deficits 0.9 trillion larger over 2027 to 2036 than in the February projections our home page uses. That is 0.7 before interest and 0.2 of interest. We read the whole post on December 29, 2026. The home page has one sentence about it, beside the deficit chart. No number in our math changed.
 
 ## Step 2, the adding: done December 29, 2026
 
