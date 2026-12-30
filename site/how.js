@@ -70,6 +70,8 @@ const s = inputs.sources, h = law.sources, current = payroll.editions.Current.so
 const newest = (file) => file.editions.find((e) => e.edition === "December 2026");
 const list = [
   [budget.source.url, "CBO 10-year budget projections", "money in, money out, deficits, debt, and average interest rates, February 2026"],
+  [budget.actuals.source.url, "CBO, Monthly Budget Review: Summary for Fiscal Year 2026", "actual results for 2025 and 2026, November 2026"],
+  [budget.actuals.debtSource.url, "U.S. Treasury, Debt to the Penny", "the debt at the end of 2025 and 2026"],
   [s.irsTable36.url, "IRS Table 3.6", "income taxed at each rate, 2023, used to describe each bracket group"],
   [s.irsTable34.url, "IRS Table 3.4", "taxpayers by their top rate, 2023"],
   [s.cboIncomeTax.url, "CBO income tax projections", "February 2026"],

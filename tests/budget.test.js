@@ -28,6 +28,23 @@ test("each year in the budget file adds up", () => {
   }
 });
 
+test("actual results for 2025 and 2026 add up, and stay out of the projections the tax math uses", () => {
+  const { years } = budget.actuals;
+  assert.deepEqual(Object.keys(years), ["2025", "2026"]);
+  for (const [year, y] of Object.entries(years)) {
+    // The report rounds to whole billions.
+    near(sum(y.moneyIn), y.totalIn, 2);
+    near(sum(y.moneyOut), y.totalOut);
+    near(y.totalOut - y.totalIn, y.deficit, 1.5);
+    assert.equal(y.status, "actual", year);
+  }
+  // The two CBO sources agree on 2025, and CBO's report says how far off its projection for 2026 was.
+  for (const key of ["totalIn", "totalOut", "deficit"]) near(years[2025][key], budget.years[2025][key], 0.5);
+  near(years[2026].deficit - budget.years[2026].deficit, 140, 1);
+  near(budget.years[2026].totalIn - years[2026].totalIn, 193, 1);
+  near(budget.years[2026].totalOut - years[2026].totalOut, 53, 1);
+});
+
 test("revenue and its range are the engine's own", () => {
   for (const b of [shiftRates(today, 2), removeBracket(today, 1), withChanges(starts, { 12: -4, 37: 20 })]) {
     const direct = withRange((response) => estimateBrackets(inputs, starts, b, { response, fit }));

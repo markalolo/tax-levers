@@ -7,8 +7,7 @@
   "retrieved": "2026-12-29"
  },
  "notes": {
-  "status": "2025 ended before CBO published this file. Every later year is a projection, including 2026, which has since ended.",
-  "actual2026": "CBO's actual results for 2026 are at https://www.cbo.gov/publication/61986. That page blocks automated reading, so they are not here yet.",
+  "status": "2025 ended before CBO published this file. Every later year in years is a projection, including 2026, which has since ended. Its results are in actuals.",
   "debt": "Debt held by the public at the end of the year.",
   "medicare": "Medicare benefits less premiums and other payments into the program.",
   "everythingElse": "CBO's total less every other row in moneyOut. It is net of money the government collects through its programs.",
@@ -454,6 +453,77 @@
     "standingLaw": 7027.798,
     "yearlyVote": 2244.008,
     "interest": 2144.336
+   }
+  }
+ },
+ "actuals": {
+  "source": {
+   "title": "CBO, Monthly Budget Review: Summary for Fiscal Year 2026",
+   "url": "https://www.cbo.gov/publication/61986",
+   "year": "November 2026",
+   "retrieved": "2026-12-29"
+  },
+  "debtSource": {
+   "title": "U.S. Treasury, Debt to the Penny",
+   "url": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/",
+   "year": "September 30, 2025 and 2026",
+   "retrieved": "2026-12-29"
+  },
+  "notes": {
+   "groups": "This report groups spending differently from CBO's projections, so moneyOut here and in years can't be compared row by row. Interest is on the public debt only.",
+   "debt": "Treasury counts the debt a little differently from CBO. For 2025 it is about 105 billion higher.",
+   "howDecided": "The report does not split spending into laws already in place and yearly votes."
+  },
+  "years": {
+   "2025": {
+    "status": "actual",
+    "totalIn": 5235.0,
+    "totalOut": 7010.0,
+    "deficit": 1775.0,
+    "debt": 30277.766,
+    "debtShareOfEconomy": 99.0,
+    "moneyIn": {
+     "individual": 2656.0,
+     "payroll": 1748.0,
+     "corporate": 452.0,
+     "customs": 195.0,
+     "other": 183.0
+    },
+    "moneyOut": {
+     "socialSecurity": 1569.0,
+     "medicare": 992.0,
+     "interest": 1028.0,
+     "defense": 868.0,
+     "medicaid": 668.0,
+     "veterans": 377.0,
+     "food": 148.0,
+     "everythingElse": 1360.0
+    }
+   },
+   "2026": {
+    "status": "actual",
+    "totalIn": 5403.0,
+    "totalOut": 7396.0,
+    "deficit": 1992.0,
+    "debt": 32425.013,
+    "debtShareOfEconomy": 100.0,
+    "moneyIn": {
+     "individual": 2846.0,
+     "payroll": 1812.0,
+     "corporate": 381.0,
+     "customs": 173.0,
+     "other": 191.0
+    },
+    "moneyOut": {
+     "socialSecurity": 1654.0,
+     "medicare": 1069.0,
+     "interest": 1142.0,
+     "defense": 917.0,
+     "medicaid": 723.0,
+     "veterans": 416.0,
+     "food": 137.0,
+     "everythingElse": 1338.0
+    }
    }
   }
  }

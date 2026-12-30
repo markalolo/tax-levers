@@ -416,7 +416,7 @@ try {
   fit = fitCurves(inputs);
   setPlan(todayPlan(starts));
   showCap();
-  $("years").innerHTML = ["2026", "2025"].map((y) => `<button type="button" data-year="${y}" aria-pressed="${y === view.year}">${y}, ${budget.years[y].status}</button>`).join("");
+  $("years").innerHTML = Object.keys(budget.actuals.years).reverse().map((y) => `<button type="button" data-year="${y}" aria-pressed="${y === view.year}">${y}, actual</button>`).join("");
   $("examples").innerHTML = examples().map(([name], i) => `<button type="button" data-i="${i}">${name}</button>`).join("");
   showOverview(budget, view);
   showGapYears(budget);

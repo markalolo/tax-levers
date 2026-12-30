@@ -182,7 +182,6 @@ Closing the gap lowers future interest. Leaving that out overstates what balance
 
 - Mark tries it on his phone.
 - A friend tries it without instructions (see "Done when").
-- Add CBO's actual results for 2026 (point 3). CBO's page blocked us, so the page shows the February 2026 projection and says so. It also has a button for 2025, the latest actual year we have.
 
 The Social Security and corporate levers were added later the same day. See Stage 4.
 
@@ -190,7 +189,7 @@ Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a refere
 
 1. **Order:** the big picture, money in, money out, the gap, then the bracket editor.
 2. **Main scale:** per $1,000 spent, with a switch to billions of dollars.
-3. **Actual results for finished years.** Use CBO's summary for fiscal year 2026: https://www.cbo.gov/publication/61986. The February 2026 projection for that year missed by 139 billion on the deficit and 245 billion on tariffs. Update every projection when CBO's next baseline comes out.
+3. **Actual results for finished years.** Use CBO's summary for fiscal year 2026: https://www.cbo.gov/publication/61986. The February 2026 projection for that year missed by 139 billion on the deficit and 245 billion on tariffs. Update every projection when CBO's next baseline comes out. **Done December 29, 2026.** The page shows actual results for 2026 and 2025, both from that report so they can be compared, and actual debt from the Treasury. The report does not split spending into standing law and yearly votes, so that part shows 2025. The tax math still uses the February 2026 projections, kept apart in `data/budget.json`.
 4. **One balance year:** 2028, the first full year after a January 2027 change.
 5. **Say deficit, not debt.** Closing the yearly gap stops new borrowing. It does not pay off what is already owed.
 6. **How sure are we:** one box that changes with the settings: checked against CBO, near what CBO has tested, beyond the CBO estimates we use, or no CBO estimate. For a bracket that starts above $1 million, it shows the warning in docs/bracket-editor.md.

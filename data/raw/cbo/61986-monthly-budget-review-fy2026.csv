@@ -1,0 +1,24 @@
+table,item,fy2025,fy2026
+1,Receipts,5235,5403
+1,Outlays,7010,7396
+1,Deficit,1775,1992
+2,Individual Income Taxes,2656,2846
+2,Payroll Taxes,1748,1812
+2,Corporate Income Taxes,452,381
+2,Customs Duties (including tariffs),195,173
+2,Other Receipts,183,191
+3,Social Security Benefits,1569,1654
+3,Medicare,992,1069
+3,Medicaid,668,723
+3,Department of Education,35,75
+3,Department of Veterans Affairs,377,416
+3,Environmental Protection Agency,37,17
+3,HUD,51,68
+3,Department of Commerce,30,15
+3,U.S. Coronavirus Refundable Credits,18,5
+3,Small Business Administration,1,12
+3,Food and Nutrition Administration,148,137
+3,DoD-Military,868,917
+3,Net Interest on the Public Debt,1028,1142
+3,Other,1189,1146
+text,Debt held by the public as a percent of GDP,99.0,100
