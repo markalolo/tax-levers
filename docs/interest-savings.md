@@ -62,3 +62,29 @@ Interest saved over 2027 to 2036, in billions. Minus means added interest.
 - **The largest scenario is about 300 billion of interest.** Balancing the budget would save far more than that. We have not tested changes that big, and the page must say so.
 
 Source: CBO's February 2026 budget projections, listed with the link and date in [data/interest-inputs.json](../data/interest-inputs.json).
+
+# A second check: CBO's interest calculator
+
+The home page warns when interest savings are larger than any we tested. This check covers larger amounts. The plan for it is in part 2 of [spending.md](spending.md).
+
+## Written before the run
+
+**Method.** Put three made-up plans into CBO's [interest calculator](https://www.cbo.gov/publication/61912), February 2026 projections, and into [engine/interest.js](../engine/interest.js) as it is:
+
+| Plan | Less borrowing each year, 2027 to 2036, billions |
+|---|---|
+| 250 a year | 250 every year |
+| 750 a year | 750 every year |
+| Rising from 100 to 900 | 100, 189, 278, 367, 456, 544, 633, 722, 811, 900 |
+
+- The third one rises evenly, rounded to whole billions. Both sides get the same rounded numbers.
+- In the calculator, the amounts go in the **Revenues** row as increases. 2026 is 0, and the Outlays row is all 0. We will not try the other row afterward.
+- The number we read is **"Increase or decrease (-) in debt service,"** in the 2027 to 2036 column. The yearly numbers are saved too, but not graded.
+- The calculator runs on its page. No file is downloaded.
+- Our side: `node tests/compare-calculator.js`. It also prints the exact links to open.
+
+**Pass rule.** Total interest saved, 2027 to 2036, is within 10 percent of CBO's on all three.
+
+**Miss.** Any one is further off. Change nothing, keep the warning on the page, and report it.
+
+**How blind it is: partly.** We opened the calculator with every amount at zero and have not run it with any other amount. We had seen one worked example: CBO says 50 less borrowing in 2027 saves about 20 in interest from 2028 to 2036. We also knew our math ran about 2 percent high on CBO's spending scenarios. We have not worked out our own totals for these three plans.
