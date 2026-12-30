@@ -10,7 +10,7 @@ export const GROUPS = [
   ] },
   { id: "cap", name: "Cap on taxed pay", about: "Pay above a yearly cap does not owe this tax today. Benefits are based on pay up to the cap.", choices: [
     { code: "E3.1", name: "Raise the cap partway", short: "The cap rises in steps from 2027 to 2036, until 90% of all workers’ pay is under it. The newly taxed pay earns added benefits.", small: "In 2022, about 82% of all workers’ pay, added together, was under the cap. This raises the cap in steps from 2027 to 2036, until 90% is. The newly taxed pay earns added benefits." },
-    { code: "E2.5", name: "Also tax pay above $250,000", small: "From 2027. The newly taxed pay earns no added benefits." },
+    { code: "E2.5", name: "Also tax pay above $250,000", short: "From 2027. The newly taxed pay earns no added benefits. Once today’s cap passes $250,000, this taxes all pay, so by 2035 it raises the same amount as removing the cap.", small: "From 2027. The newly taxed pay earns no added benefits." },
     { code: "E2.1", name: "Remove the cap and tax all pay", small: "From 2027. The newly taxed pay earns no added benefits." },
   ] },
   { id: "benefits", name: "Benefits", about: "These reach people who already get benefits, as well as new retirees.", choices: [

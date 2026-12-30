@@ -34,7 +34,9 @@ Do not reopen these unless Mark asks.
 
 - Income tax rates use version C. See `docs/math-update.md`.
 - The Social Security rate uses version E. See `docs/social-security-rate.md`.
-- The Social Security earnings cap shows CBO's numbers only, with no slider. `engine/cap.js` failed its test and is not used on the site.
+- The Social Security rate goes up to 4 points higher on the home page. CBO's tests stop at 2, so past that the page calls it a rough picture.
+- The home page counts three Social Security cap choices, the same ones as the Social Security page. They scale CBO's December 2026 number, using `engine/cap-cbo.js`. There is no slider and no range. The one check came out "close," 12.0 percent above CBO. `engine/cap.js` failed its test twice and is not used on the site. See `docs/combining.md`.
+- The Social Security benefit choices do not count on the home page.
 - The corporate rate slider goes from 21 to 23 percent and scales CBO's number, using `engine/corporate-cbo.js`. `engine/corporate.js` failed its test and is not used on the site.
 - The bracket editor uses `engine/brackets.js`. Brackets that start above $1 million are allowed, with a warning that we run high there. See `docs/bracket-editor.md`.
 - Interest savings use `engine/interest.js`. See `docs/interest-savings.md`.
@@ -70,7 +72,7 @@ This covers the site, the docs, and messages to Mark.
 - Neutral wording. Say "raises" or "lowers," never "fair" or "unfair."
 - Say "deficit" for one year's gap and "debt" for the total owed.
 - Show a range with every estimate, and say plainly when no official estimate exists.
-- Exceptions: CBO gives no range for the corporate rate slider or for spending changes. Say so on the page. Do not make one up.
+- Exceptions: CBO gives no range for the corporate rate slider, the Social Security cap, or spending changes. Say so on the page. Do not make one up.
 
 ## Git
 

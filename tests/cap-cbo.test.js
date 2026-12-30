@@ -38,6 +38,12 @@ test("unknown choices, more than one choice, and missing numbers are refused", (
   assert.throws(() => scaleCap(madeUp, { firstYear: 2026, changes: shares.changes.map((c) => ({ ...c, incomeRate: [0, 1] })) }, "E2.5"), /Missing/);
 });
 
+test("from 2035 on, taxing pay above $250,000 raises the same as removing the cap, as the pages say", () => {
+  const over250 = scaleCap(cbo, official, "E2.5").tax.byYear, all = scaleCap(cbo, official, "E2.1").tax.byYear;
+  for (const y of [2035, 2036]) near(over250[y], all[y]);
+  assert.ok(over250[2034] < all[2034]);
+});
+
 test("which choices add benefits matches the official descriptions", () => {
   for (const [code, adds] of Object.entries(CAP_CHOICES)) assert.equal(/\. Provide benefit credit/.test(official.changes.find((c) => c.code === code).official), adds, code);
 });

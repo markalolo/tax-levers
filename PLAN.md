@@ -91,21 +91,36 @@ Putting the site online is now Stage 7, after the new home page.
 
 Test every lever against a published estimate wherever one exists. Where none exists, the lever can still go live, but the page must say plainly that the number is our own estimate and show its range. A lever that fails a test it could have passed does not go live as is.
 
-The last sentence keeps two decisions in place: the earnings cap shows CBO's numbers only, and the corporate rate slider scales CBO's own number from 21 to 23 percent.
+The last sentence keeps two decisions in place: the earnings cap and the corporate rate both scale CBO's own numbers, because our own math for each failed its test. The cap showed CBO's numbers for information only until December 29, 2026. See "The cap counts, and the rate goes up to 4 points" below.
 
 | Order | Lever | Test against | Notes |
 |---|---|---|---|
-| 1 | Social Security payroll rate | CBO payroll options | **Built.** Slider from no change to 2 points higher. Employers' share affects wages, which offsets some income tax |
-| 2 | Social Security earnings cap | CBO option 49: 1,827 to 1,893 billion | **Built, as information only.** It does not feed the balance. **Decided: show CBO's numbers only, no slider.** Our math failed its test twice. 1,893 gives no added benefits; 1,827 is net of added benefits. See docs/social-security-cap.md |
+| 1 | Social Security payroll rate | CBO payroll options | **Built.** Slider from no change to 4 points higher. CBO's tests cover 1 and 2. Employers' share affects wages, which offsets some income tax |
+| 2 | Social Security earnings cap | CBO option 49: 1,827 to 1,893 billion | **Built, and it counts in the balance.** Three choices that scale CBO's number, with no slider and no range. Our own math failed its test twice and is not used. 1,893 gives no added benefits; 1,827 is net of added benefits. See docs/combining.md and docs/social-security-cap.md |
 | 3 | Corporate rate | CBO option 51: 310 billion | **Built.** Confirmed: 2 points, from 21 to 23 percent. **Decided: slider from 21 to 23 percent that scales CBO's own number.** Our math failed its test, 30 to 63 percent too high. Can't be calculated together with other levers, so the site must say so. See docs/corporate-rate.md |
 | 4 | Standard deduction | Find a published score | Needs household-level data |
 | 5 | Child tax credit | Find a published score | Needs household-level data |
+
+### The cap counts, and the rate goes up to 4 points
+
+**Asked for by Mark on December 29, 2026:** "I'd like the home page calculations to include cap changes on social security and also to accept [up] to 4% increases in the payroll tax rate." We read the second part as 4 percentage points, from 12.4 to 16.4 percent.
+
+On accuracy, Mark said: "We are building a model, it has assumptions. It's OK if the numbers aren't perfect. We try to get them to match the CBO where the scenarios line up."
+
+This replaces three decisions: the cap was information only, the rate slider stopped at 2 points, and a rate 3 or 4 points higher was carried but not counted.
+
+- **Built and public.** The method, check, and amounts are in docs/combining.md.
+- **The check:** taxing pay above $250,000 came out 12.0 percent above CBO's December 2024 number. By the rule set first, that is close, not a pass. It was not blind, and nothing was adjusted.
+- **Not tested against any estimate:** raising the cap in steps, a cap change with a higher rate, and rates more than 2 points higher. The pages say so.
+- **Still to do:** try it on a real phone and with a screen reader.
+
+**When CBO publishes its next projections,** follow the checklist in docs/cbo-update.md.
 
 ### Come back to this: a Social Security cap formula that works
 
 **Looked at again on December 29, 2026. Decided by Mark: no third try for now, and the site keeps CBO's numbers.** No source we found says how much pay CBO expects to move away from the tax, or what tax that pay still owes. Reopen this only if a source for those sizes turns up. The research is at the end of docs/social-security-cap.md. It also lists estimates we have kept unseen, so do not open those.
 
-For now, the site shows CBO's numbers for the earnings cap. We still want our own formula that passes its test. This is about lever 2 only. The payroll rate lever (lever 1) keeps its formula.
+For now, the site scales CBO's number for the earnings cap. We still want our own formula that passes its test. This is about lever 2 only. The payroll rate lever (lever 1) keeps its formula.
 
 What to work out next time, with details in docs/social-security-cap.md:
 

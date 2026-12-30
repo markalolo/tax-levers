@@ -43,7 +43,7 @@ For the Social Security and corporate levers (method in docs/combining.md):
 
 - **How they combine.** The Social Security math uses CBO's income tax rate on pay, moved in proportion to how your brackets change the average rate. No published estimate can test this, and the page says so.
 - **The range** pairs every bracket result with every Social Security result and shows the lowest and highest. The corporate number goes in as one fixed amount. When it is the only change, no range is shown.
-- **The cap is information only.** It overlaps with the Social Security rate and the top brackets, and CBO's two numbers are not enough to work that out.
+- **The cap is information only.** It overlaps with the Social Security rate and the top brackets, and CBO's two numbers are not enough to work that out. **Replaced December 29, 2026, at Mark's request:** the home page now counts the cap by scaling CBO's number. See [combining.md](combining.md).
 - **The sliders:** Social Security from 12.4 to 14.4 percent, corporate from 21 to 23, in tenths. Social Security cuts are not offered, because they were never tested.
 - **Households** show the workers' half of a Social Security increase on its own line. For couples above the cap, it shows the lowest and highest, because it depends on who earns what. Employers' half and the corporate rate are not in these amounts, and the page says so.
 - **A new number:** the 2027 cap, $192,300. We read it in the Federal Register notice and stored it in `data/households-2027.json`.

@@ -2,7 +2,7 @@
 
 **Where this stands:** built, and both exact checks pass. No published estimate exists to test the combination, so nothing here can pass or fail against an outside number. The page must say so.
 
-This covers putting four things on one balance: the income tax brackets, the Social Security rate, the corporate rate, and interest savings. The earnings cap is shown as information only.
+This covers putting four things on one balance: the income tax brackets, the Social Security rate, the corporate rate, and interest savings. The earnings cap was added later. See "The Social Security cap, and a rate up to 4 points higher" at the end.
 
 **Decided by Claude while Mark was away, December 29, 2026.** Before writing this page, Claude ran the Social Security math on today's projections and tried a few higher income tax rates, to see if the effect was big enough to matter. It is small: each added point of income tax rate takes about 6.5 billion off a 1 point Social Security increase over 10 years, out of about 1,100.
 
@@ -55,6 +55,8 @@ CBO's printed 10-year total is 309.8 billion, and its yearly numbers add to 309.
 
 ## The earnings cap: information only
 
+**Replaced December 29, 2026.** The home page now counts the cap. See the last part of this page. This section is kept as a record.
+
 It does not feed the balance. Reasons:
 
 - CBO's numbers are for the 12.4 percent rate. With a higher rate, newly taxed pay would owe more, and CBO has not published how much.
@@ -65,7 +67,7 @@ A switch that added CBO's number would look like the other levers but would leav
 
 ## Limits on the sliders
 
-- **Social Security rate:** from no change to 2 points higher. CBO's tests are 1 and 2 points. Cuts were never tested.
+- **Social Security rate:** from no change to 2 points higher. CBO's tests are 1 and 2 points. Cuts were never tested. **Replaced December 29, 2026:** the limit is now 4 points. See the last part of this page.
 - **Corporate rate:** 21 to 23 percent, as decided.
 
 ## What this leaves out
@@ -215,3 +217,30 @@ Run once, after the method, math, and rule were committed (`ad4d5ba`). Nothing w
 | 2034 | 75.6 | 83.6 | -9.6% |
 
 Ours starts far lower and climbs toward CBO's, as a change made in steps should. That is context, not a test. **E3.1 is unchecked.**
+
+## What was built, December 29, 2026
+
+Public since that work was pushed. The cap has its own line in [engine/plan.js](../engine/plan.js), next to the rate. Tests are in [tests/cap-cbo.test.js](../tests/cap-cbo.test.js), [tests/plan.test.js](../tests/plan.test.js), and [tests/plan-before-cap.test.js](../tests/plan-before-cap.test.js). The last one checks 80 saved plans with no cap change and 0 to 2 points. They give the same results as before.
+
+Each change alone, in billions. "Less borrowing" counts added benefits and interest saved.
+
+| Change | Added revenue, 2028 | Less borrowing, 2028 | Added revenue, 2036 | Less borrowing, 2036 |
+|---|---|---|---|---|
+| Raise the cap in steps | 21.0 | 21.4 | 99.3 | 113.1 |
+| Also tax pay above $250,000 | 151.8 | 156.0 | 225.6 | 300.4 |
+| Remove the cap | 184.3 | 189.5 | 225.6 | 306.8 |
+| Rate up 1 point | 98.2 | 102.5 | 131.2 | 178.6 |
+| Rate up 2 points | 195.5 | 204.0 | 261.1 | 355.3 |
+| Rate up 3 points | 291.7 | 304.4 | 389.6 | 530.3 |
+| Rate up 4 points | 387.0 | 403.9 | 516.9 | 703.5 |
+
+- **Raising the cap in steps** also adds benefits: 0.1 in 2028 and 7.4 in 2036.
+- **Removing the cap with the rate up 2 points** adds 409.5 in 2028: 195.5 from the rate and 214.0 from the cap. Of the cap's part, 29.7 is the higher rate on newly taxed pay.
+- **Two choices give the same amount in 2036.** Taxing pay above $250,000 taxes all pay once today's cap passes $250,000. The actuaries' tables give the same income change for both from 2035 on. The page says so, and a test checks it.
+
+**Choices Claude made, for Mark to confirm**
+
+- "Reset the taxes" and the example buttons clear the cap, because it is a tax change.
+- Added benefits show as money out, not as less revenue.
+- Couples see the lowest and highest cap amount over every way to split their pay.
+- There is a new example button, "Remove the Social Security cap."

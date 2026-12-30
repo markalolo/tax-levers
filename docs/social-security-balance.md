@@ -11,7 +11,7 @@ All sources were opened on December 29, 2026, unless marked "not confirmed."
 1. **Design B, in two steps.** Step 1 shows official estimates for one change at a time. Step 2 lets people combine changes, and only goes live if our adding passes its test.
 2. **Benefit changes are included.** The home page still changes taxes only.
 3. **No range on each change.** Social Security's actuaries publish none, and the page says so. It shows the official range for the run-out date instead.
-4. **A higher tax rate and a cap change cannot be picked together,** unless a test supports it. The home page keeps these apart too, because a higher rate would also apply to the newly taxed pay ([combining.md](combining.md)).
+4. **A higher tax rate and a cap change cannot be picked together,** unless a test supports it. The home page keeps these apart too, because a higher rate would also apply to the newly taxed pay ([combining.md](combining.md)). **Replaced December 29, 2026:** both pages now let people pick the two together.
    **Replaced later that day:** the two can be picked together if the math for the pair passes its own test. See Part 5.
 5. **Social Security's tables may be downloaded.** The first ones are in [data/raw/ssa](../data/raw/ssa/SOURCES.md).
 
@@ -269,6 +269,8 @@ Any tax rate, any cap, any retirement age, with our own formulas. The most freed
 - It would not put spending levers on the home page. That stays as planned.
 
 ## The earnings cap, if our formula stays unused
+
+**Newer decision, December 29, 2026:** the home page now counts three cap choices by scaling CBO's number. See [combining.md](combining.md). The text below was written before that.
 
 This page does not need our formula. The actuaries publish the cap changes with yearly tables, so the cap works like every other choice. CBO's 1,893.3 and 1,827.2 billion stay on the home page as they are. The page should say that the two sources differ (58 percent of the 75-year gap by the actuaries, 3.0 of 4.6 by CBO) and that we do not know exactly why.
 

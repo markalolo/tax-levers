@@ -9,7 +9,7 @@ Mark chose "Use your picks." Where the rest of this page differs, these win.
 1. **Nine changes, not 12.** Items 1, 2, 3, 5, 7, 8, 9, 10, and 11. Dropped: item 4 (hospital payments), item 6 (the second Medicaid change), and item 12 (school, road, and transit grants).
 2. **The defense increase is in,** and the page says it comes from the President's 2027 request. First check whether Congress has passed 2027 funding.
 3. **The home page also shows 2036,** as one line under the 2028 result.
-4. **A Social Security rate 3 or 4 points higher is not counted on the home page.** The page says so and offers to count 2.
+4. **A Social Security rate 3 or 4 points higher is not counted on the home page.** The page says so and offers to count 2. **Replaced December 29, 2026:** the home page now counts up to 4 points, and the cap. See [combining.md](combining.md).
 5. **Choices travel in the link only.** Nothing is saved on the visitor's device.
 6. **Spending changes show no range,** because CBO gives none. The page says so.
 
@@ -26,7 +26,7 @@ All CBO pages were read in a browser on December 29, 2026. None of them showed a
 - **A separate spending page with nine choices.** Each shows CBO's own number. No sliders, and no math of ours on any single choice.
 - **One plan, carried in the link.** Moving between pages keeps your choices. The home page adds everything up. Nothing is saved on the visitor's device.
 - **Spending changes start slowly.** Taking the largest cut in every group lowers 2028 borrowing by about 197 billion, out of 2,080. By 2036 the same approach gives about 873, out of 3,115. So the home page should show 2036 as well as 2028.
-- **The Social Security page shares one thing with the home page: the tax rate.** Its cap and benefit choices stay on that page, and the home page says so.
+- **The Social Security page shares one thing with the home page: the tax rate.** Its cap and benefit choices stay on that page, and the home page says so. **Replaced December 29, 2026:** the cap now counts on the home page too. Benefit choices still do not.
 
 The two totals are plain sums of the numbers below, before interest. The largest cut in a group is not always the same one in both years. CBO has not estimated these changes together.
 
@@ -357,14 +357,14 @@ The two pages answer different questions.
 | **Years** | Through 2100 | 2027 to 2036 |
 | **Measure** | Share of taxed pay | Dollars |
 
-**The rule: share choices, never results.** Each page works out its own answer from its own source. Do not turn the actuaries' percentages into budget dollars. That would be new, untested math.
+**The rule: share choices, never results.** Each page works out its own answer from its own source. Do not turn the actuaries' percentages into budget dollars. That would be new, untested math. **Changed December 29, 2026, for the cap only:** we use the actuaries' percentages to compare one cap choice with another. The dollars come from CBO.
 
 | Choice | Goes to the home page? |
 |---|---|
 | **Tax rate, up 1 or 2 points** | **Yes, both ways.** It is one choice, stored once, so it cannot be counted twice |
-| **Tax rate, up 3 or 4 points** | **Carried, but not counted.** The home page says: "You raised this rate by 3 points. Our budget math stops at 2, the most CBO's estimates cover, so it is not in this balance." A button offers to count 2 points |
+| **Tax rate, up 3 or 4 points** | **Carried, but not counted.** The home page says: "You raised this rate by 3 points. Our budget math stops at 2, the most CBO's estimates cover, so it is not in this balance." A button offers to count 2 points. **Replaced December 29, 2026:** counted, with a note that it is a rough picture |
 | **In-between rates from the home page,** such as 13.9% | Carried to the Social Security page. Its math scales one official table, so it can take any rate, but the checks on how money is split covered only the choices planned for that page. Extend those checks before showing a date. Until then, show the rate and no date |
-| **Cap on taxed pay** | **Named, not counted.** The home page keeps CBO's numbers for information only, as decided |
+| **Cap on taxed pay** | **Named, not counted.** The home page keeps CBO's numbers for information only, as decided. **Replaced December 29, 2026:** counted, by scaling CBO's number |
 | **Smaller raises (A1), higher benefits (B7.5)** | **Named, not counted.** We have no budget number for them |
 
 **Avoiding double counting**
@@ -443,7 +443,7 @@ Mark settled all four on December 29, 2026, by approving the plan. This is the r
 3. **Show a range with every estimate.** CLAUDE.md allows one exception, the corporate rate. **Changed:** spending choices are a second exception.
 4. **Spending levers "on the same balance bar."** PLAN.md, Stage 6, "Later." **Changed:** the results are on that bar, and the buttons are on their own page.
 
-**Kept as they are:** the cap is for information only, the budget math for the Social Security rate stops at 2 points, the corporate rate stops at 23 percent, and the site saves no visitor data.
+**Kept as they are:** the cap is for information only, the budget math for the Social Security rate stops at 2 points, the corporate rate stops at 23 percent, and the site saves no visitor data. **Replaced December 29, 2026:** the first two changed. The cap counts, and the rate goes up to 4 points. See [combining.md](combining.md).
 
 # 9. Questions for Mark, now answered
 
@@ -505,7 +505,7 @@ It was run once, after the method was committed. We came within 2 percent of CBO
 
 - The shared link is in [site/link.js](../site/link.js). It looks like `#v2&tax=2027-ss_13.4-corp_23&spend=premiums.medicaid&fund=cap_E2.1-benefits_A1`. A link can also end in `&at=` and a section name, so "How this works" can open at the right place and still carry the plan.
 - **Every link between the three pages carries the plan.** Short links stay short when a page has only its own choices.
-- **The Social Security rate is stored once** and moves both ways. The most a link may hold is 16.4 percent. The most the balance counts is still 14.4.
+- **The Social Security rate is stored once** and moves both ways. The most a link may hold is 16.4 percent. The most the balance counts is still 14.4. **Replaced December 29, 2026:** the balance now counts up to 16.4.
 - **What a link can't use is dropped, and the rest is kept.** The page says which part. One bad value in the tax part drops all the tax changes, because the site has always refused bad tax links instead of trimming them. If a link has two spending changes from one group, neither is kept, because we can't tell which was meant.
 - **Words for the spending changes in links:** `raises`, `base`, `premiums`, `medicaid`, `veterans`, `freeze`, `grow`, `defensecut`, `defenserequest`. Do not change these later, or shared links will break.
 
@@ -513,8 +513,8 @@ It was run once, after the method was committed. We came within 2 percent of CBO
 
 | Where | When | What it says |
 |---|---|---|
-| Home page, under the result | The rate is more than 2 points higher | It is not in this balance. A button offers to count 2 points |
-| Home page, same place | There are cap or benefit choices | They are kept, but not in this balance |
+| Home page, under the result | The rate is more than 2 points higher | It is not in this balance. A button offers to count 2 points. **Replaced December 29, 2026:** it is counted, and the page calls it a rough picture |
+| Home page, same place | There are cap or benefit choices | They are kept, but not in this balance. **Replaced December 29, 2026:** cap choices are counted. Benefit choices are still not |
 | Home page, same place | The link has spending changes | Step 3 said they were not counted yet. **Step 4 replaced this:** they are counted |
 | Home page, "Reset" | Other choices are kept | The taxes are back to today's law. Your other choices are kept |
 | Social Security page | The rate is one we have not checked there, such as 13.9 | It shows the rate and no date, and hides the charts |

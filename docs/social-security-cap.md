@@ -1,13 +1,13 @@
 # Social Security earnings cap lever
 
-**Newer decision, December 29, 2026:** at Mark's request, the home page will count three cap choices by scaling CBO's number. The method and its check are in [combining.md](combining.md), "The Social Security cap." The formula on this page failed twice and is still not used. This page is its record.
+**Newer decision, December 29, 2026:** at Mark's request, the home page now counts three cap choices by scaling CBO's number. The method and its check are in [combining.md](combining.md), "The Social Security cap." The formula on this page failed twice and is still not used. This page is its record.
 
 **Where this stands: fail, twice.** The 2026 row, which matters most, was **41 percent** above CBO on the first try and **21 percent** above on the second. The two older rows went from 11 or 12 percent high to 5 percent low. This lever is not used.
 
 - **First run:** version D, as written. Fail by our own rule. Nothing was adjusted.
 - **Cause of the 2026 miss:** about half is likely high earners changing how they are paid. Another part is timing. The rest is still unexplained. See the last section.
 - **Second run:** version E adds the Tax Policy Center's published response, chosen after seeing CBO's answers. Closer, but still a fail.
-- **Decision:** Mark chose to show CBO's published numbers only. The site gets no slider of ours for the cap. The math stays in the engine folder as a record and should not be used on the site.
+- **Decision then, since replaced by the one above:** Mark chose to show CBO's published numbers only. The site gets no slider of ours for the cap. The math stays in the engine folder as a record and should not be used on the site.
 
 ## Written before any comparison with CBO
 
