@@ -1,0 +1,64 @@
+letter,plan,kind,group,label,effect_75,runs_out,page
+ribble-2016,1,provision,cap,Sections 2-3. Cap at 90 percent of pay with a 2.5 percent benefit factor,0.99,-,12
+ribble-2016,1,provision,formula,Section 3. Third benefit factor cut from 15 to 5 percent,0.30,-,12
+ribble-2016,1,provision,age,Section 4. Retirement age to 69 then rising with life expectancy,1.01,-,12
+ribble-2016,1,provision,raise,Section 5. Chained price index for yearly raises,0.54,-,12
+ribble-2016,1,provision,other,Section 6. Minimum benefit,-0.16,-,12
+ribble-2016,1,provision,other,Section 7. Increase after 20 years on benefits,-0.15,-,13
+ribble-2016,1,provision,other,Section 8. Fewer dropout years,0.37,-,13
+ribble-2016,1,total,-,Total for all provisions including interaction,2.71,never,13
+johnson-2016,1,provision,formula,1. New benefit formula,0.85,-,17
+johnson-2016,1,provision,formula,2. Benefit worked out year by year (mini-PIA),0.34,-,17
+johnson-2016,1,provision,other,3. Replace the WEP rule,0.03,-,17
+johnson-2016,1,provision,age,4. Retirement age to 69,0.84,-,18
+johnson-2016,1,provision,raise,5. Chained price index; no raise above an income limit,1.25,-,18
+johnson-2016,1,provision,other,6. Limit benefits for spouses and children,0.07,-,18
+johnson-2016,1,provision,other,7. School enrollment for child benefits from age 15,0.01,-,18
+johnson-2016,1,provision,other,8. New minimum benefit,-0.23,-,18
+johnson-2016,1,provision,other,9. End the retirement earnings test,0.01,-,19
+johnson-2016,1,provision,other,10. End income tax on benefits by 2054,-0.40,-,19
+johnson-2016,1,provision,other,11. Lump sum option for delayed retirement credit,negligible,-,19
+johnson-2016,1,provision,other,12. Added benefit after 20 years,-0.07,-,20
+johnson-2016,1,provision,other,13. Disabled widow time limit to 10 years,negligible,-,20
+johnson-2016,1,provision,other,14. End age 50 rule for disabled surviving spouses,negligible,-,21
+johnson-2016,1,provision,other,15. Waive two-year divorce rule,negligible,-,21
+johnson-2016,1,total,-,Total for all provisions including interaction,2.67,never,21
+bpc-2016,1,provision,formula,1. Benefit worked out year by year (mini-PIA),0.23,-,15
+bpc-2016,1,provision,other,2. Replace the WEP and GPO rules,0.06,-,15
+bpc-2016,1,provision,other,3. Limit the spouse benefit,0.11,-,15
+bpc-2016,1,provision,other,4. Joint-and-survivor benefits,0.02,-,15
+bpc-2016,1,provision,formula,5. New bend point and benefit factors,0.04,-,15
+bpc-2016,1,provision,cap,6. Raise the cap with benefit credit,0.56,-,15
+bpc-2016,1,provision,rate,7. Tax rate to 13.4 percent by 2027,0.88,-,16
+bpc-2016,1,provision,age,8. Retirement age up 1 month every 2 years to 69,0.50,-,16
+bpc-2016,1,provision,raise,9. Chained price index for yearly raises,0.47,-,16
+bpc-2016,1,provision,other,10. Student benefits to age 22,-0.06,-,16
+bpc-2016,1,provision,other,11. More income tax on benefits at high incomes,0.01,-,16
+bpc-2016,1,provision,other,12. Basic minimum benefit,-0.19,-,17
+bpc-2016,1,total,-,Total for all provisions including interaction,2.77,never,17
+larson-2023,1,provision,formula,Section 101. First benefit factor to 93 percent for 2025 to 2034,-0.04,-,20
+larson-2023,1,provision,raise,Section 102. Higher price index for raises for ten years,-0.04,-,20
+larson-2023,1,provision,other,Section 103. Higher special minimum benefit,negligible,-,20
+larson-2023,1,provision,other,Section 104. Higher thresholds for tax on benefits,-0.01,-,20
+larson-2023,1,provision,other,Section 105. Alternative survivor benefit,-0.02,-,21
+larson-2023,1,provision,other,Section 106. Uniform increase after years on benefits,-0.03,-,21
+larson-2023,1,provision,other,Section 107. Caregiver credits,-0.01,-,22
+larson-2023,1,provision,other,Section 108. End the disability waiting period,-0.01,-,22
+larson-2023,1,provision,other,Section 109. End the disability benefit cliff,-0.01,-,22
+larson-2023,1,provision,other,Section 110. Pause the WEP and GPO rules,-0.02,-,22
+larson-2023,1,provision,other,Section 111. Student benefits to age 26,-0.01,-,22
+larson-2023,1,provision,other,Section 112. Children in care of relatives,negligible,-,23
+larson-2023,1,provision,other,Section 113. Protect against a falling wage index,negligible,-,23
+larson-2023,1,provision,cap,Sections 201 and 202. Tax pay above $400000 with benefit credit,2.16,-,23
+larson-2023,1,provision,other,Section 203. 12.4 percent tax on investment income,1.20,-,23
+larson-2023,1,provision,other,Section 303. Attorney fee limit,negligible,-,24
+larson-2023,1,total,-,Total for all provisions including interaction,3.14,2066,24
+moore-2025,1,provision,other,Section 2. Higher special minimum benefit,-0.09,-,13
+moore-2025,1,provision,other,Section 3. Uniform increase after years on benefits,-0.28,-,13
+moore-2025,1,provision,other,Section 4. Student benefits to age 26,-0.07,-,13
+moore-2025,1,provision,cap,Sections 5 and 6. Remove the cap over ten years with benefit credit,2.05,-,13
+moore-2025,1,provision,rate,Section 7. Tax rate to 13.0 percent by 2031,0.56,-,13
+moore-2025,1,total,-,Total for all provisions including interaction,2.25,2056,13
+hirono-2025,1,provision,raise,Section 102. Price index for the elderly for yearly raises,-0.43,-,12
+hirono-2025,1,provision,cap,Sections 201 and 202. Remove the cap over seven years with benefit credit,2.37,-,12
+hirono-2025,1,total,-,Total for all provisions including interaction,1.94,2045,12
