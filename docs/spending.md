@@ -22,7 +22,7 @@ A minus sign lowers borrowing. A plus sign raises it.
 | # | Plain name | Group | 2028 | 2036 | 2027 to 2036 |
 |---|---|---|---|---|---|
 | 1 | Make yearly benefit raises slightly smaller | Social Security, pick one | -4.5 | -64.7 | -301.2 |
-| 2 | Give all new retirees the same base benefit | Social Security, pick one | -3 | -193 | -664 |
+| 2 | Give everyone new to Social Security the same base benefit | Social Security, pick one | -3 | -193 | -664 |
 | 3 | Raise Medicare premiums for doctor and outpatient care | Medicare | -12 | -101 | -575 |
 | 4 | Pay hospitals the same as doctors' offices for the same care | Medicare | -10 | -30 | -183 |
 | 5 | Pay states less for adults added to Medicaid by the Affordable Care Act | Medicaid, pick one | -75.7 | -77.0 | -643.2 |
@@ -38,7 +38,7 @@ A minus sign lowers borrowing. A plus sign raises it.
 
 **How they were picked:** the change must move 2028, be large by 2036, have a CBO number for each year, and use recent projections. Together they cover the big parts of the budget.
 
-**Where the 2028 numbers are small, that is the finding.** Social Security changes mostly apply to new retirees, or build up a little each year.
+**Where the 2028 numbers are small, that is the finding.** Social Security changes mostly apply to new beneficiaries, or build up a little each year.
 
 ## Details and sources
 
@@ -47,7 +47,7 @@ A minus sign lowers borrowing. A plus sign raises it.
 | # | CBO's name and link | Starts | Who it affects | Which row we use |
 |---|---|---|---|---|
 | 1 | [Use an Alternative Measure of Inflation to Index Social Security and Other Mandatory Programs](https://www.cbo.gov/budget-options/62969) | January 2028 | People who get Social Security, federal or military retirement, or veterans' payments. Also some health and food programs | Change in the deficit |
-| 2 | [Establish a Uniform Social Security Benefit](https://www.cbo.gov/budget-options/62965), second alternative | January 2028 | New beneficiaries only. For 2028, CBO says about one-quarter of them would get more and about three-quarters less. The base amount is 125% of the poverty guideline, about $1,755 a month | Spending |
+| 2 | [Establish a Uniform Social Security Benefit](https://www.cbo.gov/budget-options/62965), second alternative | January 2028 | People who become eligible after it starts, both retired and disabled workers. For 2028, CBO says about one-quarter of them would get more and about three-quarters less. The base amount is 125% of the poverty guideline, about $1,755 a month in 2028 | Spending |
 | 3 | [Increase the Premiums Paid for Medicare Part B](https://www.cbo.gov/budget-options/62957) | January 2028 | People on Part B who pay the standard premium. It rises from about 25% to 35% of costs by 2032. State Medicaid programs pay it for some people | Spending |
 | 4 | [Reduce Payments for Hospital Outpatient Departments](https://www.cbo.gov/budget-options/62961) | January 2028 | Hospitals paid by Medicare | Spending |
 | 5 | [Reduce Federal Matching Rates for Medicaid](https://www.cbo.gov/budget-options/62954), third alternative | October 2027 | States that expanded Medicaid, their enrollees, and providers. CBO expects some people to lose coverage | Change in the deficit |
@@ -69,7 +69,7 @@ A minus sign lowers borrowing. A plus sign raises it.
 - **Item 1** covers more than Social Security. CBO's 10-year savings are 221.3 for Social Security, 56.8 for other programs with yearly raises, and 25.7 for health programs. Small items make up the rest. The new inflation measure has grown about 0.25 points a year more slowly.
 - **Item 10** is a set dollar amount. CBO compares its size with the Defense Department's plans, about 13,100 over 10 years, not with CBO's own defense projection. In our budget file, that projection adds to about 9,979. So do not call this cut "15 percent" on our site.
 - **Item 11** leaves out a separate request for one-time defense money, which would add 102 in 2028 and 335 over 10 years. It also leaves out changes the Administration sent on June 17. **Check whether Congress has since passed 2027 funding.** If so, this number may be out of date.
-- **CBO marks some options "savings do not encompass all budgetary effects"** (Table 1-1, note b). None of our 12 has that mark.
+- **CBO marks some options "savings do not encompass all budgetary effects"** (Table 1-1, note b). The nine we use from that report do not have it.
 
 ## Are there enough increases?
 
@@ -81,7 +81,7 @@ A minus sign lowers borrowing. A plus sign raises it.
 
 | Increase | What CBO published | Why it is not in the 12 |
 |---|---|---|
-| [Bring back the larger health insurance tax credit](https://www.cbo.gov/publication/61734) | September 2025: 30.4 in 2028, and 349.8 for 2026 to 2035 | It starts in 2026, uses August 2025 projections, and gives no 2036. We have not checked for law changes since. The 2027 to 2036 total is left blank |
+| [Bring back the larger health insurance tax credit](https://www.cbo.gov/publication/61734) | September 2025: 30.4 in 2028, and 349.8 for 2026 to 2035 | It starts in 2026 and gives no 2036. It uses CBO's older projections, updated for laws through August 22, 2025. We have not checked for law changes since. The 2027 to 2036 total is left blank |
 | [Dental, vision, and hearing in Medicare](https://www.cbo.gov/system/files/2019-12/hr3_complete.pdf) | December 2019 | Too old. Seen only in a search listing, so not confirmed |
 
 The Social Security actuaries do estimate increases, but as a share of pay, not in budget dollars.
@@ -95,7 +95,7 @@ All from the December 2026 report.
 | [Lower the payment benchmarks for Medicare Advantage by 10%](https://www.cbo.gov/budget-options/62962) | 0 | -89 | -524 | Nothing in 2028. **First to add if 2036 is shown** |
 | [Limit federal Medicaid money per person](https://www.cbo.gov/budget-options/62953) | 0 | -149.9 | -728.6 | Nothing before 2030. Limits grow with prices |
 | [Raise the full retirement age to 70](https://www.cbo.gov/budget-options/62966) | -0.1 | -50.0 | -127.1 | Well known, but tiny in 2028 |
-| [Lower benefits for new retirees with above-middle earnings](https://www.cbo.gov/budget-options/62964), over 5 years | under 0.5 | -68 | -212 | CBO prints only a star for 2028 |
+| [Lower benefits for new beneficiaries with above-middle earnings](https://www.cbo.gov/budget-options/62964), over 5 years | under 0.5 | -68 | -212 | CBO prints only a star for 2028 |
 | [Turn Medicare's teaching hospital payments into a grant](https://www.cbo.gov/budget-options/62956) | -5 | -26 | -129 | Smaller |
 | [Cut international affairs funding by 25%](https://www.cbo.gov/budget-options/62979) | -4 | -15 | -106 | Smaller |
 | [Smaller raises for federal civilian workers](https://www.cbo.gov/budget-options/62982), 1 point | -1.9 | -27.5 | -125.8 | Leaves out an offset of 31.2. CBO marks it as incomplete |
@@ -172,20 +172,20 @@ A middle way is to save only until the tab is closed. It has fewer problems, but
 - One format with three parts, for example: `#v2&tax=2027-ss_13.4-corp_23&spend=premiums.medicaid&fund=cap_E2.1`
 - **Each page changes its own part and passes the rest along untouched.**
 - The Social Security tax rate is written once, in the tax part.
-- When only taxes have changed, the home page keeps writing today's shorter link.
+- **Links between our pages always use the new format.** The home page's short `#plan` link would be ignored by the Social Security page. "Copy link" can stay short when only taxes have changed.
 
 **What the code does today, and what must change**
 
-- [site/state.js](../site/state.js) reads three kinds of link: `#rates`, `#brackets`, and `#plan`. It rejects anything extra at the end. All three must still open.
+- [site/state.js](../site/state.js) reads three kinds of link: `#rates`, `#brackets`, and `#plan`. It rejects anything extra at the end. All three must still open. It also rejects a whole link if the Social Security rate is above 14.4 percent, and the math in `engine/plan.js` stops with an error above 2 points. So "carried, but not counted" needs two limits: one for what a link may hold, and one for what the balance counts.
 - [site/social-security-words.js](../site/social-security-words.js) treats any link with `=` as its own. It must look for `#v2` first. Its links, such as `#rate=2&cap=E2.1` and the older `#change=E2.1`, must still open.
 - All of the pages also use # to jump to a section. "How this works" expects only a section name, so it needs a small change to carry a plan too.
 - If a link has a choice we no longer offer, keep the rest and say what was dropped.
 
 **Seeing and undoing choices from another page.** Each page gets the same small box, "Your plan so far":
 
-> Taxes: 1 change. Spending: 2 changes. 2028 borrowing: about $1,950 billion. **See them. Remove the spending changes.**
+> Taxes: 1 change. Spending: 2 changes. 2028 borrowing: about $____ billion. **See them. Remove the spending changes.**
 
-(The amount is made up, to show the layout.) Each choice is listed by name with its own Remove button. "Start over" says which pages it clears. The box stays hidden until something has changed.
+Each choice is listed by name with its own Remove button. "Start over" says which pages it clears. The box stays hidden until something has changed.
 
 # 5. What the home page shows
 
@@ -203,7 +203,7 @@ A middle way is to save only until the tab is closed. It has fewer problems, but
 | Today | New |
 |---|---|
 | "This version changes taxes only. Spending stays as CBO projects it. Spending levers are planned." | "Change taxes here. Change spending on the spending page. This balance counts both." |
-| "2028 is the first full year after a change that starts in January 2027" | Add: "Most spending changes start in October 2027 or January 2028, so 2028 shows only their beginning." |
+| "2028 is the first full year after a change that starts in January 2027" | Add: "Spending changes start later, in October 2027 or January 2028. Many build up over several years, so 2028 shows only part of their effect." |
 | "How this works" lists spending changes as left out | A new section on spending |
 
 **Income tax on benefits.** People pay income tax on some Social Security benefits: about 120 billion in 2026, or 7.1 percent of benefits ([CBO, August 2026](https://www.cbo.gov/publication/62719)). Lower benefits should mean less of that tax. For item 2, CBO's budget table lists only spending. For item 1, the listed tax effect comes from job-based health insurance. CBO does not mention tax on benefits in either budget table. **We add nothing and say so.** The savings may be a little high.
@@ -227,7 +227,7 @@ The two pages answer different questions.
 |---|---|
 | **Tax rate, up 1 or 2 points** | **Yes, both ways.** It is one choice, stored once, so it cannot be counted twice |
 | **Tax rate, up 3 or 4 points** | **Carried, but not counted.** The home page says: "You raised this rate by 3 points. Our budget math stops at 2, the most CBO's estimates cover, so it is not in this balance." A button offers to count 2 points |
-| **In-between rates from the home page,** such as 13.9% | Carried. The Social Security page shows it as "from the home page," if its math passes the same built-in checks |
+| **In-between rates from the home page,** such as 13.9% | Carried to the Social Security page. Its math scales one official table, so it can take any rate, but the checks on how money is split covered only the choices planned for that page. Extend those checks before showing a date. Until then, show the rate and no date |
 | **Cap on taxed pay** | **Named, not counted.** The home page keeps CBO's numbers for information only, as decided |
 | **Smaller raises (A1), higher benefits (B7.5)** | **Named, not counted.** We have no budget number for them |
 
@@ -257,7 +257,7 @@ Social Security             $1,875 billion in 2028
   ( ) No change
   ( ) Make yearly raises slightly smaller      2028 -4.5   2036 -64.7
       Who it affects. More: start date, CBO link
-  ( ) Give all new retirees the same base benefit
+  ( ) Give everyone new the same base benefit
 Medicare                    [ ] [ ]
 Medicaid                    ( ) ( ) ( )
 Veterans                    [ ]
@@ -282,6 +282,7 @@ Show Mark each step. Push only after a yes.
 
 | Step | What gets built | What gets checked |
 |---|---|---|
+| 0. Other estimates | A short list of what other groups say about the 12, such as the Penn Wharton Budget Model and the Committee for a Responsible Federal Budget | CLAUDE.md asks for this before building. **Not done yet.** It could also show readers how far apart experts are, where CBO gives no range |
 | 1. The numbers | A data file with every year for the 12 changes, with link, edition, projections, and date | Every number compared again with CBO's page. Yearly numbers add to CBO's total within rounding. Items 8 and 9 match the raw file |
 | 2. The adding | Spending added to `engine/plan.js`, with the pick-one rules | With no spending change, today's results stay exactly the same. With only spending, the result equals CBO's numbers plus `engine/interest.js`. Blocked pairs are refused |
 | 3. Links | The shared format, used by the two pages we have now. The Social Security rate moves between them | Every old link still opens. Each page keeps the parts it does not own. 3 and 4 points are carried but not counted. Bad links do no harm |
