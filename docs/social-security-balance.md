@@ -1,8 +1,8 @@
 # Balancing Social Security by itself: plan for a new page
 
-**Where this stands:** Mark approved the plan on December 29, 2026. The fund math is written ([engine/trust-fund.js](../engine/trust-fund.js)). It passed tests 1 and 2. The adding math for step 2 and the rules for test 3 are written, but test 3 has not been run and no letter has been opened. Step 1 of the page is public. See "Results" in Part 3.
+**Where this stands:** Mark approved the plan on December 29, 2026. The fund math is written ([engine/trust-fund.js](../engine/trust-fund.js)). It passed tests 1 and 2. Test 3, on adding changes together, passed on all six letters. Step 1 of the page is public. See "Results" in Part 3.
 
-**The design changed later that day.** The page will show the retirement fund only, with bigger changes, and a tax rate change with a cap change. The new math and its tests are in Part 5. None of those tests has been run. The public page has not changed.
+**The design changed later that day.** The page will show the retirement fund only, with bigger changes, and a tax rate change with a cap change. The new math and its tests are in Part 5. **Those tests did not all pass.** R2 was close, and R4 was too far from CBO, so the new page is not built. We stopped for Mark. The public page has not changed.
 
 All sources were opened on December 29, 2026, unless marked "not confirmed."
 
@@ -413,7 +413,20 @@ What follows from this:
 - **The closest call was E1.1,** the only change that keeps the fund going to 2100. We are 5.5 points low there, and the limit was 6.55 points.
 - **What this does not show:** whether changes can be added together. That is test 3.
 
-**Test 3:** not run yet. The adding math, the letter list, and the file format are committed first. See "Test 3: the letters."
+**Test 3: pass, all six letters.** Run once on December 29, 2026, with the math and rules from commits `4edefa7` and `268d473`, before any letter was opened. Nothing was adjusted. See "What is not blind" below.
+
+| Letter | Changes | Our sum | Actuaries' total | Miss | Has a rate and a cap change | Their run-out year |
+|---|---|---|---|---|---|---|
+| Ribble 2016 | 7 | 2.90 | 2.71 | 7.0% high | no | never |
+| Johnson 2016 | 15 | 2.70 | 2.67 | 1.1% high | no | never |
+| Bipartisan Policy Center 2016 | 12 | 2.63 | 2.77 | 5.1% low | yes | never |
+| Larson 2023 | 16 | 3.16 | 3.14 | 0.6% high | no | 2066 |
+| Moore 2025 | 5 | 2.17 | 2.25 | 3.6% low | yes | 2056 |
+| Hirono 2025 | 2 | 1.94 | 1.94 | 0.0% | no | 2045 |
+
+- **The largest miss was 7.0 percent.** The limit was 10.
+- **The two letters with both a rate and a cap change are the two where our sum is too low.** We expected that direction. It does not prove the cause, because each letter has other changes too.
+- **What this does not show:** run-out years, yearly effects, or any single pair.
 
 ### Files for test 2
 
@@ -799,6 +812,100 @@ Only part of it. It stays as written, with the same letters and rules, and still
 | A rate change with a cap change | All of those, and R3 |
 
 **Not tested by anything:** the retirement fund's date for a combination.
+
+## Results: not all passed, so the page is not built
+
+Each test was run once on December 29, 2026, with the math and rules from commit `855ed4f` and the files from `9e1ebc3`. Every file passed its checks. Nothing was adjusted afterward.
+
+| Test | Result | Worst miss |
+|---|---|---|
+| **R1. Today's law** | **Pass** | 0.62 percent of the year's cost, in 2031. The limit was 1 |
+| **R2. Scaled rates** | **Close** | E1.9 runs out in 2034 in our math, and 2035 officially |
+| **R3. Rate with cap** | **Pass, on one pair** | Total off by 0.9 percent. Extra 0.05, against 0.06 |
+| **R4. CBO's dates** | **Stop for Mark** | Removing the cap adds 12 years in our math, and 6 in CBO's |
+| **R5. The split** | Every choice we planned to offer is inside 1 year | "10 percent lower for everyone" moves 2 years, so it is out |
+| **Test 3. Adding changes** | **Pass** | 7.0 percent, on the Ribble letter. See Part 3 |
+
+### R1: pass
+
+| Year | Our fund at year end (billions) | Trustees | Miss, percent of the year's cost |
+|---|---|---|---|
+| 2026 | 2,096.3 | 2,094.9 | 0.09 |
+| 2027 | 1,804.4 | 1,801.3 | 0.19 |
+| 2028 | 1,492.5 | 1,486.8 | 0.33 |
+| 2029 | 1,151.4 | 1,142.8 | 0.48 |
+| 2030 | 778.7 | 767.2 | 0.61 |
+| 2031 | 373.1 | 360.7 | 0.62 |
+
+- **Runs out in:** 2032 in both.
+- **Share payable:** 77.7 percent against 78 in 2032, and 61.8 against 62 in 2100.
+- **We run a little high every year.** Our interest is 1.6 to 2.8 billion a year more than the Trustees'. For both funds together, we ran low.
+
+### R2: close
+
+| Change | Yearly table blind? | Our run-out year | Official | Worst year | Our change in balance | Official | Grade |
+|---|---|---|---|---|---|---|---|
+| E1.4 | no | 2034 | 2034 | 2051 | 1.98 | 1.93 | pass |
+| E1.10 | no | 2035 | 2035 | 2072 | 1.01 | 1.02 | pass |
+| E1.8 | yes | 2035 | 2035 | 2063 | 0.60 | 0.61 | pass |
+| E1.9 | yes | 2034 | 2035 | 2052 | 2.28 | 2.22 | **close** |
+
+- **The scaled yearly effects passed on all four.** Only one date missed, by one year.
+- **What we found when we looked afterward,** changing nothing: the scaling does not cause this miss. The official yearly effects for E1.9, run through our fund math, also give 2034. The official table shows the fund at 0 percent of a year's cost in January 2035, so it only just gets there. Ours falls 16 billion short at the end of 2034, out of 2,493 billion in cost. We already knew that our math for both funds runs about 14 billion low by 2033 (test 1).
+- **What it means:** when a fund ends a year close to zero, our date can be a year off.
+
+### R3: pass, but on one pair
+
+| Pair | Rate alone | Cap alone | Our extra | Theirs | Our total | Theirs |
+|---|---|---|---|---|---|---|
+| Option 4 in the actuaries' [January 13, 2010 memo](https://www.ssa.gov/OACT/solvency/NRCNAPA_20100113.pdf), page 6 | 0.83 | 0.69 | 0.05 | 0.06 | 1.57 | 1.58 |
+
+- **The 1.58 is not printed as a sum.** It is the cap change alone (0.69) plus the actuaries' printed "incremental effect" of the rate change with only the cap change in place (0.89).
+- **The whole test rests on this one pair,** from 2010. Its rate rises in steps over many years. We said before the run that the 75-year version comes out a little low in that case, and it did.
+- **The extra is small here,** and rounding could move theirs by about 0.01 or more. Straight adding gives 1.52. It would have failed this test, because it leaves out all of the 0.06.
+- **It does not test our largest choices.** With 4 more points and no cap, the extra is many times larger.
+
+### R4: more than 2 years apart, so we stop
+
+| Change | Years added, our math | CBO |
+|---|---|---|
+| Remove the cap, without added benefits | 12 (2032 to 2044) | 6 |
+| Remove the cap, with added benefits | 11 (2032 to 2043) | 5 |
+| Slower price index | 1 (2032 to 2033) | 0 |
+
+**What we found when we looked afterward,** changing nothing:
+
+- **Most of the cap gap is likely CBO's projections, not our math.** The actuaries and CBO disagree in the same way on both funds together, where we use no math of our own. Without added benefits, the actuaries' official date moves from 2034 to 2058, or 24 years. CBO's moves from 2033 to 2049, or 16. We have not proved that this explains all of our gap.
+- **The slower price index is a near miss.** Our fund ends 2032 with 20 billion left, under 1 percent of the year's cost. Our math runs about 12 billion high by 2031, so the date could easily be 2032.
+- **For readers, this matters.** CBO and our math would give very different dates for the same change. The page would have to show both.
+
+### R5: the split
+
+| Change alone | Middle | Earliest | Latest |
+|---|---|---|---|
+| Rate up 1 | 2034 | 2034 | 2034 |
+| Rate up 2 | 2039 | 2039 | 2039 |
+| Rate up 3 | 2049 | 2049 | 2049 |
+| Rate up 4 | 2068 | 2068 | 2068 |
+| Cap: 90 percent of pay | 2033 | 2033 | 2033 |
+| Cap: tax pay above $250,000 | 2043 | 2043 | 2043 |
+| Cap: remove | 2044 | 2044 | 2044 |
+| Cap: remove, with added benefits | 2043 | 2043 | 2043 |
+| Raises 1 point smaller | 2033 | 2033 | 2033 |
+| Benefits 5 percent higher | 2031 | 2031 | 2031 |
+| Benefits 10 percent lower (left out) | 2037 | 2036 | 2038 |
+| Full retirement age to 69 (left out) | 2032 | 2032 | 2033 |
+
+With other changes, the split matters more:
+
+| Benefit choice | With rate up 4 | With the cap removed |
+|---|---|---|
+| Raises 1 point smaller | never | 2080 (2077 to 2087) |
+| Benefits 5 percent higher | 2052 (2051 to 2053) | 2038 (2037 to 2038) |
+| Benefits 10 percent lower (left out) | never | 2076 (2074 to 2080) |
+| Full retirement age to 69 (left out) | never | 2058 (2058 to 2066) |
+
+"Never" means not through 2100. **These dates are not for the page yet.** They come from math that has not cleared all its tests. The range covers only the split between the funds, not how uncertain the projections are.
 
 ## Files needed
 
