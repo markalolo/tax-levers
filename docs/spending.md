@@ -516,7 +516,7 @@ It was run once, after the method was committed. We came within 2 percent of CBO
 | Home page, under the result | The rate is more than 2 points higher | It is not in this balance. A button offers to count 2 points. **Replaced December 29, 2026:** it is counted, and the page calls it a rough picture |
 | Home page, same place | There are cap or benefit choices | They are kept, but not in this balance. **Replaced December 29, 2026:** cap choices are counted. Benefit choices are still not |
 | Home page, same place | The link has spending changes | Step 3 said they were not counted yet. **Step 4 replaced this:** they are counted |
-| Home page, "Reset" | Other choices are kept | The taxes are back to today's law. Your other choices are kept |
+| Home page, "Reset the taxes" | Other choices are kept | The taxes are back to today's law. Your other choices are kept |
 | Social Security page | The rate is one we have not checked there, such as 13.9 | It shows the rate and no date, and hides the charts |
 | Both | Part of a link can't be used | We could not use everything in that link. It names what was left out: the tax changes, a spending change, or a Social Security cap or benefit choice |
 
@@ -528,7 +528,7 @@ It was run once, after the method was committed. We came within 2 percent of CBO
 - **2036 is one line under the 2028 result.** A note below says it is less certain, rests on CBO's February 2026 projections and on the changes staying in place, and that our interest math ran 3 to 4 percent high by then.
 - **Each spending change is listed with its 2028 and 2036 amounts.** When CBO lists a tax effect, it moves money in. In 2028 that is only the Medicaid change. The bars use CBO's printed net number, so they add up.
 - **No range when only spending or the corporate rate has changed.** With other taxes, the range says "taxes only."
-- **"Your plan so far"** is one shared box in [site/plan-box.js](../site/plan-box.js). On the home page it is below the taxes, next to "Copy link," so it does not push the sliders around while someone moves them. On the Social Security page it shows only when there are choices from another page, because that page already lists its own. "How this works" has it too.
+- **"Your plan so far"** is one shared box in [site/plan-box.js](../site/plan-box.js). **Replaced December 30, 2026:** it is now just under the result on every page, shows as soon as anything changes, and holds "Copy link" and "Start over." The page scrolls by the same amount when the box grows, so a control does not move while someone uses it. Before that, on the home page it was below the taxes, next to "Copy link," so it does not push the sliders around while someone moves them. On the Social Security page it shows only when there are choices from another page, because that page already lists its own. "How this works" has it too.
 - **The interest warning now follows the calculator check.** It shows when a plan saves more than 1,611 of interest, lowers borrowing by more than 900 in one year, or adds more than 207 of interest. Those are our own totals for the largest changes we compared with CBO. The last is lower because the calculator check covered only less borrowing.
 - **Tests:** [tests/home-spending.test.js](../tests/home-spending.test.js).
 
@@ -540,7 +540,7 @@ It was run once, after the method was committed. We came within 2 percent of CBO
 - **Item 11 carries a label that is always in view:** the President's request, not law, to be checked again after March 19, 2027. The note about the December 28 veterans' law is under "More" on item 7. The KFF sentence is under "More" on item 5.
 - **Overlap cautions show only when they apply,** under "About your choices": premiums with Medicaid, smaller raises with the health or veterans changes, Medicaid with new brackets, and income tax on Social Security benefits.
 - **CBO's 2032 date** for the retirement fund was read again that day on both Social Security option pages. It does not change with either one.
-- **Different from the layout in part 7:** "Your plan so far" sits below the choices on a phone, not above them. Above, it would grow as someone picks and move the choice they just tapped. On a computer it is on the right, as planned. **Mark has not seen this difference yet.** It holds the "Remove the spending changes" button.
+- **Different from the layout in part 7:** "Your plan so far" sits below the choices on a phone, not above them. Above, it would grow as someone picks and move the choice they just tapped. On a computer it is on the right, as planned. **Mark has not seen this difference yet.** **Replaced December 30, 2026:** see the note on the box in step 4. The "Remove the spending changes" button is gone.
 - **"How this works"** has a spending section with the method, what the sum leaves out, how the nine were picked, and that we looked for other groups' estimates.
 - **Every page** links to it and carries the plan to it.
 - **Tests:** [tests/spending-page.test.js](../tests/spending-page.test.js), which use the stand-in browser in `tests/stand-in.js`.

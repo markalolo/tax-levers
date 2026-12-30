@@ -108,11 +108,8 @@ test("each page keeps the parts it does not own", async () => {
   const ss = await open("social-security.html", EVERYTHING);
   ss.act("picks", "change", { name: "benefits", value: "" });
   assert.equal(ss.place.hash, EVERYTHING.replace("-benefits_A1", ""));
-  assert.equal(ss.get("reset").hidden, true); // the plan box has the one "Start over"
-  const alone = await open("social-security.html", "#rate=2");
-  assert.equal(alone.get("reset").hidden, false);
-  alone.act("reset", "click", {});
-  assert.deepEqual([alone.place.hash, alone.get("reset").hidden], ["#changes", true]);
+  ss.act("my-plan-over", "click", {}); // clears the parts from the other pages too
+  assert.equal(ss.place.hash, "#changes");
 });
 
 test("How this works passes the plan along, and its sections still open", async () => {

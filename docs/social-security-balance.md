@@ -923,6 +923,7 @@ With other changes, the split matters more:
 Built December 29, 2026, and made public after Mark's yes that day. It was checked in a browser at phone and desktop width and by keyboard. Still to do: a real phone, a screen reader, and the "Copy link" button.
 
 - **Three groups, one choice in each, any mix:** tax rate (4 choices), cap (3), and benefits (2). That makes 60 mixes, counting no change. A test checks the words for every one.
+- **"Your plan so far"** sits under the result since December 30, 2026, with "Copy link" and "Start over." "Start over" clears the whole plan, not only this page.
 - **The result box** shows our estimate, how far it is from 2032, and "Our dates can be off by a year or more."
 - **CBO's date shows in two cases only:** today's law, and removing the cap by itself.
 - **When the split between the funds moves the date by more than a year,** the page shows both years, such as "between 2077 and 2087." The share of benefits covered uses the middle year.

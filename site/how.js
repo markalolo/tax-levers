@@ -14,7 +14,7 @@ import { NO_CHANGE, carryPlan, isPlanLink, readLink, writeLink } from "./link.js
 
 // The plan passes through this page. Links to a section keep working, and the plan goes back in the address bar.
 let plan = null;
-const showPlan = planBox(document.getElementById("my-plan-box"), { change: usePlan, after: "how-title", level: 2, open: false });
+const showPlan = planBox(document.getElementById("my-plan-box"), { change: usePlan, after: "how-title", level: 2, link: () => new URL(`index.html${writeLink(plan)}`, location.href).href });
 function usePlan(next, at = "") {
   carryPlan(plan = next);
   showPlan(plan);

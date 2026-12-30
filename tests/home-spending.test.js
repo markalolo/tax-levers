@@ -154,8 +154,29 @@ test("the box shows the same numbers on every page, and its buttons work there",
   assert.match([...seen][0], /^Taxes: 2 changes\. Spending: 2 changes\. Social Security benefits: 1 choice\. 2028 borrowing: about \$1\.\d\d trillion\.$/);
 });
 
+test("the box is just under the result, and shows as soon as anything has changed", async () => {
+  for (const page of ["index", "spending", "social-security"]) assert.match(read(`site/${page}.html`), /<div class="result"(?:(?!<\/div>)[\s\S])*<\/div>\s*(<p id="live" class="hidden" role="status"><\/p>\s*)?(<div id="whole-plan">\s*)?<div id="my-plan-box" hidden><\/div>\s*<p id="done"/, page);
+  const home = await open("index.html");
+  home.act("cap", "change", { value: "E2.1" });
+  assert.equal(home.get("my-plan-box").hidden, false);
+  assert.deepEqual([home.get("my-plan-no-spending").hidden, home.get("reset").hidden], [false, false]);
+  assert.match(home.text("my-plan-box"), /Spending changes: none yet\. Change the spending/);
+  const ss = await open("social-security.html", "#rate=2");
+  await settle();
+  assert.equal(ss.get("my-plan-box").hidden, false);
+  // With only spending, there are no taxes to reset.
+  const spend = await open("index.html", "#v2&spend=freeze");
+  assert.deepEqual([spend.get("my-plan-no-spending").hidden, spend.get("reset").hidden], [true, true]);
+  // At most two buttons on a page clear anything.
+  for (const [page, buttons] of [["index.html", 2], ["spending.html", 1], ["social-security.html", 1], ["how-it-works.html", 1]]) {
+    const p = await open(page, PLAN), html = read(`site/${page}`) + p.get("my-plan-box").innerHTML;
+    assert.equal((html.match(/>(Reset the taxes|Start over)</g) ?? []).length, buttons, page);
+    assert.equal((html.match(/>Copy link to your plan</g) ?? []).length, 1, page);
+  }
+});
+
 test("the box stays hidden with nothing to show, and flags two ways to make raises smaller", async () => {
-  for (const [page, hash] of [["index.html", ""], ["how-it-works.html", "#interest"], ["social-security.html", "#rate=2&benefits=A1"]]) {
+  for (const [page, hash] of [["index.html", ""], ["spending.html", ""], ["how-it-works.html", "#interest"], ["social-security.html", ""]]) {
     const p = await open(page, hash);
     await settle();
     assert.equal(p.get("my-plan-box").hidden, true, page);
@@ -174,7 +195,7 @@ test("the two interest numbers have different names, and the page says why they 
 test("each thing has one name on every page", async () => {
   const files = ["index.html", "spending.html", "social-security.html", "how-it-works.html", "app.js", "balance.js", "plan-box.js", "spending.js", "spending-words.js", "social-security.js", "social-security-words.js"];
   for (const file of files) assert.doesNotMatch(read(`site/${file}`), /Cap on taxed pay|\bNow: |Copy link to (?!your plan)|to these (settings|choices)|has none\)|Back to today’s law<|Remove the spending changes|less borrowing`|more borrowing`/, file);
-  for (const file of ["index.html", "spending.html", "social-security.html"]) assert.match(read(`site/${file}`), />Copy link to your plan</, file);
+  assert.match(read("site/plan-box.js"), />Copy link to your plan</);
   // When there is money left over, the comparison says it is borrowing.
   const over = await open("index.html", "#brackets-2027-70_0");
   assert.match(over.text("range"), /Today’s law: borrowing \$2\.08 trillion\.$/);

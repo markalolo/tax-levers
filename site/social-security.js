@@ -2,7 +2,7 @@
 import { TODAY_PAYROLL } from "../engine/plan.js";
 import { exact, inTrillions } from "./format.js";
 import { NO_CHANGE, carryPlan, droppedWords, isPlanLink, readLink, writeLink } from "./link.js";
-import { planBox } from "./plan-box.js";
+import { planBox, steady } from "./plan-box.js";
 import { GROUPS, NONE, betweenWords, describe, gapText, isPlanHash, isToday, pickedNames, planLink, prepare, readPlan, workOut } from "./social-security-words.js";
 
 const $ = (id) => document.getElementById(id);
@@ -72,8 +72,8 @@ function showFixedParts() {
   ];
   $("source-list").innerHTML = list.map(([x, note]) => `<li><a href="${x.url}">${x.name}, ${x.year}</a>: ${note}</li>`).join("") + "<li>All retrieved December 29, 2026.</li>";
 
-  const choice = (g, code, name, small) => `<label><input type="radio" name="${g.id}" value="${code}"${code ? "" : " checked"}> <span>${name}${small ? `<small>${small}</small>` : ""}</span></label>`;
-  $("picks").innerHTML = GROUPS.map((g) => `<fieldset aria-describedby="about-${g.id}"><legend>${g.name}</legend><p class="note" id="about-${g.id}">${g.about}</p>${choice(g, "", "No change")}${g.choices.map((c) => choice(g, c.code, c.name, c.small)).join("")}</fieldset>`).join("");
+  const choice = (g, code, name, small, counts) => `<label><input type="radio" name="${g.id}" value="${code}"${code ? "" : " checked"}> <span>${name}${small ? `<small>${small}</small>` : ""}</span></label>${counts ? `<p class="note">${counts}</p>` : ""}`;
+  $("picks").innerHTML = GROUPS.map((g) => `<fieldset aria-describedby="about-${g.id}"><legend>${g.name}</legend><p class="note" id="about-${g.id}">${g.about}</p>${choice(g, "", "No change")}${g.choices.map((c) => choice(g, c.code, c.name, c.small, c.counts)).join("")}</fieldset>`).join("");
 }
 
 // ---- Picking changes ----
@@ -89,6 +89,11 @@ function yearTable(result) {
 }
 
 function update() {
+  let words;
+  steady(() => { words = show(); });
+  return words;
+}
+function show() {
   const result = workOut(model, picks), today = isToday(picks) && !between;
   const words = between ? betweenWords(between) : describe(data, picks, result), names = [...(between ? [`Tax rate: ${between}%, from an older link`] : []), ...pickedNames(picks)];
   $("headline").textContent = words.headline;
@@ -102,11 +107,8 @@ function update() {
   if (between) $("measures").innerHTML = "";
   else showNumbers(words, result, today);
   for (const input of $("picks").querySelectorAll("input")) input.checked = input.value === picks[input.name] && !(between && input.name === "rate");
-  // When the box shows, it has its own "Start over."
-  $("reset").hidden = today || Boolean(between || writeLink(others));
   $("done").textContent = "";
-  // The box shows only when there are choices from another page. This page already lists its own.
-  showPlan(between || writeLink(others) ? wholePlan() : null);
+  showPlan(wholePlan());
   carryPlan(wholePlan());
   return words;
 }
@@ -179,20 +181,10 @@ try {
   model = prepare(data);
   before = flows(workOut(model, NONE));
   showFixedParts();
-  showPlan = planBox($("my-plan-box"), { change: (plan) => { usePlan(plan); changed(); }, after: "changes", open: false });
+  showPlan = planBox($("my-plan-box"), { change: (plan) => { usePlan(plan); changed(); }, after: "changes", link });
   update();
   $("picks").addEventListener("change", (e) => pick({ ...picks, [e.target.name]: e.target.value }, e.target.name === "rate"));
   $("picks").addEventListener("submit", (e) => e.preventDefault());
-  $("reset").addEventListener("click", () => {
-    usePlan(NO_CHANGE);
-    changed();
-    $("picks").querySelector("input").focus();
-    $("done").textContent = "Back to today’s law.";
-  });
-  $("share").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(link()); $("done").textContent = "Link copied."; }
-    catch { $("done").textContent = `Copy this link: ${link()}`; }
-  });
   // Moves down without changing the address, so a reload keeps the choices.
   $("to-charts").addEventListener("click", (e) => {
     e.preventDefault();

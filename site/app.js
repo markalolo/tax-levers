@@ -12,7 +12,7 @@ import {
 } from "./state.js";
 import { NO_CHANGE, carryPlan, droppedWords, isPlanLink, readLink, writeLink } from "./link.js";
 import { ADDING, balanceAmounts, laterNote, noRange, resultWords, spendingLines, unranged } from "./balance.js";
-import { planBox } from "./plan-box.js";
+import { planBox, steady } from "./plan-box.js";
 import { GROUPS } from "./social-security-words.js";
 import { bigDollars, dollars, exact, list, percent, points, signedDollars, signedWhole, wholeBillions } from "./format.js";
 
@@ -329,7 +329,8 @@ const examples = () => [
 ].map(([name, changes]) => [name, { ...todayPlan(starts), ...changes }]);
 const linkFor = (p) => planToHash(p, starts, law.taxYear); // the short form, which has no room for the cap
 
-function update({ rebuild = false } = {}) {
+const update = (options) => steady(() => show(options));
+function show({ rebuild = false } = {}) {
   if (rebuild || $("rows").children.length !== brackets.length) buildRows();
   const on = { ...changedLevers(plan(), starts), spending: kept.spending.length > 0 };
   const effect = planEffect({ inputs, payroll, corporate, averageRate: interest.averageInterestRate, singleStarts: starts, spending, cap, capChanges },
@@ -463,12 +464,7 @@ function listen() {
       setRateOf(name, rate);
     });
   }
-  $("reset").addEventListener("click", () => { setPlan(todayPlan(starts)); update({ rebuild: true }); $("done").textContent = kept.spending.length || kept.benefits ? "The taxes are back to today’s law. Your other choices are kept." : "Back to today’s law."; });
   $("cap").addEventListener("change", (e) => setRateOf("cap", e.target.value));
-  $("share").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(settingsLink()); $("done").textContent = "Link copied."; }
-    catch { $("done").textContent = `Copy this link: ${settingsLink()}`; }
-  });
   // Links to a part of the page keep working, and the settings go back in the address bar.
   addEventListener("hashchange", () => { if (!openLink()) keepLink(); });
 }
@@ -493,7 +489,7 @@ try {
   starts = law.bracketStarts.single;
   fit = fitCurves(inputs);
   deficits = Object.fromEntries(Object.entries(budget.years).map(([year, y]) => [year, y.deficit]));
-  showPlan = planBox($("my-plan-box"), { change: usePlan, after: "levers" });
+  showPlan = planBox($("my-plan-box"), { change: usePlan, after: "levers", link: settingsLink, taxes: true });
   setPlan(todayPlan(starts));
   buildCap();
   $("years").innerHTML = Object.keys(budget.actuals.years).reverse().map((y) => `<button type="button" data-year="${y}" aria-pressed="${y === view.year}">${y}, actual</button>`).join("");

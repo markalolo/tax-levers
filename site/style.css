@@ -82,7 +82,10 @@ main > section + section { border-top: 1px solid var(--rule); }
 #levers :is(h3, #whole-plan) { scroll-margin-top: 170px; }
 .sure p { max-width: 80ch; }
 .level { font-size: 19px; }
-.plan { border: 1px solid var(--soft); border-radius: 6px; padding: 14px 18px 8px; margin: 24px 0; }
+.plan { border: 1px solid var(--soft); border-radius: 6px; padding: 14px 18px 4px; margin: 16px 0; }
+.plan p { margin-bottom: 4px; }
+.plan summary { padding-block: 8px; }
+#done:empty { min-height: 0; }
 .plan :is(h2, h3) { margin-top: 0; font-size: 19px; }
 .plan ul { list-style: none; margin: 0; padding: 0; }
 .plan li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; border-top: 1px solid var(--rule); padding: 8px 0; }
@@ -196,6 +199,7 @@ summary { cursor: pointer; padding: 10px 0; }
 .picks summary { padding: 10px 12px; }
 .picks details { border-bottom: 1px solid var(--rule); }
 .picks details ul { margin-top: 0; }
+.picks label + .note { margin: 6px 12px 12px; }
 .picks small { display: block; font-size: 14px; opacity: .85; }
 .result a { color: inherit; }
 #answer h2 { margin-top: 24px; }

@@ -29,19 +29,32 @@ export function planSummary(items, left) {
   return `${parts.map(([part, name, one]) => `${name}: ${count(number(part), one)}.`).join(" ")} ${NOW}${middle <= 0 ? `: about ${bigDollars(middle)} left over.` : ` borrowing: about ${bigDollars(middle)}.`}`;
 }
 
-// element: an empty <div>. change(plan): puts a new plan on the page, which then calls show again.
-// after: the id of what gets the keyboard focus when the box goes away.
-// Returns show(plan). With null, or with no change, the box is hidden.
-export function planBox(element, { change, after, level = 3, open = true }) {
+// Keeps what the visitor just used in the same place on the screen when something above it grows or shrinks.
+let used = null;
+for (const kind of ["pointerdown", "keydown"]) globalThis.document?.addEventListener?.(kind, (e) => { used = e.target; }, true);
+const spotOf = (item) => { const box = item?.isConnected && item.getBoundingClientRect?.(); return box && box.height ? box.top : null; };
+export function steady(run) {
+  const item = used, before = spotOf(item);
+  run();
+  const after = before === null ? null : spotOf(item);
+  if (after !== null && Math.abs(after - before) >= 1) scrollBy(0, after - before);
+}
+
+// element: an empty <div>, just under the result. change(plan): puts a new plan on the page, which then calls show again.
+// after: the id of what gets the keyboard focus when the box goes away. link(): the address "Copy link" copies.
+// taxes: true on the home page, for a "Reset the taxes" button and a line that says when there are no spending changes.
+// The page also needs a line with the id "done," outside the box, for short messages.
+// Returns show(plan). With no change, the box is hidden.
+export function planBox(element, { change, after, link, level = 3, taxes = false }) {
   let items = [], plan = null, turn = 0, known;
-  element.innerHTML = `<section class="plan" aria-labelledby="your-plan"><h${level} id="your-plan" tabindex="-1">Your plan so far</h${level}>
+  element.innerHTML = `<section class="plan" aria-labelledby="my-plan"><h${level} id="my-plan" tabindex="-1">Your plan so far</h${level}>
     <p id="my-plan-summary"></p>
-    <details${open ? " open" : ""}><summary>See or remove your choices</summary><ul id="my-plan-items"></ul></details>
+    ${taxes ? '<p id="my-plan-no-spending">Spending changes: none yet. <a href="spending.html">Change the spending</a></p>' : ""}
+    <details><summary>See or remove your choices</summary><ul id="my-plan-items"></ul><p class="note">“Start over” clears your choices on the home page, the spending page, and the Social Security page.</p></details>
     <p id="my-plan-notes" class="note"></p>
-    <div class="buttons"><button type="button" id="my-plan-over">Start over</button></div>
-    <p class="note">“Start over” clears your choices on the home page, the spending page, and the Social Security page.</p></section>`;
+    <div class="buttons"><button type="button" id="share">Copy link to your plan</button>${taxes ? '<button type="button" id="reset">Reset the taxes</button>' : ""}<button type="button" id="my-plan-over">Start over</button></div></section>`;
   element.hidden = true;
-  const $ = (id) => document.getElementById(id), focus = (next) => (next ?? $(element.hidden ? after : "your-plan"))?.focus();
+  const $ = (id) => document.getElementById(id), focus = (next) => (next ?? $(element.hidden ? after : "my-plan"))?.focus();
 
   $("my-plan-items").addEventListener("click", (e) => {
     const i = Number(e.target.closest("[data-remove-choice]")?.dataset.removeChoice ?? NaN);
@@ -50,25 +63,40 @@ export function planBox(element, { change, after, level = 3, open = true }) {
     const buttons = $("my-plan-items").querySelectorAll("button");
     focus(element.hidden ? null : buttons[Math.min(i, buttons.length - 1)]);
   });
-  $("my-plan-over").addEventListener("click", () => { change({ ...NO_CHANGE }); focus(); });
+  $("my-plan-over").addEventListener("click", () => { change({ ...NO_CHANGE }); focus(); $("done").textContent = "Back to today’s law."; });
+  if (taxes) $("reset").addEventListener("click", () => {
+    const { spending, benefits } = plan;
+    change({ ...NO_CHANGE, spending, benefits });
+    focus();
+    $("done").textContent = spending.length || benefits ? "The taxes are back to today’s law. Your other choices are kept." : "Back to today’s law.";
+  });
+  $("share").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(link()); $("done").textContent = "Link copied."; }
+    catch { $("done").textContent = `Copy this link: ${link()}`; }
+  });
 
   // Works at once when the budget is already loaded and passed in. Otherwise it waits for it.
   return async function show(next, budget) {
     const mine = ++turn;
     plan = next;
-    if (!next) { element.hidden = true; return; }
     budget ??= known;
     if (!budget) {
       try { budget = known = await loadBudget(); } catch (error) { console.error(error); element.hidden = true; return; }
       if (mine !== turn) return; // a newer plan is on the way
     }
-    items = planItems(next, budget.starts, budget.spending);
-    element.hidden = !items.length;
-    if (!items.length) return;
-    $("my-plan-summary").textContent = planSummary(items, budget.left ?? budget.workOut(next).left);
-    $("my-plan-items").innerHTML = items.map((item, i) => `<li><span>${item.name}${item.note ? `<small>${item.note}</small>` : ""}</span><button type="button" data-remove-choice="${i}">Remove<span class="hidden"> ${item.name}</span></button></li>`).join("");
-    $("my-plan-notes").textContent = next.benefits === "A1" && next.spending.includes("raises")
-      ? "You picked two ways to make yearly raises smaller. They are different changes. Only the one from the spending page is counted here." : "";
-    $("my-plan-notes").hidden = !$("my-plan-notes").textContent;
+    steady(() => {
+      items = planItems(next, budget.starts, budget.spending);
+      element.hidden = !items.length;
+      if (!items.length) return;
+      $("my-plan-summary").textContent = planSummary(items, budget.left ?? budget.workOut(next).left);
+      $("my-plan-items").innerHTML = items.map((item, i) => `<li><span>${item.name}${item.note ? `<small>${item.note}</small>` : ""}</span><button type="button" data-remove-choice="${i}">Remove<span class="hidden"> ${item.name}</span></button></li>`).join("");
+      if (taxes) {
+        $("my-plan-no-spending").hidden = next.spending.length > 0;
+        $("reset").hidden = !items.some((item) => item.part === "tax");
+      }
+      $("my-plan-notes").textContent = next.benefits === "A1" && next.spending.includes("raises")
+        ? "You picked two ways to make yearly raises smaller. They are different changes. Only the one from the spending page is counted here." : "";
+      $("my-plan-notes").hidden = !$("my-plan-notes").textContent;
+    });
   };
 }

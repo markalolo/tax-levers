@@ -3,7 +3,7 @@ import { CAP_CHOICES } from "../engine/cap-cbo.js";
 import { NOW, laterNote, loadBudget, resultWords } from "./balance.js";
 import { wholeBillions } from "./format.js";
 import { NO_CHANGE, SPENDING, carryPlan, droppedWords, isPlanLink, readLink, writeLink } from "./link.js";
-import { planBox } from "./plan-box.js";
+import { planBox, steady } from "./plan-box.js";
 import { GROUP_NOTES, WORDS, amountWords, labelWords, mixNotes, moreWords } from "./spending-words.js";
 
 const $ = (id) => document.getElementById(id);
@@ -19,13 +19,18 @@ function buildPicks() {
       ${kind === "radio" ? `<label><input type="radio" name="${g.id}" value="" checked> <span>No change</span></label>` : ""}
       ${mine.map((c) => {
         const label = labelWords(c);
-        return `<label><input type="${kind}" name="${g.id}" value="${c.id}"> <span>${c.name}<small>${amountWords(c)}</small><small>Who it affects: ${WORDS[c.id].who}</small>${label ? `<small><b>${label}</b></small>` : ""}</span></label>
+        return `<label><input type="${kind}" name="${g.id}" value="${c.id}"> <span>${c.name}<small>${amountWords(c)}</small><small>Who it affects: ${WORDS[c.id].who}</small>${label ? `<small><b>${label}</b></small>` : ""}</span></label>${WORDS[c.id].counts ? `<p class="note">${WORDS[c.id].counts}</p>` : ""}
         <details><summary>More<span class="hidden"> about: ${c.name}</span></summary><ul class="bullets">${moreWords(c).map((m) => `<li>${m}</li>`).join("")}</ul></details>`;
       }).join("")}</fieldset>`;
   }).join("");
 }
 
 function update() {
+  let words;
+  steady(() => { words = show(); });
+  return words;
+}
+function show() {
   const { effect, left, on } = budget.workOut(plan), words = resultWords(left, on, budget.budget.years[NOW], "Pick a change to start.");
   $("headline").textContent = words.headline;
   $("range").textContent = words.range;
@@ -73,14 +78,10 @@ function openLink() {
 try {
   budget = await loadBudget();
   buildPicks();
-  showPlan = planBox($("my-plan-box"), { change, after: "changes", level: 2 });
+  showPlan = planBox($("my-plan-box"), { change, after: "changes", level: 2, link });
   update();
   $("picks").addEventListener("change", (e) => pick(e.target));
   $("picks").addEventListener("submit", (e) => e.preventDefault());
-  $("share").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(link()); $("done").textContent = "Link copied."; }
-    catch { $("done").textContent = `Copy this link: ${link()}`; }
-  });
   // Links to a part of the page keep working, and the plan goes back in the address bar.
   addEventListener("hashchange", () => { if (!openLink() && writeLink(plan)) keepLink(); });
   if (!openLink() && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

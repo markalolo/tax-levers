@@ -2,7 +2,7 @@
 // The numbers come from data/social-security-page.json. The math is in engine/retirement-fund.js.
 import { retirementFund, runOutRange } from "../engine/retirement-fund.js";
 
-// small: the words on this page. short: a shorter version for the home page, where there is one.
+// small: the words on this page. counts: what a choice counts toward, when another page has one that looks like it. short: a shorter version for the home page, where there is one.
 export const GROUPS = [
   { id: "rate", name: "Tax rate", about: "Workers and employers each pay half of this tax. The combined rate is 12.4% today. A raise would start in 2027.", choices: [
     { code: "1", name: "Up 1 point, to 13.4%" }, { code: "2", name: "Up 2 points, to 14.4%" },
@@ -13,8 +13,9 @@ export const GROUPS = [
     { code: "E2.5", name: "Also tax pay above $250,000", short: "From 2027. The newly taxed pay earns no added benefits. Once today’s cap passes $250,000, this taxes all pay, so by 2035 it raises the same amount as removing the cap.", small: "From 2027. The newly taxed pay earns no added benefits." },
     { code: "E2.1", name: "Remove the cap and tax all pay", small: "From 2027. The newly taxed pay earns no added benefits." },
   ] },
-  { id: "benefits", name: "Benefits", about: "These reach people who already get benefits, as well as new retirees.", choices: [
-    { code: "A1", name: "Make each yearly raise 1 point smaller", small: "Benefits rise each year with prices. This would start in December 2027." },
+  { id: "benefits", name: "Benefits", about: "These reach people who already get benefits, as well as new retirees. They move the fund’s date, but they do not count in the budget on the home page.", choices: [
+    { code: "A1", name: "Make each yearly raise 1 point smaller", small: "Benefits rise each year with prices. This would start in December 2027.",
+      counts: "This moves the fund’s date here. It does not count in the budget on the home page. The <a href=\"spending.html\">spending page</a> has a different choice that does count there. It makes raises about a quarter of a point smaller." },
     { code: "B7.5", name: "Raise benefits 5% for everyone", small: "From 2027." },
   ] },
 ];
