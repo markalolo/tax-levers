@@ -2,7 +2,7 @@
 
 **Where this stands:** Mark approved the plan on December 29, 2026. The fund math is written ([engine/trust-fund.js](../engine/trust-fund.js)). It passed tests 1 and 2. Test 3, on adding changes together, passed on all six letters. Step 1 of the page is public. See "Results" in Part 3.
 
-**The design changed later that day.** The page will show the retirement fund only, with bigger changes, and a tax rate change with a cap change. The new math and its tests are in Part 5. **Those tests did not all pass.** R2 was close, and R4 was too far from CBO, so the new page is not built. We stopped for Mark. The public page has not changed.
+**The design changed later that day.** The page will show the retirement fund only, with bigger changes, and a tax rate change with a cap change. The new math and its tests are in Part 5. **Those tests did not all pass.** R2 was close, and R4 was too far from CBO. After seeing that, Mark chose to build the page with clear notes. See "Mark's decision after seeing the results" in Part 5.
 
 All sources were opened on December 29, 2026, unless marked "not confirmed."
 
@@ -813,7 +813,7 @@ Only part of it. It stays as written, with the same letters and rules, and still
 
 **Not tested by anything:** the retirement fund's date for a combination.
 
-## Results: not all passed, so the page is not built
+## Results: not all passed
 
 Each test was run once on December 29, 2026, with the math and rules from commit `855ed4f` and the files from `9e1ebc3`. Every file passed its checks. Nothing was adjusted afterward.
 
@@ -906,6 +906,15 @@ With other changes, the split matters more:
 | Full retirement age to 69 (left out) | never | 2058 (2058 to 2066) |
 
 "Never" means not through 2100. **These dates are not for the page yet.** They come from math that has not cleared all its tests. The range covers only the split between the funds, not how uncertain the projections are.
+
+## Mark's decision after seeing the results
+
+**Made December 29, 2026, after the results above were known.** Mark's words: "Build it with clear notes."
+
+- **R2 stays graded "close," and that is accepted.** The page says our dates can be off by a year or more.
+- **R4 stays past its stop line, and that is accepted.** The page shows CBO's date beside ours where CBO has one for the same change.
+- **R3 passed on one pair, and that is accepted.** When a rate change and a cap change are both picked, the page says the mix was checked against only one official example.
+- **No grade, rule, number, or math changed.** The page switches the rate and cap pair on. The code still has it off unless asked.
 
 ## Files needed
 
