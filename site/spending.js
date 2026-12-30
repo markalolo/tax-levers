@@ -36,7 +36,7 @@ function show() {
   $("closed").textContent = words.closed;
   $("range").textContent = words.range;
   $("later").textContent = words.later;
-  $("later-more").textContent = laterNote(left, on);
+  $("later-more").innerHTML = laterNote(left, on).replace(/^.*?\./, "<b>$&</b>");
   for (const input of $("picks").querySelectorAll("input")) input.checked = input.value ? plan.spending.includes(input.value) : !plan.spending.some((id) => SPENDING[id] === input.name);
   const notes = mixNotes(plan.spending, { bracketsChanged: on.brackets, capAddsBenefits: Boolean(CAP_CHOICES[plan.cap]) });
   $("mix-notes").innerHTML = notes.map((n) => `<li>${n}</li>`).join("");

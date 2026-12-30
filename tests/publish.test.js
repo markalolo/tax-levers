@@ -41,7 +41,7 @@ test("the publish list has a shape that can only allow, never leak", () => {
     } else if (line === `${folder}*`) blockedAgain = true;
     else {
       assert.ok(blockedAgain && line.startsWith(`!${folder}`), line);
-      assert.match(line, /^!\/(?:[\w-]+|site\/research)\/[\w.-]+\.(html|css|js|json)$/);
+      assert.match(line, /^!\/(?:[\w-]+|site\/research)\/[\w.-]+\.(html|css|js|json|svg)$/);
     }
   }
   assert.ok(blockedAgain);
@@ -52,6 +52,20 @@ test("every file the pages load is published, and nothing else is", () => {
   for (const path of files) assert.ok(existsSync(new URL(path, root)), `${path} is missing`);
   assert.ok(files.length > 25);
   assert.deepEqual(listed(), files);
+});
+
+test("every page has a tab icon and words for a link preview, and nothing from another site", () => {
+  const pages = listed().filter((path) => path.endsWith(".html"));
+  assert.equal(pages.length, 17);
+  for (const path of pages) {
+    const head = /<head>.*?<\/head>/s.exec(read(path))[0], of = (pattern) => pattern.exec(head)?.[1];
+    const title = of(/<title>(.*?)<\/title>/), words = of(/<meta name="description" content="(.*?)">/);
+    assert.ok(title && words, path);
+    assert.deepEqual([of(/og:title" content="(.*?)">/), of(/og:description" content="(.*?)">/)], [title, words], path);
+    assert.equal(of(/<link rel="icon" href="(.*?)"/), path.includes("/research/") ? "../icon.svg" : "icon.svg", path);
+    assert.doesNotMatch(head, /https?:/, path);
+  }
+  assert.doesNotMatch(read("site/icon.svg").replace("http://www.w3.org/2000/svg", ""), /https?:|<script|href/);
 });
 
 test("private files are not on the list", () => {

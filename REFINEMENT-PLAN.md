@@ -133,7 +133,7 @@ Status lives in this table only. Use: Not started, In progress, Waiting for Mark
 | R18 | A simpler key under the balance bars | C | None needed | Done |
 | R19 | A short version on "How this works" | D | None needed | Done |
 | R20 | Mark spending choices that raise borrowing | D | None needed | Done |
-| R21 | Small fixes | D | None needed | Not started |
+| R21 | Small fixes | D | None needed | Done |
 | L1 | Research pages carry the plan | Later | D8, left for later | Not started |
 | L2 | Addresses without `/site/`, and the site's name | Later | D9, left for later | Not started |
 

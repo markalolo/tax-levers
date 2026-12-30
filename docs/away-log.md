@@ -130,3 +130,4 @@ Mark asked for the work in [REFINEMENT-PLAN.md](../REFINEMENT-PLAN.md) to go on 
 - **R15, moved.** The worked example of taxable income is in that part, "What is taxable income?"
 - **R19, the short version.** Seven short sentences in two paragraphs, all from what the page already says.
 - **R20, the mark.** The two spending choices that raise borrowing have a small outlined tag, "More borrowing," before the amount. The other seven have no tag.
+- **R21, small fixes.** The tab icon is a drawing of the two bars, in `site/icon.svg`, now in `.assetsignore`. Link previews use each page's own title and description. There is no preview picture and nothing that tracks visitors. "How this works" had no description, so it got one.
