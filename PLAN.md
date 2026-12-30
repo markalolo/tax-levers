@@ -216,7 +216,7 @@ Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a refere
 Asked for by Mark on December 29, 2026. The research, Mark's decisions, method, and test results are in docs/social-security-balance.md.
 
 - **Step 1: built December 29, 2026, public since Mark's yes that day.** The page is `site/social-security.html`. It shows official estimates for 14 changes, one at a time. It was checked in a browser at phone and desktop width, and every typed fact was compared with its original page. Still to do: try it on a real phone and with a screen reader.
-- **Step 2: combining changes. Not started.** The trust fund math in `engine/trust-fund.js` passed tests 1 and 2, but the page does not use it. Adding changes together needs test 3 first. Do not open the actuaries' letters before the adding math is committed.
+- **Step 2: combining changes. Approved by Mark, and goes live only if test 3 passes.** The adding math, the pass rules, and the list of six letters were written before any letter was opened. Next: save the letters' numbers in the format in docs/social-security-balance.md, run test 3 once, record the result, and stop. A tax rate change and a cap change stay apart either way.
 - **Not on the page:** CBO's yearly numbers, because its workbook is not saved.
 - **To update it:** save the new Trustees and actuaries' tables, then run `python -I data/build_social_security_page.py`. The facts typed at the end of that script and the words on the page have to be checked by hand.
 

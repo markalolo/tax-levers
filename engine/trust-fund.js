@@ -39,3 +39,27 @@ export function runFund(law, change) {
   }
   return { byYear, runsOutIn: null };
 }
+
+export const GROUPS = ["rate", "cap", "age", "formula", "raise"];
+
+// Adds 75-year effects, in percent of taxed pay. Works in hundredths, the way they are printed.
+// There is no correction for overlap, because no source gives one.
+export function addEffects(effects) {
+  if (!effects.every(Number.isFinite)) throw new Error("Missing 75-year effect");
+  return effects.reduce((sum, effect) => sum + Math.round(effect * 100), 0) / 100;
+}
+
+// Combines official changes, at most one from each group, and runs the fund.
+// picks: [{ code, group, effect75, change: { incomeRate, costRate } }]. An empty list is today's law.
+// A tax rate change and a cap change are refused together, because adding leaves out the higher rate on newly taxed pay.
+export function combineChanges(law, picks) {
+  const groups = picks.map((p) => p.group);
+  for (const p of picks) if (!GROUPS.includes(p.group)) throw new Error(`Unknown group for ${p.code}: ${p.group}`);
+  if (new Set(groups).size !== groups.length) throw new Error("Pick at most one change from each group");
+  if (groups.includes("rate") && groups.includes("cap")) throw new Error("A tax rate change and a cap change cannot be combined");
+  const change = { incomeRate: {}, costRate: {} };
+  for (let year = law.firstYear; year <= law.lastYear; year++) {
+    for (const key of ["incomeRate", "costRate"]) change[key][year] = picks.reduce((sum, p) => sum + p.change[key][year], 0);
+  }
+  return { effect75: addEffects(picks.map((p) => p.effect75)), change, ...runFund(law, change) };
+}

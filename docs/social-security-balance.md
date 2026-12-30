@@ -1,6 +1,6 @@
 # Balancing Social Security by itself: plan for a new page
 
-**Where this stands:** Mark approved the plan on December 29, 2026. The fund math is written ([engine/trust-fund.js](../engine/trust-fund.js)). It passed tests 1 and 2. Test 3, on adding changes together, has not been run. Step 1 of the page is built but not public yet. See "Results" in Part 3.
+**Where this stands:** Mark approved the plan on December 29, 2026. The fund math is written ([engine/trust-fund.js](../engine/trust-fund.js)). It passed tests 1 and 2. The adding math for step 2 and the rules for test 3 are written, but test 3 has not been run and no letter has been opened. Step 1 of the page is public. See "Results" in Part 3.
 
 All sources were opened on December 29, 2026, unless marked "not confirmed."
 
@@ -310,7 +310,37 @@ The same definition gives step 2. Money that comes in through the year is expose
 
 ## Piece 2: adding changes
 
-Add the yearly effects. No correction for overlap, because no source gives one.
+**Final method, written before any letter was opened.** The code is `combineChanges` and `addEffects` in [engine/trust-fund.js](../engine/trust-fund.js).
+
+1. **Pick at most one change from each of the five groups.** The code refuses two from one group, and refuses a tax rate change with a cap change.
+2. **For each year,** add the actuaries' effects on the income rate, and add their effects on the cost rate. Then run the fund as in piece 1.
+3. **For the 75-year effect,** add the actuaries' own printed 75-year effects. We do not work it out from the yearly numbers.
+
+There is no correction for overlap, because no source gives one.
+
+**Why add the printed 75-year effects?**
+
+- It is exactly what test 3 checks. The letters print 75-year effects, not yearly ones.
+- With one change picked, the page shows the official number unchanged.
+- Working it out from yearly numbers would need our own method for weighing the years and for the year of benefits left in the funds at the end. That would need its own test.
+- The cost is rounding. Each printed effect can be off by 0.005, so a sum of four can be off by 0.02.
+
+### Pairs that adding may handle badly
+
+Written before any letter was opened. The sizes are our own rough figures from the 14 official changes. They are not published and not tested. "Too small" means our sum shows less help than the true combined effect.
+
+| Pair | Our sum should be | Why | Rough size |
+|---|---|---|---|
+| **Tax rate and cap** | Too small | The higher rate also applies to the newly taxed pay | For E1.1 with E2.1, about 0.9 missing from a sum of 7.02 |
+| **Two or three benefit cuts:** retirement age, formula, yearly raise | Too large | Each cut is measured on full benefits, but the second applies to benefits already cut | For C1.4, B3.8, and A1 together, about 0.4 too much in a sum of 4.54 |
+| **Higher benefits with a benefit cut,** such as B7.5 with A1 | Too small | The cut also applies to the added benefits | About 0.1, but the sum is only 1.19, so the miss is large in percent |
+| **Cap with added benefits, and a formula cut for higher earners,** such as E2.2 with B3.8 | Too small | The formula cut also lowers the added benefits | Under 0.4. The added benefits cost 0.58 in all |
+| **Cap with added benefits, and any other benefit cut** | Slightly too small | Same reason | Small |
+| **Tax rate and any benefit change** | About right | They work on different sides of the fund | Small |
+
+- **Tax rate and cap stay apart, even if test 3 passes.** A letter's total mixes many changes, so it cannot show that this one pair works. It would take an official estimate that shows a rate change alone, a cap change alone, and just those two together, with its own rule set first.
+- **The other pairs are not blocked.** Our rough misses are under 10 percent, though three benefit cuts and opposite changes come close. If test 3 passes, the page should say that adding can overstate cuts that overlap.
+- **Misses can cancel.** In a plan with both kinds of pairs, one may hide the other. A pass on such a letter says less than it seems to.
 
 ## Tests, and pass rules set before any run
 
@@ -325,8 +355,8 @@ Add the yearly effects. No correction for overlap, because no source gives one.
 - **Close, for test 2:** every January level is within the limit, but a run-out year is one year off. **Close, for test 3:** within 20 percent. Stop and discuss. Do not adjust.
 - **Fail:** anything worse. Step 2 does not go live.
 - **Test 2 is only partly blind.** We have seen the 75-year effect of all 14, though not the run-out years. It also checks only the fund math, because the yearly effects come from the same tables.
-- **The run-out year for a combination has no full test.** Test 3 checks the 75-year effect only. Tests 2 and 3 together make the year likely, but do not prove it. If a letter gives a combined run-out year, report it beside ours. If none does, step 2 shows only the share of the 75-year gap.
-- **To repeat them:** `node tests/compare-social-security.js 1`, or `2`.
+- **The run-out year for a combination has no full test.** Test 3 checks the 75-year effect only. Tests 2 and 3 together make the year likely, but do not prove it. If a letter gives a combined run-out year, report it beside ours. If none does, step 2 shows only the share of the 75-year gap. **Noted before opening any letter:** we probably cannot make "ours" for a letter. That takes each change's yearly numbers on that letter's older projections. Unless Mark decides otherwise, step 2 shows no combined run-out year.
+- **To repeat them:** `node tests/compare-social-security.js 1`, `2`, or `3`.
 
 ### Results
 
@@ -371,7 +401,7 @@ Add the yearly effects. No correction for overlap, because no source gives one.
 - **The closest call was E1.1,** the only change that keeps the fund going to 2100. We are 5.5 points low there, and the limit was 6.55 points.
 - **What this does not show:** whether changes can be added together. That is test 3.
 
-**Test 3:** not run yet. The adding math comes first.
+**Test 3:** not run yet. The adding math, the letter list, and the file format are committed first. See "Test 3: the letters."
 
 ### Files for test 2
 
@@ -397,11 +427,129 @@ And one file, `summary.csv`, from the "Summarized Estimates" line at the bottom 
 
 The script checks every file before it shows any result. The columns come from the one table we have opened, E1.1.
 
-## Test 3, for later
+## Test 3: the letters
 
-- **Test 3 is the one that matters.** It should include letters with benefit cuts, retirement age, and yearly raises together, not only tax changes. Letters on proposals by Ribble (2016), Johnson (2016), and the Bipartisan Policy Center (October 2016) use these kinds of changes. Newer ones include [Hirono, August 2025](https://www.ssa.gov/OACT/solvency/MHirono_20250807.pdf), [Moore, May 2025](https://www.ssa.gov/OACT/solvency/GMoore_20250520.pdf), and [Larson, July 2023](https://www.ssa.gov/OACT/solvency/JLarson_20230712.pdf).
-- **What test 3 cannot show.** The letters use older projections, so they test adding, not our totals.
-- **Already seen:** pages 8 and 9 of the Moore letter, which describe its Table A but do not give the values. Pick the final list of letters, and commit it, before opening any.
+**Everything in this section was committed before any letter was opened.** Do not change it afterward.
+
+### The list
+
+These are the six letters this plan already named. None is added or dropped.
+
+| Name in our files | Plan | Letter date | Link | Why |
+|---|---|---|---|---|
+| `ribble-2016` | Representative Ribble | 2016 | To be found | Mixed plan |
+| `johnson-2016` | Representative Sam Johnson | 2016 | To be found | Mixed plan |
+| `bpc-2016` | Bipartisan Policy Center | October 2016 | To be found | Mixed plan |
+| `larson-2023` | Representative Larson | July 12, 2023 | [PDF](https://www.ssa.gov/OACT/solvency/JLarson_20230712.pdf) | Newer |
+| `moore-2025` | Representative Moore | May 20, 2025 | [PDF](https://www.ssa.gov/OACT/solvency/GMoore_20250520.pdf) | Newer |
+| `hirono-2025` | Senator Hirono | August 7, 2025 | [PDF](https://www.ssa.gov/OACT/solvency/MHirono_20250807.pdf) | Newer |
+
+"Mixed" means we expect it to combine benefit cuts, retirement age, yearly raises, and taxes. That comes from our earlier planning, not from the letters.
+
+**We did not have links for the three 2016 letters.** We did not guess them, and we did not open the actuaries' [list of letters](https://www.ssa.gov/OACT/solvency/index.html), because it may describe results. To find them, use that list and this rule:
+
+- Take the letter from the actuaries about that person's or group's own plan, with that date.
+- If more than one fits, take the one with the latest date. Do not compare their contents.
+- If none fits, record `not_found`.
+
+### Is a letter usable?
+
+Decide from how its table is built, never from how close our sum is. A letter is usable if all of these are true:
+
+- It gives a 75-year effect for each change alone, measured against the law at that time.
+- It gives one total for all of them together that allows for overlap.
+- Both are in percent of taxed pay, for both funds combined.
+
+If not, record the first reason that applies, and no numbers:
+
+| Reason | Meaning |
+|---|---|
+| `not_found` | The letter could not be found or opened |
+| `other_unit` | Not in percent of taxed pay for both funds |
+| `no_total` | No combined effect, or the letter itself says its total is only the sum and leaves out overlap |
+| `not_alone` | Some changes in the plan have no effect of their own |
+| `stacked` | Each change is measured on top of the ones before it, so the lines always add up |
+| `zero_total` | The combined effect is exactly 0.00, so a percent cannot be worked out |
+
+- **No replacements.** An unusable letter is dropped, and the reason goes in the results.
+- **At least four letters must be usable, with at least two of the three mixed plans.** Otherwise the test does not count as a pass. The script says "NOT ENOUGH LETTERS," and we stop.
+- **A link that does not open is not a reason to drop a letter.** Try it in Mark's Chrome first.
+
+### What gets graded
+
+- **The rules do not change.** Pass is a miss of 10 percent or less of the actuaries' combined effect, on every letter. Close is 20 percent or less. Anything worse fails. Exactly 10 or 20 counts as inside.
+- **The worst letter decides.** One fail means the test fails, even if there are too few usable letters.
+- **Every change in the letter counts,** including kinds the page does not offer and two from the same group. The letter's total includes them, so our sum must too.
+- **A letter with both a tax rate and a cap change still counts,** and the script marks it. Leaving it out would make the test easier.
+- **If a letter has more than one full plan,** each plan that has a total is graded. If it shows one plan under two sets of projections, use the first.
+- **Rounding gets no extra room.** We use the numbers as printed.
+- **A combined run-out year is copied if printed,** but not graded.
+
+### The files
+
+Two files in `data/raw/ssa/letters/`. Use no commas inside a cell. Write a semicolon instead. Every column needs something, so use `-` where nothing applies.
+
+**`letters.csv`**, six rows, one for each letter. First line, exactly:
+
+`letter,date,trustees_report,url,retrieved,usable,reason`
+
+| Column | What goes in it |
+|---|---|
+| `letter` | The name in our files, from the list above |
+| `date` | The date on the letter, like `2016-10-20` |
+| `trustees_report` | The year of the Trustees report it uses, like `2016` |
+| `url` | The full link. For the three newer ones, exactly as listed |
+| `retrieved` | The date it was read, like `2026-12-30` |
+| `usable` | `yes` or `no` |
+| `reason` | `-` if usable, or one reason from the table above |
+
+For `not_found`, put `-` for the date, report, and link, and the date of the search in `retrieved`.
+
+**`effects.csv`**, one row for each line of the letter's table, for usable letters only. First line, exactly:
+
+`letter,plan,kind,group,label,effect_75,runs_out,page`
+
+| Column | What goes in it |
+|---|---|
+| `letter` | The name in our files |
+| `plan` | `1`, or `1`, `2`, and so on if a letter has more than one plan |
+| `kind` | `provision` for a change alone, `interaction` if the letter prints a line for overlap, `total` for the combined effect |
+| `group` | For a provision: `rate`, `cap`, `age`, `formula`, `raise`, or `other`. For the rest: `-` |
+| `label` | A few words on the change, with the letter's own number for it. No two the same in one plan |
+| `effect_75` | The change in the 75-year balance, as printed, up to two decimals. Plus means it helps the funds. For a change printed as negligible, write `negligible`, which counts as zero |
+| `runs_out` | On the total row: the combined run-out year, `never`, or `not_given`. On other rows: `-` |
+| `page` | The page of the PDF |
+
+Made-up example:
+
+```
+letter,plan,kind,group,label,effect_75,runs_out,page
+johnson-2016,1,provision,age,1. Higher age,1.00,-,12
+johnson-2016,1,provision,raise,2. Smaller raises,0.50,-,12
+johnson-2016,1,interaction,-,Interaction,-0.10,-,12
+johnson-2016,1,total,-,Total,1.40,2050,12
+```
+
+- **Groups:** `rate` is the payroll tax rate on pay already taxed. `cap` is any tax on wages above today's cap. `age` is the full or early retirement age. `formula` is the basic benefit formula, or the same percent change for everyone. `raise` is the yearly cost-of-living raise. Everything else is `other`. Groups do not affect the grade.
+- **One line of the letter's table is one provision,** even if it covers several small changes. Leave out subtotals.
+- **The interaction line is only a check on copying.** Our sum does not use it. If the copy is right and the lines still do not add up, leave that row out and say so in `SOURCES.md`.
+- **Do not work out our sum or the miss while copying.** The script does that once, after both files are complete.
+
+The script checks both files before it shows any result: the six names, dates, links, groups, numbers, totals, and whether the lines plus the interaction add to the total. If a check fails, compare the copy with the letter. Do not change the script's rules.
+
+### What is not blind
+
+- **Pages 8 and 9 of the Moore letter** were seen while planning. They describe its table but give no values.
+- **The actuaries say sums are often larger than the combined effect.** We read that on their [explanation page](https://www.ssa.gov/OACT/solvency/provisions/interaction.html) before writing this.
+- **The 14 changes on our page** are known, including their 75-year effects. The rough pair sizes above come from them.
+- **These letters are public, and Claude wrote this section.** Its training may include text about these plans. It used no remembered result to choose the list or the rules, but it cannot rule out some influence.
+- **Not opened:** the rest of the Moore letter, the other five letters, and the actuaries' list of letters. No summary of their results was read for this work.
+
+### What test 3 cannot show
+
+- The letters use older projections, so they test adding, not our totals.
+- It does not test the yearly effects or the run-out year for a combination.
+- It does not test any single pair.
 
 ## What about `engine/payroll.js`?
 
@@ -425,7 +573,7 @@ A slider between the official rates may be possible later. It would need its own
 | Three single-year tables: rates, taxed pay and interest, and dollars | [SSA single-year tables](https://www.ssa.gov/OACT/TR/2026/lrIndex.html) | Step 1 chart, tests 1 and 2 | Saved in `data/raw/ssa`. They replace the Excel file |
 | 14 yearly tables and `summary.csv` | [SSA provisions](https://www.ssa.gov/OACT/solvency/provisions/index.html) | Step 1, test 2 | To be saved after the fund math is committed |
 | `62556-2026-Long-Term-Social-Security-Projections.xlsx`, 106.7 KB | [CBO 62556](https://www.cbo.gov/publication/62556) | CBO's yearly numbers, if the page shows them | Not saved. CBO blocks scripts, so it has to be downloaded in Chrome |
-| Actuaries' letters, about six PDFs | [SSA proposals](https://www.ssa.gov/OACT/solvency/index.html) | Test 3 only | Leave unopened until the adding math is committed |
+| Actuaries' letters, about six PDFs | [SSA proposals](https://www.ssa.gov/OACT/solvency/index.html) | Test 3 only | Numbers to be saved in `data/raw/ssa/letters` after the adding math is committed |
 
 The retirement fund's yearly dollars (table IV.A1) are on a web page and can be copied by hand with a source link.
 
