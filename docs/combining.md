@@ -246,3 +246,10 @@ Each change alone, in billions. "Less borrowing" counts added benefits and inter
 - Added benefits show as money out, not as less revenue.
 - Couples see the lowest and highest cap amount over every way to split their pay.
 - There is a new example button, "Remove the Social Security cap."
+
+**The example buttons were cut from ten to five** on December 30, 2026. How each was picked:
+
+- **"Top two rates up 2 points" and "All seven rates up 2 points"** are changes CBO has published, so the page can compare them with CBO. One is small and one is large.
+- **"Social Security rate up 1 point" and "Remove the Social Security cap"** show the other two taxes that bring in the most here.
+- **"One way to reach balance with income tax rates alone"** raises all seven rates by the same number of whole points. 18 is the smallest number that balances 2028 in our middle estimate. It leaves about $37 billion. The range runs from $254 billion left over to $222 billion still borrowed. We used equal points so that we did not have to choose who pays more. A test in `tests/home-spending.test.js` checks that 17 does not balance and 18 does. It goes far past the 1 and 2 point changes we checked, and the button says so.
+- **Taken out:** top four rates up 2, all seven down 2, a new 39.6% bracket, removing the 12% bracket, one 22% rate, and the corporate rate at 23%. A visitor can still set each of these by hand.

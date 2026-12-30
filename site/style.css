@@ -75,6 +75,7 @@ main > section + section { border-top: 1px solid var(--rule); }
 .headline { font: 600 clamp(24px, 4vw, 40px)/1.1 var(--serif); margin: 0 0 4px; max-width: none; }
 .top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; margin: 0; max-width: none; }
 .closed { font-weight: 600; font-size: 19px; }
+.closed::first-letter { text-transform: uppercase; }
 .range { margin: 0; max-width: none; }
 #levers { scroll-margin-top: 0; }
 /* Leave room for the sticky result when the keyboard moves up the page. */
@@ -160,6 +161,8 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 3px sol
 button { font: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid var(--soft); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
 a.button { display: inline-block; min-height: 44px; padding: 9px 18px; border-radius: 6px; background: var(--field); color: #fff; font-weight: 600; text-decoration: none; }
 a.button:hover { text-decoration: underline; }
+button small { display: block; font-size: 14px; }
+#examples button { text-align: left; }
 button:hover { border-color: var(--in); }
 button[aria-pressed=true] { background: var(--field); border-color: var(--field); color: #fff; }
 .done { min-height: 1.5em; overflow-wrap: anywhere; margin: 0; }

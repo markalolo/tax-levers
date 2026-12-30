@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { interestSaved } from "../engine/interest.js";
-import { INTEREST_CHECKED, pastInterestCheck, todayBrackets } from "../site/state.js";
+import { INTEREST_CHECKED, pastInterestCheck, shiftRates, todayBrackets } from "../site/state.js";
 import { planItems, without } from "../site/plan-box.js";
 import { balanceAmounts, closedRange, closedWords, gapClosed, loadBudget } from "../site/balance.js";
 import { bigDollars } from "../site/format.js";
@@ -93,6 +93,21 @@ test("totals read in trillions from $1,000 billion up, and no amount in the resu
   }
   // A change too small to move two decimals does not get the same number twice as a range.
   assert.match((await open("index.html", "#plan-2027-ss_12.5")).text("range"), /^Range: \$2\.07 trillion at both ends, after rounding\./);
+});
+
+test("there are five examples, and the one that reaches balance is the smallest equal rise that does", async () => {
+  const home = await open("index.html"), html = home.get("examples").innerHTML, app = read("site/app.js");
+  assert.equal(html.match(/<button/g).length, 5);
+  assert.match(html, /One way to reach balance with income tax rates alone<small>All seven rates up 18 points\. This goes beyond what we could check\.<\/small>/);
+  const up = Number(/const POINTS_TO_BALANCE = (\d+);/.exec(app)[1]), { workOut } = await loadBudget();
+  const left = (points) => workOut({ ...NO_CHANGE, brackets: shiftRates(todayBrackets(starts), points) }).left[2028].middle;
+  assert.equal(up, 18);
+  assert.ok(left(up - 1) > 0 && left(up) <= 0);
+  home.act("examples", "click", { dataset: { i: "4" } });
+  assert.match(home.text("headline"), /^2028: balanced, with \$37 billion left over$/);
+  assert.equal(home.text("closed"), "the whole gap closed");
+  assert.match(home.text("range"), /^Range: \$254 billion left over to borrowing \$222 billion\. Gap closed: 89\.3% to all of it\./);
+  assert.match(home.text("verdict"), /^Beyond the CBO estimates we use\./);
 });
 
 test("the share of the gap closed comes from the amounts in the result", async () => {

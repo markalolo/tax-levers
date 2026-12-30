@@ -346,16 +346,17 @@ function showTenYears(effect, match, on) {
     }).join("")}</tbody></table>`;
 }
 
+// The smallest equal rise in all seven rates, in whole points, that balances 2028 in our math. A test checks that it is.
+const POINTS_TO_BALANCE = 18;
+const cboExample = (name) => [name, { brackets: withChanges(starts, cbo.rows.find((row) => row.name === name).changes) }];
+// Each example: a name, what it changes, and a note when it needs one.
 const examples = () => [
-  ...cbo.rows.map((row) => [row.name, { brackets: withChanges(starts, row.changes) }]),
-  ["All seven rates down 2 points", { brackets: shiftRates(todayBrackets(starts), -2) }],
-  ["New 39.6% bracket over $1 million", { brackets: [...todayBrackets(starts), { rate: 39.6, start: 1000000 }] }],
-  ["Remove the 12% bracket", { brackets: removeBracket(todayBrackets(starts), 1) }],
-  ["One 22% rate for everyone", { brackets: [{ rate: 22, start: 0 }] }],
+  cboExample("Top two rates up 2 points"),
+  cboExample("All seven rates up 2 points"),
   ["Social Security rate up 1 point", { payrollRate: readLever("payrollRate", LEVERS.payrollRate.today + 1) }],
   ["Remove the Social Security cap", { cap: REMOVE_CAP }],
-  ["Corporate rate at 23%", { corporateRate: LEVERS.corporateRate.max }],
-].map(([name, changes]) => [name, { ...todayPlan(starts), ...changes }]);
+  ["One way to reach balance with income tax rates alone", { brackets: shiftRates(todayBrackets(starts), POINTS_TO_BALANCE) }, `All seven rates up ${POINTS_TO_BALANCE} points. This goes beyond what we could check.`],
+].map(([name, changes, note = ""]) => [name, { ...todayPlan(starts), ...changes }, note]);
 const linkFor = (p) => planToHash(p, starts, law.taxYear); // the short form, which has no room for the cap
 
 const update = (options) => steady(() => show(options));
@@ -437,7 +438,7 @@ function listen() {
   $("units").addEventListener("click", (e) => pick("units", "unit", e.target.dataset.unit));
   $("years").addEventListener("click", (e) => pick("years", "year", e.target.dataset.year));
   $("examples").addEventListener("click", (e) => {
-    const example = examples()[e.target.dataset.i];
+    const example = examples()[(e.target.closest?.("[data-i]") ?? e.target).dataset.i];
     if (example) { setPlan(example[1]); update({ rebuild: true }); }
   });
   $("rows").addEventListener("input", (e) => {
@@ -534,7 +535,7 @@ try {
   buildCap();
   showTaxableExample();
   $("years").innerHTML = Object.keys(budget.actuals.years).reverse().map((y) => `<button type="button" data-year="${y}" aria-pressed="${y === view.year}">${y}, actual</button>`).join("");
-  $("examples").innerHTML = examples().map(([name], i) => `<button type="button" data-i="${i}">${name}</button>`).join("");
+  $("examples").innerHTML = examples().map(([name, , note], i) => `<button type="button" data-i="${i}">${name}${note ? `<small>${note}</small>` : ""}</button>`).join("");
   showOverview(budget, view);
   showGapYears(budget);
   listen();
