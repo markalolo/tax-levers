@@ -3,7 +3,7 @@
 import { fitCurves } from "../engine/brackets.js";
 import { RESULT_YEARS, borrowingLeft, planEffect } from "../engine/plan.js";
 import { dollars, wholeBillions } from "./format.js";
-import { LEVERS, changedLevers, payrollPoints, todayBrackets } from "./state.js";
+import { changedLevers, payrollPoints, todayBrackets } from "./state.js";
 
 const load = async (name) => {
   const reply = await fetch(new URL(`../data/${name}`, import.meta.url));
@@ -16,17 +16,18 @@ let waiting;
 export const loadBudget = () => (waiting ??= start().catch((error) => { waiting = undefined; throw error; }));
 
 async function start() {
-  const [inputs, payroll, corporate, interest, law, budget, spending] = await Promise.all(
-    ["inputs.json", "payroll-baselines.json", "cbo-tests-corporate.json", "interest-inputs.json", "households-2027.json", "budget.json", "spending.json"].map(load));
+  const [inputs, payroll, corporate, interest, law, budget, spending, cap, capChanges] = await Promise.all(
+    ["inputs.json", "payroll-baselines.json", "cbo-tests-corporate.json", "interest-inputs.json", "households-2027.json", "budget.json", "spending.json", "cbo-tests-cap.json", "social-security-page.json"].map(load));
   const starts = law.bracketStarts.single, fit = fitCurves(inputs);
+  const newest = (file) => file.editions.find((e) => e.edition === "December 2026");
   const deficits = Object.fromEntries(Object.entries(budget.years).map(([year, y]) => [year, y.deficit]));
   const data = {
-    inputs, spending, singleStarts: starts, averageRate: interest.averageInterestRate,
-    payroll: payroll.editions.Current, corporate: corporate.editions.find((e) => e.edition === "December 2026"),
+    inputs, spending, capChanges, singleStarts: starts, averageRate: interest.averageInterestRate,
+    payroll: payroll.editions.Current, corporate: newest(corporate), cap: newest(cap),
   };
-  // plan: as in link.js. A Social Security rate above what our budget math covers is left out, as on the home page.
+  // plan: as in link.js. Its benefits choice is the one part that is not counted.
   const workOut = (plan) => {
-    const { today, max } = LEVERS.payrollRate, counted = { ...plan, brackets: plan.brackets ?? todayBrackets(starts), payrollRate: plan.payrollRate > max ? today : plan.payrollRate };
+    const counted = { ...plan, brackets: plan.brackets ?? todayBrackets(starts) };
     const effect = planEffect(data, { ...counted, payrollPoints: payrollPoints(counted) }, { fit });
     return { effect, left: borrowingLeft(deficits, effect), on: { ...changedLevers(counted, starts), spending: plan.spending.length > 0 } };
   };
@@ -35,11 +36,15 @@ async function start() {
 
 const [NOW, LATER] = RESULT_YEARS;
 
-// ---- Words both pages use. on: what has changed, as { brackets, payroll, corporate, spending } ----
+// ---- Words both pages use. on: what has changed, as { brackets, payroll, corporate, cap, spending } ----
 
-// The corporate rate and spending have no range. Without another change, there is no range to show.
-export const noRange = (on) => (on.corporate || on.spending) && !on.brackets && !on.payroll;
-export const rangeName = (on) => (on.spending ? `Range (taxes only${on.corporate ? ", not corporate" : ""})` : on.corporate ? "Range (corporate has none)" : "Range");
+// The corporate rate, the cap, and spending have no range. Without another change, there is no range to show.
+export const noRange = (on) => (on.corporate || on.cap || on.spending) && !on.brackets && !on.payroll;
+export const rangeName = (on) => {
+  const without = [on.corporate && "corporate", on.cap && "the cap"].filter(Boolean);
+  if (on.spending) return `Range (taxes only${without.length ? `, not ${without.join(" or ")}` : ""})`;
+  return without.length ? `Range (${without.join(" and ")} ${without.length > 1 ? "have" : "has"} none)` : "Range";
+};
 const gapWords = (v) => (v > 0 ? `borrowing ${wholeBillions(v)}` : `${wholeBillions(v)} left over`);
 const ends = ({ low, high }) => (low > 0 ? `${wholeBillions(low)} to ${wholeBillions(high)}` : `${gapWords(low)} to ${gapWords(high)}`);
 

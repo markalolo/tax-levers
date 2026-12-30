@@ -47,6 +47,8 @@ test("the request is labeled, and the cautions are there", () => {
   assert.equal(mixNotes(["medicaid"], { bracketsChanged: true }).length, 1);
   assert.equal(mixNotes(["raises", "veterans"]).length, 2);
   assert.deepEqual(mixNotes(["freeze", "veterans"]), []);
+  assert.match(mixNotes(["base"], { capAddsBenefits: true })[0], /added benefits smaller/);
+  assert.deepEqual(mixNotes(["freeze"], { capAddsBenefits: true }), []);
 });
 
 test("picking works, one from each group, and the box goes back when it is unticked", async () => {
@@ -74,7 +76,7 @@ test("Remove in the plan box unticks the choice", async () => {
 
 test("the home page and the spending page always give the same result", async () => {
   const tax = (rest) => `#v2&tax=2027-${rest}`;
-  for (const hash of ["", link(["veterans"]), link(["defenserequest"]), tax("ss_13.4-corp_23&spend=premiums.freeze"), tax("corp_22"), tax("ss_15.4&spend=medicaid"), tax("10_0-70_50000&spend=base.freeze"), tax("ss_14.4-20_0-60_100000&spend=freeze")]) {
+  for (const hash of ["", link(["veterans"]), link(["defenserequest"]), tax("ss_13.4-corp_23&spend=premiums.freeze"), tax("corp_22"), tax("ss_15.4&spend=medicaid"), tax("10_0-70_50000&spend=base.freeze"), tax("ss_14.4-20_0-60_100000&spend=freeze"), "#v2&fund=cap_E2.1", "#v2&spend=base&fund=cap_E3.1", tax("ss_15.4&fund=cap_E2.5"), tax("ss_16.4-corp_23-20_0-60_100000&spend=freeze&fund=cap_E2.1-benefits_A1")]) {
     const home = await open("index.html", hash), page = await open("spending.html", hash);
     for (const id of ["headline", "later", "later-more", "plan-summary"]) assert.equal(page.text(id), home.text(id), `${id} ${hash}`);
     if (hash) assert.equal(page.text("range"), home.text("range"), hash);

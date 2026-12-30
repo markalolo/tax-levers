@@ -1,13 +1,15 @@
-// Puts every lever together: brackets, the Social Security rate, the corporate rate, spending, and interest.
+// Puts every lever together: brackets, the Social Security rate and cap, the corporate rate, spending, and interest.
 // The method is in docs/combining.md. No page code and no file loading in here.
 // Money is in billions of dollars, fiscal years.
 import { RATES } from "./engine.js";
 import { STATUSES, estimateBrackets, fitCurves, samePosition, withLowEnd } from "./brackets.js";
+import { HIGH_PAY, REMOVE_CAP, scaleCap } from "./cap-cbo.js";
 import { CURRENT_RATE, scaleCbo } from "./corporate-cbo.js";
 import { interestSaved } from "./interest.js";
 import { SOCIAL_SECURITY_RATE, estimatePayroll } from "./payroll.js";
 
-export const MAX_PAYROLL_POINTS = 2; // the largest increase CBO's tests cover
+export const MAX_PAYROLL_POINTS = 4;
+export const CHECKED_PAYROLL_POINTS = 2; // the largest increase CBO's tests cover. Above it, our number is a rough picture.
 export const RESULT_YEARS = [2028, 2036]; // the balance year, and the last year of CBO's projections
 export const TODAY_PAYROLL = SOCIAL_SECURITY_RATE * 100; // percent, employers and employees together
 
@@ -78,22 +80,25 @@ export function spendingEffect(spending, ids) {
 }
 
 // What is still borrowed in 2028 and 2036, against CBO's projected deficits. Below zero means money left over.
-// The ends cover the taxes only. If only spending or the corporate rate has changed, they equal the middle.
+// The ends cover the taxes only. If only spending, the corporate rate, or the cap has changed, they equal the middle.
 export const borrowingLeft = (deficits, effect) => Object.fromEntries(RESULT_YEARS.map((year) => {
   const { middle, from, to } = effect.both.byYear[year];
   return [year, { today: deficits[year], middle: deficits[year] - middle, low: deficits[year] - to, high: deficits[year] - from }];
 }));
 
-// data: { inputs, payroll, corporate, averageRate, singleStarts, spending }
+// data: { inputs, payroll, corporate, averageRate, singleStarts, spending, cap, capChanges }
 //   payroll: the "Current" edition in data/payroll-baselines.json
 //   corporate: the December 2026 edition in data/cbo-tests-corporate.json
 //   spending: data/spending.json, needed only when a spending change is picked
-// plan: { brackets, payrollPoints, corporateRate, spending }
-// Returns brackets, payroll, corporate, revenue (all three), spending, interest, and both (revenue, spending, and interest).
+//   cap: the December 2026 edition in data/cbo-tests-cap.json. capChanges: data/social-security-page.json. Needed only with a cap choice
+// plan: { brackets, payrollPoints, corporateRate, spending, cap }. cap is one code from engine/cap-cbo.js, or "" for no change.
+// Returns brackets, payroll, corporate, cap, revenue (all four), capBenefits, spending, interest,
+// and both (revenue, added benefits, spending, and interest).
 // Each has byYear[year] and tenYear, as { middle, from, to }, and more than zero means less borrowing.
-// Corporate and spending have no range, so their ends are their middle.
+// cap is the added tax, with the added points on newly taxed pay. capBenefits is what added benefits cost, so it is zero or less.
+// Corporate, the cap, and spending have no range, so their ends are their middle.
 export function planEffect(data, plan, { fit = fitCurves(data.inputs), weight } = {}) {
-  const { inputs, singleStarts } = data, { brackets, payrollPoints = 0, corporateRate = CURRENT_RATE, spending: ids = [] } = plan;
+  const { inputs, singleStarts } = data, { brackets, payrollPoints = 0, corporateRate = CURRENT_RATE, spending: ids = [], cap: capChoice = "" } = plan;
   const bracketRuns = ["middle", "less", "more"].map((end) => {
     const { byYear } = estimateBrackets(inputs, singleStarts, brackets, { fit, response: withLowEnd(end) });
     return Object.fromEntries(Object.entries(byYear).map(([year, part]) => [year, part.total]));
@@ -101,16 +106,20 @@ export function planEffect(data, plan, { fit = fitCurves(data.inputs), weight } 
   const payroll = payrollRuns(payrollBaselineFor(inputs, fit, data.payroll, singleStarts, brackets, weight), payrollPoints);
   const corporate = scaleCbo(data.corporate, corporateRate);
   const years = Object.keys(bracketRuns[0]);
-  // CBO's printed 10-year total differs from the sum of its years by rounding.
-  const rounding = corporate.tenYear - sum(corporate.byYear);
+  const cap = capChoice === "" ? null : scaleCap(data.cap, data.capChanges, capChoice, payrollPoints);
+  const capTax = cap?.tax.byYear ?? Object.fromEntries(years.map((y) => [y, 0]));
+  const capBenefits = Object.fromEntries(years.map((y) => [y, 0 - (cap?.benefits.byYear[y] ?? 0)]));
+  // CBO's printed 10-year totals differ from the sum of their years by rounding.
+  const corporateRounding = corporate.tenYear - sum(corporate.byYear), capRounding = cap ? cap.tax.tenYear - sum(capTax) : 0;
+  const rounding = corporateRounding + capRounding;
   const { items, total, tenYear: spendingTotal } = spendingEffect(data.spending, ids);
   const spending = Object.fromEntries(years.map((y) => [y, total(y)]));
   const spendingRounding = spendingTotal - sum(spending);
 
   const pairs = bracketRuns.flatMap((b) => payroll.map((p) => {
-    const revenue = Object.fromEntries(years.map((y) => [y, b[y] + p[y] + corporate.byYear[y]]));
-    // Interest runs once, on taxes and spending together.
-    const before = Object.fromEntries(years.map((y) => [y, revenue[y] + spending[y]]));
+    const revenue = Object.fromEntries(years.map((y) => [y, b[y] + p[y] + corporate.byYear[y] + capTax[y]]));
+    // Interest runs once, on taxes, added benefits, and spending together.
+    const before = Object.fromEntries(years.map((y) => [y, revenue[y] + capBenefits[y] + spending[y]]));
     const interest = interestSaved(data.averageRate, before).byYear;
     return { revenue, interest, both: Object.fromEntries(years.map((y) => [y, before[y] + interest[y]])) };
   }));
@@ -121,7 +130,9 @@ export function planEffect(data, plan, { fit = fitCurves(data.inputs), weight } 
   return {
     brackets: collect(bracketRuns),
     payroll: collect(payroll),
-    corporate: collect([corporate.byYear], rounding),
+    corporate: collect([corporate.byYear], corporateRounding),
+    cap: collect([capTax], capRounding),
+    capBenefits: collect([capBenefits]),
     revenue: collect(pairs.map((p) => p.revenue), rounding),
     spending: { ...collect([spending], spendingRounding), items },
     interest: collect(pairs.map((p) => p.interest)),
@@ -129,10 +140,16 @@ export function planEffect(data, plan, { fit = fitCurves(data.inputs), weight } 
   };
 }
 
-// The workers' half of a higher Social Security rate, in dollars a year, with pay held the same.
-// The cap applies to each worker, so for a couple it depends on who earns what.
-export function workersShare(household, points, cap) {
-  const most = household.status === "joint" ? 2 : 1;
-  const on = (limit) => (Math.min(household.wages, limit) * points) / 200;
-  return { from: on(cap), to: on(cap * most) };
+// The workers' half of a higher Social Security rate and a cap change, in dollars a year, with pay held the same.
+// The cap applies to each worker, so for a couple it depends on who earns what. This gives the lowest and highest over every split.
+// cap: today's cap in dollars. choice: a code from engine/cap-cbo.js, or "".
+// We do not have the first year's cap when it rises in steps, so that part is left out, and capLeftOut is true if it could matter.
+export function workersShare(household, points, cap, choice = "") {
+  const { wages, status } = household;
+  const owes = (pay) => (choice === REMOVE_CAP ? pay : Math.min(pay, cap) + (choice === "E2.5" ? Math.max(0, pay - HIGH_PAY) : 0));
+  const added = (pay) => (owes(pay) * points) / 200 + ((owes(pay) - Math.min(pay, cap)) * SOCIAL_SECURITY_RATE) / 2;
+  // The amount changes in straight lines between these splits, so the lowest and highest are at one of them.
+  const splits = status === "joint" ? [wages / 2, wages, cap, HIGH_PAY, wages - cap, wages - HIGH_PAY].filter((pay) => pay >= 0 && pay <= wages) : [wages];
+  const amounts = splits.map((pay) => added(pay) + (status === "joint" ? added(wages - pay) : 0));
+  return { from: Math.min(...amounts), to: Math.max(...amounts), ...(choice === "E3.1" && wages > cap ? { capLeftOut: true } : {}) };
 }

@@ -29,6 +29,7 @@
 !/engine/bracket-rows.js
 !/engine/payroll.js
 !/engine/corporate-cbo.js
+!/engine/cap-cbo.js
 !/engine/interest.js
 !/engine/plan.js
 !/engine/retirement-fund.js

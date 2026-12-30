@@ -75,7 +75,7 @@
 
 <section class="band" id="levers" aria-labelledby="levers-title" tabindex="-1">
   <h2 id="levers-title">What would it take to stop borrowing?</h2>
-  <p>Change the income tax brackets, the Social Security tax rate, or the corporate tax rate until money in matches money out in 2028. We use 2028 because it is the first full year after a change that starts in January 2027.</p>
+  <p>Change the income tax brackets, the Social Security tax rate or cap, or the corporate tax rate until money in matches money out in 2028. We use 2028 because it is the first full year after a change that starts in January 2027.</p>
   <p>Change taxes here. <a href="spending.html">Change spending on the spending page</a>. This balance counts both. Most spending changes start later, in October 2027 or January 2028. Many build up over several years, so 2028 shows only part of their effect.</p>
   <p>Social Security also has its own trust funds. <a href="social-security.html">See how long the retirement fund can pay full benefits, and what would keep it going longer</a>.</p>
 
@@ -101,7 +101,7 @@
   <div id="examples" class="buttons" role="group" aria-labelledby="examples-title"></div>
 
   <nav aria-label="Taxes you can change" class="jump">
-    <span>Go to:</span> <a href="#editor-title">Income tax brackets</a> <a href="#payroll-title">Social Security rate</a> <a href="#corporate-title">Corporate rate</a> <a href="#cap-title">Social Security cap</a> <a href="#plan-end">Your plan and link</a>
+    <span>Go to:</span> <a href="#editor-title">Income tax brackets</a> <a href="#payroll-title">Social Security rate</a> <a href="#cap-title">Social Security cap</a> <a href="#corporate-title">Corporate rate</a> <a href="#plan-end">Your plan and link</a>
   </nav>
 
   <div class="two">
@@ -136,7 +136,19 @@
       <p id="payroll-effect"></p>
       <details><summary>How far to trust this number</summary>
         <p>CBO has no current estimate for raising this rate, so the number is ours. We tested our math on CBO’s 2018 and 2020 estimates for 1 and 2 points. Our first try came out 3.6 to 7.1 percent too high. Then we improved the math, knowing CBO’s answers. The second try came within 2.4 percent, which is weaker proof than a first try.</p>
-        <p>The slider stops at 2 points because that is the largest change CBO’s estimates cover. <a href="how-it-works.html#payroll">How we got this: the Social Security rate</a></p>
+        <p>CBO’s estimates stop at 2 points. The slider goes to 4. Past 2, our number goes beyond what we could check, so treat it as a rough picture. <a href="how-it-works.html#payroll">How we got this: the Social Security rate</a></p>
+      </details>
+    </section>
+
+    <section aria-labelledby="cap-title" class="lever">
+      <h3 id="cap-title">Social Security cap</h3>
+      <p id="cap-about">Pay above <span id="cap-now">a yearly cap</span> owes no Social Security tax in 2027. These choices tax some or all of it.</p>
+      <div id="cap" class="picks" role="radiogroup" aria-labelledby="cap-title" aria-describedby="cap-about"></div>
+      <p class="small">The amounts beside each choice are at today’s Social Security rate, before interest.</p>
+      <p id="cap-effect"></p>
+      <details><summary>How far to trust these numbers</summary>
+        <p>Removing the cap is CBO’s own estimate. We scale the other two from it, using yearly tables from Social Security’s actuaries. We checked “Also tax pay above $250,000” against an older CBO estimate, and ours is 12 percent higher. We found nothing to check “Raise the cap partway” against. CBO gives no range, so we have none to show.</p>
+        <p>The cap amount is added to your other changes. If you raise the Social Security rate too, the newly taxed pay owes the higher rate, and we add that. We found no published budget estimate that tests that mix. <a href="how-it-works.html#cap">How we got this: the Social Security cap</a></p>
       </details>
     </section>
 
@@ -155,11 +167,6 @@
       </details>
     </section>
 
-    <section aria-labelledby="cap-title" class="lever">
-      <h3 id="cap-title">Social Security cap: for information</h3>
-      <div id="cap"></div>
-    </section>
-
     <div id="plan-end">
     <div id="plan-box" hidden></div>
     <div class="buttons">
@@ -172,9 +179,9 @@
 
     <section aria-labelledby="homes-title" class="beside">
       <h3 id="homes-title">What six sample households pay</h3>
-      <p>Federal income tax for 2027, after the child tax credit and the earned income credit. If you raise the Social Security rate, the workers’ half is on its own line. These are examples, not real people.</p>
+      <p>Federal income tax for 2027, after the child tax credit and the earned income credit. If you change the Social Security rate or cap, the workers’ half is on its own line. These are examples, not real people.</p>
       <ul id="homes" class="homes"></ul>
-      <p class="note">Below zero means the household gets a payment. We hold income the same before and after, so these amounts have no range. They leave out employers’ half of a Social Security increase, which our revenue math takes out of pay. They also leave out the corporate rate and all spending changes. We have no tested way to split those among people. <a href="how-it-works.html#households">How we got this: the households</a></p>
+      <p class="note">Below zero means the household gets a payment. We hold income the same before and after, so these amounts have no range. They leave out employers’ half of a Social Security increase. The revenue estimates count that half as coming out of pay. They also leave out the corporate rate and all spending changes. We have no tested way to split those among people. <a href="how-it-works.html#households">How we got this: the households</a></p>
     </section>
   </div>
 

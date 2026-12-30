@@ -2,13 +2,14 @@
 // The numbers come from data/social-security-page.json. The math is in engine/retirement-fund.js.
 import { retirementFund, runOutRange } from "../engine/retirement-fund.js";
 
+// small: the words on this page. short: a shorter version for the home page, where there is one.
 export const GROUPS = [
   { id: "rate", name: "Tax rate", about: "Workers and employers each pay half of this tax. The combined rate is 12.4% today. A raise would start in 2027.", choices: [
     { code: "1", name: "Up 1 point, to 13.4%" }, { code: "2", name: "Up 2 points, to 14.4%" },
     { code: "3", name: "Up 3 points, to 15.4%" }, { code: "4", name: "Up 4 points, to 16.4%" },
   ] },
   { id: "cap", name: "Cap on taxed pay", about: "Pay above a yearly cap does not owe this tax today. Benefits are based on pay up to the cap.", choices: [
-    { code: "E3.1", name: "Raise the cap partway", small: "In 2022, about 82% of all workers’ pay, added together, was under the cap. This raises the cap in steps from 2027 to 2036, until 90% is. The newly taxed pay earns added benefits." },
+    { code: "E3.1", name: "Raise the cap partway", short: "The cap rises in steps from 2027 to 2036, until 90% of all workers’ pay is under it. The newly taxed pay earns added benefits.", small: "In 2022, about 82% of all workers’ pay, added together, was under the cap. This raises the cap in steps from 2027 to 2036, until 90% is. The newly taxed pay earns added benefits." },
     { code: "E2.5", name: "Also tax pay above $250,000", small: "From 2027. The newly taxed pay earns no added benefits." },
     { code: "E2.1", name: "Remove the cap and tax all pay", small: "From 2027. The newly taxed pay earns no added benefits." },
   ] },

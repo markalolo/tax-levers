@@ -1,7 +1,8 @@
 // The home page. The top sections are in overview.js, the editing rules in state.js, and the math in ../engine.
 import { estimateByStatus, fitCurves, versionC, withRange } from "../engine/brackets.js";
 import { bracketRows, bracketsFor } from "../engine/bracket-rows.js";
-import { borrowingLeft, planEffect, workersShare } from "../engine/plan.js";
+import { CAP_CHOICES, REMOVE_CAP, scaleCap } from "../engine/cap-cbo.js";
+import { CHECKED_PAYROLL_POINTS, TODAY_PAYROLL, borrowingLeft, planEffect, workersShare } from "../engine/plan.js";
 import { bracketsForStatus, householdTax, householdTaxWithBrackets } from "../engine/household.js";
 import { bar, key, showGapYears, showOverview } from "./overview.js";
 import {
@@ -12,6 +13,7 @@ import {
 import { NO_CHANGE, carryPlan, droppedWords, isPlanLink, readLink, writeLink } from "./link.js";
 import { ADDING, laterNote, noRange, resultWords, spendingLines } from "./balance.js";
 import { planBox } from "./plan-box.js";
+import { GROUPS } from "./social-security-words.js";
 import { dollars, exact, percent, points, signedDollars, signedWhole, wholeBillions } from "./format.js";
 
 const $ = (id) => document.getElementById(id);
@@ -22,17 +24,13 @@ const load = async (name) => {
 };
 const YEAR = 2028; // The balance year: the first full year after a January 2027 change.
 
-let inputs, cbo, law, budget, spending, deficits, showPlan, interest, groups, yearStarts, older, payroll, corporate, cap, fit, starts;
+let inputs, cbo, law, budget, spending, deficits, showPlan, interest, groups, yearStarts, older, payroll, corporate, cap, capChanges, fit, starts;
 let brackets = [];
-let rates = {}; // { payrollRate, corporateRate }
+let rates = {}; // { payrollRate, corporateRate, cap }
 const plan = () => ({ brackets, ...rates });
-// Choices made on the other pages. Spending is counted here. The other Social Security choices are only kept in the link,
-// and so is a Social Security rate above what our budget math covers (highRate).
-let kept = { spending: [], cap: "", benefits: "", highRate: null };
-const setPlan = (p) => {
-  ({ brackets, ...rates } = p);
-  kept = { ...kept, highRate: null };
-};
+// Choices made on the other pages. Spending is counted here. The Social Security benefit choice is only kept in the link.
+let kept = { spending: [], benefits: "" };
+const setPlan = (p) => { ({ brackets, ...rates } = p); };
 const view = { year: "2026", unit: "thousand" };
 let speak;
 
@@ -102,7 +100,7 @@ function showSteps() {
     <p class="lines" aria-hidden="true"><span class="new">Your brackets</span><span class="old">Today’s law</span></p>`;
 }
 
-// ---- The two rate sliders and the cap ----
+// ---- The two rate sliders and the Social Security cap ----
 
 const SLIDERS = { payroll: "payrollRate", corporate: "corporateRate" };
 
@@ -119,17 +117,14 @@ function showSliders(effect) {
     showLeverError(id, "");
     const r = effect[id].byYear[YEAR];
     $(`${id}-effect`).innerHTML = !up ? "" : id === "payroll"
-      ? `Added revenue in ${YEAR}: <b>${wholeBillions(r.middle)}</b> (range ${wholeBillions(r.from)} to ${wholeBillions(r.to)}). Our own estimate.`
+      ? `Added revenue in ${YEAR}: <b>${wholeBillions(r.middle)}</b> (range ${wholeBillions(r.from)} to ${wholeBillions(r.to)}). Our own estimate.${up > CHECKED_PAYROLL_POINTS ? ` <b>This is a rough picture.</b> It goes past the ${CHECKED_PAYROLL_POINTS} points we could check.` : ""}`
       : `Added revenue in ${YEAR}: <b>${wholeBillions(r.middle)}</b>. ${rate === max ? "CBO’s own number." : "Scaled from CBO’s number."} CBO gives no range.`;
   }
 }
 
 function showKept() {
-  const { cap: capChoice, benefits, highRate } = kept, others = [capChoice && "cap", benefits && "benefit"].filter(Boolean), lines = [];
-  if (highRate) lines.push(`You raised the Social Security rate by ${points(Math.round((highRate - LEVERS.payrollRate.today) * 10) / 10)}. Our budget math stops at 2, the most CBO’s estimates cover, so it is not in this balance. <button type="button" id="count-two">Count 2 points</button>`);
-  if (others.length) lines.push(`Your ${others.join(" and ")} ${others.length === 1 ? "choice" : "choices"} from the Social Security page ${others.length === 1 ? "is kept, but it is" : "are kept, but they are"} not in this balance.`);
-  $("kept").innerHTML = lines.map((line) => `<p>${line}</p>`).join("");
-  return $("kept").textContent.replace("Count 2 points", "").trim();
+  $("kept").innerHTML = kept.benefits ? "<p>Your benefit choice from the Social Security page is kept, but it is not in this balance.</p>" : "";
+  return $("kept").textContent;
 }
 
 function showLeverError(id, words) {
@@ -138,22 +133,34 @@ function showLeverError(id, words) {
   else $(`${id}-exact`).removeAttribute("aria-invalid");
 }
 
-function showCap() {
-  const [plain, withBenefits] = cap.rows;
-  document.querySelector("[data-cap]").textContent = dollars(law.socialSecurityCap);
-  $("cap").innerHTML = `<p>Pay above ${dollars(law.socialSecurityCap)} a year owes no Social Security tax. CBO has estimated what taxing all pay would raise, starting in 2027:</p>
-    <table><caption>Billions of dollars</caption>
-      <thead><tr><td></td><th scope="col">${YEAR}</th><th scope="col">2027 to 2036</th></tr></thead>
-      <tbody><tr><th scope="row">If the newly taxed pay adds no benefits</th><td>${exact(plain[YEAR])}</td><td>${exact(plain.tenYear)}</td></tr>
-        <tr><th scope="row">If it does, after paying the added benefits</th><td>${exact(withBenefits[YEAR])}</td><td>${exact(withBenefits.tenYear)}</td></tr></tbody></table>
-    <p><b>This is not in the balance above.</b> CBO’s numbers assume today’s Social Security rate and income tax brackets. We have no tested way to combine them with your changes.</p>
-    <p class="note">Source: ${cboSource(cap)}. CBO gives no range. ${how("cap", "why there is no slider")}</p>`;
+// The choices, with the names the Social Security page uses. Built once. The amounts beside them are at today's Social Security rate.
+function buildCap() {
+  document.querySelector("[data-cap]").textContent = $("cap-now").textContent = dollars(law.socialSecurityCap);
+  const amounts = (code) => {
+    const { tax, benefits } = scaleCap(cap, capChanges, code), [now, later] = [YEAR, 2036].map((y) => wholeBillions(tax.byYear[y] - benefits.byYear[y]));
+    return `Lowers borrowing by <b>${now}</b> in ${YEAR} and <b>${later}</b> in 2036${CAP_CHOICES[code] ? ", after paying the added benefits" : ""}.`;
+  };
+  const choice = (code, name, small = "") => `<label><input type="radio" name="cap" value="${code}"${code ? "" : " checked"}> <span>${name}${small}</span></label>`;
+  $("cap").innerHTML = choice("", "No change") + GROUPS.find((g) => g.id === "cap").choices.map((c) => choice(c.code, c.name, `<small>${c.short ?? c.small}</small><small>${amounts(c.code)}</small>`)).join("");
+}
+
+// Whose number the cap amount is. A higher rate on the newly taxed pay is our own addition.
+const capIsCbos = () => rates.cap === REMOVE_CAP && rates.payrollRate === TODAY_PAYROLL;
+function showCap(effect) {
+  for (const input of $("cap").querySelectorAll("input")) input.checked = input.value === rates.cap;
+  const added = effect.cap.byYear[YEAR].middle, cost = -effect.capBenefits.byYear[YEAR].middle, up = payrollPoints(rates);
+  const extra = added - added / (1 + up / TODAY_PAYROLL);
+  $("cap-effect").innerHTML = !rates.cap ? "" : `Added revenue in ${YEAR}: <b>${wholeBillions(added)}</b>. ${capIsCbos() ? "CBO’s own number." : "Scaled from CBO’s number."} CBO gives no range.${
+    up ? ` This includes ${wholeBillions(extra)} because the newly taxed pay owes your higher rate too.` : ""}${cost ? ` Added benefits cost ${wholeBillions(cost)} that year.` : ""}`;
 }
 
 // ---- Results ----
 
 // The taxes. Spending is kept apart, because it is CBO's own numbers and is not revenue.
-const NAMES = { brackets: "income tax brackets", payroll: "Social Security rate", corporate: "corporate rate" };
+const NAMES = { brackets: "income tax brackets", payroll: "Social Security rate", cap: "Social Security cap", corporate: "corporate rate" };
+// The parts that are CBO's own numbers, added in with no range.
+const addedParts = (on) => [on.corporate && "corporate", on.cap && "cap"].filter(Boolean);
+const addedNames = (on) => `${addedParts(on).join(" and ")} ${addedParts(on).length > 1 ? "amounts are" : "amount is"}`;
 const changedNames = (on) => Object.entries(NAMES).filter(([id]) => on[id]);
 const upper = (words) => words[0].toUpperCase() + words.slice(1);
 
@@ -164,7 +171,7 @@ function showBalance(effect, on) {
   const changed = Object.values(on).some(Boolean), bare = noRange(on);
   const y = budget.years[YEAR];
   const ids = kept.spending, sideTax = taxSide(ids, YEAR), spendingCut = effect.spending.byYear[YEAR].middle - sideTax;
-  const added = effect.revenue.byYear[YEAR], saved = effect.interest.byYear[YEAR];
+  const added = effect.revenue.byYear[YEAR], saved = effect.interest.byYear[YEAR], benefits = 0 - effect.capBenefits.byYear[YEAR].middle;
   const years = borrowingLeft(deficits, effect), left = years[YEAR].middle, words = resultWords(years, on, y, "Change a tax to start.");
   const rangeOf = (r) => (bare ? "" : `</b> <b class="light">(range ${spread(r)})`);
   $("headline").textContent = words.headline;
@@ -172,7 +179,7 @@ function showBalance(effect, on) {
   $("later").textContent = words.later;
   $("later-more").textContent = laterNote(years, on);
 
-  const out = y.totalOut - saved.middle - spendingCut, income = y.totalIn + added.middle + sideTax, scale = Math.max(out, income, y.totalOut);
+  const out = y.totalOut - saved.middle - spendingCut + benefits, income = y.totalIn + added.middle + sideTax, scale = Math.max(out, income, y.totalOut);
   const more = added.middle >= 0, less = saved.middle >= 0;
   const inParts = [{ kind: "in", v: Math.min(y.totalIn, income) }, { kind: "add", v: added.middle + sideTax }, { kind: "gap", v: left }];
   $("balance").innerHTML = `
@@ -182,11 +189,12 @@ function showBalance(effect, on) {
       { kind: "in", name: "Collected under today’s law", text: wholeBillions(y.totalIn) },
       { kind: "add", name: more ? "Added revenue" : "Lost revenue", text: changedNames(on).length ? `${wholeBillions(added.middle)}${rangeOf(added)}` : "$0" },
       { kind: "out", name: less ? "Interest saved, already taken off money out" : "Added interest, already in money out", text: changed ? `${wholeBillions(saved.middle)}${rangeOf(saved)}` : "$0" },
+      ...(benefits ? [{ kind: "none", name: "Added Social Security benefits from the cap change, already in money out", text: wholeBillions(benefits) }] : []),
       ...(on.spending ? [{ kind: "none", name: spendingCut >= 0 ? "Less spending, already taken off money out" : "More spending, already in money out", text: wholeBillions(spendingCut) }] : []),
       ...(sideTax ? [{ kind: "none", name: `${sideTax < 0 ? "Less" : "More"} tax that CBO expects from the spending changes, already in money in`, text: wholeBillions(sideTax) }] : []),
       left > 0 ? { kind: "gap", name: "Borrowed", text: wholeBillions(left) } : { kind: "none", name: "Left over", text: wholeBillions(left) },
     ])}
-    ${changedNames(on).length > 1 ? `<p>Added revenue is made up of: ${changedNames(on).map(([id, name]) => `${name} <b>${signedWhole(effect[id].byYear[YEAR].middle)}</b>`).join(", ")}.${on.corporate ? " The corporate amount is added, not calculated together with the others." : ""}</p>` : ""}
+    ${changedNames(on).length > 1 ? `<p>Added revenue is made up of: ${changedNames(on).map(([id, name]) => `${name} <b>${signedWhole(effect[id].byYear[YEAR].middle)}</b>`).join(", ")}.${addedParts(on).length ? ` The ${addedNames(on)} added, not calculated together with the others.` : ""}${on.cap && on.payroll ? " The cap amount includes your higher rate on the newly taxed pay." : ""}</p>` : ""}
     ${on.spending ? `<div class="counted"><h3>Spending changes in this balance</h3><ul class="bullets">${spendingLines(effect, spending).map((line) => `<li>${line}</li>`).join("")}</ul>
       <p class="note">These are CBO’s own numbers, before interest. CBO gives no range for them, so any range here covers taxes only. ${ADDING} <a href="spending.html">Change these on the spending page</a></p></div>` : ""}
     <p class="note">Money out and money in under today’s law are CBO’s February 2026 projections. CBO’s ${YEAR} spending includes about ${wholeBillions(y.paymentsMovedByCalendar)} of payments that move into that year because of the calendar.</p>
@@ -212,6 +220,11 @@ const SURE = {
   beyond: ["Beyond the CBO estimates we use", "The CBO estimates we check the brackets against are all increases of 1 or 2 points. Treat this as a rough picture. The real result could fall outside our range."],
   noEstimate: ["No CBO estimate for this", "The CBO estimates we use for the brackets only raise rates. They do not move, add, or remove brackets. We did compare two changes at high incomes with the Penn Wharton Budget Model. Both set a 39.6% rate, one starting near $550,000 and one at $1 million. We came within 20 percent on each. It was not a blind test, because we had seen their totals first. Other changes have not been checked."],
   payroll: ["Our own number, with no current CBO estimate", "CBO has no current estimate for raising the Social Security rate. Against its 2018 and 2020 estimates, our first try came out 3.6 to 7.1 percent too high. A second try, made after seeing CBO’s answers, came within 2.4 percent."],
+  payrollBeyond: ["Past what we could check", "CBO has no current estimate for raising the Social Security rate. The older estimates we checked against stop at 2 points. Past that, treat our number as a rough picture. The real result could fall outside our range."],
+  capCbo: ["CBO’s own number", "This is CBO’s estimate for taxing all pay, with no added benefits. CBO gives no range, so we have none to show."],
+  capHigherRate: ["CBO’s number, plus your higher rate", "CBO estimated taxing all pay at today’s rate. We raised its number in step with your rate, because the newly taxed pay owes the added points too. CBO gives no range."],
+  capHighPay: ["Scaled from CBO’s number", "We scaled CBO’s estimate for removing the cap, using yearly tables from Social Security’s actuaries. We compared it once with CBO’s 2024 estimate for this change. Over 2028 to 2034, ours is 12 percent higher. The two rest on different projections, so this is a rough check. CBO gives no range, so we have none to show."],
+  capSteps: ["Scaled from CBO’s number, and not checked", "We scaled CBO’s estimate for removing the cap, using yearly tables from Social Security’s actuaries. We found no CBO estimate for a cap that rises in steps, so we could not check it. We take off the cost of added benefits, probably a little too much. CBO gives no range, so we have none to show."],
   corporateCbo: ["CBO’s own number", "This is CBO’s estimate for a 23% corporate rate. CBO gives no range, so we have none to show."],
   corporateScaled: ["Scaled from CBO’s number", "We scaled CBO’s estimate for a 23% corporate rate. The scaling has not passed a test of our own. CBO gives no range, so we have none to show."],
   spending: ["CBO’s own numbers", "These are CBO’s estimates. We add interest. CBO gives no range, so we have none to show."],
@@ -224,8 +237,11 @@ function showSure(on, effect) {
   const lines = [];
   if (level === "together") {
     if (on.brackets && on.payroll) lines.push("The brackets and the Social Security rate are calculated together. A higher Social Security rate lowers wages, and your brackets set how much income tax that costs.");
-    if (on.corporate) lines.push("<b>The corporate number is added, not calculated together with the rest.</b> The range leaves out any doubt about it.");
-    const levels = { brackets: sure.level, payroll: "payroll", corporate: planLevel({ ...todayPlan(starts), corporateRate: rates.corporateRate }, starts, cbo.rows) };
+    if (addedParts(on).length) lines.push(`<b>The ${addedNames(on)} added, not calculated together with the rest.</b>${noRange(on) ? "" : " The range leaves out any doubt about that."}`);
+    if (on.cap && on.payroll) lines.push("Newly taxed pay owes your higher Social Security rate too, so we add that to the cap amount. We found no published budget estimate that tests this.");
+    if (on.cap && on.brackets) lines.push("Taxing more pay lowers wages at the top. CBO counted the income tax lost at today’s rates, not at yours.");
+    const alone = (changes) => planLevel({ ...todayPlan(starts), ...changes }, starts, cbo.rows);
+    const levels = { brackets: sure.level, payroll: alone({ payrollRate: rates.payrollRate }), cap: on.payroll && rates.cap === REMOVE_CAP ? "capHigherRate" : alone({ cap: rates.cap }), corporate: alone({ corporateRate: rates.corporateRate }) };
     if (on.spending) lines.push(`<b>Spending changes are added, not calculated together with ${changedNames(on).length ? "the taxes or with " : ""}each other.</b> The true total could be higher or lower.`);
     lines.push("What each part rests on by itself:");
     for (const [id, name] of changedNames(on)) lines.push(`<b>${upper(name)}: ${SURE[levels[id]][0]}.</b> ${SURE[levels[id]][1]}`);
@@ -234,7 +250,7 @@ function showSure(on, effect) {
   const extra = [];
   if (sure.cut) extra.push("<b>Part of this change lowers an income tax rate.</b> We have not checked any rate cut against a published estimate.");
   if (sure.low) extra.push("<b>This is a big change to the lower brackets.</b> We have found no published estimate to test it against. A narrow range here does not mean we are sure.");
-  const less = Object.keys(effect.both.byYear).map((year) => effect.revenue.byYear[year].middle + effect.spending.byYear[year].middle);
+  const less = Object.keys(effect.both.byYear).map((year) => effect.revenue.byYear[year].middle + effect.capBenefits.byYear[year].middle + effect.spending.byYear[year].middle);
   if (pastInterestCheck(less, effect.interest.tenYear.middle)) extra.push(`<b>The ${effect.interest.tenYear.middle < 0 ? "added interest" : "interest saved"} here comes from bigger changes than any we checked.</b> It is less certain than smaller amounts.`);
   $("sure").innerHTML = `<p><b class="level">${title}</b><br>${text}</p>${[...lines, ...extra].map((e) => `<p>${e}</p>`).join("")}${sure.veryHigh ? (warning ??= veryHighWarning()) : ""}`;
   return title;
@@ -242,10 +258,10 @@ function showSure(on, effect) {
 
 function showWorkersShare(h, incomeTax) {
   const up = payrollPoints(rates);
-  if (!up) return "";
-  const { from, to } = workersShare(h, up, law.socialSecurityCap), split = Math.round(from) !== Math.round(to);
+  if (!up && !rates.cap) return "";
+  const { from, to, capLeftOut } = workersShare(h, up, law.socialSecurityCap, rates.cap), split = Math.round(from) !== Math.round(to);
   const amounts = (plus) => (split ? `${signedDollars(from + plus)} to ${signedDollars(to + plus)}` : signedDollars(from + plus));
-  return `<p class="extra">Workers’ half of Social Security: <b>${amounts(0)}</b>${split ? ", depending on how the couple’s pay is split" : ""}.${Math.round(incomeTax) ? ` With the income tax: <b>${amounts(incomeTax)}</b>.` : ""}</p>`;
+  return `<p class="extra">Workers’ half of Social Security: <b>${amounts(0)}</b>${split ? ", depending on how the couple’s pay is split" : ""}.${capLeftOut ? " The cap change could add to this. We don’t have the new cap for 2027, so that part is not shown." : ""}${Math.round(incomeTax) ? ` With the income tax: <b>${amounts(incomeTax)}</b>.` : ""}</p>`;
 }
 
 function showHomes() {
@@ -260,16 +276,18 @@ const REASON = "Small gaps are expected. The official estimate uses detailed tax
 
 function showTenYears(effect, match, on) {
   const changed = Object.values(on).some(Boolean), bare = noRange(on), taxes = changedNames(on).length, several = taxes > 1, onlyBrackets = on.brackets && !several;
-  const corporateIs = rates.corporateRate === LEVERS.corporateRate.max ? " (CBO’s number)" : " (scaled from CBO’s number)";
+  const whose = (cbos) => (cbos ? " (CBO’s number)" : " (scaled from CBO’s number)"), alone = addedParts(on).length === 1 && !several;
+  const sources = { corporate: whose(rates.corporateRate === LEVERS.corporateRate.max), cap: whose(capIsCbos()) };
+  const fixed = addedParts(on).map((id) => ({ corporate: "the corporate rate", cap: "the Social Security cap" })[id]).join(" or ");
   const years = Object.keys(effect.revenue.byYear), { revenue, interest: saved, both } = effect;
   const base = years.reduce((t, y) => t + budget.years[y].deficit, 0);
   const row = (name, r, strong, none = bare) => `<tr${strong ? ' class="change"' : ""}><th scope="row">${name}</th><td>${signedWhole(r.middle)}</td><td>${none ? "None" : spread(r)}</td></tr>`;
   $("ten").innerHTML = changed ? `<div class="scroll"><table>
       <thead><tr><th scope="col">Compared with today’s law</th><th scope="col">Estimate</th><th scope="col">Range</th></tr></thead>
-      <tbody>${several ? changedNames(on).map(([id, name]) => row(upper(name) + (id === "corporate" ? corporateIs : ""), effect[id].tenYear, false, id === "corporate")).join("") : ""}${taxes ? row((revenue.tenYear.middle < 0 ? "Lost revenue" : "Added revenue") + (several ? ", all changes" : on.corporate ? corporateIs : ""), revenue.tenYear) : ""}${on.spending ? row("Spending changes, CBO’s numbers (plus means less borrowing)", effect.spending.tenYear, false, true) : ""}${row(saved.tenYear.middle < 0 ? "Interest saved (minus means added interest)" : "Interest saved", saved.tenYear)}${row("Together: how much less is borrowed", both.tenYear, true)}</tbody></table></div>
+      <tbody>${several ? changedNames(on).map(([id, name]) => row(upper(name) + (sources[id] ?? ""), effect[id].tenYear, false, id in sources)).join("") : ""}${taxes ? row((revenue.tenYear.middle < 0 ? "Lost revenue" : "Added revenue") + (several ? ", all changes" : alone ? sources[addedParts(on)[0]] : ""), revenue.tenYear) : ""}${effect.capBenefits.tenYear.middle ? row("Added Social Security benefits (minus means more borrowing)", effect.capBenefits.tenYear, false, true) : ""}${on.spending ? row("Spending changes, CBO’s numbers (plus means less borrowing)", effect.spending.tenYear, false, true) : ""}${row(saved.tenYear.middle < 0 ? "Interest saved (minus means added interest)" : "Interest saved", saved.tenYear)}${row("Together: how much less is borrowed", both.tenYear, true)}</tbody></table></div>
       <p>CBO projects deficits adding up to ${wholeBillions(base)} over these years. With your changes, they would add up to about <b>${wholeBillions(base - both.tenYear.middle)}</b>${base - both.tenYear.middle < 0 ? " in surplus" : ""}.</p>
       ${on.spending ? `<p>CBO gives no range for spending changes, so ${bare ? "there is none here" : "the ranges for the totals cover taxes only"}.</p>` : ""}
-      ${on.corporate ? `<p>${bare ? "CBO gives no range for the corporate rate, so there is none here." : "The ranges for the totals cover the other changes only. CBO gives no range for the corporate rate, so it goes in as one fixed amount."}</p>` : ""}
+      ${fixed ? `<p>${bare ? `CBO gives no range for ${fixed}, so there is none here.` : `The ranges for the totals cover the other tax changes only. CBO gives no range for ${fixed}, so we add fixed amounts.`}</p>` : ""}
       <p class="note">We compared our interest math with CBO’s calculator on changes of up to $900 billion a year. The 10-year totals came within 2 percent. Ending all borrowing would take bigger changes, and we have not checked those. The ranges cover how people and employers respond to taxes. They do not cover interest rates changing. ${how("interest", "interest saved")}</p>`
     : `<p>CBO projects deficits adding up to <b>${wholeBillions(base)}</b> over these years. Make a change to see how that moves.</p>`;
 
@@ -284,13 +302,14 @@ function showTenYears(effect, match, on) {
     : onlyBrackets ? "<h4>Compared with CBO</h4><p>The CBO estimates we use do not include these exact settings.</p>"
     : several ? "<h4>Compared with CBO</h4><p>We compare our numbers with CBO’s only when the brackets are the one tax changed.</p>"
     : on.payroll ? "<h4>Compared with CBO</h4><p>CBO has no current estimate for raising the Social Security rate.</p>"
+    : on.cap ? `<h4>Compared with CBO</h4><p>The cap number ${capIsCbos() ? "is CBO’s own" : "is scaled from CBO’s estimate for removing the cap"}, so there is nothing here to compare. Source: ${cboSource(cap)}.${rates.cap === "E2.5" ? ` ${how("cap-check", "our check against an older CBO estimate")}` : ""}</p>`
     : `<h4>Compared with CBO</h4><p>The corporate number ${rates.corporateRate === LEVERS.corporateRate.max ? "is CBO’s own" : "is scaled from CBO’s own"}, so there is nothing to compare. Source: ${cboSource(corporate)}. Estimated by the staff of the Joint Committee on Taxation.</p>`;
 
-  const parts = several ? changedNames(on) : [], withSpread = (r, y) => [exact(r.byYear[y].middle), ...(bare ? [] : [exactSpread(r.byYear[y])])];
-  $("year-table").innerHTML = `<table><caption>Billions of dollars. Fiscal years run October to September, so 2027 is not a full year of the change.${on.corporate ? " CBO’s yearly corporate numbers add up to slightly less than its printed 10-year total, because of rounding." : ""}${on.spending ? " For spending changes, plus means less borrowing." : ""}</caption>
-    <thead><tr><th scope="col">Year</th>${parts.map(([, name]) => `<th scope="col">${upper(name)}</th>`).join("")}${taxes || !on.spending ? `<th scope="col">Added revenue${several ? ", all" : ""}</th>${bare ? "" : '<th scope="col">Range</th>'}` : ""}${on.spending ? '<th scope="col">Spending changes</th>' : ""}<th scope="col">Interest saved</th>${bare ? "" : '<th scope="col">Range</th>'}${match ? '<th scope="col">CBO, added revenue</th>' : ""}</tr></thead>
+  const addsBenefits = CAP_CHOICES[rates.cap], parts = several ? changedNames(on) : [], withSpread = (r, y) => [exact(r.byYear[y].middle), ...(bare ? [] : [exactSpread(r.byYear[y])])];
+  $("year-table").innerHTML = `<table><caption>Billions of dollars. Fiscal years run October to September, so 2027 is not a full year of the change.${on.corporate || rates.cap === REMOVE_CAP ? " CBO’s yearly numbers do not add up exactly to its printed 10-year totals, because of rounding." : ""}${addsBenefits ? " For added benefits, minus means more borrowing." : ""}${on.spending ? " For spending changes, plus means less borrowing." : ""}</caption>
+    <thead><tr><th scope="col">Year</th>${parts.map(([, name]) => `<th scope="col">${upper(name)}</th>`).join("")}${taxes || !on.spending ? `<th scope="col">Added revenue${several ? ", all" : ""}</th>${bare ? "" : '<th scope="col">Range</th>'}` : ""}${addsBenefits ? '<th scope="col">Added benefits</th>' : ""}${on.spending ? '<th scope="col">Spending changes</th>' : ""}<th scope="col">Interest saved</th>${bare ? "" : '<th scope="col">Range</th>'}${match ? '<th scope="col">CBO, added revenue</th>' : ""}</tr></thead>
     <tbody>${years.map((y) => {
-      const cells = [...parts.map(([id]) => exact(effect[id].byYear[y].middle)), ...(taxes || !on.spending ? withSpread(revenue, y) : []), ...(on.spending ? [exact(effect.spending.byYear[y].middle)] : []), ...withSpread(saved, y), ...(match ? [exact(match[y])] : [])];
+      const cells = [...parts.map(([id]) => exact(effect[id].byYear[y].middle)), ...(taxes || !on.spending ? withSpread(revenue, y) : []), ...(addsBenefits ? [exact(effect.capBenefits.byYear[y].middle)] : []), ...(on.spending ? [exact(effect.spending.byYear[y].middle)] : []), ...withSpread(saved, y), ...(match ? [exact(match[y])] : [])];
       return `<tr><th scope="row">${y}</th>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`;
     }).join("")}</tbody></table>`;
 }
@@ -302,25 +321,27 @@ const examples = () => [
   ["Remove the 12% bracket", { brackets: removeBracket(todayBrackets(starts), 1) }],
   ["One 22% rate for everyone", { brackets: [{ rate: 22, start: 0 }] }],
   ["Social Security rate up 1 point", { payrollRate: readLever("payrollRate", LEVERS.payrollRate.today + 1) }],
+  ["Remove the Social Security cap", { cap: REMOVE_CAP }],
   ["Corporate rate at 23%", { corporateRate: LEVERS.corporateRate.max }],
 ].map(([name, changes]) => [name, { ...todayPlan(starts), ...changes }]);
-const linkFor = (p) => planToHash(p, starts, law.taxYear);
+const linkFor = (p) => planToHash(p, starts, law.taxYear); // the short form, which has no room for the cap
 
 function update({ rebuild = false } = {}) {
   if (rebuild || $("rows").children.length !== brackets.length) buildRows();
   const on = { ...changedLevers(plan(), starts), spending: kept.spending.length > 0 };
-  const effect = planEffect({ inputs, payroll, corporate, averageRate: interest.averageInterestRate, singleStarts: starts, spending },
-    { brackets, payrollPoints: payrollPoints(rates), corporateRate: rates.corporateRate, spending: kept.spending }, { fit });
-  const match = on.payroll || on.corporate ? undefined : findCboMatch(cbo.rows, brackets, starts);
+  const effect = planEffect({ inputs, payroll, corporate, averageRate: interest.averageInterestRate, singleStarts: starts, spending, cap, capChanges },
+    { brackets, payrollPoints: payrollPoints(rates), corporateRate: rates.corporateRate, spending: kept.spending, cap: rates.cap }, { fit });
+  const match = on.payroll || on.corporate || on.cap ? undefined : findCboMatch(cbo.rows, brackets, starts);
   showRows();
   showSteps();
   showSliders(effect);
+  showCap(effect);
   const words = [showBalance(effect, on), showKept()].filter(Boolean).join(" ");
   const title = showSure(on, effect);
   showHomes();
   showTenYears(effect, match, on);
   const settings = linkFor(plan());
-  examples().forEach(([, p], i) => $("examples").children[i].setAttribute("aria-pressed", !kept.highRate && linkFor(p) === settings));
+  examples().forEach(([, p], i) => $("examples").children[i].setAttribute("aria-pressed", p.cap === rates.cap && linkFor(p) === settings));
   $("problem").hidden = true;
   $("done").textContent = $("brackets-done").textContent = $("add-error").textContent = "";
   $("add-start").removeAttribute("aria-invalid");
@@ -334,11 +355,10 @@ function update({ rebuild = false } = {}) {
 // ---- The link in the address bar ----
 
 const wholePlan = () => ({
-  ...NO_CHANGE, ...kept, brackets: linkFor({ ...todayPlan(starts), brackets }) ? brackets : null,
-  payrollRate: kept.highRate ?? rates.payrollRate, corporateRate: rates.corporateRate,
+  ...NO_CHANGE, ...kept, ...rates, brackets: linkFor({ ...todayPlan(starts), brackets }) ? brackets : null,
 });
-// With only taxes that this page can count, the link keeps its short form.
-const settingsLink = () => location.href.split("#")[0] + (Object.values(kept).some((v) => v?.length || v > 0) ? writeLink(wholePlan()) : linkFor(plan()));
+// With only the brackets and the two rates changed, the link keeps its short form.
+const settingsLink = () => location.href.split("#")[0] + (rates.cap || kept.benefits || kept.spending.length ? writeLink(wholePlan()) : linkFor(plan()));
 function keepLink() {
   if (settingsLink() === location.href) return;
   try { history.replaceState(null, "", settingsLink()); } catch { /* the link button still works */ }
@@ -347,7 +367,7 @@ function openLink() {
   if (isPlanLink(location.hash)) return openSharedLink();
   if (!isSettingsHash(location.hash)) return false;
   const found = planFromHash(location.hash, starts);
-  kept = { spending: [], cap: "", benefits: "", highRate: null };
+  kept = { spending: [], benefits: "" };
   setPlan(found ?? todayPlan(starts));
   update({ rebuild: true });
   $("problem").textContent = found ? "" : "We could not read the settings in that link, so this page shows today’s law.";
@@ -358,9 +378,8 @@ function openLink() {
 
 // Puts a plan in the shared form on this page.
 function usePlan(found) {
-  const high = found.payrollRate > LEVERS.payrollRate.max;
-  setPlan({ brackets: found.brackets ?? todayBrackets(starts), corporateRate: found.corporateRate, payrollRate: high ? LEVERS.payrollRate.today : found.payrollRate });
-  kept = { spending: found.spending, cap: found.cap, benefits: found.benefits, highRate: high ? found.payrollRate : null };
+  setPlan({ brackets: found.brackets ?? todayBrackets(starts), corporateRate: found.corporateRate, payrollRate: found.payrollRate, cap: found.cap });
+  kept = { spending: found.spending, benefits: found.benefits };
   update({ rebuild: true });
 }
 // A link in the form all the pages share.
@@ -437,12 +456,8 @@ function listen() {
       setRateOf(name, rate);
     });
   }
-  $("reset").addEventListener("click", () => { setPlan(todayPlan(starts)); update({ rebuild: true }); $("done").textContent = kept.spending.length || kept.cap || kept.benefits ? "The taxes are back to today’s law. Your other choices are kept." : "Back to today’s law."; });
-  $("kept").addEventListener("click", (e) => {
-    if (e.target.id !== "count-two") return;
-    setRateOf("payrollRate", LEVERS.payrollRate.max);
-    $("levers").focus({ preventScroll: true }); // the button is gone now
-  });
+  $("reset").addEventListener("click", () => { setPlan(todayPlan(starts)); update({ rebuild: true }); $("done").textContent = kept.spending.length || kept.benefits ? "The taxes are back to today’s law. Your other choices are kept." : "Back to today’s law."; });
+  $("cap").addEventListener("change", (e) => setRateOf("cap", e.target.value));
   $("share").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(settingsLink()); $("done").textContent = "Link copied."; }
     catch { $("done").textContent = `Copy this link: ${settingsLink()}`; }
@@ -451,10 +466,8 @@ function listen() {
   addEventListener("hashchange", () => { if (!openLink()) keepLink(); });
 }
 
-// Setting the Social Security rate here replaces a higher one from the Social Security page.
-function setRateOf(name, rate) {
-  rates = { ...rates, [name]: rate };
-  if (name === "payrollRate") kept = { ...kept, highRate: null };
+function setRateOf(name, value) {
+  rates = { ...rates, [name]: value };
   update();
 }
 
@@ -466,8 +479,8 @@ function pick(group, name, value) {
 }
 
 try {
-  [inputs, cbo, law, budget, interest, { groups }, { starts: yearStarts }, older, payroll, corporate, cap, spending] = await Promise.all(
-    ["inputs.json", "cbo-tests.json", "households-2027.json", "budget.json", "interest-inputs.json", "bracket-tests.json", "bracket-starts.json", "older-baseline-2024.json", "payroll-baselines.json", "cbo-tests-corporate.json", "cbo-tests-cap.json", "spending.json"].map(load));
+  [inputs, cbo, law, budget, interest, { groups }, { starts: yearStarts }, older, payroll, corporate, cap, spending, capChanges] = await Promise.all(
+    ["inputs.json", "cbo-tests.json", "households-2027.json", "budget.json", "interest-inputs.json", "bracket-tests.json", "bracket-starts.json", "older-baseline-2024.json", "payroll-baselines.json", "cbo-tests-corporate.json", "cbo-tests-cap.json", "spending.json", "social-security-page.json"].map(load));
   payroll = payroll.editions.Current;
   [corporate, cap] = [corporate, cap].map((file) => file.editions.find((e) => e.edition === "December 2026"));
   starts = law.bracketStarts.single;
@@ -475,7 +488,7 @@ try {
   deficits = Object.fromEntries(Object.entries(budget.years).map(([year, y]) => [year, y.deficit]));
   showPlan = planBox($("plan-box"), { change: usePlan, after: "levers" });
   setPlan(todayPlan(starts));
-  showCap();
+  buildCap();
   $("years").innerHTML = Object.keys(budget.actuals.years).reverse().map((y) => `<button type="button" data-year="${y}" aria-pressed="${y === view.year}">${y}, actual</button>`).join("");
   $("examples").innerHTML = examples().map(([name], i) => `<button type="button" data-i="${i}">${name}</button>`).join("");
   showOverview(budget, view);

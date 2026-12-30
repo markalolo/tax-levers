@@ -1,4 +1,5 @@
 // The spending page. The choices come from data/spending.json, the words from spending-words.js, and the math from ../engine.
+import { CAP_CHOICES } from "../engine/cap-cbo.js";
 import { NOW, laterNote, loadBudget, resultWords } from "./balance.js";
 import { wholeBillions } from "./format.js";
 import { NO_CHANGE, SPENDING, carryPlan, droppedWords, isPlanLink, readLink, writeLink } from "./link.js";
@@ -31,7 +32,7 @@ function update() {
   $("later").textContent = words.later;
   $("later-more").textContent = laterNote(left, on);
   for (const input of $("picks").querySelectorAll("input")) input.checked = input.value ? plan.spending.includes(input.value) : !plan.spending.some((id) => SPENDING[id] === input.name);
-  const notes = mixNotes(plan.spending, { bracketsChanged: on.brackets });
+  const notes = mixNotes(plan.spending, { bracketsChanged: on.brackets, capAddsBenefits: Boolean(CAP_CHOICES[plan.cap]) });
   $("mix-notes").innerHTML = notes.map((n) => `<li>${n}</li>`).join("");
   $("mix").hidden = !notes.length;
   $("done").textContent = "";

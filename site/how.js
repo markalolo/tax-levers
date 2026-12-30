@@ -2,12 +2,14 @@
 import { estimateByStatus, fitCurves, versionC, withRange } from "../engine/brackets.js";
 import { bracketRows, bracketsFor } from "../engine/bracket-rows.js";
 import { estimateWithRange } from "../engine/engine.js";
+import { scaleCap } from "../engine/cap-cbo.js";
 import { interestSaved } from "../engine/interest.js";
 import { olderLaw } from "../engine/older-law.js";
 import { estimatePayroll, estimatePayrollWithRange } from "../engine/payroll.js";
 import { exact, percent, wholeBillions } from "./format.js";
 
 import { planBox } from "./plan-box.js";
+import { GROUPS } from "./social-security-words.js";
 import { NO_CHANGE, carryPlan, isPlanLink, readLink, writeLink } from "./link.js";
 
 // The plan passes through this page. Links to a section keep working, and the plan goes back in the address bar.
@@ -29,10 +31,10 @@ addEventListener("hashchange", openLink);
 
 const $ = (id) => document.getElementById(id);
 const load = async (name) => (await fetch(new URL(`../data/${name}`, import.meta.url))).json();
-const [inputs, cbo, law, older, baseline, budget, interest, brackets, yearly, payroll, payrollTests, assumptions, benefits, corporate, cap, spending] = await Promise.all(
+const [inputs, cbo, law, older, baseline, budget, interest, brackets, yearly, payroll, payrollTests, assumptions, benefits, corporate, cap, spending, capChanges] = await Promise.all(
   ["inputs.json", "cbo-tests.json", "households-2027.json", "cbo-tests-older.json", "older-baseline-2024.json",
     "budget.json", "interest-inputs.json", "bracket-tests.json", "bracket-starts.json",
-    "payroll-baselines.json", "cbo-tests-payroll.json", "payroll-assumptions.json", "payroll-benefit-shift.json", "cbo-tests-corporate.json", "cbo-tests-cap.json", "spending.json"].map(load));
+    "payroll-baselines.json", "cbo-tests-payroll.json", "payroll-assumptions.json", "payroll-benefit-shift.json", "cbo-tests-corporate.json", "cbo-tests-cap.json", "spending.json", "social-security-page.json"].map(load));
 
 $("moved").textContent = wholeBillions(budget.years[2028].paymentsMovedByCalendar);
 
@@ -86,8 +88,27 @@ $("interest-tests").innerHTML = `<table>
     return `<tr><th scope="row">${s.name}<small>${id === "freeze" ? "Seen before, not blind" : "Blind test"}</small></th><td>${exact(ours)}</td><td>${exact(theirs)}</td><td>${percent(ours / theirs - 1)}</td></tr>`;
   }).join("")}</tbody></table>`;
 
-const s = inputs.sources, h = law.sources, current = payroll.editions.Current.sources;
 const newest = (file) => file.editions.find((e) => e.edition === "December 2026");
+
+// The Social Security cap choices, at today's rate, and the one check on the scaling
+const capNames = GROUPS.find((g) => g.id === "cap").choices;
+$("cap-amounts").innerHTML = `<table>
+  <caption>At today’s Social Security rate, before interest. Billions of dollars.</caption>
+  <thead><tr><th scope="col">Choice</th><th scope="col">2028</th><th scope="col">2036</th><th scope="col">2027 to 2036</th></tr></thead>
+  <tbody>${capNames.map(({ code, name }) => {
+    const { tax, benefits } = scaleCap(newest(cap), capChanges, code), net = (pick) => exact(pick(tax) - pick(benefits));
+    return `<tr><th scope="row">${name}<small>${benefits.tenYear ? "After paying the added benefits. Scaled from CBO’s number" : code === "E2.1" ? "CBO’s own number" : "Scaled from CBO’s number"}</small></th><td>${net((p) => p.byYear[2028])}</td><td>${net((p) => p.byYear[2036])}</td><td>${net((p) => p.tenYear)}</td></tr>`;
+  }).join("")}</tbody></table>`;
+const older250 = cap.editions.find((e) => e.edition === "December 2024"), theirs250 = older250.rows.find((r) => r.name === "Tax earnings over $250,000");
+const ours250 = scaleCap(newest(cap), capChanges, "E2.5").tax.byYear, checkYears = [2028, 2029, 2030, 2031, 2032, 2033, 2034];
+const checkRow = (name, ours, theirs) => `<tr><th scope="row">${name}</th><td>${exact(ours)}</td><td>${exact(theirs)}</td><td>${percent(ours / theirs - 1)}</td></tr>`;
+const checkSum = (row) => checkYears.reduce((t, y) => t + row[y], 0);
+$("cap-check-table").innerHTML = `<table>
+  <caption>Added revenue from also taxing pay above $250,000, billions of dollars</caption>
+  <thead><tr><th scope="col">Year</th><th scope="col">Ours</th><th scope="col"><a href="${older250.url}">CBO, December 2024</a></th><th scope="col">Difference</th></tr></thead>
+  <tbody>${checkYears.map((y) => checkRow(y, ours250[y], theirs250[y])).join("")}${checkRow("<b>All seven years</b>", checkSum(ours250), checkSum(theirs250))}</tbody></table>`;
+
+const s = inputs.sources, h = law.sources, current = payroll.editions.Current.sources;
 const spendingPages = { "https://www.cbo.gov/publication/62105": "The Budget and Economic Outlook, Table 3-8", "https://www.cbo.gov/publication/62546": "An Analysis of Spending Proposals in the President’s 2027 Budget" };
 const list = [
   [budget.source.url, "CBO 10-year budget projections", "money in, money out, deficits, debt, and average interest rates, February 2026"],
@@ -114,6 +135,8 @@ const list = [
   [corporate.largerChange.url, "CBO, a 28% corporate rate", "2024, estimated by the staff of the Joint Committee on Taxation"],
   [corporate.editions.find((e) => e.edition === "December 2024").url, "CBO, the corporate rate", "December 2024"],
   [newest(cap).url, "CBO, the Social Security cap", "December 2026"],
+  [older250.url, "CBO, the Social Security cap", "December 2024, for the check"],
+  ...capNames.map(({ code, name }) => [capChanges.changes.find((c) => c.code === code).url, `Social Security actuaries, ${code}`, `${name.toLowerCase()}, yearly table, 2026`]),
   // Items from the same page are listed once.
   ...[...new Map(spending.changes.map((c) => [c.url, c])).values()].map((c) => [c.url, `CBO, ${c.table ? spendingPages[c.url] : c.cboName}`, `spending changes, ${c.edition}`]),
   ["https://www.cbo.gov/publication/61912", "CBO, interest calculator", "the second interest check, February 2026 projections"],

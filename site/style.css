@@ -122,6 +122,7 @@ form.add p { grid-column: 1 / -1; margin: 0; }
 .jump a { display: inline-block; padding-block: 10px; }
 .lever { border-top: 1px solid var(--rule); margin-top: 24px; padding-top: 4px; }
 .lever label { font-weight: 600; }
+.lever .picks label { font-weight: 400; }
 .lever .small { font-size: 14px; color: var(--soft); margin: 0; }
 .lever .error { margin: 4px 0; }
 .lever [id$=effect] { margin: 10px 0 4px; }

@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { VERSION_E, estimateCap } from "../engine/cap.js";
+import { scaleCap } from "../engine/cap-cbo.js";
 import { fitCurves } from "../engine/brackets.js";
 import { estimateCorporate } from "../engine/corporate.js";
 import { scaleCbo } from "../engine/corporate-cbo.js";
@@ -49,11 +50,22 @@ test("what the pages say about the Social Security tests is true", () => {
 test("the numbers in the corporate and cap sections match the data", () => {
   const now = corporate.editions[0], [plain, withBenefits] = cap.editions[0].rows;
   assert.ok(how.includes(`${exact(now.tenYear)} billion dollars over 10 years`) && how.includes(`half, or ${exact(scaleCbo(now, 22).tenYear)} billion`));
-  assert.ok(how.includes(`<b>${exact(plain.tenYear)} billion</b> if the newly`) && how.includes(`<b>${exact(withBenefits.tenYear)} billion</b> if it does`));
+  assert.ok(how.includes(`CBO’s own number: ${exact(plain.tenYear)} billion over 10 years`) && how.includes(`${exact(withBenefits.tenYear)} billion after paying for them`));
   assert.equal((corporate.largerChange.tenYear / 7).toFixed(0), "126");
   assert.equal(corporate.editions[1].tenYear.toFixed(0), "136");
   assert.ok(how.includes("about 126 billion a point") && how.includes("about 136 billion"));
   assert.ok(how.includes(`$${exact(load("households-2027.json").socialSecurityCap).slice(0, -2)}`));
+});
+
+test("what the pages say about the cap check is true", () => {
+  const changes = load("social-security-page.json"), ours = scaleCap(cap.editions[0], changes, "E2.5").tax.byYear;
+  const theirs = cap.editions.find((e) => e.edition === "December 2024").rows.find((r) => r.name === "Tax earnings over $250,000");
+  const sum = (row) => [2028, 2029, 2030, 2031, 2032, 2033, 2034].reduce((t, y) => t + row[y], 0), miss = (sum(ours) / sum(theirs) - 1) * 100;
+  assert.equal(miss.toFixed(1), "12.0");
+  assert.ok(how.includes("came out 12.0 percent higher, so it is close, not a pass"));
+  for (const page of [home, app]) assert.ok(page.includes("ours is 12 percent higher"));
+  assert.equal(Math.round(100 / 12.4), 8); // "about 8 percent" for 1 point
+  assert.ok(how.includes("or about 8 percent"));
 });
 
 test("the example of the two taxes together is right", () => {
@@ -63,5 +75,5 @@ test("the example of the two taxes together is right", () => {
 });
 
 test("the math that failed its tests is not on the site", () => {
-  for (const file of ["site/app.js", "site/how.js", "site/state.js", "site/overview.js", "engine/plan.js"]) assert.doesNotMatch(read(file), /engine\/cap\.js|\/corporate\.js/);
+  for (const file of ["site/app.js", "site/how.js", "site/state.js", "site/overview.js", "site/balance.js", "engine/plan.js", "engine/cap-cbo.js"]) assert.doesNotMatch(read(file), /\/cap\.js|\/corporate\.js/);
 });

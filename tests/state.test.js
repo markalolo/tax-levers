@@ -123,9 +123,9 @@ test("links hold every lever, and links with only brackets keep their old form",
   let full = with50;
   for (let x = 1; full.length < MAX_BRACKETS; x++) full = addBracket(full, MAX_START - x);
   for (const brackets of [today, with50, full])
-    for (const payrollRate of [12.4, 12.5, 14, 14.4])
+    for (const payrollRate of [12.4, 12.5, 14.4, 16.4])
       for (const corporateRate of [21, 21.1, 22, 23]) {
-        const p = { brackets, payrollRate, corporateRate };
+        const p = { brackets, payrollRate, corporateRate, cap: "" };
         assert.deepEqual(planFromHash(planToHash(p, starts, 2027) || "#rates-0-0-0-0-0-0-0", starts), p);
       }
 });
@@ -136,19 +136,21 @@ test("old links open with the other levers at today's law", () => {
 });
 
 test("links outside the limits are refused, not trimmed", () => {
-  for (const bad of ["#plan-2027", "#plan-", "#plan-2027-", "#plan-2027-ss_15", "#plan-2027-ss_12.3", "#plan-2027-corp_25", "#plan-2027-corp_20",
+  for (const bad of ["#plan-2027", "#plan-", "#plan-2027-", "#plan-2027-ss_16.5", "#plan-2027-ss_12.3", "#plan-2027-corp_25", "#plan-2027-corp_20",
     "#plan-2027-corp_23-ss_13", "#plan-2027-ss_13-22_5", "#plan-2027-ss_13-71_0", "#plan-2027-22_0", "#plan-2027-ss_13.4-x", "#plan-2027-ss_1e1"])
     assert.equal(planFromHash(bad, starts), null, bad);
-  assert.ok(isSettingsHash("#plan-2027-ss_15"));
+  assert.ok(isSettingsHash("#plan-2027-ss_16.5"));
+  assert.equal(planFromHash("#plan-2027-ss_15", starts).payrollRate, 15);
 });
 
 test("typed rates stay inside the limits, in tenths", () => {
   assert.equal(readLever("payrollRate", 13.44), 13.4);
   assert.equal(readLever("corporateRate", 23), 23);
-  for (const bad of [12.3, 14.5, NaN]) assert.equal(readLever("payrollRate", bad), null);
+  for (const bad of [12.3, 16.5, NaN]) assert.equal(readLever("payrollRate", bad), null);
   for (const bad of [20.9, 23.1]) assert.equal(readLever("corporateRate", bad), null);
   assert.equal(payrollPoints(plan({ payrollRate: 14.4 })), 2);
   assert.equal(payrollPoints(plan({ payrollRate: 12.7 })), 0.3);
+  assert.equal(payrollPoints(plan({ payrollRate: 16.4 })), 4);
 });
 
 test("how sure are we, with every lever", () => {
@@ -156,9 +158,14 @@ test("how sure are we, with every lever", () => {
   assert.equal(of({}), "none");
   assert.equal(of({ brackets: top }), "checked");
   assert.equal(of({ payrollRate: 13 }), "payroll");
+  assert.equal(of({ payrollRate: 14.4 }), "payroll");
+  assert.equal(of({ payrollRate: 14.5 }), "payrollBeyond"); // past what CBO's estimates cover
+  assert.deepEqual(["E2.1", "E2.5", "E3.1"].map((cap) => of({ cap })), ["capCbo", "capHighPay", "capSteps"]);
+  assert.equal(of({ cap: "E2.1", payrollRate: 13 }), "together");
   assert.equal(of({ corporateRate: 23 }), "corporateCbo");
   assert.equal(of({ corporateRate: 22.9 }), "corporateScaled");
   assert.equal(of({ brackets: top, corporateRate: 23 }), "together");
   assert.equal(of({ payrollRate: 13, corporateRate: 22 }), "together");
-  assert.deepEqual(changedLevers(plan({ brackets: addBracket(today, 30000) }), starts), { brackets: false, payroll: false, corporate: false });
+  assert.deepEqual(changedLevers(plan({ brackets: addBracket(today, 30000) }), starts), { brackets: false, payroll: false, corporate: false, cap: false });
+  assert.equal(changedLevers(plan({ cap: "E2.5" }), starts).cap, true);
 });

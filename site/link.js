@@ -1,7 +1,7 @@
 // The plan as a link, shared by every page. The whole plan is in the part after #, which is not sent to the server.
 //   #v2&tax=2027-ss_13.4-corp_23-10_0-12_12800&spend=premiums.medicaid&fund=cap_E2.1-benefits_A1&at=payroll
 // tax: the Social Security rate, the corporate rate, and the brackets, written as in state.js.
-// spend: spending changes. fund: the other choices on the Social Security page. at: a section to open, not part of the plan.
+// spend: spending changes. fund: the Social Security cap and benefit choices. at: a section to open, not part of the plan.
 // Anything left out is at today's law. Links are always written from values we have checked, never from a link's own text.
 import { CURRENT_RATE } from "../engine/corporate-cbo.js";
 import { TODAY_PAYROLL } from "../engine/plan.js";
@@ -9,7 +9,6 @@ import { allows } from "./social-security-words.js";
 import { fromHash, readLever } from "./state.js";
 
 export const TAX_YEAR = 2027; // whose dollars the bracket starts are in
-export const MAX_CARRIED_RATE = 16.4; // the highest rate on the Social Security page. The balance counts less: see LEVERS in state.js.
 // Each spending change and its group. One from each group. A test checks these against data/spending.json.
 export const SPENDING = {
   raises: "socialSecurity", base: "socialSecurity", premiums: "medicare", medicaid: "medicaid", veterans: "veterans",
@@ -26,7 +25,7 @@ function readTax(text) {
   const found = /^\d{4}(?:-ss_(\d{2}(?:\.\d)?))?(?:-corp_(\d{2}(?:\.\d)?))?((?:-[\d.]+_\d+)*)$/.exec(text);
   if (!found) return null;
   const [, payroll, corporate, list] = found, tax = {};
-  if (payroll) tax.payrollRate = Number(payroll) >= TODAY_PAYROLL && Number(payroll) <= MAX_CARRIED_RATE ? Number(payroll) : null;
+  if (payroll) tax.payrollRate = readLever("payrollRate", Number(payroll));
   if (corporate) tax.corporateRate = readLever("corporateRate", Number(corporate));
   if (list) tax.brackets = fromHash(`#brackets-${TAX_YEAR}${list}`);
   return Object.values(tax).includes(null) ? null : tax;

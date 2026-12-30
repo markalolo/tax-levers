@@ -3,8 +3,9 @@
 // `starts` is always today's seven starts for single filers.
 import { RATES } from "../engine/engine.js";
 import { MAX_RATE } from "../engine/brackets.js";
+import { REMOVE_CAP } from "../engine/cap-cbo.js";
 import { CURRENT_RATE } from "../engine/corporate-cbo.js";
-import { MAX_PAYROLL_POINTS, TODAY_PAYROLL } from "../engine/plan.js";
+import { CHECKED_PAYROLL_POINTS, MAX_PAYROLL_POINTS, TODAY_PAYROLL } from "../engine/plan.js";
 
 export const MAX_START = 100_000_000;
 export const MAX_BRACKETS = 15;
@@ -78,15 +79,15 @@ export function confidence(brackets, starts, cboRows) {
 }
 
 // ---- The other levers ----
-// A plan is { brackets, payrollRate, corporateRate }. Both rates are in percent.
-// The Social Security rate is for employers and employees together.
+// A plan is { brackets, payrollRate, corporateRate, cap }. Both rates are in percent.
+// The Social Security rate is for employers and employees together. cap is a code from engine/cap-cbo.js, or "" for no change.
 
 const tenth = (n) => Math.round(n * 10) / 10;
 export const LEVERS = {
   payrollRate: { today: TODAY_PAYROLL, max: tenth(TODAY_PAYROLL + MAX_PAYROLL_POINTS) },
   corporateRate: { today: CURRENT_RATE, max: 23 },
 };
-export const todayPlan = (starts) => ({ brackets: todayBrackets(starts), payrollRate: TODAY_PAYROLL, corporateRate: CURRENT_RATE });
+export const todayPlan = (starts) => ({ brackets: todayBrackets(starts), payrollRate: TODAY_PAYROLL, corporateRate: CURRENT_RATE, cap: "" });
 
 // The rate, in tenths of a percent, or null if it is outside the limits.
 export function readLever(name, rate) {
@@ -100,14 +101,17 @@ export const changedLevers = (plan, starts) => ({
   brackets: !isToday(plan.brackets, starts),
   payroll: plan.payrollRate !== TODAY_PAYROLL,
   corporate: plan.corporateRate !== CURRENT_RATE,
+  cap: Boolean(plan.cap),
 });
 
 // The heading for "How sure are we" when anything but the brackets has changed.
-//   "payroll", "corporateCbo", "corporateScaled", or "together". Otherwise the brackets' own level.
+//   "payroll", "payrollBeyond" (past what CBO's estimates cover), "corporateCbo", "corporateScaled",
+//   "capCbo", "capHighPay", "capSteps", or "together". Otherwise the brackets' own level.
 export function planLevel(plan, starts, cboRows) {
   const on = changedLevers(plan, starts), count = Object.values(on).filter(Boolean).length;
   if (count > 1) return "together";
-  if (on.payroll) return "payroll";
+  if (on.payroll) return payrollPoints(plan) > CHECKED_PAYROLL_POINTS ? "payrollBeyond" : "payroll";
+  if (on.cap) return { [REMOVE_CAP]: "capCbo", "E2.5": "capHighPay", "E3.1": "capSteps" }[plan.cap];
   if (on.corporate) return plan.corporateRate === LEVERS.corporateRate.max ? "corporateCbo" : "corporateScaled";
   return confidence(plan.brackets, starts, cboRows).level;
 }
@@ -132,7 +136,7 @@ export function toHash(brackets, starts, year) {
 export const isSettingsHash = (hash) => /^#(brackets|rates|plan)-/.test(hash);
 
 // With only the brackets changed, a link looks as it does above. With another lever changed:
-// #plan-2027-ss_13.4-corp_23-10_0-12_12800. Anything left out is at today's law.
+// #plan-2027-ss_13.4-corp_23-10_0-12_12800. Anything left out is at today's law. A cap choice needs the longer form in link.js.
 export function planToHash(plan, starts, year) {
   const on = changedLevers(plan, starts), brackets = toHash(plan.brackets, starts, year);
   if (!on.payroll && !on.corporate) return brackets;
@@ -154,6 +158,7 @@ export function planFromHash(hash, starts) {
     brackets: list ? fromHash(`#brackets-${year}${list}`, starts) : today.brackets,
     payrollRate: payroll ? readLever("payrollRate", Number(payroll)) : today.payrollRate,
     corporateRate: corporate ? readLever("corporateRate", Number(corporate)) : today.corporateRate,
+    cap: today.cap,
   };
   return Object.values(plan).includes(null) ? null : plan;
 }

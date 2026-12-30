@@ -72,7 +72,7 @@
   <p>We chose the other middle values by looking at CBO’s December 2026 estimates, then rounding. The range around added revenue comes only from this response. It does not cover surprises in the economy or errors in the projections.</p>
 
   <h2 id="payroll">The Social Security rate</h2>
-  <p>Social Security is paid for mostly by a tax of 12.4% on pay up to a yearly cap. Workers pay half and employers pay half. Self-employed people pay all of it. The slider raises the rate by up to 2 points, split evenly.</p>
+  <p>Social Security is paid for mostly by a tax of 12.4% on pay up to a yearly cap. Workers pay half and employers pay half. Self-employed people pay all of it. The slider raises the rate by up to 4 points, split evenly.</p>
   <p><b>The number is our own.</b> CBO has no current estimate for raising this rate.</p>
   <ol>
     <li><b>Start with CBO’s projection</b> of Social Security tax from 2027 through 2036. Divide by 12.4% to get the pay it applies to, then multiply by the points added.</li>
@@ -81,6 +81,7 @@
     <li><b>Adjust for benefits.</b> Health insurance from an employer is not taxed, so a higher rate shifts some pay toward it. The size comes from a 2000 study. We use the middle of its range.</li>
   </ol>
   <p><b>The range.</b> The high end uses an older rule that takes off a flat 10 percent for lower wages. The low end adds a general response, where people report less pay when they keep less of it. The range does not cover doubt about the shift toward benefits.</p>
+  <p><b>Past 2 points, this is a rough picture.</b> The CBO estimates we checked against are for 1 and 2 points. For 3 or 4 points we use the same math, and nothing we found can check it. The real result could fall outside our range.</p>
   <p><b>Limits.</b> We have not tested cuts, so the slider does not go below today’s rate. CBO’s projected Social Security tax is higher for each dollar of wages now than it was in 2018 or 2020. If CBO’s estimates follow wages more than tax, our number could run high. See the <a href="#payroll-tests-title">test results</a>.</p>
 
   <h2 id="corporate">The corporate rate</h2>
@@ -95,23 +96,25 @@
   <p>We first tried our own math. It <a href="#corporate-tests">failed its test</a>, so we do not use it.</p>
 
   <h2 id="cap">The Social Security cap</h2>
-  <p>In 2027, pay above $192,300 owes no Social Security tax. CBO estimated what taxing all pay would raise from 2027 to 2036:</p>
+  <p>In 2027, pay above $192,300 owes no Social Security tax. The home page counts three ways to change that. <b>All three start from CBO’s estimate for removing the cap,</b> made in December 2026.</p>
+  <div id="cap-amounts" class="scroll wide" tabindex="0" role="region" aria-label="What each cap choice adds"><p>Loading the amounts.</p></div>
   <ul>
-    <li><b>1,893.3 billion</b> if the newly taxed pay earns no added benefits.</li>
-    <li><b>1,827.2 billion</b> if it does, after paying for those added benefits.</li>
+    <li><b>Remove the cap and tax all pay.</b> This is CBO’s own number: 1,893.3 billion over 10 years. The newly taxed pay earns no added benefits.</li>
+    <li><b>Also tax pay above $250,000.</b> Social Security’s actuaries publish how much each change raises, year by year. We take the size of this change next to removing the cap, and multiply CBO’s number by it. We make no other adjustment.</li>
+    <li><b>Raise the cap partway.</b> We scale it the same way. The newly taxed pay earns added benefits, so we take off their cost. CBO also estimated removing the cap with added benefits: 1,827.2 billion after paying for them. We scale the yearly gap between CBO’s two numbers. That probably takes off a little too much, because the cap rises in steps and added benefits build up slowly.</li>
   </ul>
-  <p>The home page shows these numbers and leaves them out of the balance. There are three reasons:</p>
-  <ul>
-    <li>They assume today’s 12.4% rate. With a higher rate, the newly taxed pay would owe more, and CBO has not published how much.</li>
-    <li>Taxing this pay would lower wages for people in the top brackets. That changes what new top rates raise. Two published numbers are not enough to work that out.</li>
-    <li>Our own math for this <a href="#cap-tests">failed its test twice</a>, so there is no slider.</li>
-  </ul>
+  <p><b>There is no range,</b> because CBO gives none.</p>
+  <p><b>With a higher tax rate,</b> the newly taxed pay owes the added points too. So we raise the cap amount in step with the rate. At 1 point more, that is 1 part in 12.4, or about 8 percent. We found no published budget estimate that tests this.</p>
+  <p><b>With new income tax brackets,</b> the cap amount does not change. Taxing more pay lowers wages for people in the top brackets, and that changes what new top rates raise. We have no tested way to work that out, so we add the two.</p>
+  <p>The actuaries count only Social Security’s own income. CBO counts the whole budget, including income tax lost when wages fall. Our scaling assumes both shrink in step. The actuaries use calendar years, and CBO uses budget years.</p>
+  <p>We checked one of the scaled choices. See <a href="#cap-check">the result</a>. We also tried a formula of our own. It <a href="#cap-tests">failed its test twice</a>, so we do not use it.</p>
 
   <h2 id="social-security">Balancing Social Security by itself</h2>
   <p>The <a href="social-security.html">Social Security page</a> looks at the program’s own retirement fund, not the whole deficit. It uses its own math, not the math on this page.</p>
   <ul>
     <li><b>It starts with official numbers</b> from Social Security’s Trustees and actuaries, 2026. The run-out years with changes are our own estimates.</li>
     <li><b>Our dates can be off by a year or more.</b> CBO’s date is shown beside ours where it has one for the same change.</li>
+    <li><b>Your tax rate and cap choices count on both pages.</b> The benefit choices count only on the Social Security page. We have no budget number for them.</li>
     <li><b>There is no range for how uncertain each result is.</b> The page shows the Trustees’ range for today’s law.</li>
   </ul>
   <p>Its <a href="social-security.html#method">method, limits, and sources</a> are on the page itself.</p>
@@ -134,6 +137,7 @@
     <li>Smaller yearly raises also change veterans’ payments and some health spending.</li>
     <li>CBO’s Medicaid number includes a little lost tax, worked out at today’s tax rates, not yours.</li>
     <li>People pay income tax on some Social Security benefits. Lower benefits should mean a little less of that tax. CBO’s numbers do not mention it, so the savings may be a little high.</li>
+    <li>Raising the Social Security cap partway adds some benefits. The Social Security spending changes could make those added benefits smaller.</li>
     <li>Most of CBO’s estimates count laws through June 10, 2026. Its updated projection of 2028 spending is about 15 billion higher than the February one we start from. We leave our starting point alone.</li>
   </ul>
 
@@ -142,7 +146,8 @@
   <p><b>The brackets and the Social Security rate are calculated together.</b> A higher Social Security rate lowers wages, and lower wages mean less income tax. How much less depends on your brackets. So we work out how your brackets change the average tax rate on a next dollar of income, move CBO’s rate by the same proportion, and use that in the Social Security math. With only one of the two changed, the result is exactly what that part gives alone.</p>
   <p>The effect is usually small. With all seven bracket rates up 2 points, a 1 point Social Security increase raises about 1,089 billion over 10 years instead of 1,099. For one flat income tax rate, our method is less certain: a different way of averaging changes the Social Security number by about 6 percent. The range does not include that.</p>
   <p><b>The corporate number is added.</b> It cannot be calculated together with the rest, because we have only CBO’s estimate for that one change.</p>
-  <p><b>The range for the total</b> pairs every bracket result with every Social Security result and shows the lowest and highest. The corporate number goes in as one fixed amount. So the range leaves out any doubt about it. When the corporate rate is the only change, we show no range.</p>
+  <p><b>The Social Security cap amount is added too.</b> The one link we count is with the Social Security rate: newly taxed pay owes the higher rate. See <a href="#cap">the Social Security cap</a>.</p>
+  <p><b>The range for the total</b> pairs every bracket result with every Social Security result and shows the lowest and highest. The corporate and cap numbers go in as fixed amounts. So the range leaves out any doubt about them. When they are the only changes, we show no range.</p>
   <p>We leave out that people may respond more strongly when two taxes rise at once. Only the low end of the Social Security range counts some of that.</p>
 
   <h2 id="interest">Interest saved</h2>
@@ -182,7 +187,12 @@
   </table></div>
   <p>We have not shown why. So the slider scales CBO’s number instead.</p>
 
-  <h3 id="cap-tests">The Social Security cap, against CBO: failed twice, not used</h3>
+  <h3 id="cap-check">The Social Security cap, scaled from CBO: close</h3>
+  <p>We compared our number for taxing pay above $250,000 with one CBO published in December 2024. The rule was to be within 10 percent for a pass and 20 percent for “close,” over 2028 to 2034. <b>It came out 12.0 percent higher, so it is close, not a pass.</b> We set the rule before the run, ran it once, and changed nothing after. It was not blind, because we had seen CBO’s numbers.</p>
+  <div id="cap-check-table" class="scroll wide" tabindex="0" role="region" aria-label="Taxing pay above $250,000, compared with CBO"><p>Loading the comparison.</p></div>
+  <p>CBO’s older number rests on projections from February 2024, and ours on February 2026. That may explain some of the gap. We have not shown how much. <b>We found nothing to check “Raise the cap partway” against,</b> because CBO has not estimated a cap that rises in steps.</p>
+
+  <h3 id="cap-tests">Our own formula for the cap, against CBO: failed twice, not used</h3>
   <p>The rule was the same as for the corporate rate. The first try was not fully blind, because we had made a rough guess at one row. For the second try, we added a stronger response by high earners after seeing CBO’s answers.</p>
   <div class="scroll wide" tabindex="0" role="region" aria-label="Our unused cap math compared with CBO"><table>
     <caption>Added revenue over 10 years, billions of dollars</caption>
@@ -213,7 +223,7 @@
 
   <h2 id="households">The sample households</h2>
   <p>These use the 2027 brackets, standard deductions, and credits from the IRS, with your brackets in place of today’s. The 2027 Social Security cap comes from the Social Security Administration. Each household has only wages, takes the standard deduction, and is under 65. Children are under 17. We hold income the same before and after. We count the child tax credit and the earned income credit. We do not count Medicare tax, state taxes, or the newer deductions for things like tips, overtime, and car loans.</p>
-  <p>If you raise the Social Security rate, one line shows the workers’ half: half the added points, times each worker’s pay up to the cap of $192,300. For couples with more pay than that, the amount depends on how the pay is split, so we show the lowest and highest it can be. <b>Employers’ half is not in these amounts.</b> Our revenue math assumes it comes out of pay, but these examples hold pay the same. The corporate rate is not shown for households either, because we have no tested way to split it among people.</p>
+  <p>If you change the Social Security rate or cap, one line shows the workers’ half of the added tax. It uses each worker’s pay and today’s cap of $192,300. For couples with more pay than that, the amount depends on how the pay is split, so we show the lowest and highest it can be. If the cap rises in steps, we do not have the new cap for 2027. So for households with pay above today’s cap, we show only the rate part and say so. <b>Employers’ half is not in these amounts.</b> The revenue estimates count it as coming out of pay, but these examples hold pay the same. The corporate rate is not shown for households either, because we have no tested way to split it among people.</p>
 
   <h2 id="limits">What this leaves out</h2>
   <ul>

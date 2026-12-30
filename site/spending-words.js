@@ -48,11 +48,13 @@ export const moreWords = (change) => [
 ];
 
 // Cautions for the changes picked together. bracketsChanged: the income tax brackets are not today's.
-export function mixNotes(picked, { bracketsChanged = false } = {}) {
+// capAddsBenefits: the cap choice gives added benefits for the newly taxed pay.
+export function mixNotes(picked, { bracketsChanged = false, capAddsBenefits = false } = {}) {
   const has = (id) => picked.includes(id), notes = [];
   if (has("premiums") && has("medicaid")) notes.push("Medicaid pays the Medicare premium for some people, so these two changes affect each other. The sum leaves that out.");
   if (has("raises") && ["premiums", "medicaid", "veterans"].some(has)) notes.push("Smaller yearly raises also change veterans’ payments and some health spending. The sum leaves out how that affects your other choices.");
   if (has("medicaid") && bracketsChanged) notes.push("CBO’s Medicaid number includes a little lost tax. CBO worked that out at today’s tax rates, not yours.");
+  if (capAddsBenefits && (has("raises") || has("base"))) notes.push("Raising the Social Security cap partway adds some benefits. Your Social Security spending change could make those added benefits smaller. The sum leaves that out.");
   if (has("raises") || has("base")) notes.push("People pay income tax on some Social Security benefits. Lower benefits should mean a little less of that tax. CBO’s numbers do not mention it, so the savings may be a little high.");
   return notes;
 }

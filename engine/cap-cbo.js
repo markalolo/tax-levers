@@ -4,6 +4,7 @@
 import { SOCIAL_SECURITY_RATE } from "./payroll.js";
 
 export const REMOVE_CAP = "E2.1"; // the change CBO estimated
+export const HIGH_PAY = 250_000; // E2.5 taxes pay above this too. It does not grow over time.
 // The choices, by the codes Social Security's actuaries use. True if the newly taxed pay earns added benefits.
 export const CAP_CHOICES = { "E3.1": true, "E2.5": false, [REMOVE_CAP]: false };
 const YEARS = Array.from({ length: 10 }, (_, i) => 2027 + i);

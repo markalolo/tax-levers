@@ -2,7 +2,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { MAX_CARRIED_RATE, NO_CHANGE, SPENDING, TAX_YEAR, carryPlan, droppedWords, isPlanLink, readLink, writeLink } from "../site/link.js";
+import { NO_CHANGE, SPENDING, TAX_YEAR, carryPlan, droppedWords, isPlanLink, readLink, writeLink } from "../site/link.js";
+import { CAP_CHOICES } from "../engine/cap-cbo.js";
 import { GROUPS, betweenWords, isPlanHash, readPlan } from "../site/social-security-words.js";
 import { LEVERS, isSettingsHash, planFromHash, todayBrackets } from "../site/state.js";
 
@@ -15,8 +16,10 @@ const FULL = "#v2&tax=2027-ss_13.4-corp_23-10_0-39.6_1000000&spend=premiums.free
 test("the lists in the link code match the data", () => {
   assert.deepEqual(SPENDING, Object.fromEntries(spending.changes.map((c) => [c.id, c.group])));
   assert.equal(TAX_YEAR, law.taxYear);
-  assert.equal(MAX_CARRIED_RATE, Math.max(...GROUPS[0].choices.map((c) => Math.round((12.4 + Number(c.code)) * 10) / 10)));
-  assert.ok(LEVERS.payrollRate.max === 14.4 && MAX_CARRIED_RATE > LEVERS.payrollRate.max); // one limit to carry, one to count
+  // Every rate and cap choice on the Social Security page can be counted on the home page.
+  assert.equal(LEVERS.payrollRate.max, 16.4);
+  assert.equal(LEVERS.payrollRate.max, Math.max(...GROUPS[0].choices.map((c) => Math.round((12.4 + Number(c.code)) * 10) / 10)));
+  assert.deepEqual(GROUPS[1].choices.map((c) => c.code), Object.keys(CAP_CHOICES));
 });
 
 test("a whole plan goes into a link and comes back the same", () => {

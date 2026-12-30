@@ -52,7 +52,7 @@ test("a change we checked does not set off the interest warning, and a bigger on
 });
 
 test("the bars add up: money out less money in is what is borrowed", async () => {
-  for (const hash of ["", "#v2&spend=medicaid", "#v2&spend=raises.premiums.medicaid.veterans.freeze", "#v2&tax=2027-ss_13.4-corp_23&spend=medicaid.defenserequest"]) {
+  for (const hash of ["", "#v2&fund=cap_E3.1", "#v2&tax=2027-ss_16.4-corp_23&spend=medicaid&fund=cap_E3.1", "#v2&spend=medicaid", "#v2&spend=raises.premiums.medicaid.veterans.freeze", "#v2&tax=2027-ss_13.4-corp_23&spend=medicaid.defenserequest"]) {
     const home = await open("index.html", hash), [out, moneyIn] = [...home.get("balance").innerHTML.matchAll(/<span>(\$[\d,]+ billion)<\/span>/g)].map((m) => amount(m[1]));
     assert.ok(Math.abs(out - moneyIn - amount(home.text("headline"))) <= 1.5, hash);
   }
@@ -100,8 +100,9 @@ test("what the site says about the interest check matches the check", () => {
 test("the plan box lists every choice, and Remove takes away only that one", () => {
   const { plan } = readLink("#v2&tax=2027-ss_15.4-corp_23-22_0&spend=raises.freeze&fund=cap_E2.1-benefits_A1");
   const items = planItems(plan, starts, spending);
-  assert.deepEqual(items.map((i) => i.id), ["brackets", "payrollRate", "corporateRate", "raises", "freeze", "cap", "benefits"]);
-  assert.deepEqual(items.filter((i) => i.note).map((i) => i.id), ["payrollRate", "cap", "benefits"]); // not counted
+  assert.deepEqual(items.map((i) => i.id), ["brackets", "payrollRate", "cap", "corporateRate", "raises", "freeze", "benefits"]);
+  assert.deepEqual(items.filter((i) => i.note).map((i) => i.id), ["payrollRate", "benefits"]); // a rough number, and one that is not counted
+  assert.match(items.at(-1).note, /Not counted/);
   for (const item of items) assert.deepEqual(planItems(without(plan, item), starts, spending).map((i) => i.id), items.map((i) => i.id).filter((id) => id !== item.id));
   assert.equal(writeLink(items.reduce(without, plan)), "");
   assert.deepEqual(planItems(NO_CHANGE, starts, spending), []);
@@ -126,7 +127,7 @@ test("the box shows the same numbers on every page, and its buttons work there",
     assert.equal(Item.focused, { "index.html": "levers", "social-security.html": "changes", "how-it-works.html": "how-title" }[page]);
   }
   assert.equal(seen.size, 1);
-  assert.match([...seen][0], /^Taxes: 2 changes\. Spending: 2 changes\. Other Social Security: 1 choice\. 2028 borrowing: about \$1,\d{3} billion\.$/);
+  assert.match([...seen][0], /^Taxes: 2 changes\. Spending: 2 changes\. Social Security benefits: 1 choice\. 2028 borrowing: about \$1,\d{3} billion\.$/);
 });
 
 test("the box stays hidden with nothing to show, and flags two ways to make raises smaller", async () => {
@@ -142,5 +143,8 @@ test("the box stays hidden with nothing to show, and flags two ways to make rais
 
 test("words that are no longer true are gone", () => {
   for (const file of ["index.html", "app.js", "how-it-works.html"]) assert.doesNotMatch(read(`site/${file}`), /changes taxes only|does not count spending|not tested changes that big|not tested the interest|bigger than any we tested|are planned/, file);
+  // The cap and rates up to 4 points higher now count.
+  for (const file of ["index.html", "app.js", "how-it-works.html", "how.js", "plan-box.js", "balance.js", "social-security.html", "link.js"])
+    assert.doesNotMatch(read(`site/${file}`), /Count 2 points|stops at 2 points because|math stops at|for information|why there is no slider|leaves them out of the balance|by up to 2 points|This is not in the balance/, file);
   assert.equal(Object.keys(SPENDING).length, 9);
 });

@@ -19,20 +19,54 @@ test("the Social Security rate goes from the home page to the Social Security pa
   assert.equal(back.place.hash, "#plan-2027-ss_13.4-corp_23");
 });
 
-test("3 and 4 points are carried but not counted, and 2 can be counted instead", async () => {
-  const plain = await open("index.html");
-  for (const points of [3, 4]) {
-    const ss = await open("social-security.html", `#rate=${points}`);
-    assert.equal(ss.place.hash, `#rate=${points}`);
-    const home = await open("index.html", hashOf(ss.linkTo("index.html")));
-    assert.match(home.text("kept"), new RegExp(`by ${points} points. Our budget math stops at 2`));
-    assert.equal(home.text("headline"), plain.text("headline"));
-    assert.equal(home.place.hash, `#v2&tax=2027-ss_${(12.4 + points).toFixed(1)}`);
-    home.act("corporate", "input", { value: "23" }); // another change here keeps the carried rate
-    assert.equal(home.place.hash, `#v2&tax=2027-ss_${(12.4 + points).toFixed(1)}-corp_23`);
-    home.act("kept", "click", { id: "count-two" });
-    assert.deepEqual([home.text("kept"), home.get("payroll-exact").value, home.place.hash], ["", 14.4, "#plan-2027-ss_14.4-corp_23"]);
+test("3 and 4 points count on the home page, with a plain warning past 2", async () => {
+  const plain = await open("index.html"), left = [];
+  for (const points of [1, 2, 3, 4]) {
+    const ss = await open("social-security.html", `#rate=${points}`), home = await open("index.html", hashOf(ss.linkTo("index.html")));
+    assert.equal(home.get("payroll-exact").value, Math.round((12.4 + points) * 10) / 10);
+    assert.equal(home.place.hash, `#plan-2027-ss_${(12.4 + points).toFixed(1)}`);
+    assert.equal(home.text("kept"), "");
+    left.push(Number(/\$([\d,]+)/.exec(home.text("headline"))[1].replace(",", "")));
+    assert.equal(/rough picture/.test(home.text("payroll-effect")), points > 2);
+    assert.match(home.text("sure"), points > 2 ? /Past what we could check/ : /Our own number, with no current CBO estimate/);
+    assert.equal(/A rough number/.test(home.text("plan-items")), points > 2);
   }
+  assert.ok(left.every((v, i) => v < (left[i - 1] ?? Number(/\$([\d,]+)/.exec(plain.text("headline"))[1].replace(",", "")))));
+});
+
+test("the cap counts on the home page, and moves between the pages both ways", async () => {
+  for (const [code, name, sure] of [["E2.1", "Remove the cap and tax all pay", /CBO’s own number/], ["E2.5", "Also tax pay above $250,000", /12 percent higher/], ["E3.1", "Raise the cap partway", /not checked/]]) {
+    const ss = await open("social-security.html", `#cap=${code}`), home = await open("index.html", hashOf(ss.linkTo("index.html")));
+    assert.deepEqual(home.get("cap").inputs.filter((i) => i.checked).map((i) => i.value), [code]);
+    assert.ok(home.text("cap").includes(name) && home.text("plan-items").includes(name));
+    assert.match(home.text("headline"), /still borrowing/);
+    assert.match(home.text("range"), /^No range, because CBO gives none/);
+    assert.match(home.text("sure"), sure);
+    assert.doesNotMatch(home.text("plan-items") + home.text("kept"), /[Nn]ot counted|not in this balance/);
+    assert.doesNotMatch(["balance", "sure", "ten", "cbo", "year-table", "homes", "cap", "cap-effect"].map((id) => home.text(id)).join(" "), /undefined|NaN|null/);
+    assert.equal(home.place.hash, `#v2&fund=cap_${code}`);
+    home.act("cap", "change", { value: "" });
+    assert.deepEqual([home.place.hash, home.text("cap-effect")], ["", ""]);
+    home.act("cap", "change", { value: code });
+    assert.match((await open("social-security.html", hashOf(home.linkTo("social-security.html")))).text("picked"), new RegExp(name.replace("$", "\\$")));
+  }
+});
+
+test("the cap with a higher rate says what was added, and that nothing tests it", async () => {
+  const home = await open("index.html", "#v2&tax=2027-ss_14.4&fund=cap_E2.1");
+  assert.match(home.text("cap-effect"), /^Added revenue in 2028: \$214 billion\s?\. Scaled from CBO’s number\. .*includes \$30 billion because/);
+  assert.match(home.text("range"), /^Range \(the cap has none\)/);
+  assert.match(home.text("sure"), /no published budget estimate that tests this.*CBO’s number, plus your higher rate/);
+  assert.match((await open("index.html", "#v2&tax=2027-ss_14.4-corp_23&fund=cap_E2.1")).text("range"), /^Range \(corporate and the cap have none\)/);
+  assert.match((await open("index.html", "#v2&tax=2027-ss_14.4-corp_23&spend=freeze&fund=cap_E2.1")).text("range"), /^Range \(taxes only, not corporate or the cap\)/);
+});
+
+test("households show a cap change only where we can work it out", async () => {
+  const all = await open("index.html", "#v2&fund=cap_E2.1"), steps = await open("index.html", "#v2&fund=cap_E3.1");
+  assert.match(all.text("homes"), /\$8,227/);
+  assert.match(all.text("homes"), /\$38,155 to \+\$50,077/);
+  assert.equal(steps.text("homes").match(/that part is not shown/g).length, 3); // the three with pay above today's cap
+  assert.doesNotMatch((await open("index.html")).text("homes"), /Workers’ half/);
 });
 
 test("a rate between the choices shows no date, and keeps through other picks", async () => {
@@ -50,11 +84,11 @@ test("a rate between the choices shows no date, and keeps through other picks", 
 
 test("each page keeps the parts it does not own", async () => {
   const home = await open("index.html", EVERYTHING);
-  assert.match(home.text("kept"), /cap and benefit choices.*not in this balance/);
+  assert.match(home.text("kept"), /^Your benefit choice.*not in this balance/);
   home.act("corporate", "input", { value: "22" });
   assert.equal(home.place.hash, EVERYTHING.replace("corp_23", "corp_22"));
   home.act("reset", "click", {});
-  assert.equal(home.place.hash, "#v2&spend=premiums.freeze&fund=cap_E2.1-benefits_A1");
+  assert.equal(home.place.hash, "#v2&spend=premiums.freeze&fund=benefits_A1"); // the cap is a tax change, so it goes too
   assert.match(home.text("done"), /taxes are back.*other choices are kept/);
 
   const ss = await open("social-security.html", EVERYTHING);
