@@ -102,6 +102,6 @@ test("bad links say what was left out", async () => {
 });
 
 test("every page links to the spending page, and the words are neutral", () => {
-  for (const page of ["index", "spending", "social-security", "how-it-works"]) assert.match(/<nav[\s\S]*?<\/nav>/.exec(read(`site/${page}.html`))[0], /href="spending\.html"/, page);
+  for (const page of ["index", "social-security", "how-it-works"]) assert.match(/<nav[\s\S]*?<\/nav>/.exec(read(`site/${page}.html`))[0], /href="spending\.html"/, page);
   for (const file of ["spending.html", "spending-words.js", "plan-box.js", "balance.js"]) assert.doesNotMatch(read(`site/${file}`), /[\u2013\u2014]|\bunfair\b|\bfair\b|\bwaste|\bslash/i, file);
 });

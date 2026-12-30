@@ -30,11 +30,15 @@ section:focus { outline: none; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 8px; z-index: 9; background: var(--bg); padding: 10px; }
 header.band { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-block: 14px; border-bottom: 1px solid var(--rule); }
-header.how { display: block; padding-block: 24px 18px; }
 header p { margin: 0; }
 .brand { font: 600 24px/1.2 var(--serif); }
 header nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
-header nav a, footer a { display: inline-block; padding-block: 10px; }
+header nav a, footer a, .parts a { display: inline-block; padding-block: 10px; }
+header nav a[aria-current] { font-weight: 600; }
+/* The second row of links, for the parts of one page. */
+.parts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; padding-block: 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.title { padding-bottom: 0; }
+.title + article.band { padding-top: 8px; }
 main > section + section { border-top: 1px solid var(--rule); }
 .band > h2 { font-size: 32px; }
 .lead { font-size: 21px; }
@@ -223,6 +227,9 @@ article h3 + .note { margin-top: 0; }
   .down { display: block; }
 }
 @media (max-width: 560px) {
+  /* The menu fits in two rows on a phone. */
+  header nav { font-size: 15px; gap: 0 14px; }
+  .parts { gap: 0 14px; }
   h1 { font-size: 32px; }
   .band > h2 { font-size: 27px; }
   .result { padding: 8px 12px; margin-inline: -8px; }

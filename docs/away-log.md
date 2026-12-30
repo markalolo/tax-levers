@@ -93,3 +93,7 @@ Mark asked for the work in [REFINEMENT-PLAN.md](../REFINEMENT-PLAN.md) to go on 
 ## Decided without Mark, for the refinement plan
 
 - **R1, names.** The plan suggested `your-plan`, but the plan box already uses that name. The block is now `whole-plan`. Seven other names had the same problem, though nothing linked to them. They now start with `my-plan-`, and `brackets-done` is `editor-done`.
+- **R2, the menu.** The link for the page you are on goes to the top of that page, so it always does something, even with a plan in the address. On the home page, "Change the taxes" goes down to the tax section. Research source pages mark nothing as current, because "Research" opens the overview.
+- **R2, the second row.** The home, spending, and Social Security pages got an "On this page" row under the menu. "How this works" and the research pages keep the list they had.
+- **R2, one more name.** On "How this works," the section called "Balancing Social Security by itself" is now "The Social Security page." That page also got a "Skip to the text" link, which it did not have.
+- **R2, research pages.** Their menu links open the other pages at today's law, as before (D8).

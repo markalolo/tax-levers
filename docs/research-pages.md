@@ -30,6 +30,7 @@ Each source has a title with a link, a line with the publisher, date, and when w
 - **When a result or a CBO number changes, change it here too.** `tests/research.test.js` compares many of the typed numbers with the saved files. It does not check every one. Our own results, dates, and most numbers in sentences are typed by hand.
 - **Adding a page:** put it in `site/research/`, link it from the list on the overview, link back, and add it to `.assetsignore`.
 - **Titles go in `<cite>`.** They are the publisher's words, so the test for long dashes skips them. If we wrote the title, the page says "The title here is our description."
+- **The menu and footer match the other pages.** Change them on every page at once. A test compares them.
 - **Describe every group the same way:** what kind of group it is, and how it describes itself, linked to its own page. Leave out who funds it, for all of them.
 - **Do not work out a percent gap between a new number and ours** just for these pages. That is a new comparison and needs its own rule first.
 - **These pages do not carry the visitor's picks.** `site/link.js` only knows the four main pages. The overview tells people to use the back button.

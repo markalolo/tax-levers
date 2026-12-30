@@ -126,9 +126,19 @@ test("the actuaries' letters and changes match the saved ones", () => {
   }
 });
 
-test("the menu on every main page links to the research", () => {
-  for (const page of ["index", "spending", "social-security", "how-it-works"]) {
-    const html = readFileSync(new URL(`site/${page}.html`, root), "utf8"), [menu] = html.match(/<nav aria-label="On this site">[\s\S]*?<\/nav>/);
-    assert.ok(links(menu).some((l) => l.to === "research/index.html" && l.words === "Research"), page);
+test("every page has the same menu, the site's name, and the same footer", () => {
+  const every = { ...pages, ...Object.fromEntries(["index", "spending", "social-security", "how-it-works"].map((p) => [`../${p}.html`, readFileSync(new URL(`site/${p}.html`, root), "utf8")])) };
+  const current = { "../index.html": "Home", "../spending.html": "Change the spending", "../social-security.html": "Social Security", "../how-it-works.html": "How this works", "index.html": "Research" };
+  const goesTo = { Home: "index.html", "Change the taxes": "index.html#levers", "Change the spending": "spending.html", "Social Security": "social-security.html", "How this works": "how-it-works.html", Research: "research/index.html" };
+  assert.equal(Object.keys(every).length, 17);
+  for (const [file, html] of Object.entries(every)) {
+    const [header] = html.match(/<header class="band" id="top">[\s\S]*?<\/header>/), menu = links(header);
+    assert.match(header, /<p class="brand">Tax levers<\/p>\s*<nav aria-label="On this site">/, file);
+    assert.deepEqual(menu.map((l) => l.words), Object.keys(goesTo), file);
+    // The page you are on is marked, and its link goes to the top. The rest go to the right page.
+    assert.deepEqual([...header.matchAll(/<a href="#top" aria-current="page">([^<]+)</g)].map((m) => m[1]), current[file] ? [current[file]] : [], file);
+    for (const { to, words } of menu.filter((l) => l.to !== "#top")) assert.equal(new URL(to, new URL(file, folder)).href, new URL(`site/${goesTo[words]}`, root).href, `${file}: ${words}`);
+    const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
+    assert.match(strip(footer), /^This is a teaching tool\. It is not an official score, tax advice, or an argument for any policy\. Sources, method, and limits$/, file);
   }
 });
