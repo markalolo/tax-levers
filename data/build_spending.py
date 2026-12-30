@@ -120,7 +120,7 @@ out = {
                {"edition": "June 30, 2026", "projections": "February 2026, updated for laws through June 10, 2026"}, "outlays",
                row("62546", "Defense"), table="Table 1, defense row",
                check={"date": "2027-03-19", "why": "Short-term funding for most agencies ends then. If a full-year defense bill passes, this number is out of date."},
-               note={"text": "This is the level the President requested in April 2026, as estimated by CBO in June 2026. It is a request, not a law. As of December 29, 2026, Congress had not passed the main 2027 defense bill. The number leaves out a separate request for one-time defense money.",
+               note={"text": "This is the level the President requested in April 2026, as estimated by CBO in June 2026. It is a request, not a law. As of December 29, 2026, Congress had not passed the main 2027 defense bill. A small part of the request, military construction, now has its own full-year law. The number starts in fiscal year 2027, which began October 1, 2026. It leaves out a separate request for one-time defense money.",
                      "url": "https://www.cbo.gov/publication/63017", "retrieved": RETRIEVED}),
     ],
 }

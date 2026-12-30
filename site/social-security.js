@@ -1,7 +1,7 @@
 // The Social Security page. Its numbers come from data/social-security-page.json, and the dates from engine/retirement-fund.js.
 import { TODAY_PAYROLL } from "../engine/plan.js";
 import { exact } from "./format.js";
-import { NO_CHANGE, carryPlan, isPlanLink, readLink, writeLink } from "./link.js";
+import { NO_CHANGE, carryPlan, droppedWords, isPlanLink, readLink, writeLink } from "./link.js";
 import { GROUPS, NONE, betweenWords, describe, gapText, isPlanHash, isToday, pickedNames, planLink, prepare, readPlan, workOut } from "./social-security-words.js";
 
 const $ = (id) => document.getElementById(id);
@@ -155,10 +155,10 @@ function openSharedLink() {
   between = listed ? null : plan.payrollRate;
   others = { ...plan, payrollRate: TODAY_PAYROLL, cap: "", benefits: "" };
   update();
-  $("problem").textContent = dropped ? "Part of that link could not be read, or has a choice we no longer offer. We left that part out." : "";
-  $("problem").hidden = !dropped;
-  (dropped ? $("problem") : document.getElementById(at) ?? $("changes")).scrollIntoView();
-  if (dropped) keepLink();
+  $("problem").textContent = droppedWords(dropped);
+  $("problem").hidden = !dropped.length;
+  (dropped.length ? $("problem") : document.getElementById(at) ?? $("changes")).scrollIntoView();
+  if (dropped.length) keepLink();
   return true;
 }
 

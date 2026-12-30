@@ -32,33 +32,36 @@ function readTax(text) {
   return Object.values(tax).includes(null) ? null : tax;
 }
 
-// Returns { plan, at, dropped }. What we can't read, or no longer offer, is left out, and dropped is true.
+const PARTS = { tax: "the tax changes", spend: "a spending change", fund: "a Social Security cap or benefit choice" };
+export const droppedWords = (dropped) => (dropped.length ? `We could not use everything in that link, so we left this out: ${dropped.join(", ")}.` : "");
+
+// Returns { plan, at, dropped }. What we can't read, or no longer offer, is left out, and dropped lists where it was.
 export function readLink(hash) {
-  const plan = { ...NO_CHANGE }, seen = new Set();
-  let at = "", dropped = false;
+  const plan = { ...NO_CHANGE }, seen = new Set(), dropped = new Set();
+  let at = "";
   for (const part of hash.split("&").slice(1)) {
     const [, name, text] = /^(tax|spend|fund|at)=([\w.-]+)$/.exec(part) ?? [];
-    if (!name || seen.has(name)) { dropped = true; continue; }
+    if (!name || seen.has(name)) { dropped.add(PARTS[name] ?? "an unknown part"); continue; }
     seen.add(name);
     if (name === "at") at = text;
     if (name === "tax") {
       const tax = readTax(text);
       if (tax) Object.assign(plan, tax);
-      else dropped = true;
+      else dropped.add(PARTS.tax);
     }
     if (name === "spend") {
       const known = [...new Set(text.split("."))].filter((id) => Object.hasOwn(SPENDING, id));
       // Two from one group overlap. We can't tell which was meant, so neither is kept.
       plan.spending = Object.keys(SPENDING).filter((id) => known.includes(id) && known.filter((other) => SPENDING[other] === SPENDING[id]).length === 1);
-      if (plan.spending.length !== text.split(".").length) dropped = true;
+      if (plan.spending.length !== text.split(".").length) dropped.add(PARTS.spend);
     }
     if (name === "fund") for (const pair of text.split("-")) {
       const [id, code, ...rest] = pair.split("_");
       if (FUND.includes(id) && code && !rest.length && !plan[id] && allows(id, code)) plan[id] = code;
-      else dropped = true;
+      else dropped.add(PARTS.fund);
     }
   }
-  return { plan, at, dropped };
+  return { plan, at, dropped: [...dropped] };
 }
 
 // The link for a plan, and for a section of the page if one is named. With no change, only the section is left.

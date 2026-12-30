@@ -158,7 +158,7 @@ test("every old link still opens, and bad links do no harm", async () => {
     const home = await open("index.html", bad), ss = await open("social-security.html", bad);
     assert.equal(home.text("headline"), plain.text("headline"), bad);
     assert.equal(ss.text("headline"), date, bad);
-    for (const p of [home, ss]) assert.ok(!p.get("problem").hidden && /left that part out/.test(p.text("problem")) && !p.place.hash.includes("v2"), bad);
+    for (const p of [home, ss]) assert.ok(!p.get("problem").hidden && /we left this out/.test(p.text("problem")) && !p.place.hash.includes("v2"), bad);
     await open("how-it-works.html", bad);
   }
   assert.match((await open("index.html", "#plan-2027-ss_17")).text("problem"), /could not read/);

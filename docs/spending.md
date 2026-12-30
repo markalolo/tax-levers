@@ -485,7 +485,7 @@ Mark answered these on December 29, 2026. The answers are at the top of this pag
 - **Yearly numbers add to CBO's printed totals within rounding.** Three rows are off by one in the last digit: item 5's outlays, item 10, and item 11.
 - **Left blank:** revenues CBO does not list, the outlays for items 8 and 9, and two very small amounts for item 1 that CBO prints as `*`.
 - **Dates to check again:** March 19, 2027 for item 11. For the others, CBO's new projections, planned for early 2027. CBO has given no exact date, so none is stored.
-- **Seen along the way, and not used:** CBO's [August 20, 2026 post on tariffs](https://www.cbo.gov/publication/62704) says trade policy changes through July 31 add 0.9 trillion to deficits over 2027 to 2036, compared with the February projections our home page uses.
+- **Seen along the way, and not used:** CBO's [August 20, 2026 post on tariffs](https://www.cbo.gov/publication/62704) says trade policy changes through July 31 add 0.9 trillion to deficits over 2027 to 2036, compared with the February projections our home page uses. We read only the summary on CBO's list, not the post.
 
 ## Step 2, the adding: done December 29, 2026
 
@@ -506,7 +506,7 @@ It was run once, after the method was committed. We came within 2 percent of CBO
 - The shared link is in [site/link.js](../site/link.js). It looks like `#v2&tax=2027-ss_13.4-corp_23&spend=premiums.medicaid&fund=cap_E2.1-benefits_A1`. A link can also end in `&at=` and a section name, so "How this works" can open at the right place and still carry the plan.
 - **Every link between the three pages carries the plan.** Short links stay short when a page has only its own choices.
 - **The Social Security rate is stored once** and moves both ways. The most a link may hold is 16.4 percent. The most the balance counts is still 14.4.
-- **What a link can't use is dropped, and the rest is kept.** The page says so. If a link has two spending changes from one group, neither is kept, because we can't tell which was meant.
+- **What a link can't use is dropped, and the rest is kept.** The page says which part. One bad value in the tax part drops all the tax changes, because the site has always refused bad tax links instead of trimming them. If a link has two spending changes from one group, neither is kept, because we can't tell which was meant.
 - **Words for the spending changes in links:** `raises`, `base`, `premiums`, `medicaid`, `veterans`, `freeze`, `grow`, `defensecut`, `defenserequest`. Do not change these later, or shared links will break.
 
 **Messages added to the pages.** Each one shows only when it is needed.
@@ -518,6 +518,6 @@ It was run once, after the method was committed. We came within 2 percent of CBO
 | Home page, same place | The link has spending changes | This page does not count spending changes yet. **Step 4 must replace this** |
 | Home page, "Reset" | Other choices are kept | The taxes are back to today's law. Your other choices are kept |
 | Social Security page | The rate is one we have not checked there, such as 13.9 | It shows the rate and no date, and hides the charts |
-| Both | Part of a link can't be used | We left that part out |
+| Both | Part of a link can't be used | We could not use everything in that link. It names what was left out: the tax changes, a spending change, or a Social Security cap or benefit choice |
 
 **What was checked, and how.** [tests/page-links.test.js](../tests/page-links.test.js) runs the real page scripts against a stand-in for the browser. It checks that plans move between pages, old links open, and bad links do no harm. **Not checked:** how the messages look on a phone or a computer, the keyboard, and a screen reader. The browser needed an approval that nobody was there to give.

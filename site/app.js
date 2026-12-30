@@ -9,7 +9,7 @@ import {
   payrollPoints, planFromHash, planLevel, planToHash, rateAt, readDollars, readLever, removeBracket, setRate, shiftRates, startLimits,
   todayBrackets, todayPlan, withChanges,
 } from "./state.js";
-import { NO_CHANGE, carryPlan, isPlanLink, readLink, writeLink } from "./link.js";
+import { NO_CHANGE, carryPlan, droppedWords, isPlanLink, readLink, writeLink } from "./link.js";
 import { dollars, exact, percent, points, signedDollars, signedWhole, wholeBillions } from "./format.js";
 
 const $ = (id) => document.getElementById(id);
@@ -123,9 +123,9 @@ function showSliders(effect) {
 }
 
 function showKept() {
-  const { spending, cap: capChoice, benefits, highRate } = kept, others = [capChoice, benefits].filter(Boolean).length, lines = [];
+  const { spending, cap: capChoice, benefits, highRate } = kept, others = [capChoice && "cap", benefits && "benefit"].filter(Boolean), lines = [];
   if (highRate) lines.push(`You raised the Social Security rate by ${points(Math.round((highRate - LEVERS.payrollRate.today) * 10) / 10)}. Our budget math stops at 2, the most CBO’s estimates cover, so it is not in this balance. <button type="button" id="count-two">Count 2 points</button>`);
-  if (others) lines.push(`Your cap and benefit choices from the Social Security page are kept, but they are not in this balance.`);
+  if (others.length) lines.push(`Your ${others.join(" and ")} ${others.length === 1 ? "choice" : "choices"} from the Social Security page ${others.length === 1 ? "is kept, but it is" : "are kept, but they are"} not in this balance.`);
   if (spending.length) lines.push(`Your link has ${spending.length} spending ${spending.length === 1 ? "change" : "changes"}. This page does not count spending changes yet.`);
   $("kept").innerHTML = lines.map((line) => `<p>${line}</p>`).join("");
   return $("kept").textContent.replace("Count 2 points", "").trim();
@@ -356,9 +356,9 @@ function openSharedLink() {
   setPlan({ brackets: found.brackets ?? todayBrackets(starts), corporateRate: found.corporateRate, payrollRate: high ? LEVERS.payrollRate.today : found.payrollRate });
   kept = { spending: found.spending, cap: found.cap, benefits: found.benefits, highRate: high ? found.payrollRate : null };
   update({ rebuild: true });
-  $("problem").textContent = dropped ? "Part of that link could not be read, or has a choice we no longer offer. We left that part out." : "";
-  $("problem").hidden = !dropped;
-  (dropped ? $("problem") : document.getElementById(at) ?? $("levers")).scrollIntoView();
+  $("problem").textContent = droppedWords(dropped);
+  $("problem").hidden = !dropped.length;
+  (dropped.length ? $("problem") : document.getElementById(at) ?? $("levers")).scrollIntoView();
   return true;
 }
 
