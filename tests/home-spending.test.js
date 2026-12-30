@@ -20,12 +20,12 @@ const exactly = async (hash) => (await loadBudget()).workOut(readLink(hash).plan
 test("with no spending change, the results are the ones the page gave before", async () => {
   for (const [hash, headline, range, ten] of [
     ["", "2028: borrowing $2.08 trillion", "That is $255 of every $1,000 spent. Change a tax to start.", ""],
-    ["#plan-2027-ss_13.4-corp_23", "2028: still borrowing $1.95 trillion", "Range (corporate has none): $1.94 trillion to $1.95 trillion. Now: $2.08 trillion.",
+    ["#plan-2027-ss_13.4-corp_23", "2028: still borrowing $1.95 trillion", "Partial range: $1.94 trillion to $1.95 trillion. Today’s law: $2.08 trillion.",
       "+$1,099 billion | +$1,000 billion to +$1,146 billion | +$310 billion | None | +$1,409 billion | +$1,310 billion to +$1,455 billion | +$279 billion | +$260 billion to +$288 billion | +$1,688 billion | +$1,570 billion to +$1,743 billion"],
-    ["#plan-2027-corp_22.5", "2028: still borrowing $2.06 trillion", "No range, because CBO gives none. Now: $2.08 trillion.", "+$232 billion | None | +$47 billion | None | +$280 billion | None"],
-    ["#brackets-2027-22_0", "2028: still borrowing $1.70 trillion", "Range: $1.67 trillion to $1.72 trillion. Now: $2.08 trillion.",
+    ["#plan-2027-corp_22.5", "2028: still borrowing $2.06 trillion", "No range, because CBO gives none. Today’s law: $2.08 trillion.", "+$232 billion | None | +$47 billion | None | +$280 billion | None"],
+    ["#brackets-2027-22_0", "2028: still borrowing $1.70 trillion", "Range: $1.67 trillion to $1.72 trillion. Today’s law: $2.08 trillion.",
       "+$3,972 billion | +$3,689 billion to +$4,235 billion | +$801 billion | +$747 billion to +$851 billion | +$4,772 billion | +$4,436 billion to +$5,087 billion"],
-    ["#brackets-2027-10_0-70_50000", "2028: still borrowing $527 billion", "Range: $344 billion left over to borrowing $1.57 trillion. Now: borrowing $2.08 trillion.",
+    ["#brackets-2027-10_0-70_50000", "2028: still borrowing $527 billion", "Range: $344 billion left over to borrowing $1.57 trillion. Today’s law: borrowing $2.08 trillion.",
       "+$17,758 billion | +$5,898 billion to +$27,701 billion | +$3,422 billion | +$1,138 billion to +$5,336 billion | +$21,180 billion | +$7,036 billion to +$33,037 billion"],
   ]) {
     const home = await open("index.html", hash);
@@ -70,11 +70,13 @@ test("the bars add up: money out less money in is what is borrowed", async () =>
 });
 
 test("a range with spending says it covers taxes only", async () => {
-  assert.match((await open("index.html", "#v2&tax=2027-ss_13.4&spend=premiums")).text("range"), /^Range \(taxes only\): /);
+  assert.match((await open("index.html", "#v2&tax=2027-ss_13.4&spend=premiums")).text("range"), /^Partial range: /);
   const both = await open("index.html", "#v2&tax=2027-ss_13.4-corp_23&spend=premiums");
-  assert.match(both.speak(), /2028: still borrowing .*Range \(taxes only, not corporate\).*2036: still borrowing about .*How sure are we\? No estimate to check this combination\./);
-  assert.match(both.text("range"), /^Range \(taxes only, not corporate\): /);
-  assert.match(both.text("later-more"), /Range \(taxes only, not corporate\) for 2036: \$/);
+  assert.match(both.speak(), /2028: still borrowing .*Partial range: .*2036: still borrowing about .*How sure are we\? No estimate to check this combination\./);
+  assert.match(both.text("range"), /^Partial range: /);
+  assert.match(both.text("later-more"), /Partial range for 2036: \$/);
+  assert.match(both.text("sure"), /The range is partial\. .*leaves out the corporate rate and spending changes, because CBO gives no range for those\./);
+  for (const hash of ["", "#plan-2027-ss_13.4", "#plan-2027-corp_23"]) assert.doesNotMatch((await open("index.html", hash)).text("sure"), /range is partial/, hash);
   assert.match((await open("index.html", "#v2&tax=2027-corp_23&spend=premiums")).text("range"), /^No range/);
   assert.match(both.text("ten"), /ranges for the totals cover taxes only/);
 });
@@ -160,7 +162,6 @@ test("the box stays hidden with nothing to show, and flags two ways to make rais
   }
   const both = await open("index.html", "#v2&spend=raises&fund=benefits_A1");
   assert.match(both.text("my-plan-notes"), /two ways to make yearly raises smaller.*Only the one from the spending page is counted/);
-  assert.equal(both.get("my-plan-no-spending").hidden, true);
 });
 
 test("the two interest numbers have different names, and the page says why they differ", async () => {
@@ -168,6 +169,20 @@ test("the two interest numbers have different names, and the page says why they 
   assert.match(split(), /Net interest: \$138, 14%.*Net interest is \$970 billion here, and “Interest on the debt” above is \$1,142 billion\. This one subtracts some interest the government receives, and it is for 2025, not 2026\./);
   home.act("years", "click", { dataset: { year: "2025" } });
   assert.match(split(), /above is \$1,028 billion\. This one subtracts some interest the government receives\./);
+});
+
+test("each thing has one name on every page", async () => {
+  const files = ["index.html", "spending.html", "social-security.html", "how-it-works.html", "app.js", "balance.js", "plan-box.js", "spending.js", "spending-words.js", "social-security.js", "social-security-words.js"];
+  for (const file of files) assert.doesNotMatch(read(`site/${file}`), /Cap on taxed pay|\bNow: |Copy link to (?!your plan)|to these (settings|choices)|has none\)|Back to today’s law<|Remove the spending changes|less borrowing`|more borrowing`/, file);
+  for (const file of ["index.html", "spending.html", "social-security.html"]) assert.match(read(`site/${file}`), />Copy link to your plan</, file);
+  // When there is money left over, the comparison says it is borrowing.
+  const over = await open("index.html", "#brackets-2027-70_0");
+  assert.match(over.text("range"), /Today’s law: borrowing \$2\.08 trillion\.$/);
+  assert.match(over.text("later"), /left over\. Today’s law: borrowing \$3\.12 trillion\.$/);
+  assert.match((await open("index.html", "#v2&spend=freeze.medicaid")).text("balance"), /Freeze[^:]*: lowers borrowing by \$\d+ billion in 2028 and \$\d+ billion in 2036\./);
+  // The cap's amount after added benefits is the one beside the choice.
+  const cap = await open("index.html", "#v2&fund=cap_E3.1"), net = /^Lowers borrowing by (\$[\d.]+ billion)/.exec(cap.text("cap-effect"))[1];
+  assert.ok(cap.text("cap").includes(`Lowers borrowing by ${net} in 2028`));
 });
 
 test("words that are no longer true are gone", () => {

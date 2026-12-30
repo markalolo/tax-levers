@@ -38,7 +38,7 @@ export function planBox(element, { change, after, level = 3, open = true }) {
     <p id="my-plan-summary"></p>
     <details${open ? " open" : ""}><summary>See or remove your choices</summary><ul id="my-plan-items"></ul></details>
     <p id="my-plan-notes" class="note"></p>
-    <div class="buttons"><button type="button" id="my-plan-no-spending">Remove the spending changes</button><button type="button" id="my-plan-over">Start over</button></div>
+    <div class="buttons"><button type="button" id="my-plan-over">Start over</button></div>
     <p class="note">“Start over” clears your choices on the home page, the spending page, and the Social Security page.</p></section>`;
   element.hidden = true;
   const $ = (id) => document.getElementById(id), focus = (next) => (next ?? $(element.hidden ? after : "your-plan"))?.focus();
@@ -50,7 +50,6 @@ export function planBox(element, { change, after, level = 3, open = true }) {
     const buttons = $("my-plan-items").querySelectorAll("button");
     focus(element.hidden ? null : buttons[Math.min(i, buttons.length - 1)]);
   });
-  $("my-plan-no-spending").addEventListener("click", () => { change({ ...plan, spending: [] }); focus(); });
   $("my-plan-over").addEventListener("click", () => { change({ ...NO_CHANGE }); focus(); });
 
   // Works at once when the budget is already loaded and passed in. Otherwise it waits for it.
@@ -68,7 +67,6 @@ export function planBox(element, { change, after, level = 3, open = true }) {
     if (!items.length) return;
     $("my-plan-summary").textContent = planSummary(items, budget.left ?? budget.workOut(next).left);
     $("my-plan-items").innerHTML = items.map((item, i) => `<li><span>${item.name}${item.note ? `<small>${item.note}</small>` : ""}</span><button type="button" data-remove-choice="${i}">Remove<span class="hidden"> ${item.name}</span></button></li>`).join("");
-    $("my-plan-no-spending").hidden = next.spending.length < 2;
     $("my-plan-notes").textContent = next.benefits === "A1" && next.spending.includes("raises")
       ? "You picked two ways to make yearly raises smaller. They are different changes. Only the one from the spending page is counted here." : "";
     $("my-plan-notes").hidden = !$("my-plan-notes").textContent;

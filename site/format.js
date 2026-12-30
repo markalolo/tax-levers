@@ -13,4 +13,5 @@ export const wholeBillions = (n) => `$${number(Math.abs(n), Math.abs(n) < 9.95 ?
 export const inTrillions = (n) => number(Math.abs(n) / 1000, 2);
 export const bigDollars = (n) => (Math.abs(n) < 999.5 ? wholeBillions(n) : `$${inTrillions(n)} trillion`);
 export const signedWhole = (n) => (Math.abs(n) < 0.05 ? "$0" : (n < 0 ? "−" : "+") + wholeBillions(n));
+export const list = (words) => (words.length < 3 ? words.join(" and ") : `${words.slice(0, -1).join(", ")}, and ${words.at(-1)}`);
 export const share = (part, whole) => `${number((part / whole) * 100)}%`;

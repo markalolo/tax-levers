@@ -40,11 +40,9 @@ const [NOW, LATER] = RESULT_YEARS;
 
 // The corporate rate, the cap, and spending have no range. Without another change, there is no range to show.
 export const noRange = (on) => (on.corporate || on.cap || on.spending) && !on.brackets && !on.payroll;
-export const rangeName = (on) => {
-  const without = [on.corporate && "corporate", on.cap && "the cap"].filter(Boolean);
-  if (on.spending) return `Range (taxes only${without.length ? `, not ${without.join(" or ")}` : ""})`;
-  return without.length ? `Range (${without.join(" and ")} ${without.length > 1 ? "have" : "has"} none)` : "Range";
-};
+// A range that leaves some of the changes out is called partial. "How sure are we?" on the home page says what it leaves out.
+export const unranged = (on) => [on.corporate && "the corporate rate", on.cap && "the Social Security cap", on.spending && "spending changes"].filter(Boolean);
+export const rangeName = (on) => (unranged(on).length ? "Partial range" : "Range");
 const gapWords = (v) => (v > 0 ? `borrowing ${bigDollars(v)}` : `${bigDollars(v)} left over`);
 // Two ends that read the same after rounding are said once.
 const ends = ({ low, high }) => (gapWords(low) === gapWords(high) ? `${low > 0 ? bigDollars(low) : gapWords(low)} at both ends, after rounding`
@@ -57,8 +55,8 @@ export function resultWords(left, on, year, start) {
     : middle <= 0 ? `${NOW}: balanced, with ${bigDollars(middle)} left over`
     : `${NOW}: ${middle > today ? "borrowing" : "still borrowing"} ${bigDollars(middle)}`;
   const range = !changed ? `That is ${dollars((middle / year.totalOut) * 1000)} of every $1,000 spent. ${start}`
-    : noRange(on) ? `No range, because CBO gives none. Now: ${bigDollars(today)}.`
-    : `${rangeName(on)}: ${ends(left[NOW])}. Now: ${low > 0 ? "" : "borrowing "}${bigDollars(today)}.`;
+    : noRange(on) ? `No range, because CBO gives none. Today’s law: ${bigDollars(today)}.`
+    : `${rangeName(on)}: ${ends(left[NOW])}. Today’s law: ${low > 0 ? "" : "borrowing "}${bigDollars(today)}.`;
   const later = laterWords(left, changed);
   return { headline, range, later, spoken: `${headline}. ${range} ${later.replace(/([^.])$/, "$1.")}` };
 }
@@ -70,7 +68,7 @@ export function laterNote(left, on) {
 function laterWords(left, changed) {
   const { middle, today } = left[LATER], about = `about ${bigDollars(middle)}`;
   if (!changed) return `${LATER}: borrowing ${bigDollars(today)}`;
-  return `${LATER}: ${middle <= 0 ? `${about} left over` : `${middle > today ? "" : "still "}borrowing ${about}`}. Today’s law: ${bigDollars(today)}.`;
+  return `${LATER}: ${middle <= 0 ? `${about} left over` : `${middle > today ? "" : "still "}borrowing ${about}`}. Today’s law: ${middle <= 0 ? "borrowing " : ""}${bigDollars(today)}.`;
 }
 
 // The two bars for the balance year, with a plan's changes in them. year: that year in data/budget.json.
@@ -84,8 +82,9 @@ export function balanceAmounts(effect, year, sideTax = 0) {
 export const cboAmount = (change, v) => (Object.values(change.rows[change.use].byYear).every(Number.isInteger) ? `$${Math.abs(v)} billion` : wholeBillions(v));
 // A line for each spending change, before interest. effect is from planEffect.
 export const spendingLines = (effect, spending) => Object.entries(effect.spending.items).map(([id, item]) => {
-  const change = spending.changes.find((c) => c.id === id), less = (v) => `${cboAmount(change, v)} ${v >= 0 ? "less" : "more"} borrowing`;
-  return `${change.name}: <b>${less(item.byYear[NOW])}</b> in ${NOW}, and ${less(item.byYear[LATER])} in ${LATER}.`;
+  const change = spending.changes.find((c) => c.id === id), [now, later] = [NOW, LATER].map((y) => item.byYear[y]);
+  const moves = (v) => `${v >= 0 ? "lowers" : "raises"} borrowing by `;
+  return `${change.name}: ${moves(now)}<b>${cboAmount(change, now)}</b> in ${NOW} and ${now >= 0 === later >= 0 ? "" : moves(later)}${cboAmount(change, later)} in ${LATER}.`;
 });
 export const ADDING = "CBO made each estimate by itself. Adding them is a rough guide. The true total could be higher or lower, and no one has published by how much.";
 export { NOW, LATER };

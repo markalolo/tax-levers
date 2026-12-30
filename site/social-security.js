@@ -102,7 +102,8 @@ function update() {
   if (between) $("measures").innerHTML = "";
   else showNumbers(words, result, today);
   for (const input of $("picks").querySelectorAll("input")) input.checked = input.value === picks[input.name] && !(between && input.name === "rate");
-  $("reset").disabled = today;
+  // When the box shows, it has its own "Start over."
+  $("reset").hidden = today || Boolean(between || writeLink(others));
   $("done").textContent = "";
   // The box shows only when there are choices from another page. This page already lists its own.
   showPlan(between || writeLink(others) ? wholePlan() : null);
@@ -183,7 +184,8 @@ try {
   $("picks").addEventListener("change", (e) => pick({ ...picks, [e.target.name]: e.target.value }, e.target.name === "rate"));
   $("picks").addEventListener("submit", (e) => e.preventDefault());
   $("reset").addEventListener("click", () => {
-    pick({ ...NONE }, true);
+    usePlan(NO_CHANGE);
+    changed();
     $("picks").querySelector("input").focus();
     $("done").textContent = "Back to today’s law.";
   });

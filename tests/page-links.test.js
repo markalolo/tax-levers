@@ -56,11 +56,11 @@ test("the cap counts on the home page, and moves between the pages both ways", a
 
 test("the cap with a higher rate says what was added, and that nothing tests it", async () => {
   const home = await open("index.html", "#v2&tax=2027-ss_14.4&fund=cap_E2.1");
-  assert.match(home.text("cap-effect"), /^Added revenue in 2028: \$214 billion\s?\. Scaled from CBO’s number\. .*includes \$30 billion because/);
-  assert.match(home.text("range"), /^Range \(the cap has none\)/);
+  assert.match(home.text("cap-effect"), /^Lowers borrowing by \$214 billion in 2028, before interest\. Scaled from CBO’s number\. .*includes \$30 billion because/);
+  assert.match(home.text("range"), /^Partial range: /);
   assert.match(home.text("sure"), /no published budget estimate that tests this.*CBO’s number, plus your higher rate/);
-  assert.match((await open("index.html", "#v2&tax=2027-ss_14.4-corp_23&fund=cap_E2.1")).text("range"), /^Range \(corporate and the cap have none\)/);
-  assert.match((await open("index.html", "#v2&tax=2027-ss_14.4-corp_23&spend=freeze&fund=cap_E2.1")).text("range"), /^Range \(taxes only, not corporate or the cap\)/);
+  assert.match((await open("index.html", "#v2&tax=2027-ss_14.4-corp_23&fund=cap_E2.1")).text("range"), /^Partial range: /);
+  assert.match((await open("index.html", "#v2&tax=2027-ss_14.4-corp_23&spend=freeze&fund=cap_E2.1")).text("range"), /^Partial range: /);
 });
 
 test("households show a cap change only where we can work it out", async () => {
@@ -96,8 +96,11 @@ test("each page keeps the parts it does not own", async () => {
   const ss = await open("social-security.html", EVERYTHING);
   ss.act("picks", "change", { name: "benefits", value: "" });
   assert.equal(ss.place.hash, EVERYTHING.replace("-benefits_A1", ""));
-  ss.act("reset", "click", {});
-  assert.equal(ss.place.hash, "#v2&tax=2027-corp_23-10_0-39.6_1000000&spend=premiums.freeze");
+  assert.equal(ss.get("reset").hidden, true); // the plan box has the one "Start over"
+  const alone = await open("social-security.html", "#rate=2");
+  assert.equal(alone.get("reset").hidden, false);
+  alone.act("reset", "click", {});
+  assert.deepEqual([alone.place.hash, alone.get("reset").hidden], ["#changes", true]);
 });
 
 test("How this works passes the plan along, and its sections still open", async () => {

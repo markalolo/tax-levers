@@ -11,10 +11,10 @@ import {
   todayBrackets, todayPlan, withChanges,
 } from "./state.js";
 import { NO_CHANGE, carryPlan, droppedWords, isPlanLink, readLink, writeLink } from "./link.js";
-import { ADDING, balanceAmounts, laterNote, noRange, resultWords, spendingLines } from "./balance.js";
+import { ADDING, balanceAmounts, laterNote, noRange, resultWords, spendingLines, unranged } from "./balance.js";
 import { planBox } from "./plan-box.js";
 import { GROUPS } from "./social-security-words.js";
-import { bigDollars, dollars, exact, percent, points, signedDollars, signedWhole, wholeBillions } from "./format.js";
+import { bigDollars, dollars, exact, list, percent, points, signedDollars, signedWhole, wholeBillions } from "./format.js";
 
 const $ = (id) => document.getElementById(id);
 const load = async (name) => {
@@ -117,8 +117,8 @@ function showSliders(effect) {
     showLeverError(id, "");
     const r = effect[id].byYear[YEAR];
     $(`${id}-effect`).innerHTML = !up ? "" : id === "payroll"
-      ? `Added revenue in ${YEAR}: <b>${wholeBillions(r.middle)}</b> (range ${wholeBillions(r.from)} to ${wholeBillions(r.to)}). Our own estimate.${up > CHECKED_PAYROLL_POINTS ? ` <b>This is a rough picture.</b> It goes past the ${CHECKED_PAYROLL_POINTS} points we could check.` : ""}`
-      : `Added revenue in ${YEAR}: <b>${wholeBillions(r.middle)}</b>. ${rate === max ? "CBO’s own number." : "Scaled from CBO’s number."} CBO gives no range.`;
+      ? `Lowers borrowing by <b>${wholeBillions(r.middle)}</b> in ${YEAR}, before interest (range ${wholeBillions(r.from)} to ${wholeBillions(r.to)}). Our own estimate.${up > CHECKED_PAYROLL_POINTS ? ` <b>This is a rough picture.</b> It goes past the ${CHECKED_PAYROLL_POINTS} points we could check.` : ""}`
+      : `Lowers borrowing by <b>${wholeBillions(r.middle)}</b> in ${YEAR}, before interest. ${rate === max ? "CBO’s own number." : "Scaled from CBO’s number."} CBO gives no range.`;
   }
 }
 
@@ -150,8 +150,8 @@ function showCap(effect) {
   for (const input of $("cap").querySelectorAll("input")) input.checked = input.value === rates.cap;
   const added = effect.cap.byYear[YEAR].middle, cost = -effect.capBenefits.byYear[YEAR].middle, up = payrollPoints(rates);
   const extra = added - added / (1 + up / TODAY_PAYROLL);
-  $("cap-effect").innerHTML = !rates.cap ? "" : `Added revenue in ${YEAR}: <b>${wholeBillions(added)}</b>. ${capIsCbos() ? "CBO’s own number." : "Scaled from CBO’s number."} CBO gives no range.${
-    up ? ` This includes ${wholeBillions(extra)} because the newly taxed pay owes your higher rate too.` : ""}${cost ? ` Added benefits cost ${wholeBillions(cost)} that year.` : ""}`;
+  $("cap-effect").innerHTML = !rates.cap ? "" : `Lowers borrowing by <b>${wholeBillions(added - cost)}</b> in ${YEAR}, before interest.${cost ? ` That is ${wholeBillions(added)} of added revenue, less ${wholeBillions(cost)} for added benefits.` : ""} ${capIsCbos() ? "CBO’s own number." : "Scaled from CBO’s number."} CBO gives no range.${
+    up ? ` This includes ${wholeBillions(extra)} because the newly taxed pay owes your higher rate too.` : ""}`;
 }
 
 // ---- Results ----
@@ -248,6 +248,7 @@ function showSure(on, effect) {
     if (on.spending) lines.push(`<b>Spending changes: ${SURE.spending[0]}.</b> ${SURE.spending[1]}`);
   }
   const extra = [];
+  if (unranged(on).length && !noRange(on)) extra.push(`<b>The range is partial.</b> It covers the income tax brackets and the Social Security rate. It leaves out ${list(unranged(on))}, because CBO gives no range for ${unranged(on).length > 1 ? "those" : unranged(on)[0] === "spending changes" ? "them" : "it"}.`);
   if (sure.cut) extra.push("<b>Part of this change lowers an income tax rate.</b> We have not checked any rate cut against a published estimate.");
   if (sure.low) extra.push("<b>This is a big change to the lower brackets.</b> We have found no published estimate to test it against. A narrow range here does not mean we are sure.");
   const less = Object.keys(effect.both.byYear).map((year) => effect.revenue.byYear[year].middle + effect.capBenefits.byYear[year].middle + effect.spending.byYear[year].middle);
