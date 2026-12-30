@@ -117,7 +117,6 @@ const list = [
   // Items from the same page are listed once.
   ...[...new Map(spending.changes.map((c) => [c.url, c])).values()].map((c) => [c.url, `CBO, ${c.table ? spendingPages[c.url] : c.cboName}`, `spending changes, ${c.edition}`]),
   ["https://www.cbo.gov/publication/61912", "CBO, interest calculator", "the second interest check, February 2026 projections"],
-  ["https://www.cbo.gov/publication/62704", "CBO, Updated Budgetary Projections of Tariffs", "trade policy changes since February, August 20, 2026. Not in our numbers"],
   ["https://www.kff.org/medicaid/eliminating-the-medicaid-expansion-federal-match-rate-state-by-state-estimates/", "KFF, on the Medicaid match rate", "why the savings depend on what states do, February 2025"],
   [h.socialSecurityCap.url, h.socialSecurityCap.title, "the 2027 cap"],
   [h.irs.url, h.irs.title, "2027 brackets, deductions, and credits"],
