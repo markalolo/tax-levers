@@ -75,7 +75,7 @@ test("a range with spending says it covers taxes only", async () => {
   const both = await open("index.html", "#v2&tax=2027-ss_13.4-corp_23&spend=premiums");
   assert.match(both.speak(), /2028: still borrowing .*Partial range: .*2036: still borrowing about .*How sure are we\? No estimate to check this combination\./);
   assert.match(both.text("range"), /^Partial range: /);
-  assert.match(both.text("later-more"), /Partial range for 2036: \$/);
+  assert.match(both.text("later"), /^2036: still borrowing about \$[\d.]+ trillion\. Partial range: \$/);
   assert.match(both.text("sure"), /The range is partial\. .*leaves out the corporate rate and spending changes, because CBO gives no range for those\./);
   for (const hash of ["", "#plan-2027-ss_13.4", "#plan-2027-corp_23"]) assert.doesNotMatch((await open("index.html", hash)).text("sure"), /range is partial/, hash);
   assert.match((await open("index.html", "#v2&tax=2027-corp_23&spend=premiums")).text("range"), /^No range/);
@@ -177,7 +177,7 @@ test("the box shows the same numbers on every page, and its buttons work there",
 });
 
 test("the box is just under the result, and shows as soon as anything has changed", async () => {
-  for (const page of ["index", "spending", "social-security"]) assert.match(read(`site/${page}.html`), /<div class="result"(?:(?!<\/div>)[\s\S])*<\/div>\s*(<p id="live" class="hidden" role="status"><\/p>\s*)?(<div id="whole-plan">\s*)?<div id="my-plan-box" hidden><\/div>\s*<p id="done"/, page);
+  for (const page of ["index", "spending", "social-security"]) assert.match(read(`site/${page}.html`), /<div class="result"(?:(?!<\/div>)[\s\S])*<\/div>\s*(<p id="later" class="later">&nbsp;<\/p>\s*)?(<p id="live" class="hidden" role="status"><\/p>\s*)?(<div id="whole-plan">\s*)?<div id="my-plan-box" hidden><\/div>\s*<p id="done"/, page);
   const home = await open("index.html");
   home.act("cap", "change", { value: "E2.1" });
   assert.equal(home.get("my-plan-box").hidden, false);

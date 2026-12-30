@@ -74,18 +74,18 @@ export function resultWords(left, on, year, start) {
   const range = !changed ? `That is ${dollars((middle / year.totalOut) * 1000)} of every $1,000 spent. ${start}`
     : noRange(on) ? `No range, because CBO gives none. Today’s law: ${bigDollars(today)}.`
     : `${rangeName(on)}: ${ends(left[NOW])}. ${closedRange(share)} Today’s law: ${low > 0 ? "" : "borrowing "}${bigDollars(today)}.`;
-  const later = laterWords(left, changed), closed = changed ? closedWords(share.middle) : "";
+  const later = laterWords(left, on, changed), closed = changed ? closedWords(share.middle) : "";
   return { headline, closed, range, later, spoken: `${headline}${closed && `, ${closed}`}. ${range} ${later.replace(/([^.])$/, "$1.")}` };
 }
 export function laterNote(left, on) {
   const changed = Object.values(on).some(Boolean);
-  return `${LATER} is less certain than ${NOW}. It rests on projections CBO made in February 2026${changed ? ", and on every change staying in place until then" : ""}.${!changed || noRange(on) ? "" : ` ${rangeName(on)} for ${LATER}: ${ends(left[LATER])}.`}${changed ? " Our interest math ran 3 to 4 percent high by then when we checked it." : ""}`;
+  return `${LATER} is less certain than ${NOW}. It rests on projections CBO made in February 2026${changed ? ", and on every change staying in place until then" : ""}.${changed ? " Our interest math ran 3 to 4 percent high by then when we checked it." : ""}`;
 }
 
-function laterWords(left, changed) {
-  const { middle, today } = left[LATER], about = `about ${bigDollars(middle)}`;
+function laterWords(left, on, changed) {
+  const { middle, today, low } = left[LATER], about = `about ${bigDollars(middle)}`;
   if (!changed) return `${LATER}: borrowing ${bigDollars(today)}`;
-  return `${LATER}: ${middle <= 0 ? `${about} left over` : `${middle > today ? "" : "still "}borrowing ${about}`}. Today’s law: ${middle <= 0 ? "borrowing " : ""}${bigDollars(today)}.`;
+  return `${LATER}: ${middle <= 0 ? `${about} left over` : `${middle > today ? "" : "still "}borrowing ${about}`}. ${noRange(on) ? "" : `${rangeName(on)}: ${ends(left[LATER])}. `}Today’s law: ${low > 0 ? "" : "borrowing "}${bigDollars(today)}.`;
 }
 
 // The two bars for the balance year, with a plan's changes in them. year: that year in data/budget.json.
