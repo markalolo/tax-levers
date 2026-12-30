@@ -19,7 +19,7 @@ function buildPicks() {
       ${kind === "radio" ? `<label><input type="radio" name="${g.id}" value="" checked> <span>No change</span></label>` : ""}
       ${mine.map((c) => {
         const label = labelWords(c);
-        return `<label><input type="${kind}" name="${g.id}" value="${c.id}"> <span>${c.name}<small>${amountWords(c)}</small><small>Who it affects: ${WORDS[c.id].who}</small>${label ? `<small><b>${label}</b></small>` : ""}</span></label>${WORDS[c.id].counts ? `<p class="note">${WORDS[c.id].counts}</p>` : ""}
+        return `<label><input type="${kind}" name="${g.id}" value="${c.id}"> <span>${c.name}<small>${amountWords(c)}</small><small>Who it affects: ${WORDS[c.id].who}</small>${label ? `<small><b>${label}</b></small>` : ""}</span></label>
         <details><summary>More<span class="hidden"> about: ${c.name}</span></summary><ul class="bullets">${moreWords(c).map((m) => `<li>${m}</li>`).join("")}</ul></details>`;
       }).join("")}</fieldset>`;
   }).join("");

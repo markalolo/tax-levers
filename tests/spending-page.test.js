@@ -34,16 +34,6 @@ test("the amounts are CBO's, in plain words", () => {
   assert.deepEqual(Object.keys(SPENDING).map((id) => Math.round(tenYears(of(id)))), [-301, -664, -575, -643, -511, -2202, 1536, -1751, 2439]);
 });
 
-test("the two choices that make raises smaller each say what they count toward, and name the other", async () => {
-  const ours = (await open("spending.html", "#v2&tax=2027-ss_13.4")).get("picks").innerHTML, theirs = (await open("social-security.html", "#rate=1")).get("picks").innerHTML;
-  assert.match(plain(ours), /This counts in the budget here and on the home page\. It does not move the retirement fund’s date on the Social Security page\. That page has a different choice, which makes each raise 1 point smaller\./);
-  assert.match(plain(theirs), /This moves the fund’s date here\. It does not count in the budget on the home page\. The spending page has a different choice that does count there\. It makes raises about a quarter of a point smaller\./);
-  assert.ok(ours.includes('<a href="social-security.html">') && theirs.includes('<a href="spending.html">'));
-  // The sizes are the ones each page already gives.
-  assert.match(WORDS.raises.more[0], /about 0\.25 points a year/);
-  assert.match(theirs, /Make each yearly raise 1 point smaller/);
-});
-
 test("rows CBO gives in whole billions get no decimal", () => {
   assert.equal(plain(amountWords(of("base"))), "Lowers borrowing by $3 billion in 2028 and $193 billion in 2036.");
 });
