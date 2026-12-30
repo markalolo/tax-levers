@@ -84,13 +84,13 @@ The session that built this could not open a browser, because the preview server
 
 # Refinement plan work, December 30, 2026
 
-Mark asked for the work in [REFINEMENT-PLAN.md](../REFINEMENT-PLAN.md) to go on while he was away, under its own rules. Nothing here is on `main` or public.
+Mark asked for the work in [REFINEMENT-PLAN.md](../REFINEMENT-PLAN.md) to go on while he was away, under its own rules. None of it went to `main` until he said yes.
 
 - **Branch:** `claude/jolly-hopper-zyrt01`. The session set this name, so `claude/refinement` was not used.
 - **The last commit on `main` before this began:** `83e6038`.
 - **Tests:** `npm test` passed before every commit.
 
-**All 21 items, R1 to R21, are done. Nothing is waiting for Mark's decision.** L1 and L2 were left alone, as he asked. No engine, data file, or pass rule changed. Merging into `main` waits for his yes.
+**All 21 items, R1 to R21, are done. Nothing is waiting for Mark's decision.** L1 and L2 were left alone, as he asked. No engine, data file, or pass rule changed. Mark said yes, and it was merged into `main` the same day.
 
 | Item | What | Commits |
 |---|---|---|
@@ -127,7 +127,9 @@ Mark asked for the work in [REFINEMENT-PLAN.md](../REFINEMENT-PLAN.md) to go on 
 - The tab icon and a link preview in real use. A preview needs a public address, so it can only be seen after a merge.
 - What was checked in Chromium: every page at 390 and 1280 pixels wide, in dark colors, with no page errors, dead links within a page, or sideways scrolling. The home page was also checked with the Tab key at both sizes, and nothing that had the focus was hidden under the result box. "Copy link" was checked with the clipboard.
 
-## Out of date in PLAN.md and CLAUDE.md, for Mark to decide
+## Out of date in PLAN.md and CLAUDE.md
+
+**Updated December 30, 2026,** after Mark said yes. This list is what was out of date when the work ended.
 
 The plan for this work said not to edit `PLAN.md`. `CLAUDE.md` was left alone too.
 

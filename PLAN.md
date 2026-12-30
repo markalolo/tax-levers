@@ -203,11 +203,11 @@ The Social Security and corporate levers were added later the same day. See Stag
 Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a reference, not site code.
 
 1. **Order:** the big picture, money in, money out, the gap, then the bracket editor.
-2. **Main scale:** per $1,000 spent, with a switch to billions of dollars.
+2. **Main scale:** per $1,000 spent, with a switch to billions of dollars. **Changed December 30, 2026:** the switch now says "Dollars." Totals of $1,000 billion or more read in trillions. Parts, single changes, and table cells stay in billions. The rule is in `site/format.js`.
 3. **Actual results for finished years.** Use CBO's summary for fiscal year 2026: https://www.cbo.gov/publication/61986. The February 2026 projection for that year missed by 139 billion on the deficit and 245 billion on tariffs. Update every projection when CBO's next baseline comes out. **Done December 29, 2026.** The page shows actual results for 2026 and 2025, both from that report so they can be compared, and actual debt from the Treasury. The report does not split spending into standing law and yearly votes, so that part shows 2025. The tax math still uses the February 2026 projections, kept apart in `data/budget.json`.
 4. **One balance year:** 2028, the first full year after a January 2027 change.
 5. **Say deficit, not debt.** Closing the yearly gap stops new borrowing. It does not pay off what is already owed.
-6. **How sure are we:** one box that changes with the settings: checked against CBO, near what CBO has tested, beyond the CBO estimates we use, or no CBO estimate. For a bracket that starts above $1 million, it shows the warning in docs/bracket-editor.md.
+6. **How sure are we:** one box that changes with the settings: checked against CBO, near what CBO has tested, beyond the CBO estimates we use, or no CBO estimate. For a bracket that starts above $1 million, it shows the warning in docs/bracket-editor.md. **Changed December 30, 2026:** one line is always shown once something has changed. The longer cautions are behind "Details."
 7. **Households beside the editor,** so people see the cost along with the revenue.
 8. **Say that this version changes taxes only** and that spending levers are planned. **Replaced December 29, 2026:** the balance counts spending changes too.
 9. **A "How we got this" link beside each result,** pointing to sections of "How this works" for now and to research pages later.
@@ -234,19 +234,25 @@ Asked for by Mark on December 29, 2026. The research, Mark's decisions, method, 
 - **Design change, asked for by Mark on December 29, 2026:** the retirement fund only, with one date (2032), bigger changes, and a tax rate change that can be picked with a cap change. The math is in `engine/retirement-fund.js`. This replaces the earlier decision to keep the two apart.
 - **Its tests were run once on December 29, 2026, and did not all pass.** Today's law passed (R1). The rate and cap pair passed on the one official pair we found (R3). The split between the funds is within 1 year for every choice we planned (R5). Scaled rates were only close: one of four dates was a year early (R2). Removing the cap adds 12 years in our math and 6 in CBO's, past our 2-year stop line (R4). Nothing was adjusted. See "Results" in Part 5 of docs/social-security-balance.md.
 - **Mark's decision, December 29, 2026, after seeing those results:** "Build it with clear notes." The page says our dates can be off by a year or more, shows CBO's date beside ours where there is one, and says a rate and cap mix was checked against only one official example. The grades stay as they are.
-- **The new page is built, December 29, 2026,** and public since Mark's yes that day. It replaced the first version. It was checked in a browser at phone and desktop width. Still to do: a real phone, a screen reader, and the "Copy link" button.
+- **The new page is built, December 29, 2026,** and public since Mark's yes that day. It replaced the first version. It was checked in a browser at phone and desktop width. Still to do: a real phone and a screen reader. "Copy link" was tried in Chromium on December 30, 2026, and works.
 - **Not on the page:** CBO's yearly numbers, because its workbook is not saved.
 - **To update it:** save the new Trustees and actuaries' tables, then run `python -I data/build_social_security_page.py`. The facts typed at the end of that script and the words on the page have to be checked by hand.
 
 ## Next: a spending page that works with the home page
 
-Asked for by Mark on December 29, 2026. **Mark approved the plan that day. Steps 1 to 5 are built and public.** The spending page has nine changes, using CBO's numbers, and the home page counts taxes and spending together. This replaces the earlier plan to change taxes only. Mark's decisions and the build steps are in docs/spending.md. Step 0, other groups' estimates and 2027 funding, was done that day. The interest math was also checked against CBO's own calculator, on amounts as large as 900 billion a year, and came within 2 percent. That check was only partly blind. Still to do: try it on a real phone, with a screen reader, and with the "Copy link" button. Check the defense increase again after March 19, 2027, when short-term funding ends.
+Asked for by Mark on December 29, 2026. **Mark approved the plan that day. Steps 1 to 5 are built and public.** The spending page has nine changes, using CBO's numbers, and the home page counts taxes and spending together. This replaces the earlier plan to change taxes only. Mark's decisions and the build steps are in docs/spending.md. Step 0, other groups' estimates and 2027 funding, was done that day. The interest math was also checked against CBO's own calculator, on amounts as large as 900 billion a year, and came within 2 percent. That check was only partly blind. Still to do: try it on a real phone and with a screen reader. "Copy link" was tried in Chromium on December 30, 2026, and works. Check the defense increase again after March 19, 2027, when short-term funding ends.
 
 ## Research pages
 
 Asked for by Mark on December 30, 2026: a section of the site for the research, with one page of main findings and a page for each organization or report.
 
 **Built and public that day.** There is an overview and 12 source pages in `site/research/`. How they are organized, and what was left out, is in docs/research-pages.md. Still to do: a real phone, a screen reader, and a full pass by keyboard.
+
+## Refinement plan
+
+Asked for by Mark on December 30, 2026: a review of the live site, and changes to make it easier for a first-time visitor. No math, data, or test rule changed.
+
+**All 21 items are built, and public since Mark's yes that day.** The items and Mark's answers are in `REFINEMENT-PLAN.md`. The commits, the small choices made along the way, and what was not checked are in docs/away-log.md. Two ideas were left for later: research pages that carry a plan, and addresses without `/site/`. Still to do: a real phone, a screen reader, Safari, and Firefox.
 
 ## Not in this version
 
