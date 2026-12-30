@@ -1,149 +1,154 @@
-// The Social Security page: every number is checked against the saved official tables.
+// The Social Security page: its data against the saved official tables, its links, and its words.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { RUNS, SUMMARY_HEADER, number, readChange, readCsv } from "./ssa-tables.js";
-import { allChanges, codeFromHash, codeLink, describe, findChange, isChangeHash, levelIn, shareClosed } from "../site/social-security-words.js";
+import { retirementFund } from "../engine/retirement-fund.js";
+import { readRetirementLaw } from "./retirement-tables.js";
+import { number, readChange, readCsv } from "./ssa-tables.js";
+import { GROUPS, NONE, describe, gapText, isPlanHash, pickedNames, planLink, prepare, readPlan, workOut } from "../site/social-security-words.js";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const data = JSON.parse(read("data/social-security-page.json")), html = read("site/social-security.html");
+const data = JSON.parse(read("data/social-security-page.json")), html = read("site/social-security.html"), script = read("site/social-security.js");
 const raw = (name) => read(`data/raw/ssa/${name}`);
-const law = JSON.parse(read("data/social-security-inputs.json"));
-const summary = readCsv(raw("provisions/summary.csv"), SUMMARY_HEADER), changes = allChanges(data);
-const years = Array.from({ length: 75 }, (_, i) => 2026 + i);
+const combined = JSON.parse(read("data/social-security-inputs.json"));
+const { law: saved } = readRetirementLaw(combined, raw("lr4b1-2026-intermediate.csv"), raw("retirement/iv-a1-2026-intermediate.csv"));
+const model = prepare(data), RUNS = { "E1.1": "provisions/run202", "E3.1": "provisions/run180", "E2.1": "provisions/run137", A1: "provisions/run113", "B7.5": "provisions/run210", "E2.5": "retirement/run214" };
+const plan = (rate = "", cap = "", benefits = "") => ({ rate, cap, benefits });
+const say = (picks) => describe(data, picks, workOut(model, picks));
+const everyPlan = ["", ...GROUPS[0].choices.map((c) => c.code)].flatMap((r) => ["", ...GROUPS[1].choices.map((c) => c.code)].flatMap((c) => ["", ...GROUPS[2].choices.map((b) => b.code)].map((b) => plan(r, c, b))));
 
-test("all 14 changes are there once, in five groups", () => {
-  assert.deepEqual(changes.map((c) => c.code).sort(), Object.values(RUNS).sort());
-  assert.equal(data.groups.length, 5);
-});
-
-test("each change matches its raw table, every year", () => {
-  for (const [run, code] of Object.entries(RUNS)) {
-    const c = findChange(data, code), text = raw(`provisions/run${run}.csv`), table = readCsv(text), s = summary.find((r) => r.run === run);
-    const { levels } = readChange(text, law);
-    years.forEach((year, i) => {
-      assert.equal(c.moneyIn[i], number(table[i].income_rate), `${code} ${year}`);
-      assert.equal(c.moneyOut[i], number(table[i].cost_rate), `${code} ${year}`);
-      assert.equal(c.balance[i], number(table[i].balance), `${code} ${year}`);
-      assert.equal(levelIn(data, c, year), levels[year] ?? null, `${code} ${year}`);
-    });
-    assert.equal(c.gap2100, number(table[74].balance));
-    assert.equal(c.effect75, number(s.change_actuarial_balance));
-    assert.equal(String(c.runsOutIn ?? "N/A"), s.runs_out);
-    assert.ok(c.url.endsWith(`table_run${run}.html`));
-    assert.ok(raw("provisions/descriptions.csv").includes(c.official));
-    // The shortfall under today's law, worked back from each table.
-    assert.ok(Math.abs(number(s.change_actuarial_balance) - number(s.actuarial_balance) - data.today.shortfall75) < 0.0151);
+test("the page's numbers are the saved official ones, every year", () => {
+  assert.deepEqual(model.law, saved);
+  assert.deepEqual([data.rateTable, ...data.changes].map((c) => c.code).sort(), Object.keys(RUNS).sort());
+  for (const c of [data.rateTable, ...data.changes]) {
+    const { change } = readChange(raw(`${RUNS[c.code]}.csv`), combined), ours = c.code === "E1.1" ? model.rateTable : model.changes[c.code];
+    for (let year = 2026; year <= 2100; year++) for (const key of ["incomeRate", "costRate"]) assert.equal(ours[key][year], change[key][year], `${c.code} ${year}`);
+    assert.ok(c.url.endsWith(`table_${RUNS[c.code].split("/")[1]}.html`));
+    assert.ok((raw("provisions/descriptions.csv") + raw("retirement/descriptions.csv")).includes(c.official));
   }
-});
-
-test("today's law matches the raw tables", () => {
-  const rates = readCsv(raw("lr4b1-2026-intermediate.csv"));
-  years.forEach((year, i) => {
-    assert.equal(number(rates[i].year), year);
-    assert.equal(data.today.moneyIn[i], number(rates[i].oasdi_income_rate));
-    assert.equal(data.today.moneyOut[i], number(rates[i].oasdi_cost_rate));
-    assert.equal(data.today.balance[i], number(rates[i].oasdi_balance));
+  const dollars = readCsv(raw("retirement/iv-a1-2026-intermediate.csv"));
+  data.dollars.forEach((d, i) => {
+    const r = dollars[i];
+    assert.deepEqual([d.year, d.interest, d.out, d.left], [r.year, r.interest, r.total_cost, r.reserves_end_of_year].map(number));
+    assert.ok(Math.abs(d.in + d.interest - number(r.total_income)) < 1e-9);
   });
-  assert.equal(data.today.gap2100, number(rates[74].oasdi_balance));
-  const dollars = readCsv(raw("lr6g2-2026-intermediate.csv")).map((r) => ({ year: number(r.year), in: number(r.non_interest_income), interest: number(r.interest_income), out: number(r.cost), left: number(r.reserves_end_of_year) }));
-  assert.deepEqual(data.today.dollars, dollars);
-  assert.equal(data.today.runsOutIn, 2034);
 });
 
-test("the fund levels we work out for today's law match an official table", () => {
-  // B3.8 changes nothing before 2034, so its levels through January 2034 are today's.
-  const sameAsToday = findChange(data, "B3.8").januaryLevel;
-  assert.equal(data.today.januaryLevel.length, 9);
-  assert.deepEqual(data.today.januaryLevel.map(Math.round), sameAsToday);
+test("today's law gives the Trustees' date, and each choice gives the dates recorded in the tests", () => {
+  assert.equal(workOut(model, NONE).runsOutIn, data.facts.trustees.retirementRunsOut);
+  // Results of test R5, December 29, 2026.
+  const recorded = { 1: 2034, 2: 2039, 3: 2049, 4: 2068, "E3.1": 2033, "E2.5": 2043, "E2.1": 2044, A1: 2033, "B7.5": 2031 };
+  for (const g of GROUPS) for (const c of g.choices) assert.equal(workOut(model, { ...NONE, [g.id]: c.code }).range.middle, recorded[c.code], c.code);
+  assert.equal(Object.keys(recorded).length, GROUPS.flatMap((g) => g.choices).length);
+  const { middle, first, last } = workOut(model, plan("", "E2.1", "A1")).range;
+  assert.deepEqual([middle, first, last], [2080, 2077, 2087]);
 });
 
-test("the shares of the gap closed match the ones the actuaries print", () => {
-  // Read on the actuaries' summary pages, December 29, 2026. See docs/social-security-balance.md.
-  const printed = { "E1.10": 20, "E1.4": 33, "E1.1": 101, "E3.1": 19, "E2.2": 45, "E2.1": 58, "C1.2": 13, "C1.4": 32, "B7.2": 15, "B3.8": 25, "B7.5": -19, A3: 15, A1: 46, A6: -7 };
-  assert.deepEqual(Object.fromEntries(changes.map((c) => [c.code, shareClosed(data, c)])), printed);
+test("each choice is passed to the math as its name says", () => {
+  const all = workOut(model, plan("3", "E2.5", "A1"));
+  const same = retirementFund(model.law, { points: 3, rateTable: model.rateTable, cap: model.changes["E2.5"], benefit: { change: model.changes.A1, kind: "everyone" } }, { pair: true });
+  assert.deepEqual(all.change, same.change);
+  for (const c of GROUPS[0].choices) assert.ok(c.name.includes(`Up ${c.code} `) && c.name.includes(`${(12.4 + Number(c.code)).toFixed(1)}%`), c.name);
 });
 
-test("numbers in our short names are in the official descriptions", () => {
-  for (const c of changes) for (const n of c.name.match(/\d+(\.\d+)?/g) ?? []) assert.ok(c.official.includes(n), `${c.code}: ${n}`);
-});
-
-test("the words about each result are true", () => {
-  for (const c of changes) {
-    const w = describe(data, c), year = c.runsOutIn;
-    assert.equal(w.headline.startsWith("Still 2034"), year === 2034, c.code);
-    if (year === 2034) assert.ok(w.why.includes(c.slow), c.code);
-    if (year && year !== 2034) assert.ok(w.headline.includes(`in ${year}, not 2034`), c.code);
-    if (!year) assert.match(w.headline, /do not run out through 2100/);
-    if (w.now !== null) assert.ok(w.more.includes(`${w.now}% of a year’s cost`), c.code);
-    assert.ok(w.more.includes(`${Math.abs(shareClosed(data, c))}%`), c.code);
+test("each cap choice says if the newly taxed pay earns benefits, as the official text does", () => {
+  for (const c of GROUPS[1].choices) {
+    const { official } = data.changes.find((x) => x.code === c.code);
+    assert.equal(c.small.includes("earns no added benefits"), /Do not provide benefit credit/.test(official), c.code);
+    assert.equal(c.small.includes("earns added benefits"), /\. Provide benefit credit/.test(official), c.code);
   }
-  assert.match(describe(data, findChange(data, "B7.5")).more, /already run out.*19% larger/);
-  assert.match(describe(data, findChange(data, "B7.5")).why, /2 years sooner/);
-  assert.match(describe(data, findChange(data, "A6")).more, /less full than/);
-  assert.match(describe(data, findChange(data, "B3.8")).more, /about as full as/);
-  assert.match(describe(data, findChange(data, "E1.10")).why, /1 year later/);
-  assert.match(describe(data, null).headline, /Today’s law.*2034/);
 });
 
-test("where the run-out year stays the same, more of the effect does come later", () => {
-  const effect = (c, year) => Math.abs(c.balance[year - 2026] - data.today.balance[year - 2026]);
-  const same = changes.filter((c) => c.slow);
-  assert.equal(same.length, 7);
-  for (const c of same) assert.ok(effect(c, 2034) < 0.3 && effect(c, 2100) > 1.5 * effect(c, 2034), `${c.code} ${effect(c, 2034)} ${effect(c, 2100)}`);
+test("the words are true for every mix", () => {
+  assert.equal(everyPlan.length, 60);
+  for (const picks of everyPlan) {
+    const result = workOut(model, picks), w = describe(data, picks, result), name = JSON.stringify(picks), { middle, first, last, spread } = result.range;
+    const count = pickedNames(picks).length, notes = w.notes.join(" ");
+    if (!count) { assert.match(w.headline, /^Today’s law.*2032$/); continue; }
+    assert.match(w.headline, /^Our estimate/, name);
+    assert.match(w.more, /off by a year or more/, name);
+    if (spread > 1) assert.ok(w.headline.includes(String(first)) && (last === null ? /or later/.test(w.headline) : w.headline.includes(String(last))), name);
+    else assert.ok(w.headline.includes(String(middle ?? "through 2100")), name);
+    assert.equal(/no official estimate for this mix/.test(notes), count > 1, name);
+    assert.equal(/only one official example/.test(notes), Boolean(picks.rate && picks.cap), name);
+    assert.equal(w.official !== null, planLink(picks) === "#cap=E2.1", name); // CBO's date only for the change it estimated
+    assert.equal(w.payable === null, middle === null, name);
+    if (w.payable !== null) assert.ok(w.payable > 40 && w.payable < 100, `${name} ${w.payable}`);
+    assert.doesNotMatch(`${w.headline} ${w.more} ${notes}`, /never|for good|undefined|NaN|null|\b1 years/i, name);
+  }
+});
+
+test("a few results in full", () => {
+  assert.equal(say(NONE).official.text, "CBO, from its own projections: 2032");
+  const cap = say(plan("", "E2.1"));
+  assert.equal(cap.headline, "Our estimate: it runs out in 2044");
+  assert.match(cap.more, /12 years later/);
+  assert.match(cap.official.text, /2038/);
+  assert.match(cap.notes.join(" "), /6 years earlier than ours/);
+  assert.match(say(plan("", "", "B7.5")).more, /1 year sooner/);
+  assert.equal(say(plan("", "E2.1", "A1")).headline, "Our estimate: it runs out between 2077 and 2087");
+  assert.equal(say(plan("4", "E2.1")).headline, "Our estimate: it lasts through 2100");
+  assert.equal(gapText(-2.5), "$2.50 short for each $100 of taxed pay");
+  assert.equal(gapText(0.25), "$0.25 extra for each $100 of taxed pay");
+});
+
+test("links hold every mix, old links open safely, and bad links are refused", () => {
+  for (const picks of everyPlan.slice(1)) {
+    assert.ok(isPlanHash(planLink(picks)));
+    assert.deepEqual(readPlan(planLink(picks)), picks);
+  }
+  assert.equal(planLink(NONE), "#changes");
+  for (const plain of ["", "#changes", "#method"]) assert.equal(isPlanHash(plain), false);
+  // The first version of the page had 14 single changes. These four are still here.
+  assert.deepEqual(readPlan("#change=E2.1"), plan("", "E2.1"));
+  assert.deepEqual(readPlan("#change=E3.1"), plan("", "E3.1"));
+  assert.deepEqual(readPlan("#change=A1"), plan("", "", "A1"));
+  assert.deepEqual(readPlan("#change=B7.5"), plan("", "", "B7.5"));
+  for (const gone of ["E1.1", "E1.4", "E1.10", "E2.2", "C1.2", "C1.4", "B7.2", "B3.8", "A3", "A6"]) assert.equal(readPlan(`#change=${gone}`), null, gone);
+  for (const bad of ["#rate=5", "#rate=", "#rate=1&rate=2", "#cap=A1", "#nope=1", "#rate=1=2", "#rate=1&", "#=", "#toString=1", "#cap=<b>"]) assert.equal(readPlan(bad), null, bad);
 });
 
 test("every number written into the page matches the data, or is on a short list", () => {
-  const marked = [...html.matchAll(/data-(fact|today)="([\w.]+)">([^<]+)</g)];
-  assert.ok(marked.length > 25);
-  for (const [, kind, path, shown] of marked) {
-    const value = path.split(".").reduce((o, k) => o[k], kind === "fact" ? data.facts : data.today);
-    assert.equal(shown, String(value), path);
-  }
-  const removal = data.facts.cboChanges.find((c) => c.name.startsWith("Remove the cap, without"));
-  assert.ok(html.includes(`id="cap-ssa">${findChange(data, "E2.1").effect75}<`) && html.includes(`id="cap-cbo">${removal.effect75.toFixed(1)}<`));
-  const rest = html.slice(html.indexOf("<body>")).replace(/<(\w+)[^>]*data-(?:fact|today)="[^"]+">[^<]+<\/\1>/g, "").replace(/<span id="cap-\w+">[^<]+<\/span>/g, "").replace(/<[^>]+>/g, " ");
-  // Years, the 75 years, the 14 changes, the $100 in the chart, 100% full, and the Trustees' 5,000 simulations and 95 percent.
-  const known = ["2026", "2033", "2036", "2100", "75", "14", "100", "5,000", "95"];
+  const marked = [...html.matchAll(/data-fact="([\w.]+)">([^<]+)</g)];
+  assert.ok(marked.length >= 8);
+  for (const [, path, shown] of marked) assert.equal(shown, String(path.split(".").reduce((o, k) => o[k], data.facts)), path);
+  const { trustees, cbo, cboRemoveCap } = data.facts;
+  assert.equal(cboRemoveCap.retirementRunsOut - cbo.retirementRunsOut, 6);
+  assert.equal(workOut(model, plan("", "E2.1")).runsOutIn - trustees.retirementRunsOut, 12);
+  const rest = html.slice(html.indexOf("<body>")).replace(/<(\w+)[^>]*data-fact="[^"]+">[^<]+<\/\1>/g, "").replace(/<[^>]+>/g, " ");
+  // Years, $100, the 75 years, the rates and their split, CBO's 6 and our 12, and the test results for 7%, 1%, and 2010.
+  const known = ["2010", "2025", "2026", "2032", "2036", "2100", "100", "75", "17.0", "10.6", "12.4", "6", "12", "7", "1"];
   assert.deepEqual([...new Set(rest.match(/\d[\d,.]*\d|\d/g))].filter((n) => !known.includes(n)), []);
 });
 
 test("every fact has a source, a year, and a retrieval date", () => {
-  const sources = [...Object.values(data.sources), data.facts.trustees.source, data.facts.range.source, data.facts.cbo.source, ...data.facts.cboChanges.map((c) => c.source)];
-  for (const s of sources) {
+  for (const s of [...Object.values(data.sources), ...Object.values(data.facts).map((f) => f.source)]) {
     assert.match(s.url, /^https:\/\/www\.(ssa|cbo)\.gov\//);
     assert.match(s.year, /2026/);
     assert.equal(s.retrieved, "2026-12-29");
   }
 });
 
-test("links to a change open that change, and nothing else", () => {
-  for (const c of changes) {
-    assert.ok(isChangeHash(codeLink(c.code)));
-    assert.equal(findChange(data, codeFromHash(codeLink(c.code))), c);
-  }
-  assert.equal(findChange(data, codeFromHash("#change=nope")), null);
-  assert.equal(isChangeHash("#changes"), false);
-});
-
-test("the wording stays neutral, and nothing is picked at the start", () => {
-  const words = [html, read("site/social-security.js"), read("site/social-security-words.js"), JSON.stringify(data)].join(" ");
+test("the wording stays neutral, about one fund, and nothing is picked at the start", () => {
+  const words = [html, script, read("site/social-security-words.js"), JSON.stringify(data)].join(" ");
   assert.doesNotMatch(words, /\b(bankrupt|broke|collapse|gut|fair|unfair|best option|popular|recommended|entitlements|earned benefits)\b/i);
   assert.doesNotMatch(words, /[\u2013\u2014]/);
-  assert.doesNotMatch(read("site/social-security.js"), /engine\//); // official numbers only
+  assert.doesNotMatch(html, /2034|if combined/); // the date for both funds together
+  assert.deepEqual(Object.values(NONE), ["", "", ""]);
 });
 
 test("every part of the page the script fills in exists, and every link within the page works", () => {
   const ids = new Set([...html.matchAll(/ id="([\w-]+)"/g)].map((m) => m[1]));
-  const used = [...read("site/social-security.js").matchAll(/(?:\$|Chart)\("([\w-]+)"/g)].map((m) => m[1]);
+  const used = [...script.matchAll(/(?:\$|Chart)\("([\w-]+)"/g)].map((m) => m[1]);
   const linked = [...html.matchAll(/href="#([\w-]+)"|labelledby="([\w-]+)"/g)].map((m) => m[1] ?? m[2]);
   assert.ok(used.length > 15);
   for (const id of [...used, ...linked]) assert.ok(ids.has(id), id);
 });
 
-test("the pages link to each other", () => {
+test("the pages link to each other, and the pages' engine files do not mention our notes", () => {
   for (const page of ["index.html", "how-it-works.html"]) {
     assert.ok(read(`site/${page}`).includes('href="social-security.html'));
     assert.ok(html.includes(`href="${page}`));
   }
+  for (const file of ["trust-fund.js", "retirement-fund.js"]) assert.doesNotMatch(read(`engine/${file}`), /docs\//);
 });

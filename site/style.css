@@ -162,16 +162,12 @@ summary { cursor: pointer; padding: 10px 0; }
 .steps .money-in, .steps .was-in { stroke: var(--in); stroke-width: 2.5; }
 .steps .money-out, .steps .was-out { stroke: var(--out); stroke-width: 2.5; }
 .steps .was-in, .steps .was-out { stroke-width: 1.5; stroke-dasharray: 5 5; }
-#today-chart { max-width: 760px; }
 .lines-key { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 8px 0; padding: 0; font-size: 15px; }
 .lines-key li::before { content: ""; display: inline-block; width: 22px; margin-right: 8px; vertical-align: 4px; border-top: 3px solid var(--in); }
 .lines-key .money-out::before, .lines-key .was-out::before { border-color: var(--out); }
 .lines-key .was-in::before, .lines-key .was-out::before { border-top-width: 2px; border-top-style: dashed; }
 .readout { font-size: 15px; margin: 6px 0 12px; font-variant-numeric: tabular-nums; }
 .tall { max-height: 420px; overflow: auto; }
-table.short { max-width: 620px; margin-bottom: 12px; }
-table.words { max-width: 860px; }
-table.words :is(th, td) { text-align: left; }
 .bullets { max-width: 72ch; }
 .bullets li { margin-bottom: 8px; }
 .picks fieldset { border: 0; border-top: 1px solid var(--rule); margin: 16px 0 0; padding: 12px 0 0; }
@@ -184,7 +180,9 @@ table.words :is(th, td) { text-align: left; }
 .picks input { width: 20px; height: 20px; margin: 0; accent-color: var(--in); }
 .picks input:focus-visible { outline: none; }
 #changes :is(input, button, a, summary, h3) { scroll-margin-top: 190px; }
-.alone { opacity: .85; font-size: 15px; }
+.picks small { display: block; font-size: 14px; opacity: .85; }
+.result a { color: inherit; }
+#answer h2 { margin-top: 24px; }
 /* On one column, the charts sit below all the choices. */
 .down { display: none; }
 .down a { display: inline-block; padding-block: 6px; }

@@ -638,7 +638,7 @@ The retirement fund's yearly dollars (table IV.A1) are on a web page and can be 
 - **"Full retirement age" is changing.** A law signed November 20, 2026, has Social Security switch to "standard monthly benefit age" over 12 months. Use "full retirement age" for now, with the new name in parentheses.
 - **Say "deficit" for the whole budget only.** For this program, say "gap" or "shortfall."
 
-## Step 1, as built
+## Step 1, as built (replaced by the page in Part 5)
 
 The page is `site/social-security.html`. `data/build_social_security_page.py` makes its numbers from the saved tables. `tests/social-security-page.test.js` checks the yearly tables, run-out years, and 75-year effects against the raw files.
 
@@ -915,6 +915,20 @@ With other changes, the split matters more:
 - **R4 stays past its stop line, and that is accepted.** The page shows CBO's date beside ours where CBO has one for the same change.
 - **R3 passed on one pair, and that is accepted.** When a rate change and a cap change are both picked, the page says the mix was checked against only one official example.
 - **No grade, rule, number, or math changed.** The page switches the rate and cap pair on. The code still has it off unless asked.
+
+## The new page, as built
+
+Built December 29, 2026. Not public until Mark says yes. **Not opened in a browser yet,** so its layout, phone width, keyboard use, and screen reader use are unchecked.
+
+- **Three groups, one choice in each, any mix:** tax rate (4 choices), cap (3), and benefits (2). That makes 60 mixes, counting no change. A test checks the words for every one.
+- **The result box** shows our estimate, how far it is from 2032, and "Our dates can be off by a year or more."
+- **CBO's date shows in two cases only:** today's law, and removing the cap by itself.
+- **When the split between the funds moves the date by more than a year,** the page shows both years, such as "between 2077 and 2087." The share of benefits covered uses the middle year.
+- **When a mix lasts past the data,** it says "through 2100" and that we can't say what comes after.
+- **"Remove the cap" is the version without added benefits** (E2.1). Each cap choice says whether the newly taxed pay earns benefits.
+- **Links** look like `#rate=2&cap=E2.1&benefits=A1`. Old links to E2.1, E3.1, A1, and B7.5 still open. Old links to choices that are gone show today's law and say so.
+- **Dropped to keep it short:** the combined-fund dates, the 75-year gap for each change, the fund level chart, and CBO's list of changes.
+- **The page's numbers** come from `data/build_social_security_page.py`. The dates are worked out in the browser.
 
 ## Files needed
 

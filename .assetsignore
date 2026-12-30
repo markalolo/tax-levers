@@ -25,6 +25,8 @@
 !/engine/corporate-cbo.js
 !/engine/interest.js
 !/engine/plan.js
+!/engine/retirement-fund.js
+!/engine/trust-fund.js
 !/engine/household.js
 !/engine/older-law.js
 

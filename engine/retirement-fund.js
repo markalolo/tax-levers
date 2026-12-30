@@ -1,7 +1,7 @@
 // The retirement fund alone, with a tax rate change, a cap change, and a benefit change.
 // Runs in a browser or in Node. No page code and no file loading in here.
 // Social Security's actuaries publish each change for both funds together, so the split between the funds is ours.
-// The method, its assumptions, and its tests: docs/social-security-balance.md, "Part 5".
+// Its tests: tests/compare-retirement.js
 import { runFund } from "./trust-fund.js";
 
 export const RATE_TODAY = 12.4; // percent of taxed pay, workers and employers together

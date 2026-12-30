@@ -1,7 +1,7 @@
 // How long Social Security's trust funds last, both funds combined.
 // Runs in a browser or in Node. No page code and no file loading in here.
 // Money is in billions of dollars, by calendar year. Rates are percent of taxed pay under today's law.
-// The method and its tests: docs/social-security-balance.md
+// Its tests: tests/compare-social-security.js
 
 // Turns the Trustees' interest factors into one interest rate for each year, as a decimal.
 // Each factor builds up interest from January 1 of the first year, plus half of its own year's interest.
