@@ -10,7 +10,7 @@ It is a teaching tool. It is not an official score, tax advice, or an argument f
 
 ## Ground rules
 
-1. Runs entirely in the browser. No accounts, server code, or visitor data collection.
+1. Runs entirely in the browser. No accounts or server code. **Changed by Mark on December 31, 2026:** Cloudflare Web Analytics stays on, so the site counts visits. Nothing else about visitors is collected. See "Counting visits" in docs/going-live.md.
 2. Plain HTML, CSS, and JavaScript modules. No framework and no build step.
 3. Nothing to install on Mark's laptop. Work happens in Claude Code cloud sessions connected to a GitHub repo. Tests run there.
 4. Every input number is stored with its source link, year, and retrieval date.
@@ -266,7 +266,7 @@ Asked for by Mark on December 30, 2026: a review of the live site, and changes t
 
 ## Rates from the past
 
-**Decided by Mark on December 31, 2026:** three historical examples in their own row under "Try an example," headed "Rates from the past." The years are 1975, 1988, and 1995. The 70 percent limit and the 15 bracket limit stay, so 1975 is a simplified version. Bracket starts are converted to 2027 dollars by prices, and the page says so. They are for comparison only and change no engine math. The method and results are in docs/historical-examples.md. **Built that day, not public yet.**
+**Decided by Mark on December 31, 2026:** three historical examples in their own row under "Try an example," headed "Rates from the past." The years are 1975, 1988, and 1995. The 70 percent limit and the 15 bracket limit stay, so 1975 is a simplified version. Bracket starts are converted to 2027 dollars by prices, and the page says so. They are for comparison only and change no engine math. The method and results are in docs/historical-examples.md. **Built that day, and public since Mark's yes on December 31, 2026.**
 
 ## Not in this version
 

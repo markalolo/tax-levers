@@ -51,7 +51,7 @@ Do not reopen these unless Mark asks.
 ## Code
 
 - Plain HTML, CSS, and JavaScript modules. No framework, no build step, and no added packages.
-- Everything runs in the browser. No accounts, server code, or visitor data.
+- Everything runs in the browser. No accounts or server code. The only visitor data is Cloudflare Web Analytics, which Mark chose to keep on. Do not add any other tracking. If it changes, update "Your privacy" in `site/how-it-works.html`. See `docs/going-live.md`.
 - `engine/` holds the math, with no page code or file loading in it. `site/` holds the pages.
 - `assets/budget-page-mockup.html` is a reference for Stages 5 and 6, not site code. Its math for moved, added, and removed brackets is untested.
 - The site must work on a phone, by keyboard, and with a screen reader.

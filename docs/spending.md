@@ -443,7 +443,7 @@ Mark settled all four on December 29, 2026, by approving the plan. This is the r
 3. **Show a range with every estimate.** CLAUDE.md allows one exception, the corporate rate. **Changed:** spending choices are a second exception.
 4. **Spending levers "on the same balance bar."** PLAN.md, Stage 6, "Later." **Changed:** the results are on that bar, and the buttons are on their own page.
 
-**Kept as they are:** the cap is for information only, the budget math for the Social Security rate stops at 2 points, the corporate rate stops at 23 percent, and the site saves no visitor data. **Replaced December 29, 2026:** the first two changed. The cap counts, and the rate goes up to 4 points. See [combining.md](combining.md).
+**Kept as they are:** the cap is for information only, the budget math for the Social Security rate stops at 2 points, the corporate rate stops at 23 percent, and the site saves no visitor data. **Changed December 31, 2026:** Cloudflare Web Analytics counts visits. **Replaced December 29, 2026:** the first two changed. The cap counts, and the rate goes up to 4 points. See [combining.md](combining.md).
 
 # 9. Questions for Mark, now answered
 

@@ -118,6 +118,19 @@ These steps come from Cloudflare's instructions, read December 31, 2026. If a sc
 
 **What we checked, December 31, 2026:** we ran both commands with `wrangler` 4.177.0 in its practice mode, which uploads nothing. The plain command picks `tax-levers`, with its settings as before. With `--env dev` it picks `tax-levers-dev`. We also ran the dev site in Cloudflare's local tool. The home page opened, and the private files did not. **Not checked:** a real deploy.
 
+## Counting visits
+
+**Decided by Mark, December 31, 2026:** Cloudflare Web Analytics stays on. Cloudflare turned it on by itself. We found it that day on both the live site and the dev site.
+
+- **Where to see it:** in Cloudflare, open **Web Analytics**. Both sites report under the same ID, so filter by **Host** to leave out the dev site.
+- **How it works:** Cloudflare adds its script as it sends each page. The script is not in our files.
+- **What it sends,** from a test on the dev site that day in Chromium: the page address, the page before it, the browser and its version, load times, memory use, and which part of a page was slow. That can name the control someone last used. It set no cookies and stored nothing.
+- **It does not send the plan.** We opened a link with a plan and picked an example. Every report left off the part of the address after `#`.
+- **Page counts run high.** Changing a plan on the home page can count as another page view. Look at visits, not page views.
+- **What visitors are told:** "Your privacy" on the "How this works" page. If this setting changes, change those words too.
+- **To turn it off:** in **Web Analytics**, find `thefederalgap.org`, select **Manage site**, then **Disable**.
+- **Not checked:** other browsers, or what Cloudflare does with the reports. It [says](https://developers.cloudflare.com/web-analytics/about/) it does not collect or use visitors' personal data. A later version of its script could send something different.
+
 ## Undo it
 
 - **Go back to an earlier version:** open the project, then **Deployments**. Select the three dots beside the older version, then **Rollback**. The next push to `main` replaces it again.

@@ -1,6 +1,6 @@
 # Rates from the past: method
 
-**Where this stands:** built December 31, 2026, and waiting for Mark's yes. The method was written and committed first. The results are at the end.
+**Where this stands:** built December 31, 2026, and public since Mark's yes that day. The method was written and committed first. The results are at the end.
 
 Mark asked for three historical examples under "Try an example" on the home page: 1975, 1988, and 1995. They sit in their own row, headed "Rates from the past."
 

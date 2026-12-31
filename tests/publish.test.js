@@ -110,6 +110,13 @@ test("private files are not on the list", () => {
   for (const name of readdirSync(root)) assert.ok(!list.includes(name), name);
 });
 
+test("the privacy words say that visits are counted, and no page adds tracking of its own", () => {
+  const how = read("site/how-it-works.html"), part = how.slice(how.indexOf('id="privacy"'));
+  for (const words of ["We count visits.", "Cloudflare Web Analytics", "does not include the tax and spending changes you pick", "does not use cookies"]) assert.ok(part.includes(words), words);
+  // Cloudflare adds its script by itself. Our own files load no script from another site.
+  for (const path of listed().filter((p) => p.endsWith(".html"))) assert.doesNotMatch(read(path), /<script[^>]+src="(https?:)?\/\//, path);
+});
+
 test("Cloudflare settings", () => {
   const settings = JSON.parse(read("wrangler.jsonc").replace(/^\s*\/\/.*$/gm, ""));
   assert.equal(settings.name, "tax-levers");
