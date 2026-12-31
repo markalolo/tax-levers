@@ -17,8 +17,8 @@ function loadedByPages() {
     found.add(path);
     const text = read(path), near = (name) => waiting.push(posix.join(posix.dirname(path), name));
     if (path.endsWith(".html")) for (const m of text.matchAll(/(?:href|src)="([^"#:]+)(?:#[^"]*)?"/g)) near(m[1]);
-    // The link-preview picture is named by its full address.
-    if (path.endsWith(".html")) for (const m of text.matchAll(/og:image" content="https:\/\/thefederalgap\.org\/([^"]+)"/g)) waiting.push(m[1]);
+    // The link-preview picture is named by its full public address, which has no "site/" in it.
+    if (path.endsWith(".html")) for (const m of text.matchAll(/og:image" content="https:\/\/thefederalgap\.org\/([^"]+)"/g)) waiting.push(`site/${m[1]}`);
     if (path.endsWith(".js")) {
       for (const m of text.matchAll(/(?:from\s+|import\s*\(?\s*)"(\.[^"]+)"/g)) near(m[1]);
       for (const m of text.matchAll(/"([\w.-]+\.json)"/g)) waiting.push(`data/${m[1]}`);
@@ -81,7 +81,7 @@ test("every page and file in site/ has a short address, and older links lead to 
 test("every page has a tab icon and words for a link preview, and nothing from another site", () => {
   const pages = listed().filter((path) => path.endsWith(".html"));
   assert.equal(pages.length, 17);
-  const picture = "https://thefederalgap.org/site/preview.png", png = readFileSync(new URL("site/preview.png", root));
+  const picture = "https://thefederalgap.org/preview.png", png = readFileSync(new URL("site/preview.png", root));
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
   for (const path of pages) {
     const head = /<head>.*?<\/head>/s.exec(read(path))[0], of = (pattern) => pattern.exec(head)?.[1];
