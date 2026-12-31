@@ -16,7 +16,7 @@ It is a teaching tool. It is not an official score, tax advice, or an argument f
 4. Every input number is stored with its source link, year, and retrieval date.
 5. Never invent or fill in a missing number. If a source can't be reached, stop and say so.
 6. Plain language, no em-dashes. Neutral wording: say "raises" or "lowers," never "fair" or "unfair."
-7. No pull requests. At the end of each stage, show Mark the result and stop. Push to `main` after he says yes.
+7. No pull requests. At the end of each stage, show Mark the result and stop. Work goes to the `dev` branch first, and to `main` only after he says yes.
 
 ## Stage 1: Prove the math (no website yet)
 
@@ -223,7 +223,9 @@ Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a refere
 2. Use the free Cloudflare address first. Buy a domain only if the site earns one.
 3. Each approved change goes live automatically.
 
-**Online at https://thefederalgap.org.** It first went online on December 29, 2026, at https://tax-levers.mark-db1.workers.dev, and that address still works. Mark deployed it. The address has not been shared. Every push to `main` now goes public, so show Mark the result and wait for a yes before each push. The settings are in `wrangler.jsonc`, `_redirects`, and `.assetsignore`, which lists every file that becomes public. When a page starts loading a new file, add it there. `npm test` fails if the list and the pages don't match. Mark's steps are in docs/going-live.md.
+**Online at https://thefederalgap.org.** It first went online on December 29, 2026, at https://tax-levers.mark-db1.workers.dev, and that address still works. Mark deployed it. The address has not been shared. Every push to `main` goes live, so work goes to `dev` first. See "The dev site" below. The settings are in `wrangler.jsonc`, `_redirects`, and `.assetsignore`, which lists every file that becomes public. When a page starts loading a new file, add it there. `npm test` fails if the list and the pages don't match. Mark's steps are in docs/going-live.md.
+
+**The dev site.** Asked for by Mark on December 31, 2026. Work goes to the `dev` branch first. Mark reviews it at dev.thefederalgap.org, and it goes to `main` only after his yes. The dev site is its own Cloudflare Worker, `tax-levers-dev`, set up as the `dev` environment in `wrangler.jsonc`. The live site's settings did not change. **Still to do:** Mark connects it in Cloudflare and attaches the address. The steps are in docs/going-live.md.
 
 **Renamed December 30, 2026.** Mark changed the site's name from "Tax levers" to "The Federal Gap" and gave it the address thefederalgap.org. Every page has the new name at the top, in its title, and in its link preview. Research pages say "The Federal Gap research." Each page also names its thefederalgap.org address as its main one, so search engines know which address to list. A test checks that. **Do not rename the Worker or the repo.** "tax-levers" stays in `wrangler.jsonc`, and a build fails if it does not match Cloudflare. The tab icon and `assets/budget-page-mockup.html` did not change. The steps for the domain are in docs/going-live.md.
 

@@ -10,7 +10,7 @@ The steps below are kept in case it has to be done again.
 
 **Before you start:** the newest page must be on GitHub, and you should have tried it on your phone. If Claude says commits are "only on this computer," push those first.
 
-**Once it is online, every push to `main` is public within minutes.** So Claude goes back to the usual rule: show you the result and wait for your yes before pushing.
+**Once it is online, every push to `main` is public within minutes.** So work goes to the `dev` branch first. You review it at dev.thefederalgap.org, and it goes to `main` only after your yes. See "The dev site" below.
 
 Cloudflare may have changed its screens since we read its instructions on December 29, 2026. If a screen looks different, stop and ask.
 
@@ -85,6 +85,38 @@ This is already done for thefederalgap.org. The steps are here in case it has to
 
 **Keep the project's name `tax-levers`.** The name visitors see is on the pages. The project's name has to match `wrangler.jsonc`.
 
+## The dev site
+
+**Where this stands, December 31, 2026:** the settings are on the `dev` branch. The site is not in Cloudflare yet. You need to do the steps below once.
+
+**What it is:** a second, separate project named `tax-levers-dev`. It builds from the `dev` branch and publishes the same list of files as the live site. A push to `dev` does not touch the live site.
+
+**It is not private.** Anyone who has the address can open it. If you want a sign-in, ask Claude about Cloudflare Access before you attach the address.
+
+These steps come from Cloudflare's instructions, read December 31, 2026. We have not watched them being done. If a screen looks different, stop and ask.
+
+1. **Open https://dash.cloudflare.com** and go to **Workers & Pages**. Select **Create application**, then GitHub, then `tax-levers`.
+2. **Check the settings before saving:**
+
+   | Setting | What it should be |
+   |---|---|
+   | Name | `tax-levers-dev`. It must match exactly |
+   | Branch | `dev` |
+   | Build command | Empty |
+   | Deploy command | `npx wrangler deploy --env dev` |
+   | Root directory | Empty, or `/` |
+
+   **Check the deploy command twice.** Without `--env dev`, it is the command for the live site.
+3. **Select Save and Deploy.** The log should end by saying the deploy worked. It won't show an address, because the free one is turned off.
+4. **Attach the address.** Open `tax-levers-dev`, then **Settings**, **Domains & Routes**, **Add**, **Custom Domain**. Type `dev.thefederalgap.org` and select **Add Custom Domain**.
+5. **Open https://dev.thefederalgap.org.** You should see the home page with the newest work on it. Then do the private files check above on this address.
+6. **Open https://thefederalgap.org.** It should look the same as before.
+7. **After the next push to `dev`, open the dev address again.** If it stops working, attach it again and tell Claude.
+
+**In the live project, `tax-levers`, change nothing.** Its branch stays `main` and its deploy command stays `npx wrangler deploy`. Once `wrangler.jsonc` with the `dev` part reaches `main`, the live log will show a warning that "multiple environments are defined." That is expected, and it still deploys the live site.
+
+**What we checked, December 31, 2026:** we ran both commands with `wrangler` 4.177.0 in its practice mode, which uploads nothing. The plain command picks `tax-levers`, with its settings as before. With `--env dev` it picks `tax-levers-dev`. We also ran the dev site in Cloudflare's local tool. The home page opened, and the private files did not. **Not checked:** a real deploy.
+
 ## Undo it
 
 - **Go back to an earlier version:** open the project, then **Deployments**. Select the three dots beside the older version, then **Rollback**. The next push to `main` replaces it again.
@@ -119,5 +151,6 @@ Read December 29, 2026:
 - [Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), [build settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), and [branches](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/)
 - [Static files and the publish list](https://developers.cloudflare.com/workers/static-assets/binding/), [redirects](https://developers.cloudflare.com/workers/static-assets/redirects/), and [page addresses](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/)
 - [Rollbacks](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/rollbacks/) and [the workers.dev address](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)
+- Read December 31, 2026: [environments](https://developers.cloudflare.com/workers/wrangler/environments/) and [connecting one to GitHub](https://developers.cloudflare.com/workers/ci-cd/builds/advanced-setups/)
 - Read December 30, 2026: [custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/), [adding a domain to Cloudflare](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/), [short addresses](https://developers.cloudflare.com/workers/static-assets/redirects/), and [what a deploy replaces](https://developers.cloudflare.com/workers/wrangler/configuration/)
 - [Source of the deploy tool](https://github.com/cloudflare/workers-sdk/tree/d60b13aa4ecf7a240ec745423cbc956915d152ed), the version we read

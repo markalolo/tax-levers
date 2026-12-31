@@ -80,6 +80,10 @@ This covers the site, the docs, and messages to Mark.
 
 ## Git
 
-- Mark works alone, so don't open pull requests. Start each piece of work from the latest `main`. When it is done, run the tests, commit, show Mark the result, and stop. After he says yes, push it straight to `main`. Never force-push.
+- Mark works alone, so don't open pull requests. Never force-push.
+- **Work goes to `dev` first.** Start each piece of work from the latest `dev`. When it is done, run the tests, make one commit per piece of work, push `dev`, and tell Mark what to look at. He reviews it at dev.thefederalgap.org.
+- **Push to `main` only after Mark says yes to that work.** `main` is the live site.
+- If he says yes to everything on `dev`, move `main` up to `dev` with `git merge --ff-only`. If he says yes to only part of it, copy just those commits to `main` with `git cherry-pick`, run the tests again, then merge `main` back into `dev`.
+- `npx wrangler deploy --env dev` deploys the dev site. Without `--env dev`, it deploys the live site. See `docs/going-live.md`.
 - Mark is new to Git. When he needs to do something, give him the exact commands and say what he should see.
 - When a decision is made, record it in `PLAN.md` or `docs/` in the same push, so a new session can pick it up.
