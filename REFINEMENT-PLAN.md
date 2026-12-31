@@ -23,7 +23,7 @@ That is the test for this plan too. Every item is meant to make it easier to pas
 
 ## Where it came from
 
-A review of the live site, https://tax-levers.mark-db1.workers.dev, on December 30, 2026. The local copy of `main` was at commit `bb46324`.
+A review of the live site, at its first `workers.dev` address, on December 30, 2026. The local copy of `main` was at commit `bb46324`.
 
 - **Pages:** the home page, the spending page, the Social Security page, "How this works," the research overview, and one source page.
 - **How:** in Chrome on Mark's laptop, in a window about 1,536 by 825 pixels. Phone width was a 390 pixel frame inside desktop Chrome. The home page was also checked in light colors.
@@ -41,7 +41,7 @@ A review of the live site, https://tax-levers.mark-db1.workers.dev, on December 
 
 ## While Mark is away
 
-**Asked for by Mark on December 30, 2026.** He will be away from the computer for an extended time and wants this work to go on without him. He answered every open question first. See "Decisions for Mark."
+**Asked for by Mark on December 30, 2026.** This work goes on without check-ins. Mark answered every open question first. See "Decisions for Mark."
 
 This is the same kind of arrangement as the December 29 session recorded in `docs/away-log.md`. One thing is different. The site is public now, so nothing here goes to `main`.
 

@@ -223,7 +223,7 @@ Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a refere
 2. Use the free Cloudflare address first. Buy a domain only if the site earns one.
 3. Each approved change goes live automatically.
 
-**Online at https://thefederalgap.org.** It first went online on December 29, 2026, at https://tax-levers.mark-db1.workers.dev, and that address still works. Mark deployed it. The address has not been shared. Every push to `main` goes live, so work goes to `dev` first. See "The dev site" below. The settings are in `wrangler.jsonc`, `_redirects`, and `.assetsignore`, which lists every file that becomes public. When a page starts loading a new file, add it there. `npm test` fails if the list and the pages don't match. Mark's steps are in docs/going-live.md.
+**Online at https://thefederalgap.org.** It first went online on December 29, 2026, at a free `workers.dev` address, which still works. Mark deployed it. Every push to `main` goes live, so work goes to `dev` first. See "The dev site" below. The settings are in `wrangler.jsonc`, `_redirects`, and `.assetsignore`, which lists every file that becomes public. When a page starts loading a new file, add it there. `npm test` fails if the list and the pages don't match. Mark's steps are in docs/going-live.md.
 
 **The dev site.** Asked for by Mark on December 31, 2026. Work goes to the `dev` branch first. Mark reviews it at dev.thefederalgap.org, and it goes to `main` only after his yes. The dev site is its own Cloudflare Worker, `tax-levers-dev`, set up as the `dev` environment in `wrangler.jsonc`. The live site's settings did not change. Mark connected it in Cloudflare that day. The steps are in docs/going-live.md.
 

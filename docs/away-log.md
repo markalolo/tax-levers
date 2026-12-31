@@ -1,8 +1,8 @@
 # Work done while Mark was away
 
-On December 29, 2026, Mark asked Claude to keep working for 15 hours without checking in, accepted Claude's recommendations, and said work could be undone with Git. This log lists each piece, what Claude decided alone, and what is waiting for Mark.
+On December 29, 2026, Mark asked Claude to keep working without checking in, accepted Claude's recommendations, and said work could be undone with Git. This log lists each piece, what Claude decided alone, and what is waiting for Mark.
 
-**The last commit before this began is `b9233b1`.** The GitHub repo is private. Mark put the site online later that day. See docs/going-live.md.
+**The last commit before this began is `b9233b1`.** Mark put the site online later that day. See docs/going-live.md.
 
 ## Done
 

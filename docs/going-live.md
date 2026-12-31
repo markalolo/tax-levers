@@ -1,6 +1,6 @@
 # Putting the site online
 
-**Where this stands:** online at https://thefederalgap.org. The first address, https://tax-levers.mark-db1.workers.dev, still works too. Mark first deployed the site on December 29, 2026, from commit `b4ea915`.
+**Where this stands:** online at https://thefederalgap.org. The first address, a free one ending in `workers.dev`, still works too. It is listed in Cloudflare, on the `tax-levers` project. Mark first deployed the site on December 29, 2026, from commit `b4ea915`.
 
 **What we checked on thefederalgap.org, December 30, 2026:** the plain address goes to the home page, all 17 pages open, and `PLAN.md`, `CLAUDE.md`, `docs/away-log.md`, `.git/config`, `data/build_data.py`, and `wrangler.jsonc` do not. **Not checked:** the address with `www` in front.
 
