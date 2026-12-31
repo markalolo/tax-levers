@@ -2,7 +2,7 @@
 
 **Where this stands:** online at https://thefederalgap.org. The first address, a free one ending in `workers.dev`, still works too. It is listed in Cloudflare, on the `tax-levers` project. Mark first deployed the site on December 29, 2026, from commit `b4ea915`.
 
-**What we checked on thefederalgap.org, December 30, 2026:** the plain address goes to the home page, all 17 pages open, and `PLAN.md`, `CLAUDE.md`, `docs/away-log.md`, `.git/config`, `data/build_data.py`, and `wrangler.jsonc` do not. **Not checked:** the address with `www` in front.
+**What we checked on thefederalgap.org, December 30, 2026:** the plain address goes to the home page, all 17 pages open, and `PLAN.md`, `CLAUDE.md`, `docs/away-log.md`, `.git/config`, `data/build_data.py`, and `wrangler.jsonc` do not. Mark added `www.thefederalgap.org` as a second custom domain and says it works. Mark also opened a saved plan from an older link on the live site, and it worked.
 
 **What we checked on the first address, December 29, 2026:** the deploy log listed our 32 files and no others. We asked the site for every file in the repo, plus several private ones such as `.git/config`. Only those 32 came back. The main address opens the home page, both pages load with no errors at phone width, and a shared link opened with the right settings. The tool version was 4.177.0, the one we had read. **Not checked:** a real phone, a screen reader, or "Copy link."
 
@@ -79,9 +79,9 @@ This is already done for thefederalgap.org. The steps are here in case it has to
 
 **If Cloudflare refuses the domain,** look in its DNS records for a CNAME record with the same name. A custom domain can't be added while one is there. Ask before deleting it.
 
-**The `www` address is separate.** `www.thefederalgap.org` works only if it is added too. Cloudflare allows more than one custom domain, or a redirect from `www` to the main address.
+**The `www` address is separate.** Add `www.thefederalgap.org` the same way, as a second custom domain. Mark did this. Both addresses show the site, and each page names the one without `www` as its main address.
 
-**After the next push, open both addresses.** The domain is not named in `wrangler.jsonc`. Cloudflare's instructions say a deploy can replace address settings made in the dashboard, and they don't say what happens when that file names none. If thefederalgap.org stops working after a push, attach it again with the steps above and tell Claude.
+**After a push, open the addresses.** The domain is not named in `wrangler.jsonc`. Cloudflare's instructions say a deploy can replace address settings made in the dashboard, and they don't say what happens when that file names none. If thefederalgap.org stops working after a push, attach it again with the steps above and tell Claude.
 
 **Keep the project's name `tax-levers`.** The name visitors see is on the pages. The project's name has to match `wrangler.jsonc`.
 
@@ -134,7 +134,7 @@ These steps come from Cloudflare's instructions, read December 31, 2026. If a sc
 ## Undo it
 
 - **Go back to an earlier version:** open the project, then **Deployments**. Select the three dots beside the older version, then **Rollback**. The next push to `main` replaces it again.
-- **Take the site down:** open the project, then **Settings**, **Domains & Routes**. Select **Disable** beside the `workers.dev` address, and remove `thefederalgap.org` from the same list. Both addresses show the site until you do. **Also disconnect GitHub, or the next push turns the address back on:** **Settings**, **Builds**, **Disconnect**.
+- **Take the site down:** open the project, then **Settings**, **Domains & Routes**. Select **Disable** beside the `workers.dev` address, and remove `thefederalgap.org` and `www.thefederalgap.org` from the same list. All three addresses show the site until you do. **Also disconnect GitHub, or the next push turns the address back on:** **Settings**, **Builds**, **Disconnect**.
 - **Remove Cloudflare's access to the repo:** on GitHub, open your settings, then **Applications**, and find **Cloudflare Workers & Pages**.
 
 ## If the build fails
