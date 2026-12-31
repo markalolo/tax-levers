@@ -26,6 +26,7 @@
 # What the pages load
 /style.css /site/style.css 200
 /icon.svg /site/icon.svg 200
+/preview.png /site/preview.png 200
 /app.js /site/app.js 200
 /how.js /site/how.js 200
 /spending.js /site/spending.js 200

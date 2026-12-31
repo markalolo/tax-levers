@@ -227,6 +227,8 @@ Mockup: `assets/budget-page-mockup.html`. Open it in any browser. It is a refere
 
 **Renamed December 30, 2026.** Mark changed the site's name from "Tax levers" to "The Federal Gap" and gave it the address thefederalgap.org. Every page has the new name at the top, in its title, and in its link preview. Research pages say "The Federal Gap research." Each page also names its thefederalgap.org address as its main one, so search engines know which address to list. A test checks that. **Do not rename the Worker or the repo.** "tax-levers" stays in `wrangler.jsonc`, and a build fails if it does not match Cloudflare. The tab icon and `assets/budget-page-mockup.html` did not change. The steps for the domain are in docs/going-live.md.
 
+**Link-preview picture, December 30, 2026.** Mark supplied `site/preview.png`. Every page names it, with its size, a description, and the large card style. Its numbers, $731 collected and $269 borrowed for every $1,000 spent, are the 2026 results. If those numbers change, the picture and its description must change too. A test checks the tags, but it cannot read the picture.
+
 **Addresses without `/site/`, December 30, 2026.** Mark asked for the home page to be at thefederalgap.org itself. `_redirects` now serves the pages at short addresses, such as thefederalgap.org/spending. The files did not move, so the docs and private files stay apart from the pages. Older links that have `/site/` in them go on to the short address, and keep the plan after the `#`. How it was tested is in docs/going-live.md.
 
 ## Next: a page about balancing Social Security by itself

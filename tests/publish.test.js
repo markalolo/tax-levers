@@ -17,6 +17,8 @@ function loadedByPages() {
     found.add(path);
     const text = read(path), near = (name) => waiting.push(posix.join(posix.dirname(path), name));
     if (path.endsWith(".html")) for (const m of text.matchAll(/(?:href|src)="([^"#:]+)(?:#[^"]*)?"/g)) near(m[1]);
+    // The link-preview picture is named by its full address.
+    if (path.endsWith(".html")) for (const m of text.matchAll(/og:image" content="https:\/\/thefederalgap\.org\/([^"]+)"/g)) waiting.push(m[1]);
     if (path.endsWith(".js")) {
       for (const m of text.matchAll(/(?:from\s+|import\s*\(?\s*)"(\.[^"]+)"/g)) near(m[1]);
       for (const m of text.matchAll(/"([\w.-]+\.json)"/g)) waiting.push(`data/${m[1]}`);
@@ -41,7 +43,7 @@ test("the publish list has a shape that can only allow, never leak", () => {
     } else if (line === `${folder}*`) blockedAgain = true;
     else {
       assert.ok(blockedAgain && line.startsWith(`!${folder}`), line);
-      assert.match(line, /^!\/(?:[\w-]+|site\/research)\/[\w.-]+\.(html|css|js|json|svg)$/);
+      assert.match(line, /^!\/(?:[\w-]+|site\/research)\/[\w.-]+\.(html|css|js|json|svg|png)$/);
     }
   }
   assert.ok(blockedAgain);
@@ -79,6 +81,8 @@ test("every page and file in site/ has a short address, and older links lead to 
 test("every page has a tab icon and words for a link preview, and nothing from another site", () => {
   const pages = listed().filter((path) => path.endsWith(".html"));
   assert.equal(pages.length, 17);
+  const picture = "https://thefederalgap.org/site/preview.png", png = readFileSync(new URL("site/preview.png", root));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
   for (const path of pages) {
     const head = /<head>.*?<\/head>/s.exec(read(path))[0], of = (pattern) => pattern.exec(head)?.[1];
     const title = of(/<title>(.*?)<\/title>/), words = of(/<meta name="description" content="(.*?)">/);
@@ -88,7 +92,10 @@ test("every page has a tab icon and words for a link preview, and nothing from a
     // The page's own address, as Cloudflare serves it: no "site/", no ".html", and a folder for index pages.
     const own = `https://thefederalgap.org${address(path)}`;
     assert.deepEqual([of(/og:url" content="(.*?)">/), of(/<link rel="canonical" href="(.*?)">/)], [own, own], path);
-    assert.doesNotMatch(head.replaceAll(`"${own}"`, ""), /https?:/, path);
+    // The same picture on every page, with its size and words that describe it.
+    assert.deepEqual([of(/og:image" content="(.*?)">/), of(/og:image:width" content="(.*?)">/), of(/og:image:height" content="(.*?)">/), of(/og:image:alt" content="(.*?)">/), of(/twitter:card" content="(.*?)">/)],
+      [picture, "1200", "630", "Two bars: for every $1,000 the federal government spent in 2026, it collected $731 and borrowed $269.", "summary_large_image"], path);
+    assert.doesNotMatch(head.replaceAll(`"${own}"`, "").replace(`"${picture}"`, ""), /https?:/, path);
   }
   assert.doesNotMatch(read("site/icon.svg").replace("http://www.w3.org/2000/svg", ""), /https?:|<script|href/);
 });
