@@ -262,6 +262,10 @@ Asked for by Mark on December 30, 2026: a review of the live site, and changes t
 
 **Ten fixes after Mark tried the site, December 30, 2026.** Mark also opened the live site in Safari on a phone, and it worked. The fixes and the choices made are at the end of [docs/away-log.md](docs/away-log.md), under "Ten fixes." Still to do: a screen reader and Firefox.
 
+## Rates from the past
+
+**Decided by Mark on December 31, 2026:** three historical examples in their own row under "Try an example," headed "Rates from the past." The years are 1975, 1988, and 1995. The 70 percent limit and the 15 bracket limit stay, so 1975 is a simplified version. Bracket starts are converted to 2027 dollars by prices, and the page says so. They are for comparison only and change no engine math. The method is in docs/historical-examples.md.
+
 ## Not in this version
 
 Capital gains, wealth tax, tariffs, state taxes, economic growth effects, accounts, and ads.

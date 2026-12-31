@@ -103,6 +103,14 @@ These are typed by hand, so the scripts will not change them. Search `site/` for
 - [ ] Open an old shared link. It should still work. Its result will be different, and that is expected.
 - [ ] Show Mark the before and after table. Push only after a yes.
 
+## Also replace: 2027 prices in "Rates from the past"
+
+The three historical examples use a **projected** 2027 price level, 342.197. It rests on CBO's December 2026 forecast. See [historical-examples.md](historical-examples.md).
+
+- [ ] When BLS publishes the 2026 average of CPI-U (series CUUR0000SA0), in January 2027, use it in place of 2025 and the 3.8 percent.
+- [ ] When BLS publishes the 2027 average, in January 2028, use it in place of the whole projection.
+- [ ] Change the numbers in `data/build_past_rates.py`, run it, and check the amounts on the page. Older shared links keep the old amounts.
+
 ## What this update does not touch
 
 - **The Social Security page's run-out dates.** They come from the Trustees' 2026 report, not these projections. That page needs its own update when the next Trustees' report comes out. It does show a few of CBO's dates and gaps, typed in `data/build_social_security_page.py`, so check those.
