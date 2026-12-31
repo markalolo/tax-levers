@@ -268,6 +268,10 @@ Asked for by Mark on December 30, 2026: a review of the live site, and changes t
 
 **Decided by Mark on December 31, 2026:** three historical examples in their own row under "Try an example," headed "Rates from the past." The years are 1975, 1988, and 1995. The 70 percent limit and the 15 bracket limit stay, so 1975 is a simplified version. Bracket starts are converted to 2027 dollars by prices, and the page says so. They are for comparison only and change no engine math. The method and results are in docs/historical-examples.md. **Built that day, and public since Mark's yes on December 31, 2026.**
 
+## Licenses and README
+
+**Decided by Mark on December 31, 2026:** anyone may reuse this project if they give credit. The code is under the MIT License, in `LICENSE`. The words are under Creative Commons Attribution 4.0, in `LICENSE-CONTENT`. `README.md` says what each one covers and gives a credit line. Neither license file is published to the site. The Creative Commons text was copied from creativecommons.org that day.
+
 ## Not in this version
 
 Capital gains, wealth tax, tariffs, state taxes, economic growth effects, accounts, and ads.

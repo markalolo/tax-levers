@@ -108,6 +108,8 @@ test("private files are not on the list", () => {
     assert.doesNotMatch(read(path), /\bMark\b|PLAN\.md|CLAUDE\.md|@[\w-]+\.(org|com)/, `${path} mentions something private`);
   }
   for (const name of readdirSync(root)) assert.ok(!list.includes(name), name);
+  // The licenses are for people who copy the project. They are in the repo and not on the site.
+  for (const name of ["LICENSE", "LICENSE-CONTENT"]) assert.ok(existsSync(new URL(name, root)) && !list.some((path) => path.endsWith(name)), name);
 });
 
 test("the privacy words say that visits are counted, and no page adds tracking of its own", () => {
