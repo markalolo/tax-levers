@@ -8,5 +8,10 @@
   "workers_dev": true,
   // No extra public address for each version.
   "preview_urls": false,
-  "assets": { "directory": "." }
+  "assets": { "directory": "." },
+  // The dev site, where Mark reviews work before it goes live: npx wrangler deploy --env dev
+  // It is its own Worker. It publishes the same list of files, and has no address until one is attached in the dashboard.
+  "env": {
+    "dev": { "name": "tax-levers-dev", "workers_dev": false, "preview_urls": false }
+  }
 }

@@ -116,4 +116,7 @@ test("Cloudflare settings", () => {
   assert.deepEqual(settings.assets, { directory: "." });
   assert.equal(settings.main, undefined); // no server code
   assert.equal(settings.preview_urls, false);
+  assert.equal(settings.workers_dev, true);
+  // The dev site is a separate Worker, with no address of its own making. It publishes the same files as the live site.
+  assert.deepEqual(settings.env, { dev: { name: "tax-levers-dev", workers_dev: false, preview_urls: false } });
 });
