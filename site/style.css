@@ -186,7 +186,7 @@ button { font: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid v
 a.button { display: inline-block; min-height: 44px; padding: 9px 18px; border-radius: 6px; background: var(--field); color: #fff; font-weight: 600; text-decoration: none; }
 a.button:hover { text-decoration: underline; }
 button small { display: block; font-size: 14px; }
-#examples button { text-align: left; }
+#examples button, #past-examples button { text-align: left; }
 button:hover { border-color: var(--in); }
 button[aria-pressed=true] { background: var(--field); border-color: var(--field); color: #fff; }
 .done { min-height: 1.5em; overflow-wrap: anywhere; margin: 0; }
@@ -297,9 +297,9 @@ article h3 + .note { margin-top: 0; }
   .jump .wide-only { display: none; }
   .jump a { padding-block: 8px; }
   .two { margin-top: 8px; }
-  #examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  #examples button { font-size: 15px; line-height: 1.3; padding: 8px 10px; }
-  #examples button:last-child { grid-column: 1 / -1; }
+  #examples, #past-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #examples button, #past-examples button { font-size: 15px; line-height: 1.3; padding: 8px 10px; }
+  #examples button:last-child, #past-examples button:last-child { grid-column: 1 / -1; }
   .amounts li { grid-template-columns: minmax(0, 1fr); }
   .rows li { grid-template-columns: minmax(0, 1fr) auto; }
   .rate { grid-column: 1 / -1; }

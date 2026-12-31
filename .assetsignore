@@ -69,6 +69,7 @@
 !/data/inputs.json
 !/data/interest-inputs.json
 !/data/older-baseline-2024.json
+!/data/past-rates.json
 !/data/payroll-assumptions.json
 !/data/payroll-baselines.json
 !/data/payroll-benefit-shift.json

@@ -24,7 +24,7 @@ const load = async (name) => {
 };
 const YEAR = 2028; // The balance year: the first full year after a January 2027 change.
 
-let inputs, cbo, law, budget, spending, deficits, showPlan, interest, groups, yearStarts, older, payroll, corporate, cap, capChanges, fit, starts;
+let inputs, cbo, law, budget, spending, pastRates, deficits, showPlan, interest, groups, yearStarts, older, payroll, corporate, cap, capChanges, fit, starts;
 let brackets = [];
 let rates = {}; // { payrollRate, corporateRate, cap }
 const plan = () => ({ brackets, ...rates });
@@ -368,6 +368,9 @@ const examples = () => [
   ["Remove the Social Security cap", { cap: REMOVE_CAP }],
   ["One way to reach balance with income tax rates alone", { brackets: shiftRates(todayBrackets(starts), POINTS_TO_BALANCE) }, `All seven rates up ${POINTS_TO_BALANCE} points. This goes beyond what we could check.`],
 ].map(([name, changes, note = ""]) => [name, { ...todayPlan(starts), ...changes }, note]);
+// Old rates in 2027 dollars, for comparison only. The method is in docs/historical-examples.md.
+const pastExamples = () => Object.values(pastRates.years).map(({ name, in2027 }) => [name, { ...todayPlan(starts), brackets: in2027 }, ""]);
+const EXAMPLES = { examples, "past-examples": pastExamples };
 const linkFor = (p) => planToHash(p, starts, law.taxYear); // the short form, which has no room for the cap
 
 // Once there is a plan, the parts above the controls fold, so the controls come sooner. A visitor can open them again.
@@ -399,7 +402,7 @@ function show({ rebuild = false, example = false } = {}) {
   showHomes();
   showTenYears(effect, match, on);
   const settings = linkFor(plan());
-  examples().forEach(([, p], i) => $("examples").children[i].setAttribute("aria-pressed", p.cap === rates.cap && linkFor(p) === settings));
+  for (const [id, list] of Object.entries(EXAMPLES)) list().forEach(([, p], i) => $(id).children[i].setAttribute("aria-pressed", p.cap === rates.cap && linkFor(p) === settings));
   $("problem").hidden = true;
   $("done").textContent = $("editor-done").textContent = $("add-error").textContent = "";
   $("add-start").removeAttribute("aria-invalid");
@@ -461,8 +464,8 @@ function openSharedLink() {
 function listen() {
   $("units").addEventListener("click", (e) => pick("units", "unit", e.target.dataset.unit));
   $("years").addEventListener("click", (e) => pick("years", "year", e.target.dataset.year));
-  $("examples").addEventListener("click", (e) => {
-    const example = examples()[(e.target.closest?.("[data-i]") ?? e.target).dataset.i];
+  for (const [id, list] of Object.entries(EXAMPLES)) $(id).addEventListener("click", (e) => {
+    const example = list()[(e.target.closest?.("[data-i]") ?? e.target).dataset.i];
     if (example) { setPlan(example[1]); update({ rebuild: true, example: true }); }
   });
   $("rows").addEventListener("input", (e) => {
@@ -547,8 +550,8 @@ function pick(group, name, value) {
 }
 
 try {
-  [inputs, cbo, law, budget, interest, { groups }, { starts: yearStarts }, older, payroll, corporate, cap, spending, capChanges] = await Promise.all(
-    ["inputs.json", "cbo-tests.json", "households-2027.json", "budget.json", "interest-inputs.json", "bracket-tests.json", "bracket-starts.json", "older-baseline-2024.json", "payroll-baselines.json", "cbo-tests-corporate.json", "cbo-tests-cap.json", "spending.json", "social-security-page.json"].map(load));
+  [inputs, cbo, law, budget, interest, { groups }, { starts: yearStarts }, older, payroll, corporate, cap, spending, capChanges, pastRates] = await Promise.all(
+    ["inputs.json", "cbo-tests.json", "households-2027.json", "budget.json", "interest-inputs.json", "bracket-tests.json", "bracket-starts.json", "older-baseline-2024.json", "payroll-baselines.json", "cbo-tests-corporate.json", "cbo-tests-cap.json", "spending.json", "social-security-page.json", "past-rates.json"].map(load));
   payroll = payroll.editions.Current;
   [corporate, cap] = [corporate, cap].map((file) => file.editions.find((e) => e.edition === "December 2026"));
   starts = law.bracketStarts.single;
@@ -559,7 +562,7 @@ try {
   buildCap();
   showTaxableExample();
   $("years").innerHTML = Object.keys(budget.actuals.years).reverse().map((y) => `<button type="button" data-year="${y}" aria-pressed="${y === view.year}">${y}, actual</button>`).join("");
-  $("examples").innerHTML = examples().map(([name, , note], i) => `<button type="button" data-i="${i}">${name}${note ? `<small>${note}</small>` : ""}</button>`).join("");
+  for (const [id, list] of Object.entries(EXAMPLES)) $(id).innerHTML = list().map(([name, , note], i) => `<button type="button" data-i="${i}">${name}${note ? `<small>${note}</small>` : ""}</button>`).join("");
   showOverview(budget, view);
   showGapYears(budget);
   listen();

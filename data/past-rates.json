@@ -1,0 +1,440 @@
+{
+ "units": "rates in percent; starts in dollars of taxable income for single filers",
+ "prices": {
+  "averages": {
+   "1975": {
+    "value": 53.8,
+    "series": "CUUR0000SA0",
+    "url": "https://data.bls.gov/timeseries/CUUR0000SA0",
+    "openedAtSource": true,
+    "retrieved": "2026-12-31",
+    "note": "From the BLS series report.",
+    "comparedWith": "https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/economic/historical_economic/annual_cy_2026-02.csv",
+    "cboCopy": 53.825
+   },
+   "1988": {
+    "value": 118.3,
+    "series": "CUUR0000SA0",
+    "url": "https://data.bls.gov/timeseries/CUUR0000SA0",
+    "openedAtSource": true,
+    "retrieved": "2026-12-31",
+    "note": "From the BLS series report.",
+    "comparedWith": "https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/economic/historical_economic/annual_cy_2026-02.csv",
+    "cboCopy": 118.275
+   },
+   "1995": {
+    "value": 152.4,
+    "series": "CUUR0000SA0",
+    "url": "https://data.bls.gov/timeseries/CUUR0000SA0",
+    "openedAtSource": true,
+    "retrieved": "2026-12-31",
+    "note": "From the BLS series report.",
+    "comparedWith": "https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/economic/historical_economic/annual_cy_2026-02.csv",
+    "cboCopy": 152.3833
+   },
+   "2025": {
+    "value": 321.943,
+    "series": "CUUR0000SA0",
+    "url": "https://data.bls.gov/timeseries/CUUR0000SA0",
+    "openedAtSource": true,
+    "retrieved": "2026-12-31",
+    "note": "BLS has no October 2025 figure."
+   }
+  },
+  "changes": {
+   "2026": 3.8,
+   "2027": 2.4,
+   "source": {
+    "url": "https://www.cbo.gov/publication/63032",
+    "table": "Table 1, Consumer price index, change from fourth quarter to fourth quarter",
+    "year": "December 2026 projections",
+    "retrieved": "2026-12-31"
+   }
+  },
+  "level2027": {
+   "value": 342.197,
+   "kind": "projection"
+  }
+ },
+ "years": {
+  "1975": {
+   "name": "1975 rates, simplified",
+   "source": {
+    "url": "https://www.irs.gov/pub/irs-prior/i1040--1975.pdf",
+    "page": "35, Schedule X",
+    "alsoSee": "https://www.irs.gov/pub/irs-prior/f4726--1975.pdf",
+    "year": "1975",
+    "retrieved": "2026-12-31"
+   },
+   "original": [
+    {
+     "rate": 14,
+     "start": 0
+    },
+    {
+     "rate": 15,
+     "start": 500
+    },
+    {
+     "rate": 16,
+     "start": 1000
+    },
+    {
+     "rate": 17,
+     "start": 1500
+    },
+    {
+     "rate": 19,
+     "start": 2000
+    },
+    {
+     "rate": 21,
+     "start": 4000
+    },
+    {
+     "rate": 24,
+     "start": 6000
+    },
+    {
+     "rate": 25,
+     "start": 8000
+    },
+    {
+     "rate": 27,
+     "start": 10000
+    },
+    {
+     "rate": 29,
+     "start": 12000
+    },
+    {
+     "rate": 31,
+     "start": 14000
+    },
+    {
+     "rate": 34,
+     "start": 16000
+    },
+    {
+     "rate": 36,
+     "start": 18000
+    },
+    {
+     "rate": 38,
+     "start": 20000
+    },
+    {
+     "rate": 40,
+     "start": 22000
+    },
+    {
+     "rate": 45,
+     "start": 26000
+    },
+    {
+     "rate": 50,
+     "start": 32000
+    },
+    {
+     "rate": 55,
+     "start": 38000
+    },
+    {
+     "rate": 60,
+     "start": 44000
+    },
+    {
+     "rate": 62,
+     "start": 50000
+    },
+    {
+     "rate": 64,
+     "start": 60000
+    },
+    {
+     "rate": 66,
+     "start": 70000
+    },
+    {
+     "rate": 68,
+     "start": 80000
+    },
+    {
+     "rate": 69,
+     "start": 90000
+    },
+    {
+     "rate": 70,
+     "start": 100000
+    }
+   ],
+   "simplified": [
+    {
+     "rate": 14,
+     "start": 0
+    },
+    {
+     "rate": 16,
+     "start": 500
+    },
+    {
+     "rate": 20,
+     "start": 2000
+    },
+    {
+     "rate": 24.5,
+     "start": 6000
+    },
+    {
+     "rate": 28,
+     "start": 10000
+    },
+    {
+     "rate": 32.5,
+     "start": 14000
+    },
+    {
+     "rate": 37,
+     "start": 18000
+    },
+    {
+     "rate": 40,
+     "start": 22000
+    },
+    {
+     "rate": 45,
+     "start": 26000
+    },
+    {
+     "rate": 50,
+     "start": 32000
+    },
+    {
+     "rate": 57.5,
+     "start": 38000
+    },
+    {
+     "rate": 63,
+     "start": 50000
+    },
+    {
+     "rate": 67,
+     "start": 70000
+    },
+    {
+     "rate": 69,
+     "start": 90000
+    },
+    {
+     "rate": 70,
+     "start": 100000
+    }
+   ],
+   "multiplier": 6.3605,
+   "in2027": [
+    {
+     "rate": 14,
+     "start": 0
+    },
+    {
+     "rate": 16,
+     "start": 3180
+    },
+    {
+     "rate": 20,
+     "start": 12721
+    },
+    {
+     "rate": 24.5,
+     "start": 38163
+    },
+    {
+     "rate": 28,
+     "start": 63605
+    },
+    {
+     "rate": 32.5,
+     "start": 89048
+    },
+    {
+     "rate": 37,
+     "start": 114490
+    },
+    {
+     "rate": 40,
+     "start": 139932
+    },
+    {
+     "rate": 45,
+     "start": 165374
+    },
+    {
+     "rate": 50,
+     "start": 203537
+    },
+    {
+     "rate": 57.5,
+     "start": 241700
+    },
+    {
+     "rate": 63,
+     "start": 318027
+    },
+    {
+     "rate": 67,
+     "start": 445238
+    },
+    {
+     "rate": 69,
+     "start": 572449
+    },
+    {
+     "rate": 70,
+     "start": 636054
+    }
+   ]
+  },
+  "1988": {
+   "name": "1988 rates",
+   "source": {
+    "url": "https://www.irs.gov/pub/irs-prior/i1040--1988.pdf",
+    "page": "51, Schedule X",
+    "alsoSee": "https://www.irs.gov/pub/irs-soi/88-89inintxrts.pdf",
+    "year": "1988",
+    "retrieved": "2026-12-31"
+   },
+   "original": [
+    {
+     "rate": 15,
+     "start": 0
+    },
+    {
+     "rate": 28,
+     "start": 17850
+    },
+    {
+     "rate": 33,
+     "start": 43150
+    },
+    {
+     "rate": 28,
+     "start": 89560
+    }
+   ],
+   "simplified": [
+    {
+     "rate": 15,
+     "start": 0
+    },
+    {
+     "rate": 28,
+     "start": 17850
+    },
+    {
+     "rate": 33,
+     "start": 43150
+    },
+    {
+     "rate": 28,
+     "start": 89560
+    }
+   ],
+   "multiplier": 2.8926,
+   "in2027": [
+    {
+     "rate": 15,
+     "start": 0
+    },
+    {
+     "rate": 28,
+     "start": 51633
+    },
+    {
+     "rate": 33,
+     "start": 124817
+    },
+    {
+     "rate": 28,
+     "start": 259063
+    }
+   ]
+  },
+  "1995": {
+   "name": "1995 rates",
+   "source": {
+    "url": "https://www.irs.gov/pub/irs-prior/i1040--1995.pdf",
+    "page": "53, Schedule X",
+    "alsoSee": "https://taxfoundation.org/data/all/federal/historical-income-tax-rates-brackets/",
+    "year": "1995",
+    "retrieved": "2026-12-31"
+   },
+   "original": [
+    {
+     "rate": 15,
+     "start": 0
+    },
+    {
+     "rate": 28,
+     "start": 23350
+    },
+    {
+     "rate": 31,
+     "start": 56550
+    },
+    {
+     "rate": 36,
+     "start": 117950
+    },
+    {
+     "rate": 39.6,
+     "start": 256500
+    }
+   ],
+   "simplified": [
+    {
+     "rate": 15,
+     "start": 0
+    },
+    {
+     "rate": 28,
+     "start": 23350
+    },
+    {
+     "rate": 31,
+     "start": 56550
+    },
+    {
+     "rate": 36,
+     "start": 117950
+    },
+    {
+     "rate": 39.6,
+     "start": 256500
+    }
+   ],
+   "multiplier": 2.2454,
+   "in2027": [
+    {
+     "rate": 15,
+     "start": 0
+    },
+    {
+     "rate": 28,
+     "start": 52430
+    },
+    {
+     "rate": 31,
+     "start": 126977
+    },
+    {
+     "rate": 36,
+     "start": 264843
+    },
+    {
+     "rate": 39.6,
+     "start": 575942
+    }
+   ]
+  }
+ }
+}

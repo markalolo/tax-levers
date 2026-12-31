@@ -264,7 +264,7 @@ Asked for by Mark on December 30, 2026: a review of the live site, and changes t
 
 ## Rates from the past
 
-**Decided by Mark on December 31, 2026:** three historical examples in their own row under "Try an example," headed "Rates from the past." The years are 1975, 1988, and 1995. The 70 percent limit and the 15 bracket limit stay, so 1975 is a simplified version. Bracket starts are converted to 2027 dollars by prices, and the page says so. They are for comparison only and change no engine math. The method is in docs/historical-examples.md.
+**Decided by Mark on December 31, 2026:** three historical examples in their own row under "Try an example," headed "Rates from the past." The years are 1975, 1988, and 1995. The 70 percent limit and the 15 bracket limit stay, so 1975 is a simplified version. Bracket starts are converted to 2027 dollars by prices, and the page says so. They are for comparison only and change no engine math. The method and results are in docs/historical-examples.md. **Built that day, not public yet.**
 
 ## Not in this version
 

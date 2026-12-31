@@ -1,6 +1,6 @@
 # Rates from the past: method
 
-**Where this stands:** method written December 31, 2026, before building. Results are at the end once it is built.
+**Where this stands:** built December 31, 2026, and waiting for Mark's yes. The method was written and committed first. The results are at the end.
 
 Mark asked for three historical examples under "Try an example" on the home page: 1975, 1988, and 1995. They sit in their own row, headed "Rates from the past."
 
@@ -43,14 +43,14 @@ Each start is multiplied by 2027 prices over that year's prices, then rounded to
 
 | Input | Value | Where it was confirmed |
 |---|---|---|
-| 1975 average | 53.8 | **Not yet opened at BLS.** CBO's copy gives 53.825 |
-| 1988 average | 118.3 | **Not yet opened at BLS.** CBO's copy gives 118.275 |
-| 1995 average | 152.4 | **Not yet opened at BLS.** CBO's copy gives 152.383 |
+| 1975 average | 53.8 | BLS series report, downloaded by Mark. CBO's copy gives 53.825 |
+| 1988 average | 118.3 | The same. CBO's copy gives 118.275 |
+| 1995 average | 152.4 | The same. CBO's copy gives 152.383 |
 | 2025 average | 321.943 | BLS's data service. BLS has no October 2025 figure, because of the shutdown |
 | 2026 change | 3.8 percent | [CBO, December 2026](https://www.cbo.gov/publication/63032), Table 1. Mark supplied the page as a PDF |
 | 2027 change | 2.4 percent | The same |
 
-CBO's copy is its [historical economic file](https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/economic/historical_economic/annual_cy_2026-02.csv). It is adjusted for the seasons, so it can differ slightly from the BLS series. BLS's site refused automated reading, and its data service was over its daily limit.
+CBO's copy is its [historical economic file](https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/economic/historical_economic/annual_cy_2026-02.csv). It is adjusted for the seasons, so it can differ slightly from the BLS series. BLS's site refused automated reading, so Mark downloaded the [BLS series report](https://data.bls.gov/timeseries/CUUR0000SA0) for 1975 to 1995 on December 31, 2026.
 
 **2027 prices:** 321.943 x 1.038 x 1.024 = **342.197**. This is a projection. The multipliers are 6.3605, 2.8926, and 2.2454.
 
@@ -94,3 +94,18 @@ Kept as they were: 14% from $0, 40% from $22,000, 45% from $26,000, 50% from $32
 ## Can the engine do this?
 
 Yes, with no change. It compares the old and new rate in each slice of income, so a rate that goes down, as in 1988, is handled like any other.
+
+# Results
+
+Run after the method was committed. Nothing was adjusted. There is no published estimate to compare these with.
+
+| Example | Borrowed in 2028 | Range | Share of the gap closed |
+|---|---|---|---|
+| Today's law | $2.08 trillion | | |
+| 1975 rates, simplified | $1.03 trillion | $707 billion to $1.41 trillion | 50.7% |
+| 1988 rates | $1.72 trillion | $1.72 trillion to $1.73 trillion | 17.5% |
+| 1995 rates | $1.56 trillion | $1.54 trillion to $1.59 trillion | 25.0% |
+
+- **The narrow ranges for 1988 and 1995 do not mean we are sure.** The range covers only how much people respond. The page says this under "Details."
+- **"How sure are we?"** says "No CBO estimate for this. We have no official estimate for this change." for all three. That is the site's wording when bracket starts move. The details add that the change has not been checked. For 1988 and 1995 they also say that we have not checked any rate cut.
+- **Where it is:** the numbers are in `data/past-rates.json`, built by `data/build_past_rates.py`. The tests are in `tests/past-rates.test.js`.
