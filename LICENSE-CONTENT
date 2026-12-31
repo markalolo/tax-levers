@@ -1,4 +1,4 @@
-The Federal Gap: license for the words
+The Federal Gap: license for the words and pictures
 
 Copyright (c) 2026 Mark Stedman, https://github.com/markalolo/tax-levers
 
@@ -7,9 +7,10 @@ This license covers:
 - the text of the pages in site/, including the research pages
 - everything in docs/
 - the plan files, PLAN.md and REFINEMENT-PLAN.md
+- the pictures site/icon.svg and site/preview.png
 
-It does not cover the code, which is under the MIT License in the file
-named LICENSE. It also does not cover figures from government agencies, or
+It does not cover the code, the cleaned data files in data/, or the mockup
+in assets/. Those are under the MIT License in the file named LICENSE. It also does not cover figures from government agencies, or
 titles and figures quoted from other groups. README.md has the details and
 a credit line you can use.
 

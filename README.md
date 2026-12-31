@@ -97,8 +97,8 @@ Found a mistake or something confusing? Open an issue.
 
 You may fork and reuse this project, as long as you give credit.
 
-- **Code** (the `engine/`, `tests/`, and `data/` build scripts, and the JavaScript, CSS, and HTML structure in `site/`) is under the [MIT License](LICENSE). Keep the copyright line and the license text in any copy.
-- **Words and pages** (the text of the site, the research pages, and everything in `docs/` and the plan files) are under [Creative Commons Attribution 4.0](LICENSE-CONTENT). Credit the source, link to it, and say if you changed it.
+- **Code and data files** (`engine/`, `tests/`, the build scripts and cleaned data files in `data/`, the mockup in `assets/`, and the JavaScript, CSS, and HTML structure in `site/`) are under the [MIT License](LICENSE). Keep the copyright line and the license text in any copy.
+- **Words and pictures** (the text of the site, the research pages, everything in `docs/`, the plan files, and the pictures `site/icon.svg` and `site/preview.png`) are under [Creative Commons Attribution 4.0](LICENSE-CONTENT). Credit the source, link to it, and say if you changed it.
 
 A credit line that works for both:
 
@@ -106,5 +106,5 @@ A credit line that works for both:
 
 Not covered by these licenses:
 
-- Figures from the Congressional Budget Office, the IRS, the Treasury, the Bureau of Labor Statistics, and the Social Security Administration. They are public. The files in `data/raw/` are their files, or tables copied from their pages.
+- The figures themselves, when they come from the Congressional Budget Office, the IRS, the Treasury, the Bureau of Labor Statistics, and the Social Security Administration. They are public. The files in `data/raw/` are their files, or tables copied from their pages.
 - Titles and figures quoted from other groups, such as the Tax Foundation and the Penn Wharton Budget Model. Those stay under their owners' terms.

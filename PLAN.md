@@ -270,7 +270,7 @@ Asked for by Mark on December 30, 2026: a review of the live site, and changes t
 
 ## Licenses and README
 
-**Decided by Mark on December 31, 2026:** anyone may reuse this project if they give credit. The code is under the MIT License, in `LICENSE`. The words are under Creative Commons Attribution 4.0, in `LICENSE-CONTENT`. `README.md` says what each one covers and gives a credit line. Neither license file is published to the site. The Creative Commons text was copied from creativecommons.org that day.
+**Decided by Mark on December 31, 2026:** anyone may reuse this project if they give credit. The code is under the MIT License, in `LICENSE`. The words are under Creative Commons Attribution 4.0, in `LICENSE-CONTENT`. `README.md` says what each one covers and gives a credit line. Neither license file is published to the site. The Creative Commons text was copied from creativecommons.org that day. **Also decided that day:** the cleaned data files and the mockup in `assets/` are under MIT, and the two pictures in `site/` are under Creative Commons. The government's own figures are not covered by either.
 
 ## Not in this version
 
