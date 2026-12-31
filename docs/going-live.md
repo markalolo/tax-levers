@@ -87,13 +87,13 @@ This is already done for thefederalgap.org. The steps are here in case it has to
 
 ## The dev site
 
-**Where this stands, December 31, 2026:** the settings are on the `dev` branch. The site is not in Cloudflare yet. You need to do the steps below once.
+**Where this stands, December 31, 2026:** Mark set it up in Cloudflare and attached dev.thefederalgap.org. At first it showed the live version, because Cloudflare had picked the `main` branch. Mark changed it to `dev` that day. The steps are kept in case it has to be done again.
 
 **What it is:** a second, separate project named `tax-levers-dev`. It builds from the `dev` branch and publishes the same list of files as the live site. A push to `dev` does not touch the live site.
 
 **It is not private.** Anyone who has the address can open it. If you want a sign-in, ask Claude about Cloudflare Access before you attach the address.
 
-These steps come from Cloudflare's instructions, read December 31, 2026. We have not watched them being done. If a screen looks different, stop and ask.
+These steps come from Cloudflare's instructions, read December 31, 2026. If a screen looks different, stop and ask.
 
 1. **Open https://dash.cloudflare.com** and go to **Workers & Pages**. Select **Create application**, then GitHub, then `tax-levers`.
 2. **Check the settings before saving:**
@@ -101,17 +101,18 @@ These steps come from Cloudflare's instructions, read December 31, 2026. We have
    | Setting | What it should be |
    |---|---|
    | Name | `tax-levers-dev`. It must match exactly |
-   | Branch | `dev` |
+   | Branch | `dev`, if the screen asks. If it does not, step 4 sets it |
    | Build command | Empty |
    | Deploy command | `npx wrangler deploy --env dev` |
    | Root directory | Empty, or `/` |
 
    **Check the deploy command twice.** Without `--env dev`, it is the command for the live site.
 3. **Select Save and Deploy.** The log should end by saying the deploy worked. It won't show an address, because the free one is turned off.
-4. **Attach the address.** Open `tax-levers-dev`, then **Settings**, **Domains & Routes**, **Add**, **Custom Domain**. Type `dev.thefederalgap.org` and select **Add Custom Domain**.
-5. **Open https://dev.thefederalgap.org.** You should see the home page with the newest work on it. Then do the private files check above on this address.
-6. **Open https://thefederalgap.org.** It should look the same as before.
-7. **After the next push to `dev`, open the dev address again.** If it stops working, attach it again and tell Claude.
+4. **Set the branch.** Cloudflare picks `main` unless you change it, and then the dev site shows the live version. Open `tax-levers-dev`, then **Settings**, **Build**, **Branch control**. Change the production branch to `dev` and save. "Production" here only means this project's main branch. The change takes effect at the next push to `dev`. "Retry build" may build the old version again.
+5. **Attach the address.** Open `tax-levers-dev`, then **Settings**, **Domains & Routes**, **Add**, **Custom Domain**. Type `dev.thefederalgap.org` and select **Add Custom Domain**.
+6. **After a push to `dev`, open https://dev.thefederalgap.org.** You should see the home page with the newest work on it. Then do the private files check above on this address.
+7. **Open https://thefederalgap.org.** It should look the same as before.
+8. **After the next push to `dev`, open the dev address again.** If it stops working, attach it again and tell Claude.
 
 **In the live project, `tax-levers`, change nothing.** Its branch stays `main` and its deploy command stays `npx wrangler deploy`. Once `wrangler.jsonc` with the `dev` part reaches `main`, the live log will show a warning that "multiple environments are defined." That is expected, and it still deploys the live site.
 
