@@ -256,6 +256,8 @@ Asked for by Mark on December 30, 2026: a section of the site for the research, 
 
 **Built and public that day.** There is an overview and 12 source pages in `site/research/`. How they are organized, and what was left out, is in docs/research-pages.md. Still to do: a real phone, a screen reader, and a full pass by keyboard.
 
+**Spending since 1940.** Asked for by Mark on January 1, 2027. He approved the plan that day and chose 1940 to today, with national defense as the military group. Built on `dev`, waiting for his review. It is a research page with charts. The sources, method, and checks are in docs/spending-history.md.
+
 ## Refinement plan
 
 Asked for by Mark on December 30, 2026: a review of the live site, and changes to make it easier for a first-time visitor. No math, data, or test rule changed.

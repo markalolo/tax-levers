@@ -80,7 +80,7 @@ test("every page and file in site/ has a short address, and older links lead to 
 
 test("every page has a tab icon and words for a link preview, and nothing from another site", () => {
   const pages = listed().filter((path) => path.endsWith(".html"));
-  assert.equal(pages.length, 17);
+  assert.equal(pages.length, 18);
   const picture = "https://thefederalgap.org/preview.png", png = readFileSync(new URL("site/preview.png", root));
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
   for (const path of pages) {

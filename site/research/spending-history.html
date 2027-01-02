@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federal spending since 1940: The Federal Gap research</title>
+<meta name="description" content="How federal spending has changed since 1940, in eight groups, as a share of the economy.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Federal spending since 1940: The Federal Gap research">
+<meta property="og:description" content="How federal spending has changed since 1940, in eight groups, as a share of the economy.">
+<meta property="og:url" content="https://thefederalgap.org/research/spending-history">
+<meta property="og:image" content="https://thefederalgap.org/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two bars: for every $1,000 the federal government spent in 2026, it collected $731 and borrowed $269.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://thefederalgap.org/research/spending-history">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../spending-history.js"></script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header class="band" id="top">
+  <p class="brand">The Federal Gap</p>
+  <nav aria-label="On this site">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#levers">Change the taxes</a>
+    <a href="../spending.html">Change the spending</a>
+    <a href="../social-security.html">Social Security</a>
+    <a href="../how-it-works.html">How this works</a>
+    <a href="index.html" aria-current="true">Research</a>
+  </nav>
+</header>
+<main>
+<div class="band title">
+  <h1>Federal spending since 1940</h1>
+  <p>Eight groups of spending, as a share of everything the country produces in a year.</p>
+</div>
+<article class="band" id="text" tabindex="-1">
+  <nav aria-label="On this page"><ul>
+    <li><a href="#found">What stands out</a></li>
+    <li><a href="#chart-title">The charts</a></li>
+    <li><a href="#table-title">The numbers</a></li>
+    <li><a href="#reading">How to read this</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ul></nav>
+
+  <h2 id="found">What stands out</h2>
+  <ul>
+    <li><b>The military’s share fell, and health and retirement grew.</b> The military went from 13.8 percent of GDP in 1953 to 3.0 percent in 2026. Social Security, Medicare, and Medicaid together went from 0.7 percent to 10.7 percent.</li>
+    <li><b>Interest is at its highest share since at least 1940.</b> It was 3.3 percent in 2026. That is more than the military’s share, as it was in 2024 and 2025.</li>
+    <li><b>Two events stand above everything else.</b> Spending reached 42.7 percent of GDP in 1944, during World War II, and 30.5 percent in 2020, during the pandemic. In 2026 it was 22.9 percent.</li>
+  </ul>
+  <p>GDP, or gross domestic product, is the value of everything the country produces in a year. Comparing with it makes 1940 and today easier to compare, because prices and the population have grown so much.</p>
+
+  <p id="problem" role="status"></p>
+  <noscript><p>The charts need JavaScript turned on. The table below works without it.</p></noscript>
+  <h2 id="chart-title">The charts</h2>
+  <div id="charts" class="wide" hidden>
+    <div class="buttons" role="group" aria-label="Years shown in the large chart">
+      <button type="button" id="view-all" aria-pressed="true">All years</button>
+      <button type="button" id="view-later" aria-pressed="false">Since 1948</button>
+    </div>
+    <div id="large-chart"></div>
+    <label for="year">Pick a year, or point at a chart</label>
+    <input type="range" id="year" min="1940" max="2026" step="1">
+    <p id="year-title"></p>
+    <ul id="year-key"></ul>
+    <h2 id="each">Each group by itself</h2>
+    <p><b>Each chart has its own scale,</b> so compare the numbers, not the heights.</p>
+    <ul id="small-charts"></ul>
+  </div>
+
+  <h2 id="table-title">The numbers</h2>
+  <div class="scroll wide" tabindex="0" role="region" aria-label="Spending in selected years"><table>
+    <caption>Percent of GDP, fiscal years. A dash means the budget tables list no amount, and any money is in everything else</caption>
+    <thead><tr><th scope="col">Year</th><th scope="col">Military</th><th scope="col">Social Security</th><th scope="col">Medicare</th><th scope="col">Medicaid</th><th scope="col">Interest on the debt</th><th scope="col">Veterans</th><th scope="col">Food assistance</th><th scope="col">Everything else</th><th scope="col">Total</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1940</th><td>1.7</td><td>0.03</td><td>-</td><td>-</td><td>0.92</td><td>0.58</td><td>-</td><td>6.4</td><td>9.6</td></tr>
+      <tr><th scope="row">1944</th><td>37.0</td><td>0.10</td><td>-</td><td>-</td><td>1.0</td><td>−0.06</td><td>-</td><td>4.6</td><td>42.7</td></tr>
+      <tr><th scope="row">1950</th><td>4.9</td><td>0.28</td><td>-</td><td>-</td><td>1.7</td><td>3.2</td><td>0.03</td><td>5.1</td><td>15.3</td></tr>
+      <tr><th scope="row">1960</th><td>9.0</td><td>2.2</td><td>-</td><td>-</td><td>1.3</td><td>1.0</td><td>0.04</td><td>3.7</td><td>17.3</td></tr>
+      <tr><th scope="row">1970</th><td>7.8</td><td>2.9</td><td>0.59</td><td>0.26</td><td>1.4</td><td>0.83</td><td>0.09</td><td>4.8</td><td>18.7</td></tr>
+      <tr><th scope="row">1980</th><td>4.8</td><td>4.2</td><td>1.1</td><td>0.50</td><td>1.9</td><td>0.76</td><td>0.50</td><td>7.3</td><td>21.2</td></tr>
+      <tr><th scope="row">1990</th><td>5.1</td><td>4.2</td><td>1.7</td><td>0.70</td><td>3.1</td><td>0.49</td><td>0.41</td><td>5.6</td><td>21.2</td></tr>
+      <tr><th scope="row">2000</th><td>2.9</td><td>4.0</td><td>1.9</td><td>1.2</td><td>2.2</td><td>0.47</td><td>0.32</td><td>4.6</td><td>17.7</td></tr>
+      <tr><th scope="row">2010</th><td>4.7</td><td>4.7</td><td>3.0</td><td>1.8</td><td>1.3</td><td>0.73</td><td>0.64</td><td>6.3</td><td>23.2</td></tr>
+      <tr><th scope="row">2020</th><td>3.4</td><td>5.1</td><td>3.6</td><td>2.1</td><td>1.6</td><td>1.0</td><td>0.54</td><td>13.0</td><td>30.5</td></tr>
+      <tr><th scope="row">2026</th><td>3.0</td><td>5.2</td><td>3.3</td><td>2.2</td><td>3.3</td><td>1.3</td><td>0.42</td><td>4.2</td><td>22.9</td></tr>
+    </tbody>
+  </table></div>
+  <details id="full" class="wide" hidden><summary>Every year, 1940 to 2026</summary><div id="full-table" class="scroll" tabindex="0" role="region" aria-label="Spending in every year"></div></details>
+
+  <h2 id="reading">How to read this</h2>
+  <ul>
+    <li><b>A falling share is not always a cut.</b> Spending can grow while its share falls, if the economy grows faster. A share can also rise because the economy shrank.</li>
+    <li><b>Some numbers differ from the <a href="../index.html">home page</a>.</b> The home page uses a report that counts only the Defense Department as military, and only the interest on the public debt. For 2026, this page has more for the military, 965 billion dollars instead of 917, and less for interest, 1.05 trillion instead of 1.14. Total spending is the same. We use these definitions because they go back to 1940.</li>
+    <li><b>Food assistance before 1947</b> is not listed in the budget tables. It was not zero. A <a href="#usda">first food stamp program</a> ran from 1939 to 1943. That money is in everything else.</li>
+    <li><b>Medicaid before 1965.</b> The budget tables start the Medicaid line in 1961, before the Medicaid law. We think the early amounts are from a <a href="#cms">1960 law</a> that came before it, but the tables do not say.</li>
+    <li><b>Veterans in 1944</b> is slightly below zero. The tables subtract money that programs take in, and that year it was more than they paid out.</li>
+    <li><b>July to September 1976 is left out.</b> The government moved the start of its fiscal year from July to October, and those three months belong to no year.</li>
+  </ul>
+
+  <h2 id="sources">Sources</h2>
+  <p>Medicaid for 2026 is from <a href="cbo.html">CBO’s</a> <cite><a href="https://www.cbo.gov/publication/61986">Monthly Budget Review: Summary for Fiscal Year 2026</a></cite>, in whole billions.</p>
+  <h3 id="omb"><cite><a href="https://www.whitehouse.gov/omb/information-resources/budget/historical-tables/">Historical Tables</a></cite></h3>
+  <p class="note">White House Office of Management and Budget (OMB). Fiscal year 2027 edition, April 2026. Opened January 1, 2027.</p>
+  <dl class="about">
+    <dt>What it found</dt><dd>Federal spending by purpose and by program, and GDP for each fiscal year, back to 1940.</dd>
+    <dt>How this site used it</dt><dd>Every number here from 1940 to 2025. We used Tables 3.1, 10.1, and 11.3. Our shares for the military, interest, and the total match the percents OMB prints, in every year. That checks our copying and arithmetic. It is not a blind test.</dd>
+  </dl>
+  <h3 id="treasury"><cite><a href="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/">Monthly Treasury Statement</a></cite></h3>
+  <p class="note">U.S. Treasury. September 2026. Read January 1, 2027.</p>
+  <dl class="about">
+    <dt>What it found</dt><dd>Final results for fiscal year 2026. Its Table 9 uses the same groups as OMB’s tables.</dd>
+    <dt>How this site used it</dt><dd>All 2026 spending here except Medicaid. The food number is the total for the agency that runs those programs. For 2025, that total was within 1 percent of OMB’s.</dd>
+  </dl>
+  <h3 id="gdp"><cite><a href="https://fred.stlouisfed.org/series/GDP">Gross Domestic Product</a></cite></h3>
+  <p class="note">Bureau of Economic Analysis, through the Federal Reserve Bank of St. Louis. Updated December 23, 2026. Read January 1, 2027.</p>
+  <dl class="about">
+    <dt>What it found</dt><dd>The size of the economy in each quarter.</dd>
+    <dt>How this site used it</dt><dd>GDP for fiscal year 2026, as the average of the four quarters from October 2025 to September 2026. Later updates can change it a little.</dd>
+  </dl>
+  <h3 id="ssa"><cite><a href="https://www.ssa.gov/history/hfaq.html">Social Security History: Frequently Asked Questions</a></cite></h3>
+  <p class="note">Social Security Administration. Read January 1, 2027.</p>
+  <dl class="about">
+    <dt>What it found</dt><dd>Taxes and the first one-time payments began in January 1937. Monthly benefits began in January 1940.</dd>
+    <dt>How this site used it</dt><dd>The dates on the Social Security chart.</dd>
+  </dl>
+  <h3 id="cms"><cite><a href="https://www.cms.gov/files/document/timeline-medicare-and-medicaid-milestones.pdf">Medicare and Medicaid Milestones</a></cite></h3>
+  <p class="note">Centers for Medicare and Medicaid Services. Read January 1, 2027.</p>
+  <dl class="about">
+    <dt>What it found</dt><dd>Medicare and Medicaid became law on July 30, 1965. A 1960 law, Kerr-Mills, came first and helped pay for older people’s medical care.</dd>
+    <dt>How this site used it</dt><dd>The dates on the Medicare and Medicaid charts.</dd>
+  </dl>
+  <h3 id="usda"><cite><a href="https://www.fna.usda.gov/snap/history">A Short History of SNAP</a></cite></h3>
+  <p class="note">U.S. Department of Agriculture. Read January 1, 2027.</p>
+  <dl class="about">
+    <dt>What it found</dt><dd>The first food stamp program ran from 1939 to 1943 and cost 262 million dollars in all. Trials began again in 1961, and the Food Stamp Act passed in 1964.</dd>
+    <dt>How this site used it</dt><dd>To show that food help before 1947 was small, but not zero.</dd>
+  </dl>
+</article>
+</main>
+<footer class="band">
+  <p>This is a teaching tool. It is not an official score, tax advice, or an argument for any policy. <a href="../how-it-works.html">Sources, method, and limits</a></p>
+</footer>
+</body>
+</html>

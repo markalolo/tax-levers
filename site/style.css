@@ -262,6 +262,52 @@ cite { font-style: normal; }
 .about dt { font-weight: 600; }
 .about dd { margin: 0 0 8px; }
 article h3 + .note { margin-top: 0; }
+/* Spending since 1940. The colors were checked for color blindness, in this order, on both backgrounds. */
+:root {
+  --h-military: light-dark(#257de0, #338ced);
+  --h-socialSecurity: light-dark(#f47230, #e76624);
+  --h-medicare: light-dark(#00b894, #00a888);
+  --h-medicaid: light-dark(#f2a600, #d28e05);
+  --h-interest: light-dark(#ee7fac, #e24d8b);
+  --h-veterans: light-dark(#008a17, #0aac23);
+  --h-food: light-dark(#6a4ce2, #9887ef);
+  --h-everythingElse: light-dark(#7d8a8b, #7d8a8b);
+}
+.band-military { --c: var(--h-military); }
+.line-military { --c: var(--h-military); }
+.band-socialSecurity { --c: var(--h-socialSecurity); }
+.line-socialSecurity { --c: var(--h-socialSecurity); }
+.band-medicare { --c: var(--h-medicare); }
+.line-medicare { --c: var(--h-medicare); }
+.band-medicaid { --c: var(--h-medicaid); }
+.line-medicaid { --c: var(--h-medicaid); }
+.band-interest { --c: var(--h-interest); }
+.line-interest { --c: var(--h-interest); }
+.band-veterans { --c: var(--h-veterans); }
+.line-veterans { --c: var(--h-veterans); }
+.band-food { --c: var(--h-food); }
+.line-food { --c: var(--h-food); }
+.band-everythingElse { --c: var(--h-everythingElse); }
+.line-everythingElse { --c: var(--h-everythingElse); }
+.history { grid-template-columns: 34px minmax(0, 1fr); }
+.history .y { position: relative; display: block; }
+.history .y span { position: absolute; right: 0; transform: translateY(50%); }
+.history svg { touch-action: pan-y; }
+#large-chart svg { height: 340px; }
+#small-charts svg { height: 120px; }
+#large-chart [class^=band-] { fill: var(--c); stroke: var(--bg); stroke-width: 1; }
+#small-charts .wash { fill: var(--c); fill-opacity: .14; }
+#small-charts .line { stroke: var(--c); stroke-width: 2; }
+.history .cross { stroke: var(--ink); stroke-width: 1.5; }
+#year-title { font-size: 19px; margin: 12px 0 0; }
+#year-key, #small-charts { list-style: none; padding: 0; }
+#year-key { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 20px; margin: 4px 0 16px; }
+#year-key li { margin: 0; }
+#year-key i, #small-charts h3 i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; background: var(--c); }
+#small-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px 40px; margin: 16px 0; }
+#small-charts h3 { margin: 0; }
+#small-charts .now { margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+#small-charts .note { margin-top: 6px; }
 
 @media (max-width: 960px) {
   .two { grid-template-columns: minmax(0, 1fr); gap: 28px; }

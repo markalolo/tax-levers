@@ -4,7 +4,7 @@
 
 ## How it is organized
 
-The pages are in `site/research/`. They are plain HTML with no scripts.
+The pages are in `site/research/`. They are plain HTML with no scripts, except `spending-history.html`, which has charts.
 
 | Page | Covers |
 |---|---|
@@ -21,6 +21,7 @@ The pages are in `site/research/`. They are plain HTML with no scripts.
 | `medicaid-groups.html` | KFF, Urban Institute, and Paragon, because all three are about the same Medicaid change |
 | `papers.html` | Academic papers |
 | `other-sources.html` | Sources used for one number, date, or check |
+| `spending-history.html` | Federal spending in eight groups since 1940, added January 2027. See [spending-history.md](spending-history.md) |
 
 Each source has a title with a link, a line with the publisher, date, and when we read it, and then what it found and how the site used it. If we compared a number of ours, that is there too, including fails.
 

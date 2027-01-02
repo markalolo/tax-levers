@@ -48,7 +48,7 @@ test("every source has a title, a line on who and when, what it found, and how i
   for (const [file, html] of Object.entries(pages)) for (const block of html.split("<h3 ").slice(1)) {
     const name = `${file}: ${strip(block.slice(block.indexOf(">") + 1)).slice(0, 60)}`;
     assert.match(block, /^id="[\w-]+"><cite><a href="https:[^"]+">[^<]+<\/a><\/cite><\/h3>\s*<p class="note">[^<]+/, name);
-    assert.match(block.split("</p>")[0], /(Opened|Read|opened)[^.]* December (29|30)/, `${name}: when it was read`);
+    assert.match(block.split("</p>")[0], /(Opened|Read|opened)[^.]* (December (29|30)|January 1, 2027)/, `${name}: when it was read`);
     assert.match(block, /<dt>What it found<\/dt>/, name);
     assert.match(block, /<dt>How this site used it<\/dt>/, name);
     count++;
@@ -130,7 +130,7 @@ test("every page has the same menu, the site's name, and the same footer", () =>
   const every = { ...pages, ...Object.fromEntries(["index", "spending", "social-security", "how-it-works"].map((p) => [`../${p}.html`, readFileSync(new URL(`site/${p}.html`, root), "utf8")])) };
   const current = { "../index.html": "Home", "../spending.html": "Change the spending", "../social-security.html": "Social Security", "../how-it-works.html": "How this works", "index.html": "Research" };
   const goesTo = { Home: "index.html", "Change the taxes": "index.html#levers", "Change the spending": "spending.html", "Social Security": "social-security.html", "How this works": "how-it-works.html", Research: "research/index.html" };
-  assert.equal(Object.keys(every).length, 17);
+  assert.equal(Object.keys(every).length, 18);
   for (const [file, html] of Object.entries(every)) {
     const [header] = html.match(/<header class="band" id="top">[\s\S]*?<\/header>/), menu = links(header);
     assert.match(header, /<p class="brand">The Federal Gap<\/p>\s*<nav aria-label="On this site">/, file);

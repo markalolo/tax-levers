@@ -34,4 +34,21 @@ It is the only version that goes back to 1940. Defense Department spending alone
 
 ## Results
 
-Not run yet.
+Run January 1, 2027. **All three checks passed the first time.**
+
+1. Defense, net interest, and the total matched OMB's printed percents in all 86 years.
+2. For 2025, Medicaid was 0.02 percent below OMB, and food was 0.96 percent below. Food passed narrowly. The food agency's total leaves out a little that OMB counts.
+3. Nothing was missing outside the years listed above.
+
+## The page
+
+- `site/research/spending-history.html` is the page, and `site/spending-history.js` draws the charts. It is the only research page with a script. The script is in `site/`, not `site/research/`, so it finds the data the same way on a computer and on Cloudflare.
+- The large chart stacks all eight groups, for all years or since 1948. The second view keeps World War II from flattening the rest. The eight small charts each have their own scale.
+- A slider picks the year for every chart at once. It works by keyboard, and it reads the year and total aloud. Every number is also in a table.
+- The table of selected years is typed in the HTML, so it works without JavaScript. `tests/spending-history.test.js` compares it, and the numbers in the sentences, with the data.
+- Veterans in 1944 is slightly below zero. The large chart draws it as zero. The table and the year's list show the real number.
+- **Not confirmed:** what the Medicaid line holds before the 1965 law. The page says we think it is the 1960 Kerr-Mills program, and that the tables do not say.
+
+**To update it:** OMB's next Historical Tables will have final 2026 numbers. Save them in `data/raw/omb/`, change the years in `data/build_spending_history.py`, run it, and check the words by hand.
+
+**Still to do:** a real phone and a screen reader.

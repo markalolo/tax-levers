@@ -22,6 +22,7 @@
 /research/medicaid-groups /site/research/medicaid-groups 200
 /research/papers /site/research/papers 200
 /research/other-sources /site/research/other-sources 200
+/research/spending-history /site/research/spending-history 200
 
 # What the pages load
 /style.css /site/style.css 200
@@ -39,6 +40,7 @@
 /balance.js /site/balance.js 200
 /plan-box.js /site/plan-box.js 200
 /format.js /site/format.js 200
+/spending-history.js /site/spending-history.js 200
 
 # Links between our pages end in .html, so they also work on a computer without Cloudflare
 /index.html / 302
@@ -58,6 +60,7 @@
 /research/medicaid-groups.html /research/medicaid-groups 302
 /research/papers.html /research/papers 302
 /research/other-sources.html /research/other-sources 302
+/research/spending-history.html /research/spending-history 302
 /index / 302
 /research/index /research/ 302
 /research /research/ 302
@@ -78,6 +81,7 @@
 /research/medicaid-groups/ /research/medicaid-groups 302
 /research/papers/ /research/papers 302
 /research/other-sources/ /research/other-sources 302
+/research/spending-history/ /research/spending-history 302
 
 # Older links
 /site/* /:splat 302

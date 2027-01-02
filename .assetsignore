@@ -23,6 +23,7 @@
 !/site/balance.js
 !/site/plan-box.js
 !/site/format.js
+!/site/spending-history.js
 
 !/site/research/
 /site/research/*
@@ -39,6 +40,7 @@
 !/site/research/medicaid-groups.html
 !/site/research/papers.html
 !/site/research/other-sources.html
+!/site/research/spending-history.html
 
 !/engine/
 /engine/*
@@ -75,3 +77,4 @@
 !/data/payroll-benefit-shift.json
 !/data/social-security-page.json
 !/data/spending.json
+!/data/spending-history.json
