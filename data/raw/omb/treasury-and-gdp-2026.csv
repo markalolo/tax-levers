@@ -1,0 +1,12 @@
+item,value,units,source
+National Defense,965160356821.48,dollars,Treasury MTS table 9
+Medicare,1072626018868.53,dollars,Treasury MTS table 9
+Social Security,1667097265194.46,dollars,Treasury MTS table 9
+Veterans Benefits and Services,416204104589.87,dollars,Treasury MTS table 9
+Net Interest,1051753969311.11,dollars,Treasury MTS table 9
+Total net outlays,7395799983313.23,dollars,Treasury MTS table 9
+Total--Food and Nutrition Service,137040427117.23,dollars,Treasury MTS table 5
+Gross domestic product 2025 Q4,31462.523,billions of dollars at an annual rate,BEA through FRED series GDP
+Gross domestic product 2026 Q1,31906.274,billions of dollars at an annual rate,BEA through FRED series GDP
+Gross domestic product 2026 Q2,32563.030,billions of dollars at an annual rate,BEA through FRED series GDP
+Gross domestic product 2026 Q3,33067.806,billions of dollars at an annual rate,BEA through FRED series GDP
