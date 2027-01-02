@@ -130,7 +130,7 @@ test("every page has the same menu, the site's name, and the same footer", () =>
   const every = { ...pages, ...Object.fromEntries(["index", "spending", "social-security", "how-it-works"].map((p) => [`../${p}.html`, readFileSync(new URL(`site/${p}.html`, root), "utf8")])) };
   const current = { "../index.html": "Home", "../spending.html": "Change the spending", "../social-security.html": "Social Security", "../how-it-works.html": "How this works", "index.html": "Research" };
   const goesTo = { Home: "index.html", "Change the taxes": "index.html#levers", "Change the spending": "spending.html", "Social Security": "social-security.html", "How this works": "how-it-works.html", Research: "research/index.html" };
-  assert.equal(Object.keys(every).length, 18);
+  assert.equal(Object.keys(every).length, 19);
   for (const [file, html] of Object.entries(every)) {
     const [header] = html.match(/<header class="band" id="top">[\s\S]*?<\/header>/), menu = links(header);
     assert.match(header, /<p class="brand">The Federal Gap<\/p>\s*<nav aria-label="On this site">/, file);

@@ -38,4 +38,19 @@
 
 ## Results
 
-Not run yet.
+Run January 1, 2027. **All five checks passed the first time.** For 2025, OMB has the debt at 30,167.2 billion, CBO at 30,172.4, and the Treasury at 30,277.8.
+
+**One more comparison, made after seeing the results, so it is not a test.** CBO's 2020 primer says other borrowing added about 1.6 trillion dollars from 2005 to 2019. Ours adds to 1.62 trillion.
+
+## The page
+
+- `site/research/debt-history.html` is the page, and `site/debt-history.js` draws the charts.
+- The first chart is the debt, as a share of GDP or in dollars. The second is the amount borrowed of every $1,000 spent, with surpluses below the line. They share one scale of years and one slider.
+- Below them, the chosen year gets the home page's two bars, and a sum from the debt at the start of the year to the debt at the end.
+- The bars for the seven periods show what raised and lowered the debt's share of GDP. The same numbers are in a table that works without JavaScript.
+- `tests/debt-history.test.js` compares the tables and the numbers in the sentences with the data.
+- The home page says the 2026 debt is about 100 percent of the economy, from CBO in whole percents. This page says 100.5, from the same debt and the GDP we saved. The page explains this.
+
+**To update it:** when OMB's next Historical Tables come out, save Tables 1.1, 1.2, and 7.1 in `data/raw/omb/`, change the years in `data/build_debt_history.py`, run it, and check the words by hand.
+
+**Still to do:** a real phone and a screen reader.

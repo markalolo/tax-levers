@@ -42,7 +42,7 @@ Run January 1, 2027. **All three checks passed the first time.**
 
 ## The page
 
-- `site/research/spending-history.html` is the page, and `site/spending-history.js` draws the charts. It is the only research page with a script. The script is in `site/`, not `site/research/`, so it finds the data the same way on a computer and on Cloudflare.
+- `site/research/spending-history.html` is the page, and `site/spending-history.js` draws the charts. The script is in `site/`, not `site/research/`, so it finds the data the same way on a computer and on Cloudflare.
 - The large chart stacks all eight groups, for all years or since 1948. The second view keeps World War II from flattening the rest. The eight small charts each have their own scale.
 - A slider picks the year for every chart at once. It works by keyboard, and it reads the year and total aloud. Every number is also in a table.
 - The table of selected years is typed in the HTML, so it works without JavaScript. `tests/spending-history.test.js` compares it, and the numbers in the sentences, with the data.

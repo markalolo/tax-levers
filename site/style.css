@@ -308,6 +308,31 @@ article h3 + .note { margin-top: 0; }
 #small-charts h3 { margin: 0; }
 #small-charts .now { margin: 0 0 12px; font-variant-numeric: tabular-nums; }
 #small-charts .note { margin-top: 6px; }
+/* The debt since 1940. Orange raises the debt and green lowers it, and the side of the line says the same. */
+#debt-chart svg, #borrowed-chart svg { height: 300px; }
+#debt-chart, #borrowed-chart { --c: var(--gap); }
+#debt-chart .wash { fill: var(--c); fill-opacity: .14; }
+#debt-chart .debt-line { stroke: var(--c); stroke-width: 2; }
+#borrowed-chart { margin-bottom: 20px; }
+#borrowed-chart .history { grid-template-columns: 48px minmax(0, 1fr); }
+#debt-chart .history { grid-template-columns: 48px minmax(0, 1fr); }
+#borrowed-chart .borrowed { fill: var(--gap); }
+#borrowed-chart .left { fill: var(--in); }
+#borrowed-chart .y span { white-space: nowrap; }
+#other { margin-top: 16px; }
+.history .zero { stroke: var(--soft); stroke-width: 1; }
+.year-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px 48px; align-items: start; }
+#periods { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px 48px; margin: 16px 0 24px; }
+#periods h3 { margin: 0; }
+#periods p { margin: 0 0 6px; }
+#periods dl { margin: 0; font-size: 15px; }
+#periods dl div { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 0 10px; align-items: center; padding: 3px 0; }
+#periods dd { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 3.4em; gap: 8px; align-items: center; }
+#periods dd b { text-align: right; font-variant-numeric: tabular-nums; }
+#periods .track { position: relative; height: 14px; background: linear-gradient(var(--soft), var(--soft)) center / 1px 100% no-repeat; }
+#periods .track i { position: absolute; top: 0; bottom: 0; min-width: 1px; }
+#periods .raised { left: 50%; background: var(--gap); border-radius: 0 4px 4px 0; }
+#periods .lowered { right: 50%; background: var(--in); border-radius: 4px 0 0 4px; }
 
 @media (max-width: 960px) {
   .two { grid-template-columns: minmax(0, 1fr); gap: 28px; }

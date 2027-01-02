@@ -30,6 +30,19 @@ OMB's own percents of GDP from the bottom of Table 3.1, used as a check. The lon
 
 Two rows from Table 11.3, "Total" columns, millions of dollars. They were typed from the browser's output and explain the jump in 2020 and 2021.
 
+## `debt-history-fy2027.csv` and `printed-debt-shares-fy2027.csv`
+
+For the debt page. Mark approved these three files on January 1, 2027. They were read the same day and in the same way, from the same edition. Both CSVs match the browser's text by SHA-256.
+
+| Table | File | Size, bytes | SHA-256 of the Excel file |
+|---|---|---|---|
+| 1.1, receipts, outlays, and deficits | `hist01z1_fy2027.xlsx` | 19,517 | `7e345100f4d057c895dfe6a3d69e52c77f90d5e052c36f27981601a353eb14b5` |
+| 1.2, the same as percents of GDP | `hist01z2_fy2027.xlsx` | 16,491 | `c03b39ff14f203587c498231e375bc9448055a44a9dab8d35cbaf70ccea82b43` |
+| 7.1, federal debt at the end of the year | `hist07z1_fy2027.xlsx` | 17,295 | `c3cfce645fe7e4eb9beeb46a970e2b0b30301f02f03f3e5461e9950538641ff9` |
+
+- The first CSV is in millions of dollars. receipts, outlays, and surplus are the totals in Table 1.1, and a surplus below zero is a deficit. public and gross are debt held by the public and gross federal debt in Table 7.1.
+- The second CSV has OMB's own percents of GDP for the same columns, from Tables 1.2 and 7.1, used as a check. They were rounded to six decimals to drop Excel's long tails.
+
 ## `treasury-and-gdp-2026.csv`
 
 - [Monthly Treasury Statement, September 2026, Table 9](https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_9?filter=record_date:eq:2026-09-30&page[size]=100): final 2026 spending by OMB's functions.

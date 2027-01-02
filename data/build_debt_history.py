@@ -63,6 +63,12 @@ for y in range(1941, 2027):
                 "growthPoints": before["debtShare"] * (before["gdp"] / now["gdp"] - 1)}
 
 
+# For the year's sum on the page. 1977 starts from September 1976, and 2026 from Treasury's 2025 number.
+for y in range(1941, 2027):
+    years[y]["before"] = omb["TQ"]["public"] / 1000 if y == 1977 else treasury if y == 2026 else years[y - 1]["debt"]
+    years[y]["other"] = years[y]["debt"] - years[y]["before"] - years[y]["deficit"]
+
+
 def add_up(start, end):
     parts = {k: sum(steps[y][k] for y in range(start + 1, end + 1)) for k in steps[2026]}
     a, b = years[start], years[end]
@@ -85,9 +91,9 @@ if misses:
 print("All checks passed")
 
 out = {
-    "units": "in, out, deficit, debt, gross, and gdp are billions of dollars. A deficit below zero is a surplus. debtShare is a percent of GDP. Points are percentage points of GDP. Fiscal years.",
+    "units": "in, out, deficit, debt, gross, and gdp are billions of dollars. A deficit below zero is a surplus. before is the debt the year started with, and before plus deficit plus other is debt. Before 2026 comes from the Treasury and 1977 starts after September 1976. debtShare is a percent of GDP. Points are percentage points of GDP. Fiscal years.",
     "sources": {
-        "history": {"title": "OMB, Historical Tables, fiscal year 2027 edition, Tables 1.1, 7.1, and 10.1", "url": "https://www.whitehouse.gov/omb/information-resources/budget/historical-tables/", "year": "April 2026", "retrieved": "RETRIEVED"},
+        "history": {"title": "OMB, Historical Tables, fiscal year 2027 edition, Tables 1.1, 7.1, and 10.1", "url": "https://www.whitehouse.gov/omb/information-resources/budget/historical-tables/", "year": "April 2026", "retrieved": "2027-01-01"},
         "budget2026": budget["actuals"]["source"],
         "debt2026": budget["actuals"]["debtSource"],
     },
