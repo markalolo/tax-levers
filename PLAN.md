@@ -256,9 +256,9 @@ Asked for by Mark on December 30, 2026: a section of the site for the research, 
 
 **Built and public that day.** There is an overview and 12 source pages in `site/research/`. How they are organized, and what was left out, is in docs/research-pages.md. Still to do: a real phone, a screen reader, and a full pass by keyboard.
 
-**Spending since 1940.** Asked for by Mark on January 1, 2027. He approved the plan that day and chose 1940 to today, with national defense as the military group. Built on `dev`, waiting for his review. It is a research page with charts. The sources, method, and checks are in docs/spending-history.md.
+**Spending since 1940.** Asked for by Mark on January 1, 2027. He approved the plan that day and chose 1940 to today, with national defense as the military group. He reviewed it on the dev site and approved it for the live site that day. It is a research page with charts. The sources, method, and checks are in docs/spending-history.md.
 
-**The debt since 1940.** Asked for by Mark on January 1, 2027, as its own page. It shows the debt, how much was borrowed of every $1,000 spent, and what made the debt grow. Mark approved OMB Tables 1.1, 1.2, and 7.1 that day. Built on `dev`, waiting for his review. See docs/debt-history.md.
+**The debt since 1940.** Asked for by Mark on January 1, 2027, as its own page. It shows the debt, how much was borrowed of every $1,000 spent, and what made the debt grow. Mark approved OMB Tables 1.1, 1.2, and 7.1 that day. He reviewed it on the dev site and approved it for the live site that day. See docs/debt-history.md.
 
 ## Refinement plan
 
