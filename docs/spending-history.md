@@ -47,6 +47,7 @@ Run January 1, 2027. **All three checks passed the first time.**
 - A slider picks the year for every chart at once. It works by keyboard, and it reads the year and total aloud. Every number is also in a table.
 - The table of selected years is typed in the HTML, so it works without JavaScript. `tests/spending-history.test.js` compares it, and the numbers in the sentences, with the data.
 - Veterans in 1944 is slightly below zero. The large chart draws it as zero. The table and the year's list show the real number.
+- **COVID-19 note, asked for by Mark on January 1, 2027.** It is under the large chart, on the "Everything else" chart, and in "How to read this." It says "mostly," because CBO recorded 426 billion dollars of student loan relief in 2022. That is about 1.7 percent of GDP, close to half of that year's rise over 2019.
 - **Not confirmed:** what the Medicaid line holds before the 1965 law. The page says we think it is the 1960 Kerr-Mills program, and that the tables do not say.
 
 **To update it:** OMB's next Historical Tables will have final 2026 numbers. Save them in `data/raw/omb/`, change the years in `data/build_spending_history.py`, run it, and check the words by hand.

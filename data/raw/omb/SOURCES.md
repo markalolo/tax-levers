@@ -26,6 +26,10 @@ Millions of dollars, and GDP in billions. Fiscal years. `TQ` is July to Septembe
 
 OMB's own percents of GDP from the bottom of Table 3.1, used as a check. The long decimals are how Excel stores them.
 
+## `pandemic-rows-fy2027.csv`
+
+Two rows from Table 11.3, "Total" columns, millions of dollars. They were typed from the browser's output and explain the jump in 2020 and 2021.
+
 ## `treasury-and-gdp-2026.csv`
 
 - [Monthly Treasury Statement, September 2026, Table 9](https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_9?filter=record_date:eq:2026-09-30&page[size]=100): final 2026 spending by OMB's functions.

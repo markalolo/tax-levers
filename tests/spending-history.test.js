@@ -58,6 +58,14 @@ test("the words on the page and the overview are true of the data", () => {
   assert.deepEqual([ours.billions.interest, home.moneyOut.interest].map((v) => (v / 1000).toFixed(2)), ["1.05", "1.14"]);
 });
 
+test("the COVID-19 note matches OMB's rows and the chart", () => {
+  const rows = Object.fromEntries(csv("data/raw/omb/pandemic-rows-fy2027.csv").map((r) => [r.row, Math.round((Number(r[2020]) + Number(r[2021])) / 1000)]));
+  assert.deepEqual(rows, { "Unemployment Assistance": 860, "U.S. Coronavirus payments and credits": 855 });
+  for (const n of ["were 860 billion", "were 855 billion"]) assert.ok(html.includes(n), n);
+  const rise = (id, y) => years[y].share[id] - years[2019].share[id], total = (y) => years[y].totalShare - years[2019].totalShare;
+  for (const y of [2020, 2021, 2022]) assert.ok(rise("everythingElse", y) > total(y) / 2, y);
+});
+
 test("the charts hold every number they draw", () => {
   for (const { from, top } of Object.values(VIEWS)) {
     const last = bands(years, from).at(-1);

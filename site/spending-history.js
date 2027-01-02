@@ -12,7 +12,7 @@ export const GROUPS = [
   ["interest", "Interest on the debt", "Net interest, which subtracts interest the government receives."],
   ["veterans", "Veterans", "Disability payments, health care, education, and other benefits."],
   ["food", "Food assistance", "No amount is listed before 1947. Until 1962 it is school meals and milk only."],
-  ["everythingElse", "Everything else", "All other spending, less money that federal programs take in."],
+  ["everythingElse", "Everything else", "All other spending, less money that federal programs take in. The jump from 2020 to 2022 is mostly from COVID-19."],
 ];
 export const VIEWS = { all: { from: 1940, top: 45, ticks: [0, 15, 30, 45] }, later: { from: 1948, top: 35, ticks: [0, 10, 20, 30] } };
 const WIDTH = 1000;
